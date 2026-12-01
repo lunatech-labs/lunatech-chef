@@ -1,0 +1,47 @@
+# Modernisation state
+
+- **Project:** lunatech-chef
+- **Legacy code path:** `.` (whole repository)
+- **Legacy stack:** Kotlin, Ktor/Gradle, PostgreSQL, Keycloak, React + Vite, Clever Cloud, Slack bot
+- **Can the legacy run locally:** yes (`gradle devRun`: Postgres + Keycloak in Docker)
+- **Baseline commit:** `098abd874ea3fe01eb3c20fd6625288f2f62bb29` (branch `modernisation-trial`)
+- **Working tree clean at baseline:** no. Only setup changes were present: `.gitignore` no longer ignores `/.claude` (plus a trailing newline), and `.claude/` (the modernise skills) was untracked. No legacy source file was modified.
+- **New code location:** (set in step 2, also added to `allowPaths` in `.modernisation/guard.json`)
+- **Target stack:** (set in step 2)
+- **Started:** 2026-11-26
+
+| Step | Status | Gate signed by | Date |
+|---|---|---|---|
+| 1. Understand | in progress | | |
+| 2. Decide | not started | | |
+| 3. Build and prove | not started | | |
+| 4. Switch | not started | | |
+
+Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, `stopped`.
+
+## Open questions
+
+| # | Question | For whom | Raised in step | Answered |
+|---|---|---|---|---|
+| Q-1 | Are these dead / out of scope: S-23 `/loginUser`, A-01 `GET /` duplicate, A-06, A-08, A-11, A-15 (GET-by-id without frontend caller), A-14 POST `/users`, A-18 POST `/attendances`? Check access logs for callers. | App owner + operations (access logs) | 1 || Keep all of them as in the legacy (in scope); note as a possible later enhancement (IB-18). (Leonor, walkthrough 2026-11-27 with Tanguy Serrand) |
+| Q-2 | Who consumes the monthly report (F-01, E-01, A-47) and what must it show: week numbering (locale-dependent today), external guests per city per week (today: one day's value, not a sum), real recipients (`EMAIL_RECIPIENTS`)? | Finance / report owner | 1 || Finance receives the monthly report; only used in NL. Keep the legacy report as is (D-08, D-09, D-10 kept); review later (IB-19). Real recipients not given: still unknown, falls under Q-6. (Leonor, walkthrough 2026-11-27 with Tanguy Serrand) |
+| Q-3 | Slack: is the old external bot (lunatech-slackbots) off? Is the Tuesday re-reminder wanted? Is marking users absent from Slack as inactive wanted? | App owner + Slack workspace admin | 1 || The old external bot is off. The Tuesday re-reminder is wanted for people who did not reply on Monday (matches R-060). Marking users absent from Slack as inactive: keep as legacy, review later (IB-20). (Leonor, walkthrough 2026-11-27 with Tanguy Serrand) |
+| Q-4 | Workarounds: do users answer via the web URL when they miss Slack? Does an admin restart the app to resend reminders (code says a restart sends nothing, SBSchedulerTrigger.kt:24-29)? | App owner + office managers | 1 || Users answer through the web URL or by clicking the Slack message. No restart workaround mentioned. (Leonor, walkthrough 2026-11-27 with Tanguy Serrand) |
+| Q-5 | Who calls `GET /health-check` (A-02)? | Operations | 1 || Caller not given. Keep as legacy; a real health check is a nice-to-have (IB-21, D-24). (Leonor, walkthrough 2026-11-27 with Tanguy Serrand) |
+| Q-7 | Provide a **test** Slack workspace with a bot token and signing secret (never the Lunatech workspace) to capture B-03/E-02/I-02 golden data. Note: the legacy base URL is hard-coded to slack.com, so capture goes to Slack's real API for that test workspace. | App owner + Slack admin | 1 || Done 2026-12-01: test workspace `chef-golden-test` created by Tanguy Serrand (bot token kept outside the repo in ~/.config/chef-golden/slack.env); B-03/E-02/I-02 captured. Follow-up agreed with Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
+| Q-6 | Production runtime facts: cron env overrides, JVM timezone and locale, single instance, contents of `override.conf`. | Operations (Clever Cloud) | 1 || Keep as legacy, review later (IB-22). **The facts themselves were not given**: cron overrides, JVM timezone and locale, instance count, override.conf remain unknown (RK-02 stays open). (Leonor, walkthrough 2026-11-27 with Tanguy Serrand) |
+
+## Log
+
+- 2026-11-26 workspace initialised
+- 2026-11-26 step 1 started
+- 2026-11-26 inventory drafted from 5 parallel scans (~25 citations spot-checked); round 1-2 confirmation with Tanguy Serrand (tech lead and app owner): B-01..B-03 confirmed running in production, critical interfaces chosen, Q-1..Q-6 opened
+- 2026-11-26 golden capture run twice (fixed Slack payload encoding in the script); 131 HTTP cases, 9 DB snapshots, B-01 and B-02 captured; 5 defects reproduced. Parity choices made by Tanguy Serrand; Slack gap not accepted, visual screen comparison requested
+- 2026-11-26 parity table left unsigned on purpose: Tanguy Serrand signs after the screen capture and the Slack test-workspace capture. Step 1 stays in progress (gate 1 exit criteria not met: inventory mostly unconfirmed, rules not reviewed by the business, parity unsigned, 2 dataset gaps)
+- 2026-11-27 screen capture script written (golden/capture/run_screens.sh, Playwright); API and screen captures re-run together on 2026-11-27: 131 HTTP cases, 36 screen cases, 0 failures. Golden coverage 77/81; remaining gaps S-02 (transient), B-03/E-02/I-02 (Q-7)
+- 2026-12-01 answers to Q-1..Q-7 imported from the walkthrough sheet (artifact "Chef questions for Leonor", meeting 2026-11-27, Leonor and Tanguy Serrand): Q-1..Q-6 answered (mostly "keep as legacy, review later", logged as IB-18..IB-22), Q-6 facts still missing, Q-7 follow-up owned by Tanguy Serrand with Claude
+- 2026-12-01 Slack capture (golden/capture/run_slack.sh) against the test workspace `chef-golden-test`; all three captures re-run on 2026-12-01 (131 HTTP cases, 36 screens, 3 Slack runs). Golden coverage 80/81 (S-02 transient). First attempt lost to Slack rate limiting: logged as D-28. D-29 found (returning Slack member gets no reminder in the run that reactivates them)
+- 2026-12-01 Tanguy Serrand confirmed receiving the 3 reminder DMs from chef-golden-bot in the test workspace at 10:22 (run 2), matching golden/B-03/expected/run2-member-active.json
+- 2026-12-01 parity decision changed by Tanguy Serrand: screens must keep the same functionality, the look may be modernised (no visual comparison, screenshots reference only). Open point: are user-facing texts free to change?
+- 2026-12-01 Tanguy Serrand: user-facing texts on screens stay exactly as in the legacy (compared literally); only the look may change
+- 2026-12-01 parity table signed by Tanguy Serrand (tech lead and app owner), as written: screens compared on functionality and exact texts (one block per page, order included), not looks; Slack outbound captured on the test workspace

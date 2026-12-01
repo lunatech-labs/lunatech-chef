@@ -84,3 +84,7 @@ Hosted on Clever-Cloud. Deploy by rebasing `production` branch on `master` (fast
 ```bash
 git checkout production && git pull && git rebase master && git push
 ```
+
+## Modernisation
+
+Modernisation project: read `.modernisation/context/` before any task; never modify legacy code; see `.modernisation/STATE.md` for the current step.

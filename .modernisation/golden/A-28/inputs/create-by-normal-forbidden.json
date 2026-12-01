@@ -1,0 +1,12 @@
+{
+  "as": "normal",
+  "body": {
+    "name": "X"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/dishes",
+  "query": null,
+  "rawBody": null
+}

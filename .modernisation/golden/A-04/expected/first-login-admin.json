@@ -1,0 +1,14 @@
+{
+  "body": {
+    "emailAddress": "admin.user@lunatech.nl",
+    "isAdmin": true,
+    "name": "Admin User",
+    "officeUuid": "",
+    "optOutLunches": false,
+    "uuid": "<uuid-2>"
+  },
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

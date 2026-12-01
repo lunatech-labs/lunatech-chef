@@ -1,0 +1,10 @@
+{
+  "as": "admin",
+  "body": null,
+  "headers": null,
+  "method": "DELETE",
+  "note": null,
+  "path": "/users/<uuid-48>",
+  "query": null,
+  "rawBody": null
+}

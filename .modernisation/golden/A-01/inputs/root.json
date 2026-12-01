@@ -1,0 +1,10 @@
+{
+  "as": null,
+  "body": null,
+  "headers": null,
+  "method": "GET",
+  "note": "needs frontend/build; result depends on whether the SPA was built",
+  "path": "/",
+  "query": null,
+  "rawBody": null
+}

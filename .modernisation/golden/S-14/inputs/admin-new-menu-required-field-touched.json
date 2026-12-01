@@ -1,0 +1,8 @@
+{
+  "url": "/newmenu",
+  "steps": [
+    "open /newmenu",
+    "submit button \"Add Menu\" disabled while pristine; typed and cleared first text field, then Tab"
+  ],
+  "masks": []
+}

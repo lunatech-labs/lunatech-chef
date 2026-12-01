@@ -1,0 +1,13 @@
+{
+  "as": "normal",
+  "body": {
+    "city": "X",
+    "country": "Y"
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": null,
+  "path": "/offices/<uuid-5>",
+  "query": null,
+  "rawBody": null
+}

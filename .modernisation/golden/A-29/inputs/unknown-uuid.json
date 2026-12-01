@@ -1,0 +1,10 @@
+{
+  "as": "normal",
+  "body": null,
+  "headers": null,
+  "method": "GET",
+  "note": null,
+  "path": "/dishes/<uuid-zero>",
+  "query": null,
+  "rawBody": null
+}

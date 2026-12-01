@@ -1,0 +1,14 @@
+{
+  "as": "admin",
+  "body": {
+    "hasBeef": true,
+    "hasPork": false,
+    "name": "Beef stew"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/dishes",
+  "query": null,
+  "rawBody": null
+}

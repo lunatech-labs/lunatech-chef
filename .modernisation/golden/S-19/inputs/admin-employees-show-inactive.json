@@ -1,0 +1,8 @@
+{
+  "url": "/allusers",
+  "steps": [
+    "open /allusers",
+    "tick Show inactive"
+  ],
+  "masks": []
+}

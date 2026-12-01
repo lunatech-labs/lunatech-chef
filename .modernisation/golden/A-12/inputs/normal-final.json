@@ -1,0 +1,10 @@
+{
+  "as": "normal",
+  "body": null,
+  "headers": null,
+  "method": "GET",
+  "note": "D-19: cancelled lunches still listed?",
+  "path": "/attendancesWithScheduleInfo/<uuid-1>",
+  "query": null,
+  "rawBody": null
+}

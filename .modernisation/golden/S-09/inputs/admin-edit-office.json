@@ -1,0 +1,8 @@
+{
+  "url": "/editoffice",
+  "steps": [
+    "open /alloffices",
+    "click first Edit"
+  ],
+  "masks": []
+}

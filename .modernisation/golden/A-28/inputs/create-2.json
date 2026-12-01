@@ -1,0 +1,14 @@
+{
+  "as": "admin",
+  "body": {
+    "isGlutenFree": true,
+    "isHalal": true,
+    "name": "Chicken curry"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/dishes",
+  "query": null,
+  "rawBody": null
+}

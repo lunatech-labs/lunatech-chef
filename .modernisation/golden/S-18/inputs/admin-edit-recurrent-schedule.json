@@ -1,0 +1,8 @@
+{
+  "url": "/editschedule",
+  "steps": [
+    "open /allschedules",
+    "click first Edit in recurrent schedules"
+  ],
+  "masks": []
+}

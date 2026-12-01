@@ -1,0 +1,388 @@
+{
+  "attendances": [
+    {
+      "is_attending": null,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-20>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-22>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-20>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-23>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-20>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-47>"
+    },
+    {
+      "is_attending": null,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-16>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-24>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-16>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-25>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-18>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-26>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-18>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-27>"
+    },
+    {
+      "is_attending": null,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-15>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-28>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-15>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-29>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-17>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-30>"
+    },
+    {
+      "is_attending": false,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-17>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-31>"
+    },
+    {
+      "is_attending": null,
+      "is_deleted": true,
+      "schedule_uuid": "<uuid-19>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-32>"
+    },
+    {
+      "is_attending": false,
+      "is_deleted": true,
+      "schedule_uuid": "<uuid-19>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-33>"
+    },
+    {
+      "is_attending": null,
+      "is_deleted": true,
+      "schedule_uuid": "<uuid-21>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-34>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": true,
+      "schedule_uuid": "<uuid-21>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-35>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-14>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-36>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-14>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-37>"
+    }
+  ],
+  "dishes": [
+    {
+      "description": "Slow cooked",
+      "has_beef": true,
+      "has_nuts": false,
+      "has_pork": false,
+      "has_seafood": false,
+      "is_deleted": false,
+      "is_gluten_free": true,
+      "is_halal": false,
+      "is_lactose_free": false,
+      "is_vegetarian": false,
+      "name": "Beef stew",
+      "uuid": "<uuid-6>"
+    },
+    {
+      "description": "",
+      "has_beef": false,
+      "has_nuts": false,
+      "has_pork": false,
+      "has_seafood": false,
+      "is_deleted": false,
+      "is_gluten_free": true,
+      "is_halal": true,
+      "is_lactose_free": false,
+      "is_vegetarian": false,
+      "name": "Chicken curry",
+      "uuid": "<uuid-7>"
+    },
+    {
+      "description": "Tomato pasta",
+      "has_beef": false,
+      "has_nuts": false,
+      "has_pork": false,
+      "has_seafood": false,
+      "is_deleted": false,
+      "is_gluten_free": false,
+      "is_halal": false,
+      "is_lactose_free": false,
+      "is_vegetarian": true,
+      "name": "Pasta al pomodoro",
+      "uuid": "<uuid-8>"
+    },
+    {
+      "description": "With nuts",
+      "has_beef": false,
+      "has_nuts": true,
+      "has_pork": false,
+      "has_seafood": true,
+      "is_deleted": true,
+      "is_gluten_free": false,
+      "is_halal": false,
+      "is_lactose_free": true,
+      "is_vegetarian": false,
+      "name": "Salmon salad",
+      "uuid": "<uuid-9>"
+    }
+  ],
+  "dishes_on_menus": [
+    {
+      "dish_uuid": "<uuid-8>",
+      "menu_uuid": "<uuid-13>"
+    },
+    {
+      "dish_uuid": "<uuid-8>",
+      "menu_uuid": "<uuid-12>"
+    },
+    {
+      "dish_uuid": "<uuid-7>",
+      "menu_uuid": "<uuid-12>"
+    },
+    {
+      "dish_uuid": "<uuid-6>",
+      "menu_uuid": "<uuid-11>"
+    }
+  ],
+  "external_attendances": [
+    {
+      "attendances_count": -1,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-20>",
+      "uuid": "<uuid-38>"
+    },
+    {
+      "attendances_count": 5,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-16>",
+      "uuid": "<uuid-39>"
+    },
+    {
+      "attendances_count": 3,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-18>",
+      "uuid": "<uuid-40>"
+    },
+    {
+      "attendances_count": 1,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-15>",
+      "uuid": "<uuid-41>"
+    },
+    {
+      "attendances_count": 0,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-17>",
+      "uuid": "<uuid-42>"
+    },
+    {
+      "attendances_count": 1,
+      "is_deleted": true,
+      "schedule_uuid": "<uuid-19>",
+      "uuid": "<uuid-43>"
+    },
+    {
+      "attendances_count": 0,
+      "is_deleted": true,
+      "schedule_uuid": "<uuid-21>",
+      "uuid": "<uuid-44>"
+    },
+    {
+      "attendances_count": 2,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-14>",
+      "uuid": "<uuid-45>"
+    }
+  ],
+  "menus": [
+    {
+      "is_deleted": false,
+      "name": "Empty",
+      "uuid": "<uuid-10>"
+    },
+    {
+      "is_deleted": true,
+      "name": "Hearty",
+      "uuid": "<uuid-11>"
+    },
+    {
+      "is_deleted": false,
+      "name": "Indian",
+      "uuid": "<uuid-12>"
+    },
+    {
+      "is_deleted": false,
+      "name": "Italian",
+      "uuid": "<uuid-13>"
+    }
+  ],
+  "offices": [
+    {
+      "city": "Paris",
+      "country": "France",
+      "is_deleted": false,
+      "uuid": "<uuid-4>"
+    },
+    {
+      "city": "Rotterdam",
+      "country": "Netherlands",
+      "is_deleted": false,
+      "uuid": "<uuid-3>"
+    },
+    {
+      "city": "Tempville",
+      "country": "Updated",
+      "is_deleted": true,
+      "uuid": "<uuid-5>"
+    }
+  ],
+  "recurrent_schedules": [
+    {
+      "is_deleted": true,
+      "menu_uuid": "<uuid-12>",
+      "next_date": "D+10",
+      "office_uuid": "<uuid-4>",
+      "repetition_days": 14,
+      "uuid": "<uuid-46>"
+    }
+  ],
+  "schedules": [
+    {
+      "date": "D-26",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-13>",
+      "office_uuid": "<uuid-3>",
+      "uuid": "<uuid-14>"
+    },
+    {
+      "date": "D-25",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-13>",
+      "office_uuid": "<uuid-4>",
+      "uuid": "<uuid-15>"
+    },
+    {
+      "date": "D-24",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-12>",
+      "office_uuid": "<uuid-3>",
+      "uuid": "<uuid-16>"
+    },
+    {
+      "date": "D-16",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-11>",
+      "office_uuid": "<uuid-3>",
+      "uuid": "<uuid-17>"
+    },
+    {
+      "date": "D+1",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-13>",
+      "office_uuid": "<uuid-3>",
+      "uuid": "<uuid-18>"
+    },
+    {
+      "date": "D+2",
+      "is_deleted": true,
+      "menu_uuid": "<uuid-12>",
+      "office_uuid": "<uuid-4>",
+      "uuid": "<uuid-19>"
+    },
+    {
+      "date": "D+3",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-12>",
+      "office_uuid": "<uuid-3>",
+      "uuid": "<uuid-20>"
+    },
+    {
+      "date": "D+5",
+      "is_deleted": true,
+      "menu_uuid": "<uuid-11>",
+      "office_uuid": "<uuid-5>",
+      "uuid": "<uuid-21>"
+    }
+  ],
+  "users": [
+    {
+      "email_address": "admin.user@lunatech.nl",
+      "is_deleted": false,
+      "is_inactive": false,
+      "name": "Admin User",
+      "office_uuid": "<uuid-4>",
+      "opt_out_lunches": false,
+      "uuid": "<uuid-2>"
+    },
+    {
+      "email_address": "golden.extra@example.test",
+      "is_deleted": true,
+      "is_inactive": false,
+      "name": "Golden Extra",
+      "office_uuid": "<uuid-4>",
+      "opt_out_lunches": false,
+      "uuid": "<uuid-48>"
+    },
+    {
+      "email_address": "normal.user@lunatech.nl",
+      "is_deleted": false,
+      "is_inactive": false,
+      "name": "Normal User",
+      "office_uuid": "<uuid-3>",
+      "opt_out_lunches": false,
+      "uuid": "<uuid-1>"
+    }
+  ]
+}

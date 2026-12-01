@@ -1,0 +1,332 @@
+{
+  "body": [
+    {
+      "attendancesCount": 0,
+      "date": [
+        "date-array",
+        "D+5"
+      ],
+      "menu": {
+        "dishes": [
+          {
+            "description": "Slow cooked",
+            "hasBeef": true,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": true,
+            "isHalal": false,
+            "isLactoseFree": false,
+            "isVegetarian": false,
+            "name": "Beef stew",
+            "uuid": "<uuid-6>"
+          }
+        ],
+        "name": "Hearty",
+        "uuid": "<uuid-11>"
+      },
+      "office": "Tempville",
+      "scheduleUuid": "<uuid-21>",
+      "uuid": "<uuid-44>"
+    },
+    {
+      "attendancesCount": 0,
+      "date": [
+        "date-array",
+        "D+3"
+      ],
+      "menu": {
+        "dishes": [
+          {
+            "description": "Tomato pasta",
+            "hasBeef": false,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": false,
+            "isHalal": false,
+            "isLactoseFree": false,
+            "isVegetarian": true,
+            "name": "Pasta al pomodoro",
+            "uuid": "<uuid-8>"
+          },
+          {
+            "description": "",
+            "hasBeef": false,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": true,
+            "isHalal": true,
+            "isLactoseFree": false,
+            "isVegetarian": false,
+            "name": "Chicken curry",
+            "uuid": "<uuid-7>"
+          }
+        ],
+        "name": "Indian",
+        "uuid": "<uuid-12>"
+      },
+      "office": "Rotterdam",
+      "scheduleUuid": "<uuid-20>",
+      "uuid": "<uuid-38>"
+    },
+    {
+      "attendancesCount": 0,
+      "date": [
+        "date-array",
+        "D+2"
+      ],
+      "menu": {
+        "dishes": [
+          {
+            "description": "Tomato pasta",
+            "hasBeef": false,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": false,
+            "isHalal": false,
+            "isLactoseFree": false,
+            "isVegetarian": true,
+            "name": "Pasta al pomodoro",
+            "uuid": "<uuid-8>"
+          },
+          {
+            "description": "",
+            "hasBeef": false,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": true,
+            "isHalal": true,
+            "isLactoseFree": false,
+            "isVegetarian": false,
+            "name": "Chicken curry",
+            "uuid": "<uuid-7>"
+          }
+        ],
+        "name": "Indian",
+        "uuid": "<uuid-12>"
+      },
+      "office": "Paris",
+      "scheduleUuid": "<uuid-19>",
+      "uuid": "<uuid-43>"
+    },
+    {
+      "attendancesCount": 0,
+      "date": [
+        "date-array",
+        "D+1"
+      ],
+      "menu": {
+        "dishes": [
+          {
+            "description": "Tomato pasta",
+            "hasBeef": false,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": false,
+            "isHalal": false,
+            "isLactoseFree": false,
+            "isVegetarian": true,
+            "name": "Pasta al pomodoro",
+            "uuid": "<uuid-8>"
+          },
+          {
+            "description": "With nuts",
+            "hasBeef": false,
+            "hasNuts": true,
+            "hasPork": false,
+            "hasSeafood": true,
+            "isDeleted": false,
+            "isGlutenFree": false,
+            "isHalal": false,
+            "isLactoseFree": true,
+            "isVegetarian": false,
+            "name": "Salmon salad",
+            "uuid": "<uuid-9>"
+          }
+        ],
+        "name": "Italian",
+        "uuid": "<uuid-13>"
+      },
+      "office": "Rotterdam",
+      "scheduleUuid": "<uuid-18>",
+      "uuid": "<uuid-40>"
+    },
+    {
+      "attendancesCount": 0,
+      "date": [
+        "date-array",
+        "D-16"
+      ],
+      "menu": {
+        "dishes": [
+          {
+            "description": "Slow cooked",
+            "hasBeef": true,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": true,
+            "isHalal": false,
+            "isLactoseFree": false,
+            "isVegetarian": false,
+            "name": "Beef stew",
+            "uuid": "<uuid-6>"
+          }
+        ],
+        "name": "Hearty",
+        "uuid": "<uuid-11>"
+      },
+      "office": "Rotterdam",
+      "scheduleUuid": "<uuid-17>",
+      "uuid": "<uuid-42>"
+    },
+    {
+      "attendancesCount": 0,
+      "date": [
+        "date-array",
+        "D-24"
+      ],
+      "menu": {
+        "dishes": [
+          {
+            "description": "Tomato pasta",
+            "hasBeef": false,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": false,
+            "isHalal": false,
+            "isLactoseFree": false,
+            "isVegetarian": true,
+            "name": "Pasta al pomodoro",
+            "uuid": "<uuid-8>"
+          },
+          {
+            "description": "",
+            "hasBeef": false,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": true,
+            "isHalal": true,
+            "isLactoseFree": false,
+            "isVegetarian": false,
+            "name": "Chicken curry",
+            "uuid": "<uuid-7>"
+          }
+        ],
+        "name": "Indian",
+        "uuid": "<uuid-12>"
+      },
+      "office": "Rotterdam",
+      "scheduleUuid": "<uuid-16>",
+      "uuid": "<uuid-39>"
+    },
+    {
+      "attendancesCount": 0,
+      "date": [
+        "date-array",
+        "D-25"
+      ],
+      "menu": {
+        "dishes": [
+          {
+            "description": "Tomato pasta",
+            "hasBeef": false,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": false,
+            "isHalal": false,
+            "isLactoseFree": false,
+            "isVegetarian": true,
+            "name": "Pasta al pomodoro",
+            "uuid": "<uuid-8>"
+          },
+          {
+            "description": "With nuts",
+            "hasBeef": false,
+            "hasNuts": true,
+            "hasPork": false,
+            "hasSeafood": true,
+            "isDeleted": false,
+            "isGlutenFree": false,
+            "isHalal": false,
+            "isLactoseFree": true,
+            "isVegetarian": false,
+            "name": "Salmon salad",
+            "uuid": "<uuid-9>"
+          }
+        ],
+        "name": "Italian",
+        "uuid": "<uuid-13>"
+      },
+      "office": "Paris",
+      "scheduleUuid": "<uuid-15>",
+      "uuid": "<uuid-41>"
+    },
+    {
+      "attendancesCount": 0,
+      "date": [
+        "date-array",
+        "D-26"
+      ],
+      "menu": {
+        "dishes": [
+          {
+            "description": "Tomato pasta",
+            "hasBeef": false,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": false,
+            "isHalal": false,
+            "isLactoseFree": false,
+            "isVegetarian": true,
+            "name": "Pasta al pomodoro",
+            "uuid": "<uuid-8>"
+          },
+          {
+            "description": "With nuts",
+            "hasBeef": false,
+            "hasNuts": true,
+            "hasPork": false,
+            "hasSeafood": true,
+            "isDeleted": false,
+            "isGlutenFree": false,
+            "isHalal": false,
+            "isLactoseFree": true,
+            "isVegetarian": false,
+            "name": "Salmon salad",
+            "uuid": "<uuid-9>"
+          }
+        ],
+        "name": "Italian",
+        "uuid": "<uuid-13>"
+      },
+      "office": "Rotterdam",
+      "scheduleUuid": "<uuid-14>",
+      "uuid": "<uuid-45>"
+    }
+  ],
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

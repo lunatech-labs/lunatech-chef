@@ -1,0 +1,12 @@
+{
+  "as": "normal",
+  "body": {
+    "attendancesCount": 1
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": "D-04: any user may change guest counts",
+  "path": "/externalAttendances/<uuid-43>",
+  "query": null,
+  "rawBody": null
+}

@@ -1,0 +1,14 @@
+{
+  "as": null,
+  "body": null,
+  "headers": {
+    "Content-Type": "application/x-www-form-urlencoded",
+    "X-Slack-Request-Timestamp": "1796116343",
+    "X-Slack-Signature": "v0=9354953d49c81ac4b5150894f72b698c6e2a71d5d207a9f232c5d72fa5d3555a"
+  },
+  "method": "POST",
+  "note": null,
+  "path": "/slack",
+  "query": null,
+  "rawBody": "foo=bar"
+}

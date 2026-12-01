@@ -1,0 +1,12 @@
+{
+  "as": "normal",
+  "body": null,
+  "headers": null,
+  "method": "GET",
+  "note": "D-04: no ownership check",
+  "path": "/attendancesWithScheduleInfo/<uuid-2>",
+  "query": {
+    "fromdate": "D"
+  },
+  "rawBody": null
+}

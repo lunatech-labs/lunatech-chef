@@ -1,0 +1,13 @@
+{
+  "as": "admin",
+  "body": null,
+  "headers": null,
+  "method": "GET",
+  "note": null,
+  "path": "/reports",
+  "query": {
+    "month": 13,
+    "year": 2026
+  },
+  "rawBody": null
+}

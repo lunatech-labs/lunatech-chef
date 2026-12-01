@@ -1,0 +1,5 @@
+{
+  "recipients": "EMAIL_RECIPIENTS from run_capture.sh",
+  "reportMonth": "previous month",
+  "trigger": "cron at GOLDEN_FIRE_AT"
+}

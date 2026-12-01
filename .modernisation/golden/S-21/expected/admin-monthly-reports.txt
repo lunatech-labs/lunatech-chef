@@ -1,0 +1,31 @@
+Lunatech Chef
+My lunches
+Who's joining?
+Menus
+Dishes
+Offices
+Scheduled Lunches
+Employees
+Monthly Reports
+Profile
+Logout
+Monthly reports
+Choose year:
+2023
+2024
+2025
+2026
+Choose month:
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+Download report

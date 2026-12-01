@@ -1,0 +1,33 @@
+Lunatech Chef
+My lunches
+Who's joining?
+Menus
+Dishes
+Offices
+Scheduled Lunches
+Employees
+Monthly Reports
+Profile
+Logout
+Management of Scheduled Lunches
+Office:
+Rotterdam
+Paris
+Date:
+Filter
+ New Schedule
+Menu	Office	Date		
+Italian	Rotterdam	D+7	Edit	Delete
+Indian	Rotterdam	D+3	Edit	Delete
+Italian	Rotterdam	D+2	Edit	Delete
+Italian	Rotterdam	D+1	Edit	Delete
+Italian	Rotterdam	D+1	Edit	Delete
+Recurrent Schedules
+List of menus to be scheduled automatically based on its recurrency
+Menu	Office	Recurrency (days)	Next date		
+Italian	Rotterdam	7	D	Edit	Delete
+Italian	Rotterdam	7	D+8	Edit	Delete
+Italian	Rotterdam	7	D-3	Edit	Delete
+Italian	Rotterdam	7	D+8	Edit	Delete
+Italian	Rotterdam	14	D+21	Edit	Delete
+Italian	Rotterdam	3	D+5	Edit	Delete

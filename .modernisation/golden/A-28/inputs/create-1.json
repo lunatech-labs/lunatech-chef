@@ -1,0 +1,14 @@
+{
+  "as": "admin",
+  "body": {
+    "description": "Tomato pasta",
+    "isVegetarian": true,
+    "name": "Pasta al pomodoro"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/dishes",
+  "query": null,
+  "rawBody": null
+}

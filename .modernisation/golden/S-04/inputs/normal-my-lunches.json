@@ -1,0 +1,8 @@
+{
+  "url": "/",
+  "steps": [
+    "login as normal user",
+    "land on /"
+  ],
+  "masks": []
+}

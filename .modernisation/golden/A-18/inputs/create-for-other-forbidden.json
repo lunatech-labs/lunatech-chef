@@ -1,0 +1,14 @@
+{
+  "as": "normal",
+  "body": {
+    "isAttending": true,
+    "scheduleUuid": "<uuid-20>",
+    "userUuid": "<uuid-2>"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/attendances",
+  "query": null,
+  "rawBody": null
+}

@@ -1,0 +1,13 @@
+{
+  "as": "admin",
+  "body": {
+    "dishesUuids": [],
+    "name": "Empty"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": "0 dishes: status depends on inserted rows == dishesUuids.size",
+  "path": "/menus",
+  "query": null,
+  "rawBody": null
+}

@@ -1,0 +1,14 @@
+{
+  "as": "admin",
+  "body": {
+    "date": "D+5",
+    "menuUuid": "<uuid-11>",
+    "officeUuid": "<uuid-5>"
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": null,
+  "path": "/schedules/<uuid-21>",
+  "query": null,
+  "rawBody": null
+}

@@ -1,0 +1,17 @@
+Lunatech Chef
+My lunches
+Who's joining?
+Menus
+Dishes
+Offices
+Scheduled Lunches
+Employees
+Monthly Reports
+Profile
+Logout
+Management of Dishes
+ New Dish
+Name	Details	Vegetarian	Halal	Nuts	Seafood	Pork	Beef	Gluten free	Lactose free		
+Beef stew	Slow cooked									Edit	Delete
+Chicken curry										Edit	Delete
+Pasta al pomodoro	Tomato pasta									Edit	Delete

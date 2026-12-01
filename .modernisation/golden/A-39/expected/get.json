@@ -1,0 +1,16 @@
+{
+  "body": {
+    "date": [
+      "date-array",
+      "D+2"
+    ],
+    "isDeleted": false,
+    "menuUuid": "<uuid-12>",
+    "officeUuid": "<uuid-4>",
+    "uuid": "<uuid-19>"
+  },
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

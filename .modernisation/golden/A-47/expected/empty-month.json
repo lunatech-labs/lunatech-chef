@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "workbook": {
+    "sheets": [
+      {
+        "cells": {},
+        "name": "No attendants"
+      }
+    ]
+  }
+}

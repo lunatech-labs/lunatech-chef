@@ -1,0 +1,8 @@
+[
+  {
+    "method": "GET",
+    "path": "/me",
+    "query": "",
+    "status": 401
+  }
+]

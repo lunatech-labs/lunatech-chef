@@ -1,0 +1,88 @@
+{
+  "body": [
+    {
+      "date": [
+        "date-array",
+        "D-26"
+      ],
+      "isDeleted": false,
+      "menuUuid": "<uuid-13>",
+      "officeUuid": "<uuid-3>",
+      "uuid": "<uuid-14>"
+    },
+    {
+      "date": [
+        "date-array",
+        "D-25"
+      ],
+      "isDeleted": false,
+      "menuUuid": "<uuid-13>",
+      "officeUuid": "<uuid-4>",
+      "uuid": "<uuid-15>"
+    },
+    {
+      "date": [
+        "date-array",
+        "D-24"
+      ],
+      "isDeleted": false,
+      "menuUuid": "<uuid-12>",
+      "officeUuid": "<uuid-3>",
+      "uuid": "<uuid-16>"
+    },
+    {
+      "date": [
+        "date-array",
+        "D-16"
+      ],
+      "isDeleted": false,
+      "menuUuid": "<uuid-11>",
+      "officeUuid": "<uuid-3>",
+      "uuid": "<uuid-17>"
+    },
+    {
+      "date": [
+        "date-array",
+        "D+1"
+      ],
+      "isDeleted": false,
+      "menuUuid": "<uuid-13>",
+      "officeUuid": "<uuid-3>",
+      "uuid": "<uuid-18>"
+    },
+    {
+      "date": [
+        "date-array",
+        "D+2"
+      ],
+      "isDeleted": false,
+      "menuUuid": "<uuid-12>",
+      "officeUuid": "<uuid-4>",
+      "uuid": "<uuid-19>"
+    },
+    {
+      "date": [
+        "date-array",
+        "D+3"
+      ],
+      "isDeleted": false,
+      "menuUuid": "<uuid-12>",
+      "officeUuid": "<uuid-3>",
+      "uuid": "<uuid-20>"
+    },
+    {
+      "date": [
+        "date-array",
+        "D+4"
+      ],
+      "isDeleted": false,
+      "menuUuid": "<uuid-11>",
+      "officeUuid": "<uuid-5>",
+      "uuid": "<uuid-21>"
+    }
+  ],
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

@@ -1,0 +1,2172 @@
+{
+  "body": {
+    "cause": {
+      "cause": {
+        "cause": null,
+        "currentToken": "END_OBJECT",
+        "kotlinPropertyName": "country",
+        "localizedMessage": "Instantiation of [simple type, class com.lunatech.chef.api.domain.NewOffice] value failed for JSON property country due to missing (therefore NULL) value for creator parameter country which is a non-nullable type\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 21] (through reference chain: com.lunatech.chef.api.domain.NewOffice[\"country\"])",
+        "location": {
+          "byteOffset": 20,
+          "charOffset": -1,
+          "columnNr": 21,
+          "lineNr": 1,
+          "sourceRef": null
+        },
+        "message": "Instantiation of [simple type, class com.lunatech.chef.api.domain.NewOffice] value failed for JSON property country due to missing (therefore NULL) value for creator parameter country which is a non-nullable type\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 21] (through reference chain: com.lunatech.chef.api.domain.NewOffice[\"country\"])",
+        "originalMessage": "Instantiation of [simple type, class com.lunatech.chef.api.domain.NewOffice] value failed for JSON property country due to missing (therefore NULL) value for creator parameter country which is a non-nullable type",
+        "path": [
+          {
+            "description": "com.lunatech.chef.api.domain.NewOffice[\"country\"]",
+            "fieldName": "country",
+            "index": -1
+          }
+        ],
+        "pathReference": "com.lunatech.chef.api.domain.NewOffice[\"country\"]",
+        "propertyName": {
+          "empty": false,
+          "namespace": null,
+          "simpleName": "country"
+        },
+        "stackTrace": [
+          {
+            "classLoaderName": "app",
+            "className": "com.fasterxml.jackson.module.kotlin.KotlinValueInstantiator",
+            "fileName": "KotlinValueInstantiator.kt",
+            "lineNumber": 95,
+            "methodName": "createFromObjectWith",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "com.fasterxml.jackson.databind.deser.impl.PropertyBasedCreator",
+            "fileName": "PropertyBasedCreator.java",
+            "lineNumber": 279,
+            "methodName": "build",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "com.fasterxml.jackson.databind.deser.BeanDeserializer",
+            "fileName": "BeanDeserializer.java",
+            "lineNumber": 556,
+            "methodName": "_deserializeUsingPropertyBased",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "com.fasterxml.jackson.databind.deser.BeanDeserializerBase",
+            "fileName": "BeanDeserializerBase.java",
+            "lineNumber": 1502,
+            "methodName": "deserializeFromObjectUsingNonDefault",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "com.fasterxml.jackson.databind.deser.BeanDeserializer",
+            "fileName": "BeanDeserializer.java",
+            "lineNumber": 340,
+            "methodName": "deserializeFromObject",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "com.fasterxml.jackson.databind.deser.BeanDeserializer",
+            "fileName": "BeanDeserializer.java",
+            "lineNumber": 177,
+            "methodName": "deserialize",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "com.fasterxml.jackson.databind.deser.DefaultDeserializationContext",
+            "fileName": "DefaultDeserializationContext.java",
+            "lineNumber": 342,
+            "methodName": "readRootValue",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "com.fasterxml.jackson.databind.ObjectReader",
+            "fileName": "ObjectReader.java",
+            "lineNumber": 2148,
+            "methodName": "_bindAndClose",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "com.fasterxml.jackson.databind.ObjectReader",
+            "fileName": "ObjectReader.java",
+            "lineNumber": 1606,
+            "methodName": "readValue",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.serialization.jackson.JacksonConverter",
+            "fileName": "JacksonConverter.kt",
+            "lineNumber": 104,
+            "methodName": "deserialize",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt",
+            "fileName": "RequestConverter.kt",
+            "lineNumber": 73,
+            "methodName": "convertBody",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt",
+            "fileName": "RequestConverter.kt",
+            "lineNumber": 1,
+            "methodName": "access$convertBody",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1$2",
+            "fileName": "RequestConverter.kt",
+            "lineNumber": 41,
+            "methodName": "invokeSuspend",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1$2",
+            "fileName": "RequestConverter.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1$2",
+            "fileName": "RequestConverter.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.OnCallReceiveContext",
+            "fileName": "KtorCallContexts.kt",
+            "lineNumber": 74,
+            "methodName": "transformBody",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1",
+            "fileName": "RequestConverter.kt",
+            "lineNumber": 29,
+            "methodName": "invokeSuspend",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1",
+            "fileName": "RequestConverter.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1",
+            "fileName": "RequestConverter.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onCallReceive$3",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": 213,
+            "methodName": "invokeSuspend",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onCallReceive$3",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onCallReceive$3",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onCallReceive$2",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": 148,
+            "methodName": "invokeSuspend",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onCallReceive$2",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onCallReceive$2",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onDefaultPhase$1",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": 268,
+            "methodName": "invokeSuspend",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onDefaultPhase$1",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onDefaultPhase$1",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1$1",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": 251,
+            "methodName": "invokeSuspend",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1$1",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1$1",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.debug.ContextUtilsKt",
+            "fileName": "ContextUtils.kt",
+            "lineNumber": 34,
+            "methodName": "addToContextInDebugMode",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": 247,
+            "methodName": "invokeSuspend",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1",
+            "fileName": "PluginBuilder.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.PipelineJvmKt",
+            "fileName": "PipelineJvm.kt",
+            "lineNumber": 15,
+            "methodName": "pipelineStartCoroutineUninterceptedOrReturn",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+            "fileName": "SuspendFunctionGun.kt",
+            "lineNumber": 168,
+            "methodName": "loop",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+            "fileName": "SuspendFunctionGun.kt",
+            "lineNumber": 120,
+            "methodName": "proceed",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+            "fileName": "SuspendFunctionGun.kt",
+            "lineNumber": 130,
+            "methodName": "proceedWith",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.auth.ReceiveBytes$install$1",
+            "fileName": "AuthenticationInterceptors.kt",
+            "lineNumber": 147,
+            "methodName": "invokeSuspend",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.auth.ReceiveBytes$install$1",
+            "fileName": "AuthenticationInterceptors.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.auth.ReceiveBytes$install$1",
+            "fileName": "AuthenticationInterceptors.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.ApplicationPluginKt$addAllInterceptors$1$1$1",
+            "fileName": "ApplicationPlugin.kt",
+            "lineNumber": 218,
+            "methodName": "invokeSuspend",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.ApplicationPluginKt$addAllInterceptors$1$1$1",
+            "fileName": "ApplicationPlugin.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.ApplicationPluginKt$addAllInterceptors$1$1$1",
+            "fileName": "ApplicationPlugin.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.PipelineJvmKt",
+            "fileName": "PipelineJvm.kt",
+            "lineNumber": 15,
+            "methodName": "pipelineStartCoroutineUninterceptedOrReturn",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+            "fileName": "SuspendFunctionGun.kt",
+            "lineNumber": 168,
+            "methodName": "loop",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+            "fileName": "SuspendFunctionGun.kt",
+            "lineNumber": 120,
+            "methodName": "proceed",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+            "fileName": "SuspendFunctionGun.kt",
+            "lineNumber": 139,
+            "methodName": "execute$ktor_utils",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.Pipeline",
+            "fileName": "Pipeline.kt",
+            "lineNumber": 93,
+            "methodName": "execute",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PipelineCall",
+            "fileName": "PipelineCall.kt",
+            "lineNumber": 140,
+            "methodName": "receiveNullable$suspendImpl",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.PipelineCall",
+            "fileName": "PipelineCall.kt",
+            "lineNumber": -1,
+            "methodName": "receiveNullable",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.routing.RoutingPipelineCall",
+            "fileName": "RoutingPipelineCall.kt",
+            "lineNumber": 23,
+            "methodName": "receiveNullable",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.ApplicationCall",
+            "fileName": "PipelineCall.kt",
+            "lineNumber": 79,
+            "methodName": "receive$suspendImpl",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.application.ApplicationCall",
+            "fileName": "PipelineCall.kt",
+            "lineNumber": -1,
+            "methodName": "receive",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.routing.RoutingPipelineCall",
+            "fileName": "RoutingPipelineCall.kt",
+            "lineNumber": 23,
+            "methodName": "receive",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.routing.RoutingCall",
+            "fileName": "RoutingNode.kt",
+            "lineNumber": 249,
+            "methodName": "receive",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "com.lunatech.chef.api.routes.OfficesKt$offices$1$2",
+            "fileName": "Offices.kt",
+            "lineNumber": 82,
+            "methodName": "invokeSuspend",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "com.lunatech.chef.api.routes.OfficesKt$offices$1$2",
+            "fileName": "Offices.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "com.lunatech.chef.api.routes.OfficesKt$offices$1$2",
+            "fileName": "Offices.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.routing.RoutingNode$buildPipeline$1$1",
+            "fileName": "RoutingNode.kt",
+            "lineNumber": 127,
+            "methodName": "invokeSuspend",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.routing.RoutingNode$buildPipeline$1$1",
+            "fileName": "RoutingNode.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.server.routing.RoutingNode$buildPipeline$1$1",
+            "fileName": "RoutingNode.kt",
+            "lineNumber": -1,
+            "methodName": "invoke",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.PipelineJvmKt",
+            "fileName": "PipelineJvm.kt",
+            "lineNumber": 15,
+            "methodName": "pipelineStartCoroutineUninterceptedOrReturn",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+            "fileName": "SuspendFunctionGun.kt",
+            "lineNumber": 168,
+            "methodName": "loop",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+            "fileName": "SuspendFunctionGun.kt",
+            "lineNumber": 47,
+            "methodName": "access$loop",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.ktor.util.pipeline.SuspendFunctionGun$continuation$1",
+            "fileName": "SuspendFunctionGun.kt",
+            "lineNumber": 101,
+            "methodName": "resumeWith",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "kotlin.coroutines.jvm.internal.BaseContinuationImpl",
+            "fileName": "ContinuationImpl.kt",
+            "lineNumber": 47,
+            "methodName": "resumeWith",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "kotlinx.coroutines.DispatchedTask",
+            "fileName": "DispatchedTask.kt",
+            "lineNumber": 100,
+            "methodName": "run",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.netty.util.concurrent.AbstractEventExecutor",
+            "fileName": "AbstractEventExecutor.java",
+            "lineNumber": 148,
+            "methodName": "runTask",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.netty.util.concurrent.AbstractEventExecutor",
+            "fileName": "AbstractEventExecutor.java",
+            "lineNumber": 141,
+            "methodName": "safeExecute",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.netty.util.concurrent.SingleThreadEventExecutor",
+            "fileName": "SingleThreadEventExecutor.java",
+            "lineNumber": 535,
+            "methodName": "runAllTasks",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.netty.channel.SingleThreadIoEventLoop",
+            "fileName": "SingleThreadIoEventLoop.java",
+            "lineNumber": 201,
+            "methodName": "run",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.netty.util.concurrent.SingleThreadEventExecutor$5",
+            "fileName": "SingleThreadEventExecutor.java",
+            "lineNumber": 1204,
+            "methodName": "run",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.netty.util.internal.ThreadExecutorMap$2",
+            "fileName": "ThreadExecutorMap.java",
+            "lineNumber": 74,
+            "methodName": "run",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": "app",
+            "className": "io.netty.util.concurrent.FastThreadLocalRunnable",
+            "fileName": "FastThreadLocalRunnable.java",
+            "lineNumber": 30,
+            "methodName": "run",
+            "moduleName": null,
+            "moduleVersion": null,
+            "nativeMethod": false
+          },
+          {
+            "classLoaderName": null,
+            "className": "java.lang.Thread",
+            "fileName": "Thread.java",
+            "lineNumber": 1474,
+            "methodName": "run",
+            "moduleName": "java.base",
+            "moduleVersion": "25.0.3",
+            "nativeMethod": false
+          }
+        ],
+        "suppressed": [],
+        "targetType": "com.lunatech.chef.api.domain.NewOffice"
+      },
+      "localizedMessage": "Illegal json parameter found: Instantiation of [simple type, class com.lunatech.chef.api.domain.NewOffice] value failed for JSON property country due to missing (therefore NULL) value for creator parameter country which is a non-nullable type\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 21] (through reference chain: com.lunatech.chef.api.domain.NewOffice[\"country\"])",
+      "message": "Illegal json parameter found: Instantiation of [simple type, class com.lunatech.chef.api.domain.NewOffice] value failed for JSON property country due to missing (therefore NULL) value for creator parameter country which is a non-nullable type\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 21] (through reference chain: com.lunatech.chef.api.domain.NewOffice[\"country\"])",
+      "stackTrace": [
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.serialization.jackson.JacksonConverter",
+          "fileName": "JacksonConverter.kt",
+          "lineNumber": 109,
+          "methodName": "deserialize",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt",
+          "fileName": "RequestConverter.kt",
+          "lineNumber": 73,
+          "methodName": "convertBody",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt",
+          "fileName": "RequestConverter.kt",
+          "lineNumber": 1,
+          "methodName": "access$convertBody",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1$2",
+          "fileName": "RequestConverter.kt",
+          "lineNumber": 41,
+          "methodName": "invokeSuspend",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1$2",
+          "fileName": "RequestConverter.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1$2",
+          "fileName": "RequestConverter.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.OnCallReceiveContext",
+          "fileName": "KtorCallContexts.kt",
+          "lineNumber": 74,
+          "methodName": "transformBody",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1",
+          "fileName": "RequestConverter.kt",
+          "lineNumber": 29,
+          "methodName": "invokeSuspend",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1",
+          "fileName": "RequestConverter.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1",
+          "fileName": "RequestConverter.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onCallReceive$3",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": 213,
+          "methodName": "invokeSuspend",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onCallReceive$3",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onCallReceive$3",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onCallReceive$2",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": 148,
+          "methodName": "invokeSuspend",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onCallReceive$2",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onCallReceive$2",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onDefaultPhase$1",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": 268,
+          "methodName": "invokeSuspend",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onDefaultPhase$1",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onDefaultPhase$1",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1$1",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": 251,
+          "methodName": "invokeSuspend",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1$1",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1$1",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.debug.ContextUtilsKt",
+          "fileName": "ContextUtils.kt",
+          "lineNumber": 34,
+          "methodName": "addToContextInDebugMode",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": 247,
+          "methodName": "invokeSuspend",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1",
+          "fileName": "PluginBuilder.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.PipelineJvmKt",
+          "fileName": "PipelineJvm.kt",
+          "lineNumber": 15,
+          "methodName": "pipelineStartCoroutineUninterceptedOrReturn",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+          "fileName": "SuspendFunctionGun.kt",
+          "lineNumber": 168,
+          "methodName": "loop",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+          "fileName": "SuspendFunctionGun.kt",
+          "lineNumber": 120,
+          "methodName": "proceed",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+          "fileName": "SuspendFunctionGun.kt",
+          "lineNumber": 130,
+          "methodName": "proceedWith",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.auth.ReceiveBytes$install$1",
+          "fileName": "AuthenticationInterceptors.kt",
+          "lineNumber": 147,
+          "methodName": "invokeSuspend",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.auth.ReceiveBytes$install$1",
+          "fileName": "AuthenticationInterceptors.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.auth.ReceiveBytes$install$1",
+          "fileName": "AuthenticationInterceptors.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.ApplicationPluginKt$addAllInterceptors$1$1$1",
+          "fileName": "ApplicationPlugin.kt",
+          "lineNumber": 218,
+          "methodName": "invokeSuspend",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.ApplicationPluginKt$addAllInterceptors$1$1$1",
+          "fileName": "ApplicationPlugin.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.ApplicationPluginKt$addAllInterceptors$1$1$1",
+          "fileName": "ApplicationPlugin.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.PipelineJvmKt",
+          "fileName": "PipelineJvm.kt",
+          "lineNumber": 15,
+          "methodName": "pipelineStartCoroutineUninterceptedOrReturn",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+          "fileName": "SuspendFunctionGun.kt",
+          "lineNumber": 168,
+          "methodName": "loop",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+          "fileName": "SuspendFunctionGun.kt",
+          "lineNumber": 120,
+          "methodName": "proceed",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+          "fileName": "SuspendFunctionGun.kt",
+          "lineNumber": 139,
+          "methodName": "execute$ktor_utils",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.Pipeline",
+          "fileName": "Pipeline.kt",
+          "lineNumber": 93,
+          "methodName": "execute",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PipelineCall",
+          "fileName": "PipelineCall.kt",
+          "lineNumber": 140,
+          "methodName": "receiveNullable$suspendImpl",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.PipelineCall",
+          "fileName": "PipelineCall.kt",
+          "lineNumber": -1,
+          "methodName": "receiveNullable",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.routing.RoutingPipelineCall",
+          "fileName": "RoutingPipelineCall.kt",
+          "lineNumber": 23,
+          "methodName": "receiveNullable",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.ApplicationCall",
+          "fileName": "PipelineCall.kt",
+          "lineNumber": 79,
+          "methodName": "receive$suspendImpl",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.application.ApplicationCall",
+          "fileName": "PipelineCall.kt",
+          "lineNumber": -1,
+          "methodName": "receive",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.routing.RoutingPipelineCall",
+          "fileName": "RoutingPipelineCall.kt",
+          "lineNumber": 23,
+          "methodName": "receive",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.routing.RoutingCall",
+          "fileName": "RoutingNode.kt",
+          "lineNumber": 249,
+          "methodName": "receive",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "com.lunatech.chef.api.routes.OfficesKt$offices$1$2",
+          "fileName": "Offices.kt",
+          "lineNumber": 82,
+          "methodName": "invokeSuspend",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "com.lunatech.chef.api.routes.OfficesKt$offices$1$2",
+          "fileName": "Offices.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "com.lunatech.chef.api.routes.OfficesKt$offices$1$2",
+          "fileName": "Offices.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.routing.RoutingNode$buildPipeline$1$1",
+          "fileName": "RoutingNode.kt",
+          "lineNumber": 127,
+          "methodName": "invokeSuspend",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.routing.RoutingNode$buildPipeline$1$1",
+          "fileName": "RoutingNode.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.server.routing.RoutingNode$buildPipeline$1$1",
+          "fileName": "RoutingNode.kt",
+          "lineNumber": -1,
+          "methodName": "invoke",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.PipelineJvmKt",
+          "fileName": "PipelineJvm.kt",
+          "lineNumber": 15,
+          "methodName": "pipelineStartCoroutineUninterceptedOrReturn",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+          "fileName": "SuspendFunctionGun.kt",
+          "lineNumber": 168,
+          "methodName": "loop",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+          "fileName": "SuspendFunctionGun.kt",
+          "lineNumber": 47,
+          "methodName": "access$loop",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.ktor.util.pipeline.SuspendFunctionGun$continuation$1",
+          "fileName": "SuspendFunctionGun.kt",
+          "lineNumber": 101,
+          "methodName": "resumeWith",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "kotlin.coroutines.jvm.internal.BaseContinuationImpl",
+          "fileName": "ContinuationImpl.kt",
+          "lineNumber": 47,
+          "methodName": "resumeWith",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "kotlinx.coroutines.DispatchedTask",
+          "fileName": "DispatchedTask.kt",
+          "lineNumber": 100,
+          "methodName": "run",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.netty.util.concurrent.AbstractEventExecutor",
+          "fileName": "AbstractEventExecutor.java",
+          "lineNumber": 148,
+          "methodName": "runTask",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.netty.util.concurrent.AbstractEventExecutor",
+          "fileName": "AbstractEventExecutor.java",
+          "lineNumber": 141,
+          "methodName": "safeExecute",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.netty.util.concurrent.SingleThreadEventExecutor",
+          "fileName": "SingleThreadEventExecutor.java",
+          "lineNumber": 535,
+          "methodName": "runAllTasks",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.netty.channel.SingleThreadIoEventLoop",
+          "fileName": "SingleThreadIoEventLoop.java",
+          "lineNumber": 201,
+          "methodName": "run",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.netty.util.concurrent.SingleThreadEventExecutor$5",
+          "fileName": "SingleThreadEventExecutor.java",
+          "lineNumber": 1204,
+          "methodName": "run",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.netty.util.internal.ThreadExecutorMap$2",
+          "fileName": "ThreadExecutorMap.java",
+          "lineNumber": 74,
+          "methodName": "run",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": "app",
+          "className": "io.netty.util.concurrent.FastThreadLocalRunnable",
+          "fileName": "FastThreadLocalRunnable.java",
+          "lineNumber": 30,
+          "methodName": "run",
+          "moduleName": null,
+          "moduleVersion": null,
+          "nativeMethod": false
+        },
+        {
+          "classLoaderName": null,
+          "className": "java.lang.Thread",
+          "fileName": "Thread.java",
+          "lineNumber": 1474,
+          "methodName": "run",
+          "moduleName": "java.base",
+          "moduleVersion": "25.0.3",
+          "nativeMethod": false
+        }
+      ],
+      "suppressed": []
+    },
+    "localizedMessage": "Failed to convert request body to class com.lunatech.chef.api.domain.NewOffice",
+    "message": "Failed to convert request body to class com.lunatech.chef.api.domain.NewOffice",
+    "stackTrace": [
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt",
+        "fileName": "RequestConverter.kt",
+        "lineNumber": 75,
+        "methodName": "convertBody",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt",
+        "fileName": "RequestConverter.kt",
+        "lineNumber": 1,
+        "methodName": "access$convertBody",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1$2",
+        "fileName": "RequestConverter.kt",
+        "lineNumber": 41,
+        "methodName": "invokeSuspend",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1$2",
+        "fileName": "RequestConverter.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1$2",
+        "fileName": "RequestConverter.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.OnCallReceiveContext",
+        "fileName": "KtorCallContexts.kt",
+        "lineNumber": 74,
+        "methodName": "transformBody",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1",
+        "fileName": "RequestConverter.kt",
+        "lineNumber": 29,
+        "methodName": "invokeSuspend",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1",
+        "fileName": "RequestConverter.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.plugins.contentnegotiation.RequestConverterKt$convertRequestBody$1",
+        "fileName": "RequestConverter.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onCallReceive$3",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": 213,
+        "methodName": "invokeSuspend",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onCallReceive$3",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onCallReceive$3",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onCallReceive$2",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": 148,
+        "methodName": "invokeSuspend",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onCallReceive$2",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onCallReceive$2",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onDefaultPhase$1",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": 268,
+        "methodName": "invokeSuspend",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onDefaultPhase$1",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onDefaultPhase$1",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1$1",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": 251,
+        "methodName": "invokeSuspend",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1$1",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1$1",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.debug.ContextUtilsKt",
+        "fileName": "ContextUtils.kt",
+        "lineNumber": 34,
+        "methodName": "addToContextInDebugMode",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": 247,
+        "methodName": "invokeSuspend",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PluginBuilder$onDefaultPhaseWithMessage$1$1",
+        "fileName": "PluginBuilder.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.PipelineJvmKt",
+        "fileName": "PipelineJvm.kt",
+        "lineNumber": 15,
+        "methodName": "pipelineStartCoroutineUninterceptedOrReturn",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+        "fileName": "SuspendFunctionGun.kt",
+        "lineNumber": 168,
+        "methodName": "loop",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+        "fileName": "SuspendFunctionGun.kt",
+        "lineNumber": 120,
+        "methodName": "proceed",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+        "fileName": "SuspendFunctionGun.kt",
+        "lineNumber": 130,
+        "methodName": "proceedWith",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.auth.ReceiveBytes$install$1",
+        "fileName": "AuthenticationInterceptors.kt",
+        "lineNumber": 147,
+        "methodName": "invokeSuspend",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.auth.ReceiveBytes$install$1",
+        "fileName": "AuthenticationInterceptors.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.auth.ReceiveBytes$install$1",
+        "fileName": "AuthenticationInterceptors.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.ApplicationPluginKt$addAllInterceptors$1$1$1",
+        "fileName": "ApplicationPlugin.kt",
+        "lineNumber": 218,
+        "methodName": "invokeSuspend",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.ApplicationPluginKt$addAllInterceptors$1$1$1",
+        "fileName": "ApplicationPlugin.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.ApplicationPluginKt$addAllInterceptors$1$1$1",
+        "fileName": "ApplicationPlugin.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.PipelineJvmKt",
+        "fileName": "PipelineJvm.kt",
+        "lineNumber": 15,
+        "methodName": "pipelineStartCoroutineUninterceptedOrReturn",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+        "fileName": "SuspendFunctionGun.kt",
+        "lineNumber": 168,
+        "methodName": "loop",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+        "fileName": "SuspendFunctionGun.kt",
+        "lineNumber": 120,
+        "methodName": "proceed",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+        "fileName": "SuspendFunctionGun.kt",
+        "lineNumber": 139,
+        "methodName": "execute$ktor_utils",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.Pipeline",
+        "fileName": "Pipeline.kt",
+        "lineNumber": 93,
+        "methodName": "execute",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PipelineCall",
+        "fileName": "PipelineCall.kt",
+        "lineNumber": 140,
+        "methodName": "receiveNullable$suspendImpl",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.PipelineCall",
+        "fileName": "PipelineCall.kt",
+        "lineNumber": -1,
+        "methodName": "receiveNullable",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.routing.RoutingPipelineCall",
+        "fileName": "RoutingPipelineCall.kt",
+        "lineNumber": 23,
+        "methodName": "receiveNullable",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.ApplicationCall",
+        "fileName": "PipelineCall.kt",
+        "lineNumber": 79,
+        "methodName": "receive$suspendImpl",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.application.ApplicationCall",
+        "fileName": "PipelineCall.kt",
+        "lineNumber": -1,
+        "methodName": "receive",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.routing.RoutingPipelineCall",
+        "fileName": "RoutingPipelineCall.kt",
+        "lineNumber": 23,
+        "methodName": "receive",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.routing.RoutingCall",
+        "fileName": "RoutingNode.kt",
+        "lineNumber": 249,
+        "methodName": "receive",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "com.lunatech.chef.api.routes.OfficesKt$offices$1$2",
+        "fileName": "Offices.kt",
+        "lineNumber": 82,
+        "methodName": "invokeSuspend",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "com.lunatech.chef.api.routes.OfficesKt$offices$1$2",
+        "fileName": "Offices.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "com.lunatech.chef.api.routes.OfficesKt$offices$1$2",
+        "fileName": "Offices.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.routing.RoutingNode$buildPipeline$1$1",
+        "fileName": "RoutingNode.kt",
+        "lineNumber": 127,
+        "methodName": "invokeSuspend",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.routing.RoutingNode$buildPipeline$1$1",
+        "fileName": "RoutingNode.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.server.routing.RoutingNode$buildPipeline$1$1",
+        "fileName": "RoutingNode.kt",
+        "lineNumber": -1,
+        "methodName": "invoke",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.PipelineJvmKt",
+        "fileName": "PipelineJvm.kt",
+        "lineNumber": 15,
+        "methodName": "pipelineStartCoroutineUninterceptedOrReturn",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+        "fileName": "SuspendFunctionGun.kt",
+        "lineNumber": 168,
+        "methodName": "loop",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.SuspendFunctionGun",
+        "fileName": "SuspendFunctionGun.kt",
+        "lineNumber": 47,
+        "methodName": "access$loop",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.ktor.util.pipeline.SuspendFunctionGun$continuation$1",
+        "fileName": "SuspendFunctionGun.kt",
+        "lineNumber": 101,
+        "methodName": "resumeWith",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "kotlin.coroutines.jvm.internal.BaseContinuationImpl",
+        "fileName": "ContinuationImpl.kt",
+        "lineNumber": 47,
+        "methodName": "resumeWith",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "kotlinx.coroutines.DispatchedTask",
+        "fileName": "DispatchedTask.kt",
+        "lineNumber": 100,
+        "methodName": "run",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.netty.util.concurrent.AbstractEventExecutor",
+        "fileName": "AbstractEventExecutor.java",
+        "lineNumber": 148,
+        "methodName": "runTask",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.netty.util.concurrent.AbstractEventExecutor",
+        "fileName": "AbstractEventExecutor.java",
+        "lineNumber": 141,
+        "methodName": "safeExecute",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.netty.util.concurrent.SingleThreadEventExecutor",
+        "fileName": "SingleThreadEventExecutor.java",
+        "lineNumber": 535,
+        "methodName": "runAllTasks",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.netty.channel.SingleThreadIoEventLoop",
+        "fileName": "SingleThreadIoEventLoop.java",
+        "lineNumber": 201,
+        "methodName": "run",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.netty.util.concurrent.SingleThreadEventExecutor$5",
+        "fileName": "SingleThreadEventExecutor.java",
+        "lineNumber": 1204,
+        "methodName": "run",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.netty.util.internal.ThreadExecutorMap$2",
+        "fileName": "ThreadExecutorMap.java",
+        "lineNumber": 74,
+        "methodName": "run",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": "app",
+        "className": "io.netty.util.concurrent.FastThreadLocalRunnable",
+        "fileName": "FastThreadLocalRunnable.java",
+        "lineNumber": 30,
+        "methodName": "run",
+        "moduleName": null,
+        "moduleVersion": null,
+        "nativeMethod": false
+      },
+      {
+        "classLoaderName": null,
+        "className": "java.lang.Thread",
+        "fileName": "Thread.java",
+        "lineNumber": 1474,
+        "methodName": "run",
+        "moduleName": "java.base",
+        "moduleVersion": "25.0.3",
+        "nativeMethod": false
+      }
+    ],
+    "suppressed": []
+  },
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 400
+}

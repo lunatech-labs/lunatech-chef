@@ -1,0 +1,231 @@
+{
+  "attendances": [
+    {
+      "is_attending": null,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-20>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-22>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-20>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-47>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-20>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-23>"
+    },
+    {
+      "is_attending": null,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-16>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-24>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-16>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-25>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-18>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-26>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-18>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-27>"
+    },
+    {
+      "is_attending": null,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-15>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-28>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-15>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-29>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-17>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-30>"
+    },
+    {
+      "is_attending": false,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-17>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-31>"
+    },
+    {
+      "is_attending": null,
+      "is_deleted": true,
+      "schedule_uuid": "<uuid-19>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-32>"
+    },
+    {
+      "is_attending": false,
+      "is_deleted": true,
+      "schedule_uuid": "<uuid-19>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-33>"
+    },
+    {
+      "is_attending": null,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-21>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-34>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-21>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-35>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-14>",
+      "user_uuid": "<uuid-2>",
+      "uuid": "<uuid-36>"
+    },
+    {
+      "is_attending": true,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-14>",
+      "user_uuid": "<uuid-1>",
+      "uuid": "<uuid-37>"
+    }
+  ],
+  "external_attendances": [
+    {
+      "attendances_count": -1,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-20>",
+      "uuid": "<uuid-38>"
+    },
+    {
+      "attendances_count": 5,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-16>",
+      "uuid": "<uuid-39>"
+    },
+    {
+      "attendances_count": 3,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-18>",
+      "uuid": "<uuid-40>"
+    },
+    {
+      "attendances_count": 1,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-15>",
+      "uuid": "<uuid-41>"
+    },
+    {
+      "attendances_count": 0,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-17>",
+      "uuid": "<uuid-42>"
+    },
+    {
+      "attendances_count": 1,
+      "is_deleted": true,
+      "schedule_uuid": "<uuid-19>",
+      "uuid": "<uuid-43>"
+    },
+    {
+      "attendances_count": 0,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-21>",
+      "uuid": "<uuid-44>"
+    },
+    {
+      "attendances_count": 2,
+      "is_deleted": false,
+      "schedule_uuid": "<uuid-14>",
+      "uuid": "<uuid-45>"
+    }
+  ],
+  "schedules": [
+    {
+      "date": "D-26",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-13>",
+      "office_uuid": "<uuid-3>",
+      "uuid": "<uuid-14>"
+    },
+    {
+      "date": "D-25",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-13>",
+      "office_uuid": "<uuid-4>",
+      "uuid": "<uuid-15>"
+    },
+    {
+      "date": "D-24",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-12>",
+      "office_uuid": "<uuid-3>",
+      "uuid": "<uuid-16>"
+    },
+    {
+      "date": "D-16",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-11>",
+      "office_uuid": "<uuid-3>",
+      "uuid": "<uuid-17>"
+    },
+    {
+      "date": "D+1",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-13>",
+      "office_uuid": "<uuid-3>",
+      "uuid": "<uuid-18>"
+    },
+    {
+      "date": "D+2",
+      "is_deleted": true,
+      "menu_uuid": "<uuid-12>",
+      "office_uuid": "<uuid-4>",
+      "uuid": "<uuid-19>"
+    },
+    {
+      "date": "D+3",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-12>",
+      "office_uuid": "<uuid-3>",
+      "uuid": "<uuid-20>"
+    },
+    {
+      "date": "D+5",
+      "is_deleted": false,
+      "menu_uuid": "<uuid-11>",
+      "office_uuid": "<uuid-5>",
+      "uuid": "<uuid-21>"
+    }
+  ]
+}

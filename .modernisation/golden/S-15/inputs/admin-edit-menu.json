@@ -1,0 +1,8 @@
+{
+  "url": "/editmenu",
+  "steps": [
+    "open /allmenus",
+    "click first Edit"
+  ],
+  "masks": []
+}

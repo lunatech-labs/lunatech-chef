@@ -1,0 +1,13 @@
+{
+  "as": "normal",
+  "body": {
+    "officeUuid": "<uuid-3>",
+    "optOutLunches": false
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": null,
+  "path": "/users/<uuid-1>",
+  "query": null,
+  "rawBody": null
+}

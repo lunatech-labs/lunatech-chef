@@ -1,0 +1,8 @@
+{
+  "url": "/edituser",
+  "steps": [
+    "open /allusers",
+    "click first Edit"
+  ],
+  "masks": []
+}

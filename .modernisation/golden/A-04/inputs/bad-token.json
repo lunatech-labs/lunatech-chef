@@ -1,0 +1,12 @@
+{
+  "as": null,
+  "body": null,
+  "headers": {
+    "Authorization": "Bearer not-a-token"
+  },
+  "method": "GET",
+  "note": null,
+  "path": "/me",
+  "query": null,
+  "rawBody": null
+}

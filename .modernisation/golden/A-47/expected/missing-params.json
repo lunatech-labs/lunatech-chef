@@ -1,0 +1,7 @@
+{
+  "body": "Both year and month parameters are mandatory!",
+  "headers": {
+    "Content-Type": "text/plain; charset=UTF-8"
+  },
+  "status": 400
+}

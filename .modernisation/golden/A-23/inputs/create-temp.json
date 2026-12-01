@@ -1,0 +1,13 @@
+{
+  "as": "admin",
+  "body": {
+    "city": "Tempville",
+    "country": "Testland"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/offices",
+  "query": null,
+  "rawBody": null
+}

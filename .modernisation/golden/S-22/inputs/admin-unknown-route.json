@@ -1,0 +1,7 @@
+{
+  "url": "/",
+  "steps": [
+    "open /no-such-page"
+  ],
+  "masks": []
+}

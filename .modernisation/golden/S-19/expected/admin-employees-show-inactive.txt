@@ -1,0 +1,16 @@
+Lunatech Chef
+My lunches
+Who's joining?
+Menus
+Dishes
+Offices
+Scheduled Lunches
+Employees
+Monthly Reports
+Profile
+Logout
+Management of Employees
+ Show inactive employees
+Name	E-mail	Office	Lunches		
+Admin User	admin.user@lunatech.nl	Paris		Edit	Delete
+Normal User	normal.user@lunatech.nl	Rotterdam		Edit	Delete

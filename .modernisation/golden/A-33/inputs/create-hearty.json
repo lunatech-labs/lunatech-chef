@@ -1,0 +1,15 @@
+{
+  "as": "admin",
+  "body": {
+    "dishesUuids": [
+      "<uuid-6>"
+    ],
+    "name": "Hearty"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/menus",
+  "query": null,
+  "rawBody": null
+}

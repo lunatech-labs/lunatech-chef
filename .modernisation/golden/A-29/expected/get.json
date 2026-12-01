@@ -1,0 +1,20 @@
+{
+  "body": {
+    "description": "",
+    "hasBeef": false,
+    "hasNuts": false,
+    "hasPork": false,
+    "hasSeafood": false,
+    "isDeleted": false,
+    "isGlutenFree": true,
+    "isHalal": true,
+    "isLactoseFree": false,
+    "isVegetarian": false,
+    "name": "Chicken curry",
+    "uuid": "<uuid-7>"
+  },
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

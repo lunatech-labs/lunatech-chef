@@ -1,0 +1,14 @@
+{
+  "as": "normal",
+  "body": {
+    "date": "D",
+    "menuUuid": "<uuid-13>",
+    "officeUuid": "<uuid-4>"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/schedules",
+  "query": null,
+  "rawBody": null
+}

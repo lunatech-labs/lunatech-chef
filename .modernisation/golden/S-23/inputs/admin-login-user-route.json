@@ -1,0 +1,7 @@
+{
+  "url": "/loginUser",
+  "steps": [
+    "open /loginUser"
+  ],
+  "masks": []
+}

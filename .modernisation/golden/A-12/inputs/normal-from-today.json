@@ -1,0 +1,12 @@
+{
+  "as": "normal",
+  "body": null,
+  "headers": null,
+  "method": "GET",
+  "note": null,
+  "path": "/attendancesWithScheduleInfo/<uuid-1>",
+  "query": {
+    "fromdate": "D"
+  },
+  "rawBody": null
+}

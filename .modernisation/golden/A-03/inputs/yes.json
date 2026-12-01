@@ -1,0 +1,14 @@
+{
+  "as": null,
+  "body": null,
+  "headers": {
+    "Content-Type": "application/x-www-form-urlencoded",
+    "X-Slack-Request-Timestamp": "1796116343",
+    "X-Slack-Signature": "v0=5b732ff04a25febebf79d6c1b5840480956783b4aec9f40642cb92198fbe8dc9"
+  },
+  "method": "POST",
+  "note": null,
+  "path": "/slack",
+  "query": null,
+  "rawBody": "payload=%7B%22callback_id%22%3A%22Rotterdam_Thursday%22%2C%22actions%22%3A%5B%7B%22name%22%3A%22decision%22%2C%22value%22%3A%22<uuid-23>_true%22%7D%5D%7D"
+}

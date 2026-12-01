@@ -1,0 +1,12 @@
+{
+  "as": "normal",
+  "body": null,
+  "headers": null,
+  "method": "GET",
+  "note": null,
+  "path": "/schedulesWithAttendanceInfo",
+  "query": {
+    "fromdate": "D"
+  },
+  "rawBody": null
+}

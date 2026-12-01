@@ -1,0 +1,10 @@
+{
+  "as": "admin",
+  "body": null,
+  "headers": null,
+  "method": "DELETE",
+  "note": null,
+  "path": "/recurrentschedules/<uuid-46>",
+  "query": null,
+  "rawBody": null
+}

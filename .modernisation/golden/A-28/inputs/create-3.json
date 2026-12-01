@@ -1,0 +1,16 @@
+{
+  "as": "admin",
+  "body": {
+    "description": "With nuts",
+    "hasNuts": true,
+    "hasSeafood": true,
+    "isLactoseFree": true,
+    "name": "Salmon salad"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/dishes",
+  "query": null,
+  "rawBody": null
+}

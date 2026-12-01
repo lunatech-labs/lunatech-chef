@@ -1,0 +1,10 @@
+{
+  "as": "admin",
+  "body": null,
+  "headers": null,
+  "method": "GET",
+  "note": null,
+  "path": "/me",
+  "query": null,
+  "rawBody": null
+}

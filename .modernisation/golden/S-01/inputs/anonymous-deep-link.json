@@ -1,0 +1,7 @@
+{
+  "url": "/alloffices",
+  "steps": [
+    "open /alloffices without session"
+  ],
+  "masks": []
+}

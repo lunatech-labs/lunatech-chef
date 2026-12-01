@@ -1,0 +1,18 @@
+Lunatech Chef
+My lunches
+Who's joining?
+Menus
+Dishes
+Offices
+Scheduled Lunches
+Employees
+Monthly Reports
+Profile
+Logout
+New Menu
+Name
+Add dishes to the menu:
+ Beef stew
+ Chicken curry
+ Pasta al pomodoro
+Add Menu

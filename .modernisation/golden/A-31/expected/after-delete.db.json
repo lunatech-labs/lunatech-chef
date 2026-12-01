@@ -1,0 +1,78 @@
+{
+  "dishes": [
+    {
+      "description": "Slow cooked",
+      "has_beef": true,
+      "has_nuts": false,
+      "has_pork": false,
+      "has_seafood": false,
+      "is_deleted": false,
+      "is_gluten_free": true,
+      "is_halal": false,
+      "is_lactose_free": false,
+      "is_vegetarian": false,
+      "name": "Beef stew",
+      "uuid": "<uuid-6>"
+    },
+    {
+      "description": "",
+      "has_beef": false,
+      "has_nuts": false,
+      "has_pork": false,
+      "has_seafood": false,
+      "is_deleted": false,
+      "is_gluten_free": true,
+      "is_halal": true,
+      "is_lactose_free": false,
+      "is_vegetarian": false,
+      "name": "Chicken curry",
+      "uuid": "<uuid-7>"
+    },
+    {
+      "description": "Tomato pasta",
+      "has_beef": false,
+      "has_nuts": false,
+      "has_pork": false,
+      "has_seafood": false,
+      "is_deleted": false,
+      "is_gluten_free": false,
+      "is_halal": false,
+      "is_lactose_free": false,
+      "is_vegetarian": true,
+      "name": "Pasta al pomodoro",
+      "uuid": "<uuid-8>"
+    },
+    {
+      "description": "With nuts",
+      "has_beef": false,
+      "has_nuts": true,
+      "has_pork": false,
+      "has_seafood": true,
+      "is_deleted": true,
+      "is_gluten_free": false,
+      "is_halal": false,
+      "is_lactose_free": true,
+      "is_vegetarian": false,
+      "name": "Salmon salad",
+      "uuid": "<uuid-9>"
+    }
+  ],
+  "dishes_on_menus": [
+    {
+      "dish_uuid": "<uuid-8>",
+      "menu_uuid": "<uuid-13>"
+    },
+    {
+      "dish_uuid": "<uuid-8>",
+      "menu_uuid": "<uuid-12>"
+    },
+    {
+      "dish_uuid": "<uuid-7>",
+      "menu_uuid": "<uuid-12>"
+    },
+    {
+      "dish_uuid": "<uuid-6>",
+      "menu_uuid": "<uuid-11>"
+    }
+  ]
+}

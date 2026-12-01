@@ -1,0 +1,7 @@
+{
+  "url": "/",
+  "steps": [
+    "open /monthlyreports as normal user"
+  ],
+  "masks": []
+}

@@ -1,0 +1,56 @@
+{
+  "messages": [
+    {
+      "attachments": [
+        {
+          "contentType": "application/vnd.ms-excel",
+          "fileName": "report.xlsx",
+          "workbook": {
+            "sheets": [
+              {
+                "cells": {
+                  "A1": "Week number:",
+                  "A3": "Rotterdam: 3 internal attendees",
+                  "A5": "Admin User",
+                  "A6": "Normal User",
+                  "A7": "Normal User",
+                  "B1": "45",
+                  "B3": "Rotterdam: 2 external attendees",
+                  "C3": "Total: 5",
+                  "D3": "Paris: 1 internal attendees",
+                  "D5": "Normal User",
+                  "E3": "Paris: 1 external attendees",
+                  "F3": "Total: 2"
+                },
+                "name": "Week 45"
+              },
+              {
+                "cells": {
+                  "A1": "Week number:",
+                  "A3": "Rotterdam: 1 internal attendees",
+                  "A5": "Admin User",
+                  "B1": "46",
+                  "B3": "Rotterdam: 0 external attendees",
+                  "C3": "Total: 1"
+                },
+                "name": "Week 46"
+              }
+            ]
+          }
+        }
+      ],
+      "from": {
+        "Address": "chef@lunatech.nl",
+        "Name": ""
+      },
+      "subject": "Lunatech chef monthly report",
+      "text": "Please find the lunch planner monthly report attached, for the month of NOVEMBER",
+      "to": [
+        {
+          "Address": "golden-report@example.test",
+          "Name": "Lunatech Chef Reports"
+        }
+      ]
+    }
+  ]
+}

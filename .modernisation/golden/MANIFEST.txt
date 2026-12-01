@@ -1,0 +1,8 @@
+capturedAt: 2026-12-01T09:12:19Z
+localDate: 2026-12-01
+timezone: CET (Europe/Paris)
+baselineCommit: 098abd874ea3fe01eb3c20fd6625288f2f62bb29
+workingTreeLegacyClean: 0 changed legacy files
+java.version = 25.0.3
+user.country = NL
+user.language = en

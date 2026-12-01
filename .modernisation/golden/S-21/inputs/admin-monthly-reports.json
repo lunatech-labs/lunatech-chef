@@ -1,0 +1,9 @@
+{
+  "url": "/monthlyreports",
+  "steps": [
+    "open /monthlyreports"
+  ],
+  "masks": [
+    "select"
+  ]
+}

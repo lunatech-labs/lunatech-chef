@@ -1,0 +1,12 @@
+{
+  "as": "admin",
+  "body": {
+    "city": "Nocountry"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/offices",
+  "query": null,
+  "rawBody": null
+}

@@ -1,0 +1,7 @@
+{
+  "url": "/userProfile",
+  "steps": [
+    "open /userProfile"
+  ],
+  "masks": []
+}

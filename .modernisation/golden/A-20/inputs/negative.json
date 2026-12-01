@@ -1,0 +1,12 @@
+{
+  "as": "admin",
+  "body": {
+    "attendancesCount": -1
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": "no range check in API or DB (IB-04)",
+  "path": "/externalAttendances/<uuid-38>",
+  "query": null,
+  "rawBody": null
+}

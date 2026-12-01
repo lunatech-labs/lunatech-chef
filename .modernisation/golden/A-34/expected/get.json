@@ -1,0 +1,15 @@
+{
+  "body": {
+    "dishesUuids": [
+      "<uuid-8>",
+      "<uuid-9>"
+    ],
+    "isDeleted": false,
+    "name": "Italian",
+    "uuid": "<uuid-13>"
+  },
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

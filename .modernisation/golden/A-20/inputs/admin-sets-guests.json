@@ -1,0 +1,12 @@
+{
+  "as": "admin",
+  "body": {
+    "attendancesCount": 3
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": null,
+  "path": "/externalAttendances/<uuid-40>",
+  "query": null,
+  "rawBody": null
+}

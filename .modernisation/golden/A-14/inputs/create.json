@@ -1,0 +1,14 @@
+{
+  "as": "admin",
+  "body": {
+    "emailAddress": "golden.extra@example.test",
+    "name": "Golden Extra",
+    "officeUuid": "<uuid-4>"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/users",
+  "query": null,
+  "rawBody": null
+}

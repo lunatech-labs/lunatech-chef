@@ -1,0 +1,39 @@
+{
+  "body": [
+    {
+      "dishesUuids": [],
+      "isDeleted": false,
+      "name": "Empty",
+      "uuid": "<uuid-10>"
+    },
+    {
+      "dishesUuids": [
+        "<uuid-6>"
+      ],
+      "isDeleted": false,
+      "name": "Hearty",
+      "uuid": "<uuid-11>"
+    },
+    {
+      "dishesUuids": [
+        "<uuid-7>"
+      ],
+      "isDeleted": false,
+      "name": "Indian",
+      "uuid": "<uuid-12>"
+    },
+    {
+      "dishesUuids": [
+        "<uuid-8>",
+        "<uuid-9>"
+      ],
+      "isDeleted": false,
+      "name": "Italian",
+      "uuid": "<uuid-13>"
+    }
+  ],
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

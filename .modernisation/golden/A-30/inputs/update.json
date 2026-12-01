@@ -1,0 +1,15 @@
+{
+  "as": "admin",
+  "body": {
+    "description": "Slow cooked",
+    "hasBeef": true,
+    "isGlutenFree": true,
+    "name": "Beef stew"
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": null,
+  "path": "/dishes/<uuid-6>",
+  "query": null,
+  "rawBody": null
+}

@@ -1,0 +1,15 @@
+{
+  "as": "admin",
+  "body": {
+    "menuUuid": "<uuid-12>",
+    "nextDate": "D+10",
+    "officeUuid": "<uuid-4>",
+    "repetitionDays": 14
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": null,
+  "path": "/recurrentschedules/<uuid-46>",
+  "query": null,
+  "rawBody": null
+}

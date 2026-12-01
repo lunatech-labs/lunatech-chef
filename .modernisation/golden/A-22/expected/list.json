@@ -1,0 +1,26 @@
+{
+  "body": [
+    {
+      "city": "Rotterdam",
+      "country": "Netherlands",
+      "isDeleted": false,
+      "uuid": "<uuid-3>"
+    },
+    {
+      "city": "Paris",
+      "country": "France",
+      "isDeleted": false,
+      "uuid": "<uuid-4>"
+    },
+    {
+      "city": "Tempville",
+      "country": "Testland",
+      "isDeleted": false,
+      "uuid": "<uuid-5>"
+    }
+  ],
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

@@ -1,0 +1,13 @@
+{
+  "as": "admin",
+  "body": {
+    "city": "Tempville",
+    "country": "Updated"
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": null,
+  "path": "/offices/<uuid-5>",
+  "query": null,
+  "rawBody": null
+}

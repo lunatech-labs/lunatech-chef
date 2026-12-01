@@ -1,0 +1,12 @@
+{
+  "as": "admin",
+  "body": {
+    "isAttending": true
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": null,
+  "path": "/attendances/<uuid-26>",
+  "query": null,
+  "rawBody": null
+}

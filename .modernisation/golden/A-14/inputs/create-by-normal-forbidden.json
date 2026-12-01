@@ -1,0 +1,13 @@
+{
+  "as": "normal",
+  "body": {
+    "emailAddress": "x@example.test",
+    "name": "X"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/users",
+  "query": null,
+  "rawBody": null
+}

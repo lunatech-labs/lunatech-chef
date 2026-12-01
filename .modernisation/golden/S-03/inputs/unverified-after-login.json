@@ -1,0 +1,8 @@
+{
+  "url": "/redirect",
+  "steps": [
+    "login as user with email_verified=false",
+    "wait 3s"
+  ],
+  "masks": []
+}

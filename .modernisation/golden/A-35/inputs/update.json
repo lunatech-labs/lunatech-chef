@@ -1,0 +1,16 @@
+{
+  "as": "admin",
+  "body": {
+    "dishesUuids": [
+      "<uuid-7>",
+      "<uuid-8>"
+    ],
+    "name": "Indian"
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": null,
+  "path": "/menus/<uuid-12>",
+  "query": null,
+  "rawBody": null
+}

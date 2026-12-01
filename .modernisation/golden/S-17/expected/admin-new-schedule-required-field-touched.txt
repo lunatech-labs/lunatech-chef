@@ -1,0 +1,27 @@
+Lunatech Chef
+My lunches
+Who's joining?
+Menus
+Dishes
+Offices
+Scheduled Lunches
+Employees
+Monthly Reports
+Profile
+Logout
+New Schedule
+Choose menu:
+Empty
+Indian
+Italian
+Choose office:
+Rotterdam
+Paris
+Choose date:
+Repetition:
+Single event
+Every 7 days
+Every 14 days
+Every 21 days
+Every 28 days
+Add Schedule

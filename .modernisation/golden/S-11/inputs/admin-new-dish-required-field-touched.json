@@ -1,0 +1,8 @@
+{
+  "url": "/newdish",
+  "steps": [
+    "open /newdish",
+    "submit button \"Add Dish\" disabled while pristine; typed and cleared first text field, then Tab"
+  ],
+  "masks": []
+}

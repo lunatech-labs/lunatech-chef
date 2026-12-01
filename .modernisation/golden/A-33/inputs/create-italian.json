@@ -1,0 +1,16 @@
+{
+  "as": "admin",
+  "body": {
+    "dishesUuids": [
+      "<uuid-8>",
+      "<uuid-9>"
+    ],
+    "name": "Italian"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/menus",
+  "query": null,
+  "rawBody": null
+}

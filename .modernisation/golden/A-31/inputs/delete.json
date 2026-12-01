@@ -1,0 +1,10 @@
+{
+  "as": "admin",
+  "body": null,
+  "headers": null,
+  "method": "DELETE",
+  "note": null,
+  "path": "/dishes/<uuid-9>",
+  "query": null,
+  "rawBody": null
+}

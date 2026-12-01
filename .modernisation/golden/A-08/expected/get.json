@@ -1,0 +1,53 @@
+{
+  "body": {
+    "date": [
+      "date-array",
+      "D+2"
+    ],
+    "menu": {
+      "dishes": [
+        {
+          "description": "Tomato pasta",
+          "hasBeef": false,
+          "hasNuts": false,
+          "hasPork": false,
+          "hasSeafood": false,
+          "isDeleted": false,
+          "isGlutenFree": false,
+          "isHalal": false,
+          "isLactoseFree": false,
+          "isVegetarian": true,
+          "name": "Pasta al pomodoro",
+          "uuid": "<uuid-8>"
+        },
+        {
+          "description": "",
+          "hasBeef": false,
+          "hasNuts": false,
+          "hasPork": false,
+          "hasSeafood": false,
+          "isDeleted": false,
+          "isGlutenFree": true,
+          "isHalal": true,
+          "isLactoseFree": false,
+          "isVegetarian": false,
+          "name": "Chicken curry",
+          "uuid": "<uuid-7>"
+        }
+      ],
+      "name": "Indian",
+      "uuid": "<uuid-12>"
+    },
+    "office": {
+      "city": "Paris",
+      "country": "France",
+      "isDeleted": false,
+      "uuid": "<uuid-4>"
+    },
+    "uuid": "<uuid-19>"
+  },
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

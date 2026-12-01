@@ -1,0 +1,12 @@
+{
+  "as": null,
+  "body": null,
+  "headers": {
+    "Content-Type": "application/x-www-form-urlencoded"
+  },
+  "method": "POST",
+  "note": null,
+  "path": "/slack",
+  "query": null,
+  "rawBody": "payload=%7B%7D"
+}

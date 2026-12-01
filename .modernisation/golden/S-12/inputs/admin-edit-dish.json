@@ -1,0 +1,8 @@
+{
+  "url": "/editdish",
+  "steps": [
+    "open /alldishes",
+    "click first Edit"
+  ],
+  "masks": []
+}

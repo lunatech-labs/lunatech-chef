@@ -1,0 +1,91 @@
+{
+  "messagesToMember": [
+    {
+      "attachments": [
+        {
+          "actions": [
+            {
+              "name": "decision",
+              "style": "primary",
+              "text": "Yes, I'll be in Rotterdam!",
+              "type": "button",
+              "value": "<uuid-71>_true"
+            },
+            {
+              "name": "decision",
+              "style": "danger",
+              "text": "Nope. :no_good:",
+              "type": "button",
+              "value": "<uuid-71>_false"
+            }
+          ],
+          "callback_id": "Rotterdam_<weekday D>",
+          "mrkdwn_in": [
+            "text"
+          ],
+          "text": "*Day*: <weekday D>\n*Where*: Rotterdam\n*Menu*: Indian"
+        }
+      ],
+      "text": "Hello, LunchBot here. :robot_face:\nI would love to see you at the office. Are you joining us for lunch?",
+      "type": "message"
+    },
+    {
+      "attachments": [
+        {
+          "actions": [
+            {
+              "name": "decision",
+              "style": "primary",
+              "text": "Yes, I'll be in Rotterdam!",
+              "type": "button",
+              "value": "<uuid-87>_true"
+            },
+            {
+              "name": "decision",
+              "style": "danger",
+              "text": "Nope. :no_good:",
+              "type": "button",
+              "value": "<uuid-87>_false"
+            }
+          ],
+          "callback_id": "Rotterdam_<weekday D+1>",
+          "mrkdwn_in": [
+            "text"
+          ],
+          "text": "*Day*: <weekday D+1>\n*Where*: Rotterdam\n*Menu*: Indian"
+        }
+      ],
+      "text": "Hello, LunchBot here. :robot_face:\nI would love to see you at the office. Are you joining us for lunch?",
+      "type": "message"
+    },
+    {
+      "attachments": [
+        {
+          "actions": [
+            {
+              "name": "decision",
+              "style": "primary",
+              "text": "Yes, I'll be in Rotterdam!",
+              "type": "button",
+              "value": "<uuid-79>_true"
+            },
+            {
+              "name": "decision",
+              "style": "danger",
+              "text": "Nope. :no_good:",
+              "type": "button",
+              "value": "<uuid-79>_false"
+            }
+          ],
+          "callback_id": "Rotterdam_<weekday D+4>",
+          "mrkdwn_in": [
+            "text"
+          ],
+          "text": "*Day*: <weekday D+4>\n*Where*: Rotterdam\n*Menu*: Indian"
+        }
+      ],
+      "text": "Hello, LunchBot here. :robot_face:\nI would love to see you at the office. Are you joining us for lunch?",
+      "type": "message"
+    }
+  ]
+}

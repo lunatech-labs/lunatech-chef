@@ -1,0 +1,13 @@
+{
+  "as": "normal",
+  "body": {
+    "city": "Nowhere",
+    "country": "XX"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/offices",
+  "query": null,
+  "rawBody": null
+}

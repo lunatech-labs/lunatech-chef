@@ -1,0 +1,10 @@
+{
+  "as": "normal",
+  "body": null,
+  "headers": null,
+  "method": "GET",
+  "note": null,
+  "path": "/users/<uuid-2>",
+  "query": null,
+  "rawBody": null
+}

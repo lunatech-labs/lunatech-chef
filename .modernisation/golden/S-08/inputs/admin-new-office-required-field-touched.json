@@ -1,0 +1,8 @@
+{
+  "url": "/newoffice",
+  "steps": [
+    "open /newoffice",
+    "submit button \"Add Office\" disabled while pristine; typed and cleared first text field, then Tab"
+  ],
+  "masks": []
+}

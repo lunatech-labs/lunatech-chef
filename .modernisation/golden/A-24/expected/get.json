@@ -1,0 +1,12 @@
+{
+  "body": {
+    "city": "Paris",
+    "country": "France",
+    "isDeleted": false,
+    "uuid": "<uuid-4>"
+  },
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

@@ -1,0 +1,12 @@
+{
+  "as": "normal",
+  "body": {
+    "isAttending": false
+  },
+  "headers": null,
+  "method": "PUT",
+  "note": null,
+  "path": "/attendances/<uuid-31>",
+  "query": null,
+  "rawBody": null
+}

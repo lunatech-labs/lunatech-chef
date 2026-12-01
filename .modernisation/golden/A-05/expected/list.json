@@ -1,0 +1,87 @@
+{
+  "body": [
+    {
+      "dishes": [],
+      "name": "Empty",
+      "uuid": "<uuid-10>"
+    },
+    {
+      "dishes": [
+        {
+          "description": "Slow cooked",
+          "hasBeef": true,
+          "hasNuts": false,
+          "hasPork": false,
+          "hasSeafood": false,
+          "isDeleted": false,
+          "isGlutenFree": true,
+          "isHalal": false,
+          "isLactoseFree": false,
+          "isVegetarian": false,
+          "name": "Beef stew",
+          "uuid": "<uuid-6>"
+        }
+      ],
+      "name": "Hearty",
+      "uuid": "<uuid-11>"
+    },
+    {
+      "dishes": [
+        {
+          "description": "",
+          "hasBeef": false,
+          "hasNuts": false,
+          "hasPork": false,
+          "hasSeafood": false,
+          "isDeleted": false,
+          "isGlutenFree": true,
+          "isHalal": true,
+          "isLactoseFree": false,
+          "isVegetarian": false,
+          "name": "Chicken curry",
+          "uuid": "<uuid-7>"
+        }
+      ],
+      "name": "Indian",
+      "uuid": "<uuid-12>"
+    },
+    {
+      "dishes": [
+        {
+          "description": "Tomato pasta",
+          "hasBeef": false,
+          "hasNuts": false,
+          "hasPork": false,
+          "hasSeafood": false,
+          "isDeleted": false,
+          "isGlutenFree": false,
+          "isHalal": false,
+          "isLactoseFree": false,
+          "isVegetarian": true,
+          "name": "Pasta al pomodoro",
+          "uuid": "<uuid-8>"
+        },
+        {
+          "description": "With nuts",
+          "hasBeef": false,
+          "hasNuts": true,
+          "hasPork": false,
+          "hasSeafood": true,
+          "isDeleted": false,
+          "isGlutenFree": false,
+          "isHalal": false,
+          "isLactoseFree": true,
+          "isVegetarian": false,
+          "name": "Salmon salad",
+          "uuid": "<uuid-9>"
+        }
+      ],
+      "name": "Italian",
+      "uuid": "<uuid-13>"
+    }
+  ],
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

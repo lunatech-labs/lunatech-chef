@@ -1,0 +1,5 @@
+{
+  "member": "slack-member",
+  "trigger": "SLACKBOT_CRON every 2 minutes, run 1",
+  "window": "D..D+4, Europe/Amsterdam"
+}

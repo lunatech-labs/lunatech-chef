@@ -1,0 +1,57 @@
+{
+  "body": [
+    {
+      "attendants": [
+        {
+          "emailAddress": "normal.user@lunatech.nl",
+          "isDeleted": false,
+          "isInactive": false,
+          "name": "Normal User",
+          "officeUuid": null,
+          "optOutLunches": false,
+          "uuid": "<uuid-1>"
+        }
+      ],
+      "date": [
+        "date-array",
+        "D+3"
+      ],
+      "menuName": "Indian",
+      "office": "Rotterdam",
+      "uuid": "<uuid-20>"
+    },
+    {
+      "attendants": [
+        {
+          "emailAddress": "admin.user@lunatech.nl",
+          "isDeleted": false,
+          "isInactive": false,
+          "name": "Admin User",
+          "officeUuid": null,
+          "optOutLunches": false,
+          "uuid": "<uuid-2>"
+        },
+        {
+          "emailAddress": "normal.user@lunatech.nl",
+          "isDeleted": false,
+          "isInactive": false,
+          "name": "Normal User",
+          "officeUuid": null,
+          "optOutLunches": false,
+          "uuid": "<uuid-1>"
+        }
+      ],
+      "date": [
+        "date-array",
+        "D+1"
+      ],
+      "menuName": "Italian",
+      "office": "Rotterdam",
+      "uuid": "<uuid-18>"
+    }
+  ],
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

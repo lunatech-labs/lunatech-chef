@@ -1,0 +1,40 @@
+{
+  "body": {
+    "dishes": [
+      {
+        "description": "Tomato pasta",
+        "hasBeef": false,
+        "hasNuts": false,
+        "hasPork": false,
+        "hasSeafood": false,
+        "isDeleted": false,
+        "isGlutenFree": false,
+        "isHalal": false,
+        "isLactoseFree": false,
+        "isVegetarian": true,
+        "name": "Pasta al pomodoro",
+        "uuid": "<uuid-8>"
+      },
+      {
+        "description": "With nuts",
+        "hasBeef": false,
+        "hasNuts": true,
+        "hasPork": false,
+        "hasSeafood": true,
+        "isDeleted": false,
+        "isGlutenFree": false,
+        "isHalal": false,
+        "isLactoseFree": true,
+        "isVegetarian": false,
+        "name": "Salmon salad",
+        "uuid": "<uuid-9>"
+      }
+    ],
+    "name": "Italian",
+    "uuid": "<uuid-13>"
+  },
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

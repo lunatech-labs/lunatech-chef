@@ -1,0 +1,19 @@
+{
+  "body": [
+    {
+      "isDeleted": false,
+      "menuUuid": "<uuid-13>",
+      "nextDate": [
+        "date-array",
+        "D+9"
+      ],
+      "officeUuid": "<uuid-4>",
+      "repetitionDays": 7,
+      "uuid": "<uuid-46>"
+    }
+  ],
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "status": 200
+}

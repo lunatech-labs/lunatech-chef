@@ -1,0 +1,8 @@
+{
+  "url": "/newschedule",
+  "steps": [
+    "open /newschedule",
+    "submit button \"Add Schedule\" disabled while pristine; typed and cleared first text field, then Tab"
+  ],
+  "masks": []
+}

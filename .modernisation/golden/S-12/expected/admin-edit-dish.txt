@@ -1,0 +1,24 @@
+Lunatech Chef
+My lunches
+Who's joining?
+Menus
+Dishes
+Offices
+Scheduled Lunches
+Employees
+Monthly Reports
+Profile
+Logout
+Editing Dish
+Name
+Details
+Choose all that apply:
+Is vegetarian
+Is halal
+Contains nuts
+Contains seafood
+Contains pork
+Contains beef
+Is gluten free
+Is lactose free
+Save Dish

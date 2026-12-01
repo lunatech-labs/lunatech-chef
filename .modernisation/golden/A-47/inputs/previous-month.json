@@ -1,0 +1,9 @@
+{
+  "as": "admin",
+  "method": "GET",
+  "path": "/reports",
+  "query": {
+    "month": 11,
+    "year": 2026
+  }
+}

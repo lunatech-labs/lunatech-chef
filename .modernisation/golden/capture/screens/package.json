@@ -1,0 +1,9 @@
+{
+  "name": "lunatech-chef-golden-screens",
+  "private": true,
+  "type": "module",
+  "description": "Screen capture of the legacy SPA for modernisation golden datasets. Not part of the application.",
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

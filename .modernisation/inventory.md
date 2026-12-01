@@ -24,28 +24,28 @@ Paths: `API/` = `src/main/com/lunatech/chef/api/`, `FE/` = `frontend/src/`, `RES
 ## 1. Screens and pages
 | ID | Name | What users do | Source | Status | Confirmed by |
 |---|---|---|---|---|---|
-| S-01 | Login / landing | Click "Sign in", Keycloak redirect. Shown whenever there is no session | FE/components/auth/Login.jsx:6-32, Main.jsx:452-458 | UNCONFIRMED | |
-| S-02 | OIDC redirect landing | Return from Keycloak on `/redirect` | FE/components/auth/Redirect.jsx:7-22, Main.jsx:456 | UNCONFIRMED | |
-| S-03 | Signing-in placeholder | Wait while OIDC loads and `GET /me` provisions the user | FE/components/Main.jsx:446-451 | UNCONFIRMED | |
-| S-04 | My lunches (`/`) | See upcoming meals, tick/untick attendance (saves immediately), filter by office | FE/components/ListMealsForUser.jsx:13-186 | UNCONFIRMED | |
-| S-05 | Who's joining? (`/whoisjoining`) | Filter by office and date, see attendee counts and names; admin edits external (guest) count | FE/components/WhoIsJoining.jsx:15-249 | UNCONFIRMED | |
-| S-06 | User profile (`/userProfile`) | Set preferred office, opt out of all lunches | FE/components/UserProfile.jsx:9-82 | UNCONFIRMED | |
-| S-07 | Offices list (`/alloffices`, admin) | List, edit, delete offices | FE/components/admin/offices/ListOffice.jsx | UNCONFIRMED | |
-| S-08 | New office (`/newoffice`, admin) | Create office (city, country) | FE/components/admin/offices/AddOffice.jsx:10-40 | UNCONFIRMED | |
-| S-09 | Edit office (`/editoffice`, admin) | Edit city, country | FE/components/admin/offices/EditOffice.jsx:9-63 | UNCONFIRMED | |
-| S-10 | Dishes list (`/alldishes`, admin) | List with dietary flags, edit, delete | FE/components/admin/dishes/ListDishes.jsx | UNCONFIRMED | |
-| S-11 | New dish (`/newdish`, admin) | Name (max 60), description (max 200), 8 dietary flags | FE/components/admin/dishes/AddDish.jsx:10-53 | UNCONFIRMED | |
-| S-12 | Edit dish (`/editdish`, admin) | Same fields | FE/components/admin/dishes/EditDish.jsx:10-52 | UNCONFIRMED | |
-| S-13 | Menus list (`/allmenus`, admin) | List, edit, delete menus | FE/components/admin/menus/ListMenus.jsx | UNCONFIRMED | |
-| S-14 | New menu (`/newmenu`, admin) | Name + dish checkboxes | FE/components/admin/menus/AddMenu.jsx:10-45 | UNCONFIRMED | |
-| S-15 | Edit menu (`/editmenu`, admin) | Same | FE/components/admin/menus/EditMenu.jsx:11-21 | UNCONFIRMED | |
-| S-16 | Scheduled lunches (`/allschedules`, admin) | Filter by office/date; edit/delete single and recurrent schedules | FE/components/admin/schedules/ListSchedules.jsx:17-260 | UNCONFIRMED | |
-| S-17 | New schedule (`/newschedule`, admin) | Menu, office, date, repetition (single or every 7/14/21/28 days) | FE/components/admin/schedules/AddSchedule.jsx:9-151 | UNCONFIRMED | |
-| S-18 | Edit schedule (`/editschedule`, admin) | Edit single (menu, office, date) or recurrent (menu, office, repetition) | FE/components/admin/schedules/EditSchedule.jsx:9-187 | UNCONFIRMED | |
-| S-19 | Employees (`/allusers`, admin) | List sorted by name, "Show inactive" toggle, edit, delete | FE/components/admin/users/ListUsers.jsx:11-128 | UNCONFIRMED | |
-| S-20 | Edit employee (`/edituser`, admin) | Set office and opt-out for a user | FE/components/admin/users/EditUser.jsx:8-103 | UNCONFIRMED | |
-| S-21 | Monthly reports (`/monthlyreports`, admin) | Pick year (2023..now) and month, download xlsx | FE/components/admin/reports/MonthlyReports.jsx:8-97 | UNCONFIRMED | |
-| S-22 | Sidebar / navigation shell | Navigate, log out; admin items only for admins; unknown paths redirect to `/` | FE/components/shared/Sidebar.jsx:18-117, Main.jsx:439-442 | UNCONFIRMED | |
+| S-01 | Login / landing | Click "Sign in", Keycloak redirect. Shown whenever there is no session | FE/components/auth/Login.jsx:6-32, Main.jsx:452-458 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-02 | OIDC redirect landing | Return from Keycloak on `/redirect` | FE/components/auth/Redirect.jsx:7-22, Main.jsx:456 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-03 | Signing-in placeholder | Wait while OIDC loads and `GET /me` provisions the user | FE/components/Main.jsx:446-451 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-04 | My lunches (`/`) | See upcoming meals, tick/untick attendance (saves immediately), filter by office | FE/components/ListMealsForUser.jsx:13-186 | CONFIRMED (Q-4: users answer in the web app; S-04 loads A-12, saves via A-19, FE/redux/attendance/AttendanceActionCreators.js:19,35) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
+| S-05 | Who's joining? (`/whoisjoining`) | Filter by office and date, see attendee counts and names; admin edits external (guest) count | FE/components/WhoIsJoining.jsx:15-249 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-06 | User profile (`/userProfile`) | Set preferred office, opt out of all lunches | FE/components/UserProfile.jsx:9-82 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-07 | Offices list (`/alloffices`, admin) | List, edit, delete offices | FE/components/admin/offices/ListOffice.jsx | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-08 | New office (`/newoffice`, admin) | Create office (city, country) | FE/components/admin/offices/AddOffice.jsx:10-40 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-09 | Edit office (`/editoffice`, admin) | Edit city, country | FE/components/admin/offices/EditOffice.jsx:9-63 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-10 | Dishes list (`/alldishes`, admin) | List with dietary flags, edit, delete | FE/components/admin/dishes/ListDishes.jsx | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-11 | New dish (`/newdish`, admin) | Name (max 60), description (max 200), 8 dietary flags | FE/components/admin/dishes/AddDish.jsx:10-53 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-12 | Edit dish (`/editdish`, admin) | Same fields | FE/components/admin/dishes/EditDish.jsx:10-52 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-13 | Menus list (`/allmenus`, admin) | List, edit, delete menus | FE/components/admin/menus/ListMenus.jsx | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-14 | New menu (`/newmenu`, admin) | Name + dish checkboxes | FE/components/admin/menus/AddMenu.jsx:10-45 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-15 | Edit menu (`/editmenu`, admin) | Same | FE/components/admin/menus/EditMenu.jsx:11-21 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-16 | Scheduled lunches (`/allschedules`, admin) | Filter by office/date; edit/delete single and recurrent schedules | FE/components/admin/schedules/ListSchedules.jsx:17-260 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-17 | New schedule (`/newschedule`, admin) | Menu, office, date, repetition (single or every 7/14/21/28 days) | FE/components/admin/schedules/AddSchedule.jsx:9-151 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-18 | Edit schedule (`/editschedule`, admin) | Edit single (menu, office, date) or recurrent (menu, office, repetition) | FE/components/admin/schedules/EditSchedule.jsx:9-187 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-19 | Employees (`/allusers`, admin) | List sorted by name, "Show inactive" toggle, edit, delete | FE/components/admin/users/ListUsers.jsx:11-128 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-20 | Edit employee (`/edituser`, admin) | Set office and opt-out for a user | FE/components/admin/users/EditUser.jsx:8-103 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-21 | Monthly reports (`/monthlyreports`, admin) | Pick year (2023..now) and month, download xlsx | FE/components/admin/reports/MonthlyReports.jsx:8-97 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| S-22 | Sidebar / navigation shell | Navigate, log out; admin items only for admins; unknown paths redirect to `/` | FE/components/shared/Sidebar.jsx:18-117, Main.jsx:439-442 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
 | S-23 | `/loginUser` | Renders Login for an already authenticated user; nothing links to it | FE/components/Main.jsx:437 | CONFIRMED (in scope, keep as legacy; caller unknown, IB-18/IB-21) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
 
 ## 2. APIs
@@ -54,31 +54,31 @@ Auth: `none`, `user` (valid Keycloak token), `admin` (`roles` claim contains `ad
 | ID | Name | Who calls it, with what | Source | Status | Confirmed by |
 |---|---|---|---|---|---|
 | A-01 | GET `/` | Browser; serves `frontend/build/index.html` (none) | API/Application.kt:225 | CONFIRMED (in scope, keep as legacy; caller unknown, IB-18/IB-21) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
-| A-02 | GET `/health-check` | Clever Cloud probe (UNCONFIRMED); 200, checks nothing (none) | API/routes/HealthCheck.kt:9 | CONFIRMED (in scope, keep as legacy; caller unknown, IB-18/IB-21) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
+| A-02 | GET `/health-check` | Caller unknown (Q-5); 200, checks nothing (none) | API/routes/HealthCheck.kt:9 | CONFIRMED (in scope, keep as legacy; caller unknown, IB-18/IB-21) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
 | A-03 | POST `/slack` | Slack interactivity; HMAC signature, updates attendance (none/HMAC) | API/routes/SlackInteraction.kt:111-172 | CONFIRMED (users answer by clicking the Slack message) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
-| A-04 | GET `/me` | SPA at login; returns profile, provisions first-time user (user) | API/routes/Me.kt:46-55 | UNCONFIRMED | |
-| A-05 | GET `/menusWithDishesInfo` | SPA bootstrap (user) | API/routes/MenusWithDishesInfo.kt:18 | UNCONFIRMED | |
+| A-04 | GET `/me` | SPA at login; returns profile, provisions first-time user (user) | API/routes/Me.kt:46-55 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| A-05 | GET `/menusWithDishesInfo` | SPA bootstrap (user) | API/routes/MenusWithDishesInfo.kt:18 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
 | A-06 | GET `/menusWithDishesInfo/{uuid}` | No frontend caller found (user) | API/routes/MenusWithDishesInfo.kt:25 | CONFIRMED (in scope, keep as legacy; caller unknown, IB-18/IB-21) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
-| A-07 | GET `/schedulesWithMenusInfo?fromdate&office` | SPA bootstrap, S-16 (user) | API/routes/SchedulesWithMenusInfo.kt:22 | UNCONFIRMED | |
+| A-07 | GET `/schedulesWithMenusInfo?fromdate&office` | SPA bootstrap, S-16 (user) | API/routes/SchedulesWithMenusInfo.kt:22 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
 | A-08 | GET `/schedulesWithMenusInfo/{uuid}` | No frontend caller found (user) | API/routes/SchedulesWithMenusInfo.kt:36 | CONFIRMED (in scope, keep as legacy; caller unknown, IB-18/IB-21) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
-| A-09 | GET `/schedulesWithAttendanceInfo?fromdate&office` | S-05 (user); returns attendee User objects | API/routes/SchedulesWithAttendanceInfo.kt:19 | UNCONFIRMED | |
-| A-10 | GET `/recurrentSchedulesWithMenusInfo?office` | SPA bootstrap, S-16 (user) | API/routes/RecurrentSchedulesWithMenusInfo.kt:20 | UNCONFIRMED | |
+| A-09 | GET `/schedulesWithAttendanceInfo?fromdate&office` | S-05 (user); returns attendee User objects | API/routes/SchedulesWithAttendanceInfo.kt:19 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| A-10 | GET `/recurrentSchedulesWithMenusInfo?office` | SPA bootstrap, S-16 (user) | API/routes/RecurrentSchedulesWithMenusInfo.kt:20 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
 | A-11 | GET `/recurrentSchedulesWithMenusInfo/{uuid}` | No frontend caller found (user) | API/routes/RecurrentSchedulesWithMenusInfo.kt:31 | CONFIRMED (in scope, keep as legacy; caller unknown, IB-18/IB-21) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
-| A-12 | GET `/attendancesWithScheduleInfo/{useruuid}?fromdate&office` | S-04 (user, no ownership check) | API/routes/AttendancesWithScheduleInfo.kt:22 | UNCONFIRMED | |
-| A-13 | GET `/users` | S-19 (admin) | API/routes/Users.kt:37-40 | UNCONFIRMED | |
+| A-12 | GET `/attendancesWithScheduleInfo/{useruuid}?fromdate&office` | S-04 (user, no ownership check) | API/routes/AttendancesWithScheduleInfo.kt:22 | CONFIRMED (Q-4: users answer in the web app; S-04 loads A-12, saves via A-19, FE/redux/attendance/AttendanceActionCreators.js:19,35) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
+| A-13 | GET `/users` | S-19 (admin) | API/routes/Users.kt:37-40 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
 | A-14 | POST `/users` | No frontend caller found (admin) | API/routes/Users.kt:43-52 | CONFIRMED (in scope, keep as legacy; caller unknown, IB-18/IB-21) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
 | A-15 | GET `/users/{uuid}` | No frontend caller found (owner) | API/routes/Users.kt:57-66 | CONFIRMED (in scope, keep as legacy; caller unknown, IB-18/IB-21) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
-| A-16 | PUT `/users/{uuid}` | S-06, S-20 (owner) | API/routes/Users.kt:69-83 | UNCONFIRMED | |
-| A-17 | DELETE `/users/{uuid}` | S-19 (admin); soft delete + all attendances | API/routes/Users.kt:86-92 | UNCONFIRMED | |
+| A-16 | PUT `/users/{uuid}` | S-06, S-20 (owner) | API/routes/Users.kt:69-83 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| A-17 | DELETE `/users/{uuid}` | S-19 (admin); soft delete + all attendances | API/routes/Users.kt:86-92 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
 | A-18 | POST `/attendances` | No frontend caller found (owner) | API/routes/Attendances.kt:32-41 | CONFIRMED (in scope, keep as legacy; caller unknown, IB-18/IB-21) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
-| A-19 | PUT `/attendances/{uuid}` | S-04 (owner) | API/routes/Attendances.kt:45-56 | UNCONFIRMED | |
-| A-20 | PUT `/externalAttendances/{uuid}` | S-05 admin block (any user server-side) | API/routes/ExternalAttendances.kt:26-39 | UNCONFIRMED | |
-| A-21 | GET `/externalAttendancesWithScheduleInfo?fromdate&office` | S-05 (user) | API/routes/ExternalAttendancesWithScheduleInfo.kt:19 | UNCONFIRMED | |
-| A-22..A-26 | Offices CRUD: GET/POST `/offices`, GET/PUT/DELETE `/offices/{uuid}` | S-07..S-09, bootstrap (GET user, writes admin) | API/routes/Offices.kt:33-73 | UNCONFIRMED | |
-| A-27..A-31 | Dishes CRUD: GET/POST `/dishes`, GET/PUT/DELETE `/dishes/{uuid}` | S-10..S-12, bootstrap | API/routes/Dishes.kt:41-81 | UNCONFIRMED | |
-| A-32..A-36 | Menus CRUD: GET/POST `/menus`, GET/PUT/DELETE `/menus/{uuid}` | S-13..S-15 | API/routes/Menus.kt:34-80 | UNCONFIRMED | |
-| A-37..A-41 | Schedules CRUD: GET/POST `/schedules`, GET/PUT/DELETE `/schedules/{uuid}`; POST also creates attendances for all users and one external-attendance row | S-16..S-18 | API/routes/Schedules.kt:44-114 | UNCONFIRMED | |
-| A-42..A-46 | Recurrent schedules CRUD: GET/POST `/recurrentschedules`, GET/PUT/DELETE `/recurrentschedules/{uuid}` | S-16..S-18 | API/routes/RecurrentSchedules.kt:37-76 | UNCONFIRMED | |
+| A-19 | PUT `/attendances/{uuid}` | S-04 (owner) | API/routes/Attendances.kt:45-56 | CONFIRMED (Q-4: users answer in the web app; S-04 loads A-12, saves via A-19, FE/redux/attendance/AttendanceActionCreators.js:19,35) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
+| A-20 | PUT `/externalAttendances/{uuid}` | S-05 admin block (any user server-side) | API/routes/ExternalAttendances.kt:26-39 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| A-21 | GET `/externalAttendancesWithScheduleInfo?fromdate&office` | S-05 (user) | API/routes/ExternalAttendancesWithScheduleInfo.kt:19 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| A-22..A-26 | Offices CRUD: GET/POST `/offices`, GET/PUT/DELETE `/offices/{uuid}` | S-07..S-09, bootstrap (GET user, writes admin) | API/routes/Offices.kt:33-73 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| A-27..A-31 | Dishes CRUD: GET/POST `/dishes`, GET/PUT/DELETE `/dishes/{uuid}` | S-10..S-12, bootstrap | API/routes/Dishes.kt:41-81 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| A-32..A-36 | Menus CRUD: GET/POST `/menus`, GET/PUT/DELETE `/menus/{uuid}` | S-13..S-15 | API/routes/Menus.kt:34-80 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| A-37..A-41 | Schedules CRUD: GET/POST `/schedules`, GET/PUT/DELETE `/schedules/{uuid}`; POST also creates attendances for all users and one external-attendance row | S-16..S-18 | API/routes/Schedules.kt:44-114 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| A-42..A-46 | Recurrent schedules CRUD: GET/POST `/recurrentschedules`, GET/PUT/DELETE `/recurrentschedules/{uuid}` | S-16..S-18 | API/routes/RecurrentSchedules.kt:37-76 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
 | A-47 | GET `/reports?year&month` | S-21 (admin); Base64-encoded xlsx body | API/routes/Reports.kt:28-53 | CONFIRMED (consumer: finance, NL only; keep as legacy) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
 
 Individual endpoints inside the grouped CRUD rows keep their own IDs (A-22 = GET `/offices`, A-23 = POST, A-24 = GET by id, A-25 = PUT, A-26 = DELETE; same order for the other groups).
@@ -102,10 +102,10 @@ No files are read; nothing is written to disk.
 ## 5. Integrations
 | ID | Name | Queue or external system | Direction | Source | Status | Confirmed by |
 |---|---|---|---|---|---|---|
-| I-01 | Keycloak | OIDC login in SPA; JWKS verification, issuer, audience, `roles` claim in API | in | API/Application.kt:109-113, 207-209; auth/KeycloakAuth.kt; FE/index.jsx:17-21 | UNCONFIRMED | |
-| I-02 | Slack Web API | `users.list`, `conversations.open`, `chat.postMessage` over HTTPS, bearer `slackbot.token` | out | API/slackbot/SlackApiClient.kt:52-101 | UNCONFIRMED | |
-| I-03 | Slack interactivity | POST `/slack` (A-03), signed with `slackbot.signingSecret` | in | API/routes/SlackInteraction.kt:70-172 | UNCONFIRMED | |
-| I-04 | SMTP relay (Mailpace) | simple-java-mail, `mailer.*` | out | API/schedulers/monthlyreports/MRJob.kt:62-71, RES/application.conf:39-46 | UNCONFIRMED | |
+| I-01 | Keycloak | OIDC login in SPA; JWKS verification, issuer, audience, `roles` claim in API | in | API/Application.kt:109-113, 207-209; auth/KeycloakAuth.kt; FE/index.jsx:17-21 | CONFIRMED (used, keep as legacy) | Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01 |
+| I-02 | Slack Web API | `users.list`, `conversations.open`, `chat.postMessage` over HTTPS, bearer `slackbot.token` | out | API/slackbot/SlackApiClient.kt:52-101 | CONFIRMED (Q-3: reminders wanted, Monday and Tuesday; old external bot is off) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
+| I-03 | Slack interactivity | POST `/slack` (A-03), signed with `slackbot.signingSecret` | in | API/routes/SlackInteraction.kt:70-172 | CONFIRMED (Q-4: users answer by clicking the Slack message) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
+| I-04 | SMTP relay (Mailpace) | simple-java-mail, `mailer.*` | out | API/schedulers/monthlyreports/MRJob.kt:62-71, RES/application.conf:39-46 | CONFIRMED (Q-2: report emailed to finance; production SMTP values unknown, Q-6) | Leonor, walkthrough 2026-11-27 with Tanguy Serrand |
 
 ## 6. Emails and reports
 | ID | Name | Who receives it | Trigger | Source | Status | Confirmed by |

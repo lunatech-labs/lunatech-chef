@@ -12,7 +12,7 @@
 
 | Step | Status | Gate signed by | Date |
 |---|---|---|---|
-| 1. Understand | in progress | | |
+| 1. Understand | waiting for gate | | |
 | 2. Decide | not started | | |
 | 3. Build and prove | not started | | |
 | 4. Switch | not started | | |
@@ -45,3 +45,5 @@ Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, 
 - 2026-12-01 parity decision changed by Tanguy Serrand: screens must keep the same functionality, the look may be modernised (no visual comparison, screenshots reference only). Open point: are user-facing texts free to change?
 - 2026-12-01 Tanguy Serrand: user-facing texts on screens stay exactly as in the legacy (compared literally); only the look may change
 - 2026-12-01 parity table signed by Tanguy Serrand (tech lead and app owner), as written: screens compared on functionality and exact texts (one block per page, order included), not looks; Slack outbound captured on the test workspace
+- 2026-12-01 inventory and rules re-checked against Q-1..Q-7: confirmed S-04, A-12, A-19, I-02, I-03, I-04 and rules R-062, R-063, R-070, R-071, R-072 from the answers of 2026-11-27 (Leonor). Not covered by any answer: 57 inventory items (37 rows), 27 rules
+- 2026-12-01 questionnaire answered by Tanguy Serrand (tech lead and app owner): all 57 remaining inventory items confirmed in use (keep as legacy); all 27 remaining rules confirmed, 7 of them to review after go-live (IB-23..IB-28; D-01, D-04, D-05, D-06 kept). Inventory 81/81 confirmed, rules 34/34 reviewed. Step 1 set to waiting for gate

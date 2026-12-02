@@ -66,7 +66,14 @@ function normalisePage(todayParts) {
       .replace(/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{4})\b/g, (_, d, mo, y) => rel(+y, months[mo], +d))
       .replace(/\b(\d{2})-(\d{2})-(\d{4})\b/g, (_, d, m, y) => rel(+y, +m, +d))
       .replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (_, y, m, d) => rel(+y, +m, +d))
-      .replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/g, "<weekday>");
+      // parity.md 2026-12-01: a weekday becomes the offset of that weekday within D-3..D+3 (unique there),
+      // so a wrong-day error stays visible
+      .replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/g, (w) => {
+        const names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        let n = (names.indexOf(w) - new Date(t0).getUTCDay() + 7) % 7;
+        if (n > 3) n -= 7;
+        return `<weekday ${n === 0 ? "D" : n > 0 ? `D+${n}` : `D${n}`}>`;
+      });
   for (const el of document.body.querySelectorAll("*")) {
     const kids = [...el.childNodes];
     if (kids.length && kids.every((n) => n.nodeType === Node.TEXT_NODE)) {

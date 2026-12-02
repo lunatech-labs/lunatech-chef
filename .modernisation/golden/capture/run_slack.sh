@@ -56,5 +56,9 @@ while [ "$(date +%-S)" -gt 15 ]; do sleep 1; done
 start_app "$GOLDEN_APP_LOG"
 python3 -I "$HERE/capture.py" slack-runs
 stop_app
+# the legacy logs the member's email ("Slack sync marked ..."): mask it in the local logs too
+for f in "$OUT"/app-slack-*.log; do
+  python3 -I -c 'import sys,re; p,e=sys.argv[1],sys.argv[2]; t=open(p).read(); open(p,"w").write(re.sub(re.escape(e),"slack-member@example.test",t,flags=re.I))' "$f" "$SLACK_TEST_EMAIL"
+done
 
 echo "== done. Datasets under .modernisation/golden/B-03/, logs in $OUT"

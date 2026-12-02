@@ -175,7 +175,11 @@ def parse_body(raw, ctype):
     return text
 
 
-KEPT_HEADERS = ("Content-Type",)
+VOLATILE_HEADERS = {"date", "content-length", "connection", "transfer-encoding"}  # parity.md, 2026-12-01
+
+
+def kept_headers(h):
+    return {k: v for k, v in h.items() if k.lower() not in VOLATILE_HEADERS}
 
 
 def write_case(iface, case, request, response):
@@ -193,7 +197,7 @@ def case(iface, name, method, path, who=None, body=None, query=None, headers=Non
     parsed = parse_body(rb, ctype)
     request = {"method": method, "path": path, "query": query, "as": who, "body": body,
                "rawBody": raw.decode() if raw else None, "headers": headers, "note": note}
-    response = {"status": status, "headers": {k: v for k, v in rh.items() if k in KEPT_HEADERS},
+    response = {"status": status, "headers": kept_headers(rh),
                 "body": parsed}
     write_case(iface, name, request, response)
     print(f"  {iface:5} {name:40} {status}")
@@ -202,16 +206,26 @@ def case(iface, name, method, path, who=None, body=None, query=None, headers=Non
 
 # ---------------------------------------------------------------- database snapshots
 
+# Rows sorted by business keys (parity.md: "row order ... sorted by business keys"), never by random UUIDs
 TABLES = {
-    "offices": "city, country",
-    "dishes": "name",
-    "menus": "name",
-    "dishes_on_menus": "menu_uuid, dish_uuid",
-    "schedules": "date, office_uuid, menu_uuid",
-    "recurrent_schedules": "next_date, office_uuid",
-    "users": "email_address",
-    "attendances": "schedule_uuid, user_uuid",
-    "external_attendances": "schedule_uuid",
+    "offices": "select t.* from offices t order by t.city, t.country, t.is_deleted",
+    "dishes": "select t.* from dishes t order by t.name, t.is_deleted",
+    "menus": "select t.* from menus t order by t.name, t.is_deleted",
+    "dishes_on_menus": "select t.* from dishes_on_menus t left join menus m on m.uuid = t.menu_uuid "
+                       "left join dishes d on d.uuid = t.dish_uuid order by m.name, d.name",
+    "schedules": "select t.* from schedules t left join offices o on o.uuid = t.office_uuid "
+                 "left join menus m on m.uuid = t.menu_uuid order by t.date, o.city, m.name, t.is_deleted",
+    "recurrent_schedules": "select t.* from recurrent_schedules t left join offices o on o.uuid = t.office_uuid "
+                           "left join menus m on m.uuid = t.menu_uuid "
+                           "order by t.next_date, o.city, m.name, t.repetition_days, t.is_deleted",
+    "users": "select t.* from users t order by t.email_address, t.is_deleted",
+    "attendances": "select t.* from attendances t left join schedules s on s.uuid = t.schedule_uuid "
+                   "left join offices o on o.uuid = s.office_uuid left join menus m on m.uuid = s.menu_uuid "
+                   "left join users u on u.uuid = t.user_uuid "
+                   "order by s.date, o.city, m.name, u.email_address, t.is_attending nulls first, t.is_deleted",
+    "external_attendances": "select t.* from external_attendances t left join schedules s on s.uuid = t.schedule_uuid "
+                            "left join offices o on o.uuid = s.office_uuid left join menus m on m.uuid = s.menu_uuid "
+                            "order by s.date, o.city, m.name, t.attendances_count, t.is_deleted",
 }
 
 
@@ -231,7 +245,7 @@ def repo_root():
 def snapshot(iface, name, tables=None):
     snap = {}
     for t in tables or TABLES:
-        snap[t] = psql_json(f"select coalesce(json_agg(x), '[]') from (select * from {t} order by {TABLES[t]}) x") or []
+        snap[t] = psql_json(f"select coalesce(json_agg(x), '[]') from ({TABLES[t]}) x") or []
     d = os.path.join(GOLDEN, iface, "expected")
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, f"{name}.db.json"), "w") as f:
@@ -252,6 +266,14 @@ def xlsx_to_json(data):
     if "xl/sharedStrings.xml" in z.namelist():
         for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", NS):
             shared.append("".join(t.text or "" for t in si.iter(f"{{{NS['m']}}}t")))
+    bold_xf = set()  # cell style indexes whose font is bold (parity.md: bold header cells)
+    if "xl/styles.xml" in z.namelist():
+        st = ET.fromstring(z.read("xl/styles.xml"))
+        fonts = st.find("m:fonts", NS)
+        bold_fonts = {i for i, f in enumerate(fonts if fonts is not None else [])
+                      if f.find("m:b", NS) is not None and f.find("m:b", NS).get("val", "1") not in ("0", "false")}
+        xfs = st.find("m:cellXfs", NS)
+        bold_xf = {i for i, xf in enumerate(xfs if xfs is not None else []) if int(xf.get("fontId", "0")) in bold_fonts}
     rels = {r.get("Id"): r.get("Target") for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
     sheets = []
     for s in ET.fromstring(z.read("xl/workbook.xml")).find("m:sheets", NS):
@@ -270,7 +292,9 @@ def xlsx_to_json(data):
             else:
                 continue
             cells[c.get("r")] = val
-        sheets.append({"name": s.get("name"), "cells": cells})
+            if int(c.get("s", "0")) in bold_xf:
+                bold.add(c.get("r"))
+        sheets.append({"name": s.get("name"), "cells": cells, "bold": sorted(bold, key=lambda r: (len(r), r))})
     return {"sheets": sheets}
 
 
@@ -492,7 +516,7 @@ def phase_api():
     case("A-47", "missing-params", "GET", "/reports", who="admin")
     case("A-47", "bad-month", "GET", "/reports", who="admin", query={"year": prev.year, "month": 13})
     status, hdr, raw = http("GET", "/reports", "admin", query={"year": prev.year, "month": prev.month})
-    report = {"status": status, "headers": {k: v for k, v in hdr.items() if k in KEPT_HEADERS}}
+    report = {"status": status, "headers": kept_headers(hdr)}
     try:
         report["workbook"] = xlsx_to_json(base64.b64decode(raw))
         report["bodyEncoding"] = "base64"
@@ -588,6 +612,10 @@ def phase_jobs():
     write_case("B-02", "monthly-email", {"trigger": "cron at GOLDEN_FIRE_AT", "reportMonth": "previous month",
                                          "recipients": "EMAIL_RECIPIENTS from run_capture.sh"}, {"messages": out})
     print(f"  B-02  monthly-email                            {len(out)} message(s)")
+    # precondition for the S-19 "show inactive" screen case: one inactive user (R-012)
+    case("S-19", "precondition-create-inactive-user", "POST", "/users", who="admin",
+         body={"name": "Inactive Person", "emailAddress": "inactive.person@example.test", "officeUuid": ids["rotterdam"]})
+    psql_exec("update users set is_inactive = true where email_address = 'inactive.person@example.test'")
     save_state()
 
 
@@ -736,6 +764,7 @@ def phase_slack_runs():
                                    "window": "D..D+4, Europe/Amsterdam"},
                    {"messagesToMember": slack_norm(msgs)})
         print(f"  B-03  {label:40} {len(msgs)} message(s) to the member")
+    STATE.pop("slackMemberId", None)  # Slack user id of the tester: not kept
     save_state()
 
 

@@ -1,7 +1,8 @@
 {
   "body": "Something went wrong processing your response :cry: Please go directly to https://lunch.lunatech.nl and add your answer there.",
   "headers": {
-    "Content-Type": "text/plain; charset=UTF-8"
+    "Content-Type": "text/plain; charset=UTF-8",
+    "Server": "Ktor/3.6.0"
   },
   "status": 200
 }

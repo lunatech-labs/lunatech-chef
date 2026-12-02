@@ -43,7 +43,7 @@
       "office": "Rotterdam",
       "scheduleUuid": "<uuid-20>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-23>"
+      "uuid": "<uuid-35>"
     },
     {
       "date": [
@@ -88,11 +88,12 @@
       "office": "Rotterdam",
       "scheduleUuid": "<uuid-18>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-27>"
+      "uuid": "<uuid-31>"
     }
   ],
   "headers": {
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
+    "Server": "Ktor/3.6.0"
   },
   "status": 200
 }

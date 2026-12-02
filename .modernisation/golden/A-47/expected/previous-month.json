@@ -1,12 +1,22 @@
 {
   "bodyEncoding": "base64",
   "headers": {
-    "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "Server": "Ktor/3.6.0"
   },
   "status": 200,
   "workbook": {
     "sheets": [
       {
+        "bold": [
+          "A1",
+          "A3",
+          "B3",
+          "C3",
+          "D3",
+          "E3",
+          "F3"
+        ],
         "cells": {
           "A1": "Week number:",
           "A3": "Rotterdam: 3 internal attendees",
@@ -24,6 +34,12 @@
         "name": "Week 45"
       },
       {
+        "bold": [
+          "A1",
+          "A3",
+          "B3",
+          "C3"
+        ],
         "cells": {
           "A1": "Week number:",
           "A3": "Rotterdam: 1 internal attendees",

@@ -28,7 +28,7 @@
       },
       "office": "Tempville",
       "scheduleUuid": "<uuid-21>",
-      "uuid": "<uuid-44>"
+      "uuid": "<uuid-45>"
     },
     {
       "attendancesCount": 0,
@@ -72,7 +72,7 @@
       },
       "office": "Rotterdam",
       "scheduleUuid": "<uuid-20>",
-      "uuid": "<uuid-38>"
+      "uuid": "<uuid-44>"
     },
     {
       "attendancesCount": 0,
@@ -160,11 +160,12 @@
       },
       "office": "Rotterdam",
       "scheduleUuid": "<uuid-18>",
-      "uuid": "<uuid-40>"
+      "uuid": "<uuid-42>"
     }
   ],
   "headers": {
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
+    "Server": "Ktor/3.6.0"
   },
   "status": 200
 }

@@ -1,7 +1,8 @@
 {
   "body": "Failed to convert request body to class com.lunatech.chef.api.domain.NewSchedule",
   "headers": {
-    "Content-Type": "text/plain; charset=UTF-8"
+    "Content-Type": "text/plain; charset=UTF-8",
+    "Server": "Ktor/3.6.0"
   },
   "status": 400
 }

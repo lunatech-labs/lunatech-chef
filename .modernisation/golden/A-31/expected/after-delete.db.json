@@ -59,20 +59,20 @@
   ],
   "dishes_on_menus": [
     {
-      "dish_uuid": "<uuid-8>",
-      "menu_uuid": "<uuid-13>"
-    },
-    {
-      "dish_uuid": "<uuid-8>",
-      "menu_uuid": "<uuid-12>"
+      "dish_uuid": "<uuid-6>",
+      "menu_uuid": "<uuid-11>"
     },
     {
       "dish_uuid": "<uuid-7>",
       "menu_uuid": "<uuid-12>"
     },
     {
-      "dish_uuid": "<uuid-6>",
-      "menu_uuid": "<uuid-11>"
+      "dish_uuid": "<uuid-8>",
+      "menu_uuid": "<uuid-12>"
+    },
+    {
+      "dish_uuid": "<uuid-8>",
+      "menu_uuid": "<uuid-13>"
     }
   ]
 }

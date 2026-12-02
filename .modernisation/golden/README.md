@@ -1,6 +1,6 @@
 # Golden datasets
 
-Captured from the **local** legacy at baseline `098abd8` on 2026-11-26 (see [`MANIFEST.txt`](MANIFEST.txt): Europe/Paris, JVM locale en_NL, JDK 25). Re-capture with:
+Captured from the **local** legacy at baseline `098abd8` (date in [`MANIFEST.txt`](MANIFEST.txt); host zone Europe/Paris, JVM locale en_NL, JDK 25; the browser for screens runs in Europe/Amsterdam, same offset). Re-capture with:
 
 ```bash
 .modernisation/golden/capture/run_capture.sh     # APIs, DB snapshots, jobs, email. ~5 min, needs Docker; local only
@@ -36,6 +36,8 @@ Normalisation (to be signed in `parity.md`): every UUID becomes a stable label `
 Screens are compared on functionality only (decision 2026-12-01, `parity.md`): the PNGs are reference, the `.txt` and `.calls.json` files are what the parity tests use. Screens are read-only captures: no Delete click, no valid form submitted. The legacy keeps "Add" buttons disabled while a form is untouched, so validation is shown by typing into and clearing the first field. Before each screenshot the page's visible dates (`26 Nov 2026`, `26-11-2026`) and weekday names are rewritten to `D±n` and `<weekday>`; the monthly report screen's year and month selects are masked.
 
 ## Gaps (no dataset)
+
+**Accepted in writing by Tanguy Serrand (tech lead and app owner) on 2026-12-01, at gate 1:** every gap below is accepted for gate 1 and covered in step 3 by targeted tests (stub or fault injection).
 
 | Interface | Why | Proposal |
 |---|---|---|

@@ -1,7 +1,8 @@
 {
   "body": "Alright :cry: If your plans change, please update your answer at https://lunch.lunatech.nl.",
   "headers": {
-    "Content-Type": "text/plain; charset=UTF-8"
+    "Content-Type": "text/plain; charset=UTF-8",
+    "Server": "Ktor/3.6.0"
   },
   "status": 200
 }

@@ -7,13 +7,13 @@
   },
   {
     "method": "GET",
-    "path": "/dishes",
+    "path": "/offices",
     "query": "",
     "status": 200
   },
   {
     "method": "GET",
-    "path": "/offices",
+    "path": "/dishes",
     "query": "",
     "status": 200
   },
@@ -37,13 +37,13 @@
   },
   {
     "method": "GET",
-    "path": "/schedulesWithAttendanceInfo",
+    "path": "/externalAttendancesWithScheduleInfo",
     "query": "?fromdate=D",
     "status": 200
   },
   {
     "method": "GET",
-    "path": "/externalAttendancesWithScheduleInfo",
+    "path": "/schedulesWithAttendanceInfo",
     "query": "?fromdate=D",
     "status": 200
   },

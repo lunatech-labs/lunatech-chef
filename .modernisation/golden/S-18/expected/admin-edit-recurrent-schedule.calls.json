@@ -7,13 +7,13 @@
   },
   {
     "method": "GET",
-    "path": "/dishes",
+    "path": "/offices",
     "query": "",
     "status": 200
   },
   {
     "method": "GET",
-    "path": "/offices",
+    "path": "/dishes",
     "query": "",
     "status": 200
   },
@@ -31,14 +31,14 @@
   },
   {
     "method": "GET",
-    "path": "/schedulesWithMenusInfo",
-    "query": "?fromdate=D",
+    "path": "/recurrentSchedulesWithMenusInfo",
+    "query": "",
     "status": 200
   },
   {
     "method": "GET",
-    "path": "/recurrentSchedulesWithMenusInfo",
-    "query": "",
+    "path": "/schedulesWithMenusInfo",
+    "query": "?fromdate=D",
     "status": 200
   },
   {

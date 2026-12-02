@@ -88,7 +88,7 @@
       "office": "Rotterdam",
       "scheduleUuid": "<uuid-20>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-23>"
+      "uuid": "<uuid-35>"
     },
     {
       "date": [
@@ -119,7 +119,7 @@
       "office": "Rotterdam",
       "scheduleUuid": "<uuid-18>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-27>"
+      "uuid": "<uuid-31>"
     },
     {
       "date": [
@@ -150,7 +150,7 @@
       "office": "Rotterdam",
       "scheduleUuid": "<uuid-17>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-31>"
+      "uuid": "<uuid-29>"
     },
     {
       "date": [
@@ -195,7 +195,7 @@
       "office": "Rotterdam",
       "scheduleUuid": "<uuid-16>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-25>"
+      "uuid": "<uuid-27>"
     },
     {
       "date": [
@@ -226,7 +226,7 @@
       "office": "Paris",
       "scheduleUuid": "<uuid-15>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-29>"
+      "uuid": "<uuid-25>"
     },
     {
       "date": [
@@ -257,11 +257,12 @@
       "office": "Rotterdam",
       "scheduleUuid": "<uuid-14>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-37>"
+      "uuid": "<uuid-23>"
     }
   ],
   "headers": {
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
+    "Server": "Ktor/3.6.0"
   },
   "status": 200
 }

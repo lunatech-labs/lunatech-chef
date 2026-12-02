@@ -25,12 +25,6 @@
   },
   {
     "method": "GET",
-    "path": "/schedulesWithMenusInfo",
-    "query": "?fromdate=D",
-    "status": 200
-  },
-  {
-    "method": "GET",
     "path": "/recurrentSchedulesWithMenusInfo",
     "query": "",
     "status": 200
@@ -50,6 +44,12 @@
   {
     "method": "GET",
     "path": "/attendancesWithScheduleInfo/<uuid-1>",
+    "query": "?fromdate=D",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/schedulesWithMenusInfo",
     "query": "?fromdate=D",
     "status": 200
   }

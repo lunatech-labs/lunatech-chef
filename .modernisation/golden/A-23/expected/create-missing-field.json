@@ -2166,7 +2166,8 @@
     "suppressed": []
   },
   "headers": {
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
+    "Server": "Ktor/3.6.0"
   },
   "status": 400
 }

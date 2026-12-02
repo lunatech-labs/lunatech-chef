@@ -1,7 +1,8 @@
 {
   "body": "Token is not valid or has expired",
   "headers": {
-    "Content-Type": "text/plain; charset=UTF-8"
+    "Content-Type": "text/plain; charset=UTF-8",
+    "Server": "Ktor/3.6.0"
   },
   "status": 401
 }

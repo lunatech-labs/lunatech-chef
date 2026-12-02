@@ -1,0 +1,14 @@
+{
+  "as": "admin",
+  "body": {
+    "emailAddress": "inactive.person@example.test",
+    "name": "Inactive Person",
+    "officeUuid": "<uuid-3>"
+  },
+  "headers": null,
+  "method": "POST",
+  "note": null,
+  "path": "/users",
+  "query": null,
+  "rawBody": null
+}

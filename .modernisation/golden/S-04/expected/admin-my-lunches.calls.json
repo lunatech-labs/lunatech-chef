@@ -19,13 +19,13 @@
   },
   {
     "method": "GET",
-    "path": "/menusWithDishesInfo",
+    "path": "/users",
     "query": "",
     "status": 200
   },
   {
     "method": "GET",
-    "path": "/users",
+    "path": "/menusWithDishesInfo",
     "query": "",
     "status": 200
   },
@@ -37,13 +37,13 @@
   },
   {
     "method": "GET",
-    "path": "/attendancesWithScheduleInfo/<uuid-2>",
-    "query": "?fromdate=D",
+    "path": "/recurrentSchedulesWithMenusInfo",
+    "query": "",
     "status": 200
   },
   {
     "method": "GET",
-    "path": "/externalAttendancesWithScheduleInfo",
+    "path": "/attendancesWithScheduleInfo/<uuid-2>",
     "query": "?fromdate=D",
     "status": 200
   },
@@ -55,8 +55,8 @@
   },
   {
     "method": "GET",
-    "path": "/recurrentSchedulesWithMenusInfo",
-    "query": "",
+    "path": "/externalAttendancesWithScheduleInfo",
+    "query": "?fromdate=D",
     "status": 200
   }
 ]

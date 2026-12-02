@@ -13,4 +13,5 @@ Management of Employees
  Show inactive employees
 Name	E-mail	Office	Lunches		
 Admin User	admin.user@lunatech.nl	Paris		Edit	Delete
+Inactive Person Inactive	inactive.person@example.test	Rotterdam		Edit	Delete
 Normal User	normal.user@lunatech.nl	Rotterdam		Edit	Delete

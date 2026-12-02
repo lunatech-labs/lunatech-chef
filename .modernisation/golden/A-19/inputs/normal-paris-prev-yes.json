@@ -6,7 +6,7 @@
   "headers": null,
   "method": "PUT",
   "note": null,
-  "path": "/attendances/<uuid-29>",
+  "path": "/attendances/<uuid-25>",
   "query": null,
   "rawBody": null
 }

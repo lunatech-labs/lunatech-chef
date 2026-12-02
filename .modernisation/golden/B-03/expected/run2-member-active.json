@@ -9,14 +9,14 @@
               "style": "primary",
               "text": "Yes, I'll be in Rotterdam!",
               "type": "button",
-              "value": "<uuid-71>_true"
+              "value": "<uuid-78>_true"
             },
             {
               "name": "decision",
               "style": "danger",
               "text": "Nope. :no_good:",
               "type": "button",
-              "value": "<uuid-71>_false"
+              "value": "<uuid-78>_false"
             }
           ],
           "callback_id": "Rotterdam_<weekday D>",
@@ -38,14 +38,14 @@
               "style": "primary",
               "text": "Yes, I'll be in Rotterdam!",
               "type": "button",
-              "value": "<uuid-87>_true"
+              "value": "<uuid-83>_true"
             },
             {
               "name": "decision",
               "style": "danger",
               "text": "Nope. :no_good:",
               "type": "button",
-              "value": "<uuid-87>_false"
+              "value": "<uuid-83>_false"
             }
           ],
           "callback_id": "Rotterdam_<weekday D+1>",
@@ -67,14 +67,14 @@
               "style": "primary",
               "text": "Yes, I'll be in Rotterdam!",
               "type": "button",
-              "value": "<uuid-79>_true"
+              "value": "<uuid-93>_true"
             },
             {
               "name": "decision",
               "style": "danger",
               "text": "Nope. :no_good:",
               "type": "button",
-              "value": "<uuid-79>_false"
+              "value": "<uuid-93>_false"
             }
           ],
           "callback_id": "Rotterdam_<weekday D+4>",

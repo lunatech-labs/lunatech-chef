@@ -1,7 +1,8 @@
 {
   "body": "ERROR: duplicate key value violates unique constraint \"users_email_address_idx\"\n  Detail: Key (email_address)=(golden.extra@example.test) already exists.",
   "headers": {
-    "Content-Type": "text/plain; charset=UTF-8"
+    "Content-Type": "text/plain; charset=UTF-8",
+    "Server": "Ktor/3.6.0"
   },
   "status": 400
 }

@@ -29,7 +29,7 @@
       "office": "Tempville",
       "scheduleUuid": "<uuid-21>",
       "userUuid": "<uuid-2>",
-      "uuid": "<uuid-34>"
+      "uuid": "<uuid-36>"
     },
     {
       "date": [
@@ -74,7 +74,7 @@
       "office": "Rotterdam",
       "scheduleUuid": "<uuid-20>",
       "userUuid": "<uuid-2>",
-      "uuid": "<uuid-22>"
+      "uuid": "<uuid-34>"
     },
     {
       "date": [
@@ -164,11 +164,12 @@
       "office": "Rotterdam",
       "scheduleUuid": "<uuid-18>",
       "userUuid": "<uuid-2>",
-      "uuid": "<uuid-26>"
+      "uuid": "<uuid-30>"
     }
   ],
   "headers": {
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
+    "Server": "Ktor/3.6.0"
   },
   "status": 200
 }

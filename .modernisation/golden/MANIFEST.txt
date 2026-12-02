@@ -1,7 +1,7 @@
-capturedAt: 2026-12-01T09:12:19Z
+capturedAt: 2026-12-01T13:03:36Z
 localDate: 2026-12-01
 timezone: CET (Europe/Paris)
-baselineCommit: 098abd874ea3fe01eb3c20fd6625288f2f62bb29
+baselineCommit: ae7e381eb5fa0b59e3674aa4e5ab3c53160e6413
 workingTreeLegacyClean: 0 changed legacy files
 java.version = 25.0.3
 user.country = NL

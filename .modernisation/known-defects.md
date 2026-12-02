@@ -2,7 +2,7 @@
 
 Bugs found in the legacy system. They are reproduced by the new system so that parity stays provable. After go-live this list is the first improvement release.
 
-Paths: `API/` = `src/main/com/lunatech/chef/api/`, `FE/` = `frontend/src/`. All found in step 1 by code reading (2026-11-26); none reproduced at runtime yet. "Suspected" = needs a golden case to prove it.
+Paths: `API/` = `src/main/com/lunatech/chef/api/`, `FE/` = `frontend/src/`. All found in step 1 by code reading (2026-11-26), then checked at runtime with the golden captures (2026-11-26 to 2026-12-01): the rows say which ones are reproduced. "Suspected" = needs a golden case to prove it.
 
 | ID | Behaviour | Impact | Where it lives | Found in step | Disposition |
 |---|---|---|---|---|---|
@@ -33,8 +33,8 @@ Paths: `API/` = `src/main/com/lunatech/chef/api/`, `FE/` = `frontend/src/`. All 
 | D-25 | `POST /attendances` inserts a second row for a user and lunch that already has one; "My lunches" then lists that lunch twice (once yes, once no answer). | Confusing list, double counts | API/routes/Attendances.kt:32-41; db/migration/V8 (no unique) | 1 | keep. **Reproduced** in golden A-12 `normal-final` |
 | D-26 | `GET /` answers 500 with the absolute server path in the body when `frontend/build` is missing. | Path leak in a broken deploy only | API/Application.kt:225-226 | 1 | keep. Reproduced in golden A-01 |
 | D-27 | Slack interaction body: `+` is not decoded as a space (`parseUrlEncodedParameters`), so a payload whose JSON has spaces outside strings fails with the error text. Real Slack sends compact JSON, so no known impact. | None known | API/routes/SlackInteraction.kt:130 | 1 | keep. Reproduced in golden A-03 `non-compact-json` |
-| D-28 | When Slack rate-limits `users.list`, the reminder run is skipped entirely (no retry, error log only). Slack limits apps outside the Marketplace heavily. | A Monday or Tuesday reminder run can be lost silently | API/slackbot/SlackApiClient.kt:59-64; API/slackbot/LunchReminderService.kt:38-42 | 1 | keep. Seen in the first Slack capture 2026-12-01 (`Slack users.list failed: ratelimited`, log only) |
-| D-29 | A user marked inactive who is back in Slack is not reminded in the run that reactivates them: the unanswered lunches are read before the activity sync. | Returning colleague misses one reminder round | API/slackbot/LunchReminderService.kt:30,49 vs API/persistence/services/AttendancesForSlackbotService.kt:50 | 1 | keep. **Reproduced** in golden B-03 `run1-member-inactive` |
+| D-28 | When Slack rate-limits `users.list`, the reminder run is skipped entirely (no retry, error log only). Slack limits apps outside the Marketplace heavily. | A Monday or Tuesday reminder run can be lost silently | API/slackbot/SlackApiClient.kt:59-64; API/slackbot/LunchReminderService.kt:38-42 | 1 | keep. Seen once in the first Slack capture 2026-12-01 (`Slack users.list failed: ratelimited`); that log was not kept. Step 3 targeted test |
+| D-29 | A user marked inactive who is back in Slack is not reminded in the run that reactivates them: the unanswered lunches are read before the activity sync. Worse, the sync only runs when some active user has an unanswered lunch in today..today+4 (early return), so a returning user who is the only one with open lunches is never reactivated. | Returning colleague misses one reminder round, or stays inactive | API/slackbot/LunchReminderService.kt:30-34,49 vs API/persistence/services/AttendancesForSlackbotService.kt:50 | 1 | keep. **Reproduced** in golden B-03 `run1-member-inactive` (first part; the early-return case is a step 3 targeted test) |
 
 ## Documented exceptions
 

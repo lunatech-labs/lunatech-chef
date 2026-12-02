@@ -8,7 +8,7 @@
 |---|---|
 | Inputs | Cron (default Mon+Tue 10:00 Europe/Amsterdam); Slack `users.list`; signed POST `/slack` with `payload` |
 | Outputs | One DM per unanswered attendance in today..today+4 (legacy attachment with two buttons, value `{attendanceUuid}_{true|false}`); acknowledgement text replacing the DM |
-| Side effects | Writes `users.is_inactive` (not in Slack = inactive, only when changed, skipped if Slack returns no emails); updates `attendances.is_attending` on click |
+| Side effects | Writes `users.is_inactive` (not in Slack = inactive, only when changed, skipped if Slack returns no emails, if `users.list` fails, and if no active user has an unanswered lunch in today..today+4: LunchReminderService.kt:30-34, D-29); updates `attendances.is_attending` on click |
 | Dependencies | Slack Web API, M-08, M-02 |
 
 **Notable behaviours.**

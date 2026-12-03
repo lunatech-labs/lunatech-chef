@@ -131,3 +131,57 @@ Not checked by the reviewer: a live run against the golden files; screenshot PNG
   1. Claude: add `Server` to the volatile headers in `parity.md` and `capture.py` (N-6); write A-47 `empty-month` with its headers (N-2); pin the `en_NL` locale in the capture (N-4); break the attendance sort tie and sort users after masking (N-5); mask the local path in A-01 (N-7); recapture.
   2. Claude: fix the RK-04 text (N-8), the stale texts (N-3), the R-050 citation, and add the D-29 case to the accepted gaps table for Tanguy Serrand to confirm.
   3. Tanguy Serrand: sign `parity.md` again after the `Server` change.
+
+---
+
+# Gate 1 review, third session
+
+- **Date prepared:** 2026-12-03
+- **Prepared by:** Claude (evidence only), with an independent check by the `modernise-reviewer` agent. Claude does not sign gates.
+- **Evidence state:** HEAD `324dea1` (commits ef32ce5, 00c808b, 324dea1, pushed).
+
+## Exit criteria
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | Inventory confirmed by a human; no in-scope item UNCONFIRMED | pass | `inventory.md`: all items CONFIRMED with person and record (B-01..B-03 only in the `STATE.md` log) |
+| 2 | Every in-scope module documented | pass | `modules/M-01..M-12` |
+| 3 | Business rules reviewed by the business | pass, with caveat | `rules.md` 34/34 CONFIRMED; two people only, finance not consulted (accepted, RK-03/RK-04) |
+| 4 | Golden datasets, or gaps accepted in writing | pass | 80/81; gaps accepted in writing (`golden/README.md:40`); D-29 now captured (B-03 run 4) instead of left as a gap |
+| 5 | Parity table signed | pass, with caveat | `parity.md:6,69-70`, third signature by Tanguy Serrand 2026-12-03; capture matches the signed masks. Text inconsistencies F-2, F-4 |
+| 6 | Risk register present | pass | `risks.md` RK-01..RK-09, RK-04 text corrected |
+| 7 | Context pack layer 1 reviewed by architect, AI engineer, client expert | pass, by accepted gap | Reviewed by Tanguy Serrand (architect, AI engineer hats); client expert review not done, **accepted in writing** by Tanguy Serrand 2026-12-03 (`context/01-system.md:62`, second session decision) |
+
+Legacy untouched since baseline `098abd8`: yes. Earlier findings: N-1, N-2, N-6, N-8 and R-050 closed; N-4, N-5 closed with caveats; N-3, N-7 partly closed; N-9 open (cannot be closed from files). D-29 run 4 verified against `LunchReminderService.kt:31-34` and `AttendancesForSlackbotService.kt:50-52`: preconditions valid, member stays inactive, no `users.list` abort. 8/8 citations spot-checked correct.
+
+## New findings from the independent review
+
+| # | Severity | Finding | Evidence |
+|---|---|---|---|
+| F-1 | important | A compiled Python file (`capture.cpython-314.pyc`, created by a Claude smoke test) was committed and pushed; it contains the local absolute path with the OS user name. The old A-01 path also stays in the pushed history (`6d3c981`) | `git ls-files`; commit `ef32ce5` |
+| F-2 | minor | The `<repo>` path mask and the tester-email mask apply to every interface in the code; `parity.md` lists them for A-01 and B-03 only | `capture.py:98-106`; `parity.md:46-55` |
+| F-3 | minor | Stale dates and states: README "last capture 2026-12-01", parity "Captured 2026-12-01", known-defects header range, dashboard | `golden/README.md:34`; `parity.md:16-17`; `known-defects.md:5`; `dashboard.md` |
+| F-4 | minor | `parity.md:39` lists the volatile headers without `Server` (lines 10 and 43 include it) | `parity.md:39` |
+| F-5 | minor | Sort ties broken by `ctid` (physical order), not a business key; four tie groups remain, so step 3 must compare tied rows as a multiset | `capture.py:215-231`; `B-01/expected/after.db.json`, D-25 duplicate |
+| F-6 | minor | MANIFEST records HEAD `998e3ab`, but the capture code that ran was committed afterwards in `ef32ce5` | `MANIFEST.txt:4` |
+| F-7 | minor | D-29 text says "5 open lunches"; 3 are inside D..D+4. The log line is local only | `known-defects.md:37` |
+| N-9 | minor | Signature lines are in commits that also hold AI-written edits; confirm in person | `git log` |
+
+Not checked: a live replay against the legacy (no parity suite yet); screenshot PNGs and the screen texts beyond a search; the app process locale (indirect evidence only) and the production locale (Q-6, RK-02); who typed the signatures; the records against the original artifact; modules other than M-11.
+
+## Gaps and risks
+
+- No criterion fails. Criterion 7 passes only by a written acceptance: no client expert reviewed the context pack.
+- F-1 is a personal-data leak (OS user name in a local path) in the pushed branch. Removing the file is easy; removing it from history needs a history rewrite of a shared branch, which is the owner's call.
+- The business view rests on two people; finance has not seen the report (accepted).
+
+## Decision
+
+- **Options offered:** continue / adjust / stop
+- **Chosen by:** Tanguy Serrand (tech lead and app owner, signing for both sides), in the Claude Code session: **continue**. Gate 1 signed.
+- **Date:** 2026-12-03
+- **Accepted gaps:** criterion 7, no client expert review of `context/01-system.md` (accepted in writing 2026-12-03, second session); caveats of criteria 3 and 5 as listed above.
+- **Conditions or adjustments:**
+  - F-1: Tanguy Serrand chose to **rewrite the history** of `modernisation-trial` (drop the `.pyc`, mask the local path in every version of A-01) and force-push.
+  - F-2..F-4, F-6, F-7: housekeeping by Claude, done with the gate record (editorial corrections to `parity.md`, no change in what is compared).
+  - F-5: carried to step 3 (tied rows compared as a multiset).

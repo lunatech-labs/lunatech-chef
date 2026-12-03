@@ -59,6 +59,7 @@ rm -f "$OUT/state.json"
   echo "localDate: $(date +%Y-%m-%d)"
   echo "timezone: $(date +%Z) ($(readlink /etc/localtime 2>/dev/null | sed 's|.*zoneinfo/||'))"
   echo "headCommit: $(git rev-parse HEAD) (legacy code as of the baseline in STATE.md, see workingTreeLegacyClean)"
+  echo "captureScriptsSha: $(cat "$HERE"/*.py "$HERE"/*.sh "$HERE"/screens/*.mjs | shasum -a 256 | cut -c1-16) (uncommitted changes: $(git status --porcelain -- "$HERE" | grep -v /out/ | wc -l | tr -d ' '))"
   echo "workingTreeLegacyClean: $(git status --porcelain -- . ':!.modernisation' ':!.claude' ':!CLAUDE.md' ':!.gitignore' | wc -l | tr -d ' ') changed legacy files"
   java $JAVA_OPTS -XshowSettings:properties -version 2>&1 | grep -E 'java.version |user.language|user.country' | sed 's/^ *//'
 } > "$HERE/../MANIFEST.txt"

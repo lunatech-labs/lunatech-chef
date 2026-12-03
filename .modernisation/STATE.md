@@ -12,7 +12,7 @@
 
 | Step | Status | Gate signed by | Date |
 |---|---|---|---|
-| 1. Understand | in progress | | |
+| 1. Understand | gate signed | Tanguy Serrand (tech lead and app owner, for both sides) | 2026-12-03 |
 | 2. Decide | not started | | |
 | 3. Build and prove | not started | | |
 | 4. Switch | not started | | |
@@ -56,3 +56,4 @@ Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, 
 - 2026-12-03 gate 1 fixes applied (Server header masked, A-47 empty-month headers, en_NL pinned, sort ties, local path masked, RK-04 text, stale texts, R-050 citation) and all captures re-run: screens 0 failures, B-03 0/3/0 messages, no email leak. Parity table changed, waiting for a new signature; D-29 gap proposed (replaced by the run 4 capture, see next line)
 - 2026-12-03 D-29 (returning user alone never reactivated) captured as B-03 run 4 on the test workspace instead of being left as a gap, at Tanguy Serrand's request: 0 messages, member still inactive. Base capture re-run first (no email leak)
 - 2026-12-03 parity table signed a third time by Tanguy Serrand (tech lead and app owner) after masking the Server header
+- 2026-12-03 gate 1 held a third time: 7/7 criteria pass (criterion 7 by accepted gap). Decision by Tanguy Serrand (tech lead and app owner): **continue**, gate 1 signed. F-1 (.pyc with a local path, committed by Claude) handled by rewriting the branch history, as decided by Tanguy Serrand

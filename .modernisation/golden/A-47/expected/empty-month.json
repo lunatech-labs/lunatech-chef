@@ -1,4 +1,7 @@
 {
+  "headers": {
+    "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
   "status": 200,
   "workbook": {
     "sheets": [

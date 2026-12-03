@@ -93,7 +93,7 @@
       ],
       "date": [
         "date-array",
-        "D-16"
+        "D-18"
       ],
       "menuName": "Hearty",
       "office": "Rotterdam",
@@ -113,7 +113,7 @@
       ],
       "date": [
         "date-array",
-        "D-24"
+        "D-26"
       ],
       "menuName": "Indian",
       "office": "Rotterdam",
@@ -133,7 +133,7 @@
       ],
       "date": [
         "date-array",
-        "D-25"
+        "D-27"
       ],
       "menuName": "Italian",
       "office": "Paris",
@@ -162,7 +162,7 @@
       ],
       "date": [
         "date-array",
-        "D-26"
+        "D-28"
       ],
       "menuName": "Italian",
       "office": "Rotterdam",
@@ -170,8 +170,7 @@
     }
   ],
   "headers": {
-    "Content-Type": "application/json",
-    "Server": "Ktor/3.6.0"
+    "Content-Type": "application/json"
   },
   "status": 200
 }

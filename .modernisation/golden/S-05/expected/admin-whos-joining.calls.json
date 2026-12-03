@@ -43,6 +43,12 @@
   },
   {
     "method": "GET",
+    "path": "/schedulesWithAttendanceInfo",
+    "query": "?fromdate=D",
+    "status": 200
+  },
+  {
+    "method": "GET",
     "path": "/attendancesWithScheduleInfo/<uuid-2>",
     "query": "?fromdate=D",
     "status": 200
@@ -50,12 +56,6 @@
   {
     "method": "GET",
     "path": "/externalAttendancesWithScheduleInfo",
-    "query": "?fromdate=D",
-    "status": 200
-  },
-  {
-    "method": "GET",
-    "path": "/schedulesWithAttendanceInfo",
     "query": "?fromdate=D",
     "status": 200
   }

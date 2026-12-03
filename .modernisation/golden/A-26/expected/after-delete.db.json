@@ -96,14 +96,14 @@
       "is_deleted": false,
       "schedule_uuid": "<uuid-20>",
       "user_uuid": "<uuid-1>",
-      "uuid": "<uuid-35>"
+      "uuid": "<uuid-47>"
     },
     {
       "is_attending": true,
       "is_deleted": false,
       "schedule_uuid": "<uuid-20>",
       "user_uuid": "<uuid-1>",
-      "uuid": "<uuid-47>"
+      "uuid": "<uuid-35>"
     },
     {
       "is_attending": null,
@@ -192,28 +192,28 @@
   ],
   "schedules": [
     {
-      "date": "D-26",
+      "date": "D-28",
       "is_deleted": false,
       "menu_uuid": "<uuid-13>",
       "office_uuid": "<uuid-3>",
       "uuid": "<uuid-14>"
     },
     {
-      "date": "D-25",
+      "date": "D-27",
       "is_deleted": false,
       "menu_uuid": "<uuid-13>",
       "office_uuid": "<uuid-4>",
       "uuid": "<uuid-15>"
     },
     {
-      "date": "D-24",
+      "date": "D-26",
       "is_deleted": false,
       "menu_uuid": "<uuid-12>",
       "office_uuid": "<uuid-3>",
       "uuid": "<uuid-16>"
     },
     {
-      "date": "D-16",
+      "date": "D-18",
       "is_deleted": false,
       "menu_uuid": "<uuid-11>",
       "office_uuid": "<uuid-3>",

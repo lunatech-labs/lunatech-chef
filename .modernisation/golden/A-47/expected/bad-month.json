@@ -1,8 +1,7 @@
 {
   "body": "Invalid value for MonthOfYear (valid values 1 - 12): 13",
   "headers": {
-    "Content-Type": "text/plain; charset=UTF-8",
-    "Server": "Ktor/3.6.0"
+    "Content-Type": "text/plain; charset=UTF-8"
   },
   "status": 400
 }

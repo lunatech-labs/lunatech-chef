@@ -3,7 +3,7 @@
     {
       "date": [
         "date-array",
-        "D-26"
+        "D-28"
       ],
       "isDeleted": false,
       "menuUuid": "<uuid-13>",
@@ -13,7 +13,7 @@
     {
       "date": [
         "date-array",
-        "D-25"
+        "D-27"
       ],
       "isDeleted": false,
       "menuUuid": "<uuid-13>",
@@ -23,7 +23,7 @@
     {
       "date": [
         "date-array",
-        "D-24"
+        "D-26"
       ],
       "isDeleted": false,
       "menuUuid": "<uuid-12>",
@@ -33,7 +33,7 @@
     {
       "date": [
         "date-array",
-        "D-16"
+        "D-18"
       ],
       "isDeleted": false,
       "menuUuid": "<uuid-11>",
@@ -82,8 +82,7 @@
     }
   ],
   "headers": {
-    "Content-Type": "application/json",
-    "Server": "Ktor/3.6.0"
+    "Content-Type": "application/json"
   },
   "status": 200
 }

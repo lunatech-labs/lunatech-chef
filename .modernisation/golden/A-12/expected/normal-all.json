@@ -169,7 +169,7 @@
     {
       "date": [
         "date-array",
-        "D-16"
+        "D-18"
       ],
       "isAttending": false,
       "menu": {
@@ -200,7 +200,7 @@
     {
       "date": [
         "date-array",
-        "D-24"
+        "D-26"
       ],
       "isAttending": false,
       "menu": {
@@ -245,7 +245,7 @@
     {
       "date": [
         "date-array",
-        "D-25"
+        "D-27"
       ],
       "isAttending": false,
       "menu": {
@@ -290,7 +290,7 @@
     {
       "date": [
         "date-array",
-        "D-26"
+        "D-28"
       ],
       "isAttending": false,
       "menu": {
@@ -334,8 +334,7 @@
     }
   ],
   "headers": {
-    "Content-Type": "application/json",
-    "Server": "Ktor/3.6.0"
+    "Content-Type": "application/json"
   },
   "status": 200
 }

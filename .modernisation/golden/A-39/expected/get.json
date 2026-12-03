@@ -10,8 +10,7 @@
     "uuid": "<uuid-19>"
   },
   "headers": {
-    "Content-Type": "application/json",
-    "Server": "Ktor/3.6.0"
+    "Content-Type": "application/json"
   },
   "status": 200
 }

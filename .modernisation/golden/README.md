@@ -1,6 +1,6 @@
 # Golden datasets
 
-Captured from the **local** legacy at baseline `098abd8` (date in [`MANIFEST.txt`](MANIFEST.txt); host zone Europe/Paris, JVM locale en_NL, JDK 25; the browser for screens runs in Europe/Amsterdam, same offset). Re-capture with:
+Captured from the **local** legacy at baseline `098abd8`, legacy code unchanged (date and HEAD commit in [`MANIFEST.txt`](MANIFEST.txt); host zone Europe/Paris, JVM locale en_NL, JDK 25; the browser for screens runs in Europe/Amsterdam, same offset). Re-capture with:
 
 ```bash
 .modernisation/golden/capture/run_capture.sh     # APIs, DB snapshots, jobs, email. ~5 min, needs Docker; local only
@@ -15,7 +15,7 @@ What the script does, and why it is safe, is at the top of [`capture/run_capture
 
 `<interface-id>/inputs/<case>.json` is the request (method, path, query, caller `admin` / `normal` / `unverified` / none, body); `<interface-id>/expected/<case>.json` is the normalised response; `expected/<case>.db.json` is a database snapshot after the case. Cases run **in sequence** in one database (see `capture.py`), so a case's preconditions are the cases before it.
 
-Normalisation (to be signed in `parity.md`): every UUID becomes a stable label `<uuid-n>` (same label = same object across all files), every date becomes `D±n` relative to the capture day; a date that came as a JSON array keeps the marker `["date-array", "D+1"]`.
+Normalisation (signed in `parity.md`): every UUID becomes a stable label `<uuid-n>` (same label = same object across all files), every date becomes `D±n` relative to the capture day; a date that came as a JSON array keeps the marker `["date-array", "D+1"]`.
 
 ## Coverage
 
@@ -28,12 +28,12 @@ Normalisation (to be signed in `parity.md`): every UUID becomes a stable label `
 | B-02, E-01, F-01, I-04 monthly report | `B-02/monthly-email.json` (mail + workbook), `A-47/` (download, empty month) | previous month with 2 offices, 2 weeks, repeated attendee, guest counts |
 | Side effects of deletes | `A-26`, `A-31`, `A-36`, `A-41`, `A-17` `.db.json` | office, dish, menu, schedule, user cascades |
 | Whole database at end of phase 1 | `ALL/end-of-phase-1.db.json` | |
-| B-03, E-02, I-02 Slack reminders | `B-03/` three runs against the test workspace `chef-golden-test`: DMs read back from Slack (`run*.json`) and `users`/`attendances` snapshots after each run | run 1 member inactive (no DM, sync reactivates, fixture users marked inactive), run 2 member active (DMs for D, D+1, D+4; none for D-1, D+2 answered, D+5), run 3 member opted out (no DM). Member email masked as `slack-member@example.test`; Slack ids, timestamps and `language` dropped; weekday names inside D..D+4 become `<weekday D+n>` |
+| B-03, E-02, I-02 Slack reminders | `B-03/` four runs against the test workspace `chef-golden-test`: DMs read back from Slack (`run*.json`) and `users`/`attendances` snapshots after each run | run 1 member inactive (no DM, sync reactivates, fixture users marked inactive), run 2 member active (DMs for D, D+1, D+4; none for D-1, D+2 answered, D+5), run 3 member opted out (no DM), run 4 member inactive again and the only one with open lunches (no DM, no sync, stays inactive: D-29). Member email masked as `slack-member@example.test`; Slack ids, timestamps and `language` dropped; weekday names inside D..D+4 become `<weekday D+n>` |
 | S-01, S-03..S-23 screens | `S-xx/expected/<case>.png` (full page, 1280x800 @1x, Chromium, en-GB, Europe/Amsterdam), `.txt` (visible text), `.calls.json` (API calls made); `inputs/<case>.json` (steps) | 36 cases: anonymous landing and deep link, every admin screen, edit screens reached by clicking Edit, required-field validation on the four "new" forms, normal user screens and admin-route redirects, unverified user, unknown route, `/loginUser`. See `SCREENS-MANIFEST.json` |
 
 **Coverage: 80 of 81 in-scope interfaces** (last capture 2026-12-01).
 
-Screens are compared on functionality only (decision 2026-12-01, `parity.md`): the PNGs are reference, the `.txt` and `.calls.json` files are what the parity tests use. Screens are read-only captures: no Delete click, no valid form submitted. The legacy keeps "Add" buttons disabled while a form is untouched, so validation is shown by typing into and clearing the first field. Before each screenshot the page's visible dates (`26 Nov 2026`, `26-11-2026`) and weekday names are rewritten to `D±n` and `<weekday>`; the monthly report screen's year and month selects are masked.
+Screens are compared on functionality only (decision 2026-12-01, `parity.md`): the PNGs are reference, the `.txt` and `.calls.json` files are what the parity tests use. Screens are read-only captures: no Delete click, no valid form submitted. The legacy keeps "Add" buttons disabled while a form is untouched, so validation is shown by typing into and clearing the first field. Before each screenshot the page's visible dates (`26 Nov 2026`, `26-11-2026`) and weekday names are rewritten to `D±n` and `<weekday D±n>`; the monthly report screen's year and month selects are masked.
 
 ## Gaps (no dataset)
 

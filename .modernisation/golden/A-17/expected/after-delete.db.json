@@ -96,14 +96,14 @@
       "is_deleted": false,
       "schedule_uuid": "<uuid-20>",
       "user_uuid": "<uuid-1>",
-      "uuid": "<uuid-35>"
+      "uuid": "<uuid-47>"
     },
     {
       "is_attending": true,
       "is_deleted": false,
       "schedule_uuid": "<uuid-20>",
       "user_uuid": "<uuid-1>",
-      "uuid": "<uuid-47>"
+      "uuid": "<uuid-35>"
     },
     {
       "is_attending": null,

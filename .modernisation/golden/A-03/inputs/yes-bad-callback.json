@@ -3,8 +3,8 @@
   "body": null,
   "headers": {
     "Content-Type": "application/x-www-form-urlencoded",
-    "X-Slack-Request-Timestamp": "1796130222",
-    "X-Slack-Signature": "v0=db0363e56638700cb4657cb81a87ed98825666abec5b3487bc1f0ad7555a2b4b"
+    "X-Slack-Request-Timestamp": "1796287790",
+    "X-Slack-Signature": "v0=802cb6263b292ffe018890ef9977c69df47136ab3ef5119cd31f473cfd6686c9"
   },
   "method": "POST",
   "note": "D-17: answer stored but error text shown",

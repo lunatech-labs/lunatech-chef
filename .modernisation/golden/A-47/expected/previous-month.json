@@ -1,8 +1,7 @@
 {
   "bodyEncoding": "base64",
   "headers": {
-    "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "Server": "Ktor/3.6.0"
+    "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
   },
   "status": 200,
   "workbook": {

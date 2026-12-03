@@ -43,13 +43,13 @@
   },
   {
     "method": "GET",
-    "path": "/schedulesWithAttendanceInfo",
+    "path": "/attendancesWithScheduleInfo/<uuid-1>",
     "query": "?fromdate=D",
     "status": 200
   },
   {
     "method": "GET",
-    "path": "/attendancesWithScheduleInfo/<uuid-1>",
+    "path": "/schedulesWithAttendanceInfo",
     "query": "?fromdate=D",
     "status": 200
   }

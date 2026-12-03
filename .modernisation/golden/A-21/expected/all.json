@@ -166,7 +166,7 @@
       "attendancesCount": 0,
       "date": [
         "date-array",
-        "D-16"
+        "D-18"
       ],
       "menu": {
         "dishes": [
@@ -196,7 +196,7 @@
       "attendancesCount": 0,
       "date": [
         "date-array",
-        "D-24"
+        "D-26"
       ],
       "menu": {
         "dishes": [
@@ -240,7 +240,7 @@
       "attendancesCount": 0,
       "date": [
         "date-array",
-        "D-25"
+        "D-27"
       ],
       "menu": {
         "dishes": [
@@ -284,7 +284,7 @@
       "attendancesCount": 0,
       "date": [
         "date-array",
-        "D-26"
+        "D-28"
       ],
       "menu": {
         "dishes": [
@@ -326,8 +326,7 @@
     }
   ],
   "headers": {
-    "Content-Type": "application/json",
-    "Server": "Ktor/3.6.0"
+    "Content-Type": "application/json"
   },
   "status": 200
 }

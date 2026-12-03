@@ -58,9 +58,9 @@ rm -f "$OUT/state.json"
   echo "capturedAt: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "localDate: $(date +%Y-%m-%d)"
   echo "timezone: $(date +%Z) ($(readlink /etc/localtime 2>/dev/null | sed 's|.*zoneinfo/||'))"
-  echo "baselineCommit: $(git rev-parse HEAD)"
+  echo "headCommit: $(git rev-parse HEAD) (legacy code as of the baseline in STATE.md, see workingTreeLegacyClean)"
   echo "workingTreeLegacyClean: $(git status --porcelain -- . ':!.modernisation' ':!.claude' ':!CLAUDE.md' ':!.gitignore' | wc -l | tr -d ' ') changed legacy files"
-  java -XshowSettings:properties -version 2>&1 | grep -E 'java.version |user.language|user.country' | sed 's/^ *//'
+  java $JAVA_OPTS -XshowSettings:properties -version 2>&1 | grep -E 'java.version |user.language|user.country' | sed 's/^ *//'
 } > "$HERE/../MANIFEST.txt"
 
 echo "== phase 1: HTTP interfaces"

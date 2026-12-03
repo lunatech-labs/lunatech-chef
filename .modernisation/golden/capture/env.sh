@@ -14,6 +14,8 @@ export EMAIL_RECIPIENTS=golden-report@example.test
 export SLACKBOT_ENABLED=false SLACK_USER_TOKEN="" SLACK_SIGNING_SECRET=golden-local-signing-secret
 export RECURRENT_SCHEDULES_ENABLED=false MONTHLY_REPORTS_ENABLED=false
 export GOLDEN_DB GOLDEN_APP_URL="http://localhost:$APP_PORT"
+# Week numbers in the report sheet names depend on the JVM locale: pin the legacy en_NL (parity.md, D-09)
+export JAVA_OPTS="-Duser.language=en -Duser.country=NL"
 
 wait_for() { # url, seconds
   for _ in $(seq "$2"); do curl -sf -o /dev/null "$1" && return 0; sleep 1; done

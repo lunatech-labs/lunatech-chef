@@ -14,7 +14,7 @@
 # (the Slack sync marks every fixture user inactive), so re-run the first two before capturing screens again.
 #
 #   1. starts Postgres + Keycloak, the legacy on 8090 with the bot disabled -> capture.py slack-setup
-#   2. restarts it with the bot enabled and SLACKBOT_CRON every 2 minutes  -> capture.py slack-runs (3 runs)
+#   2. restarts it with the bot enabled and SLACKBOT_CRON every 2 minutes  -> capture.py slack-runs (4 runs)
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"

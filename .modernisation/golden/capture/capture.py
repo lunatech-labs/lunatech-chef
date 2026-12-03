@@ -95,9 +95,13 @@ def rel_date(d):
 
 
 SLACK_TEST_EMAIL = os.environ.get("SLACK_TEST_EMAIL", "").strip()
+REPO_ROOT = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+                           cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip()
 
 
 def norm_str(s):
+    if REPO_ROOT:  # the local checkout path holds the OS user name (A-01)
+        s = s.replace(REPO_ROOT, "<repo>")
     if SLACK_TEST_EMAIL:  # the test-workspace member's real address never lands in golden data
         s = re.sub(re.escape(SLACK_TEST_EMAIL), "slack-member@example.test", s, flags=re.I)
     s = UUID_RE.sub(lambda m: uuid_label(m.group(0)), s)
@@ -175,7 +179,7 @@ def parse_body(raw, ctype):
     return text
 
 
-VOLATILE_HEADERS = {"date", "content-length", "connection", "transfer-encoding"}  # parity.md, 2026-12-01
+VOLATILE_HEADERS = {"date", "content-length", "connection", "transfer-encoding", "server"}  # parity.md, 2026-12-01 and 2026-12-03
 
 
 def kept_headers(h):
@@ -208,25 +212,35 @@ def case(iface, name, method, path, who=None, body=None, query=None, headers=Non
 
 # Rows sorted by business keys (parity.md: "row order ... sorted by business keys"), never by random UUIDs
 TABLES = {
-    "offices": "select t.* from offices t order by t.city, t.country, t.is_deleted",
-    "dishes": "select t.* from dishes t order by t.name, t.is_deleted",
-    "menus": "select t.* from menus t order by t.name, t.is_deleted",
+    "offices": "select t.* from offices t order by t.city, t.country, t.is_deleted, t.ctid",
+    "dishes": "select t.* from dishes t order by t.name, t.is_deleted, t.ctid",
+    "menus": "select t.* from menus t order by t.name, t.is_deleted, t.ctid",
     "dishes_on_menus": "select t.* from dishes_on_menus t left join menus m on m.uuid = t.menu_uuid "
-                       "left join dishes d on d.uuid = t.dish_uuid order by m.name, d.name",
+                       "left join dishes d on d.uuid = t.dish_uuid order by m.name, d.name, t.ctid",
     "schedules": "select t.* from schedules t left join offices o on o.uuid = t.office_uuid "
-                 "left join menus m on m.uuid = t.menu_uuid order by t.date, o.city, m.name, t.is_deleted",
+                 "left join menus m on m.uuid = t.menu_uuid order by t.date, o.city, m.name, t.is_deleted, t.ctid",
     "recurrent_schedules": "select t.* from recurrent_schedules t left join offices o on o.uuid = t.office_uuid "
                            "left join menus m on m.uuid = t.menu_uuid "
-                           "order by t.next_date, o.city, m.name, t.repetition_days, t.is_deleted",
-    "users": "select t.* from users t order by t.email_address, t.is_deleted",
+                           "order by t.next_date, o.city, m.name, t.repetition_days, t.is_deleted, t.ctid",
+    "users": "select t.* from users t order by {email:t.email_address}, t.is_deleted, t.ctid",
     "attendances": "select t.* from attendances t left join schedules s on s.uuid = t.schedule_uuid "
                    "left join offices o on o.uuid = s.office_uuid left join menus m on m.uuid = s.menu_uuid "
                    "left join users u on u.uuid = t.user_uuid "
-                   "order by s.date, o.city, m.name, u.email_address, t.is_attending nulls first, t.is_deleted",
+                   "order by s.date, o.city, m.name, {email:u.email_address}, t.is_attending nulls first, t.is_deleted, t.ctid",
     "external_attendances": "select t.* from external_attendances t left join schedules s on s.uuid = t.schedule_uuid "
                             "left join offices o on o.uuid = s.office_uuid left join menus m on m.uuid = s.menu_uuid "
-                            "order by s.date, o.city, m.name, t.attendances_count, t.is_deleted",
+                            "order by s.date, o.city, m.name, t.attendances_count, t.is_deleted, t.ctid",
 }
+
+
+def table_sql(t):
+    """Sort on the email as it will appear after masking, so the row order never depends on the tester's address."""
+    def email(m):
+        col = m.group(1)
+        if not SLACK_TEST_EMAIL:
+            return col
+        return f"(case when lower({col}) = lower({sql_str(SLACK_TEST_EMAIL)}) then 'slack-member@example.test' else {col} end)"
+    return re.sub(r"\{email:([\w.]+)\}", email, TABLES[t])
 
 
 def psql_json(sql):
@@ -245,7 +259,7 @@ def repo_root():
 def snapshot(iface, name, tables=None):
     snap = {}
     for t in tables or TABLES:
-        snap[t] = psql_json(f"select coalesce(json_agg(x), '[]') from ({TABLES[t]}) x") or []
+        snap[t] = psql_json(f"select coalesce(json_agg(x), '[]') from ({table_sql(t)}) x") or []
     d = os.path.join(GOLDEN, iface, "expected")
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, f"{name}.db.json"), "w") as f:
@@ -529,7 +543,7 @@ def phase_api():
     status, hdr, raw = http("GET", "/reports", "admin", query={"year": 2023, "month": 1})
     write_case("A-47", "empty-month", {"method": "GET", "path": "/reports", "as": "admin",
                                         "query": {"year": 2023, "month": 1}},
-               {"status": status, "workbook": xlsx_to_json(base64.b64decode(raw)) if status == 200 else raw.decode()})
+               {"status": status, "headers": kept_headers(hdr), "workbook": xlsx_to_json(base64.b64decode(raw)) if status == 200 else raw.decode()})
     print(f"  A-47  empty-month                              {status}")
 
     # Slack interaction (M-11), signed with the local secret
@@ -723,8 +737,9 @@ def runs_seen(log):
 
 
 def phase_slack_runs():
-    """App running with SLACKBOT_CRON every 2 minutes (users.list is rate limited). Captures three runs:
-    1 member inactive (no DM, reactivated), 2 member active (DMs for D, D+1, D+4), 3 member opted out (no DM)."""
+    """App running with SLACKBOT_CRON every 2 minutes (users.list is rate limited). Captures four runs:
+    1 member inactive (no DM, reactivated), 2 member active (DMs for D, D+1, D+4), 3 member opted out (no DM),
+    4 member inactive again and the only one with open lunches (D-29: early return, no sync, stays inactive)."""
     print("Slack runs (B-03, E-02, I-02)")
     if STATE.get("slackSetupDay") != iso(TODAY):
         sys.exit("slack-setup ran on another day: run run_slack.sh from the start")
@@ -735,7 +750,8 @@ def phase_slack_runs():
     seen = runs_seen(log)
     if seen:
         sys.exit("The reminder job already ran before the 'before' snapshot: run run_slack.sh again")
-    labels = ("run1-member-inactive", "run2-member-active", "run3-member-opted-out")
+    labels = ("run1-member-inactive", "run2-member-active", "run3-member-opted-out",
+              "run4-member-inactive-alone")
     starts = []
     for run, label in enumerate(labels, 1):
         starts.append(time.time())
@@ -749,6 +765,8 @@ def phase_slack_runs():
         snapshot("B-03", f"after-{label}", ["users", "attendances"])
         if run == 2:
             psql_exec(f"update users set opt_out_lunches = true where uuid = {member}")
+        if run == 3:  # D-29: every other user is inactive since run 1, so the member's lunches are the only open ones
+            psql_exec(f"update users set opt_out_lunches = false, is_inactive = true where uuid = {member}")
     with open(log) as f:
         aborted = f.read().count("aborting reminder run")
     if aborted:

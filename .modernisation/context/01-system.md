@@ -59,4 +59,4 @@ See the top of [`inventory.md`](../inventory.md): about 8.7k lines (Kotlin 3.9k,
 
 ---
 
-**Review:** reviewed by Tanguy Serrand (tech lead and app owner; architect and AI engineer hats) on 2026-12-01, no corrections. Client expert review: not done (see gates/gate-1.md).
+**Review:** reviewed by Tanguy Serrand (tech lead and app owner; architect and AI engineer hats) on 2026-12-01, no corrections. Client expert review: not done; gap accepted in writing by Tanguy Serrand on 2026-12-03 (gates/gate-1.md, second session).

@@ -55,7 +55,7 @@ Paths: `API/` = `src/main/com/lunatech/chef/api/`, `FE/` = `frontend/src/`.
 
 | ID | Rule | Source | Worked example | Status |
 |---|---|---|---|---|
-| R-050 | A sign-up has three states: yes, no, no answer yet. The web app shows "no answer" as unticked, the same as "no". | db/migration/V8; API/persistence/schemas/Attendances.kt:23 | | CONFIRMED (Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01, records/2026-12-01-questionnaire-tanguy.md) |
+| R-050 | A sign-up has three states: yes, no, no answer yet. The web app shows "no answer" as unticked, the same as "no". | db/migration/V8__create_table_attendances.sql:6 (`is_attending` nullable: three states); API/persistence/services/AttendancesWithScheduleInfoService.kt:71 (NULL sent to the web app as false); API/persistence/schemas/Attendances.kt:23 (same mapping in the entity) | | CONFIRMED (Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01, records/2026-12-01-questionnaire-tanguy.md) |
 | R-051 | "My lunches" lists the user's sign-ups from today, newest first. | API/persistence/services/AttendancesWithScheduleInfoService.kt:28-75; FE/redux/attendance/AttendanceActionCreators.js:11 | | CONFIRMED (Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01, records/2026-12-01-questionnaire-tanguy.md) |
 | R-052 | Who's joining counts as attendees the sign-ups that are "yes" and not cancelled, listed by name; external guests are a separate number per lunch. | API/persistence/services/SchedulesWithAttendanceInfoService.kt:62-81 | 5 yes, 3 no, 2 no answer, guests 2: shows 5 attendees and 2 external. | CONFIRMED (Tanguy Serrand (tech lead and app owner), questionnaire 2026-12-01, records/2026-12-01-questionnaire-tanguy.md) |
 

@@ -72,3 +72,62 @@ Not checked by the reviewer: golden values against a live run, screenshot PNGs, 
 - Golden gaps: all accepted in writing, covered in step 3 by targeted tests (`golden/README.md`).
 - RK-03 / RK-04: accepted, finance not consulted (`risks.md`).
 - Context pack layer 1 reviewer: Tanguy Serrand alone. The criterion names the architect, the AI engineer and a client expert. Tanguy holds the first two hats; the client expert (Leonor) is not named as reviewer, so at the next gate this part is either done or stated as an accepted gap.
+
+---
+
+# Gate 1 review, second session
+
+- **Date prepared:** 2026-12-02
+- **Prepared by:** Claude (evidence only), with an independent check by the `modernise-reviewer` agent. Claude does not sign gates.
+- **Evidence state:** commits 8326450, 6d3c981, 998e3ab (pushed to `modernisation-trial`).
+
+## Exit criteria
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | Inventory confirmed by a human; no in-scope item UNCONFIRMED | pass | `inventory.md`: 81/81 CONFIRMED, each against a record in `records/` (B-01..B-03 only in the `STATE.md` log) |
+| 2 | Every in-scope module documented | pass | `modules/M-01..M-12` |
+| 3 | Business rules reviewed by the business | pass, with caveat | `rules.md` 34/34 CONFIRMED (27 Tanguy Serrand, 7 Leonor). Finance has not seen R-070..R-074: accepted (`risks.md` RK-03) |
+| 4 | Golden datasets, or gaps accepted in writing | pass, with caveat | 80/81; `golden/README.md:40` accepted in writing by Tanguy Serrand 2026-12-01. The D-29 case (returning user alone not reactivated) is planned as a step 3 test in `known-defects.md:37` but is not in the accepted gaps table |
+| 5 | Parity table signed | pass, with findings | `parity.md:6,64-67`, signed again 2026-12-01. Capture now matches it (bold, headers, masks, sort, S-19), except N-2 and N-6 below |
+| 6 | Risk register present | pass | `risks.md` RK-01..RK-09 |
+| 7 | Context pack layer 1 reviewed by the architect, the AI engineer and a client expert | **fail** | `context/01-system.md:62`: reviewed by Tanguy Serrand (architect and AI engineer hats); client expert review not done and not accepted in writing |
+
+Legacy untouched since baseline `098abd8`: yes (empty diff outside `.modernisation`, `.claude`, `CLAUDE.md`, `.gitignore`; clean tree). Citations: 27 spot-checked, 26 correct, 1 imprecise (R-050 cites `Attendances.kt:23`, which maps NULL to false; the three-state claim rests on migration V8).
+
+Old findings: 15 of 21 closed, 4 partly (1 client review; 11 RK-04 text; 17 D-28 log lost, test planned; 18 stale texts), 2 closed with a remaining gap (4 headers, 19 sort tie). Conditions 1-4 closed; condition 5 partly (client expert review).
+
+## New findings from the independent review
+
+| # | Severity | Finding | Evidence |
+|---|---|---|---|
+| N-1 | blocking | Criterion 7: client expert review missing, no written acceptance | `context/01-system.md:62` |
+| N-2 | important | A-47 `empty-month` captured without response headers, so the signed header rule cannot be checked there | `capture.py:529-532`; `A-47/expected/empty-month.json` |
+| N-6 | important | As signed, every API response must carry `Server: Ktor/3.6.0`: a different stack or a Ktor upgrade fails about 130 cases on this alone | `parity.md:10,39`; golden `A-*` files |
+| N-8 | minor | RK-04 acceptance text was copied from RK-03 (Claude's error) and does not address the two-person risk | `risks.md:10` |
+| N-3 | minor | Stale texts: README `<weekday>` and "to be signed"; MANIFEST "baselineCommit" is HEAD; D-08 evidence says week 41 (now Week 45); dashboard still "waiting for gate" | `golden/README.md`, `MANIFEST.txt`, `known-defects.md:16`, `dashboard.md` |
+| N-4 | minor | `en_NL` locale not pinned by the capture scripts (relies on the machine default) | `golden/capture/env.sh` |
+| N-5 | minor | One attendance sort tie (same schedule and user twice); B-03 users sorted on the tester's real email before masking | `capture.py:221,225` |
+| N-7 | minor | A-01 golden stores the local absolute path with the OS username | `golden/A-01/expected/root.json:2` |
+| N-9 | minor | Signatures and fixes are in commits by the same author; the files cannot show which lines the human typed. Confirm in person | `git log` |
+
+Not checked by the reviewer: a live run against the golden files; screenshot PNGs; the records against the original artifact; who typed the signatures; module files beyond M-11; the full backlog; year-boundary week numbers (only November 2026 captured).
+
+## Gaps and risks
+
+- Criterion 7 fails until Leonor reviews `context/01-system.md` or the signer accepts that gap in writing.
+- N-6 is a decision, not a bug: keeping `Server` in the comparison ties the target to Ktor 3.6.0 before step 2 has chosen the stack.
+- The business view rests on two people (RK-03, RK-04), accepted.
+
+## Decision
+
+- **Options offered:** continue / adjust / stop
+- **Chosen by:** Tanguy Serrand (tech lead and app owner), in the Claude Code session: **adjust**
+- **Date:** 2026-12-03
+- **Answers given with the decision:**
+  - Criterion 7: **gap accepted in writing** by Tanguy Serrand: no client expert reviewed `context/01-system.md` (layer 1); the review by Tanguy Serrand (architect and AI engineer hats) is the only one.
+  - N-6: mask the `Server` response header (add it to the volatile headers). This changes `parity.md`, which must be signed again.
+- **Conditions or adjustments:** step 1 stays open. Before the gate is held again:
+  1. Claude: add `Server` to the volatile headers in `parity.md` and `capture.py` (N-6); write A-47 `empty-month` with its headers (N-2); pin the `en_NL` locale in the capture (N-4); break the attendance sort tie and sort users after masking (N-5); mask the local path in A-01 (N-7); recapture.
+  2. Claude: fix the RK-04 text (N-8), the stale texts (N-3), the R-050 citation, and add the D-29 case to the accepted gaps table for Tanguy Serrand to confirm.
+  3. Tanguy Serrand: sign `parity.md` again after the `Server` change.

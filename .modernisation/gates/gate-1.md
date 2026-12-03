@@ -79,7 +79,7 @@ Not checked by the reviewer: golden values against a live run, screenshot PNGs, 
 
 - **Date prepared:** 2026-12-02
 - **Prepared by:** Claude (evidence only), with an independent check by the `modernise-reviewer` agent. Claude does not sign gates.
-- **Evidence state:** commits 8326450, 6d3c981, 998e3ab (pushed to `modernisation-trial`).
+- **Evidence state:** commits 9461464, 1966aac, 687a9c7 (pushed to `modernisation-trial`).
 
 ## Exit criteria
 
@@ -138,7 +138,7 @@ Not checked by the reviewer: a live run against the golden files; screenshot PNG
 
 - **Date prepared:** 2026-12-03
 - **Prepared by:** Claude (evidence only), with an independent check by the `modernise-reviewer` agent. Claude does not sign gates.
-- **Evidence state:** HEAD `324dea1` (commits ef32ce5, 00c808b, 324dea1, pushed).
+- **Evidence state:** HEAD `9837433` (commits bc6c888, 45b5fdc, 9837433, pushed).
 
 ## Exit criteria
 
@@ -158,12 +158,12 @@ Legacy untouched since baseline `098abd8`: yes. Earlier findings: N-1, N-2, N-6,
 
 | # | Severity | Finding | Evidence |
 |---|---|---|---|
-| F-1 | important | A compiled Python file (`capture.cpython-314.pyc`, created by a Claude smoke test) was committed and pushed; it contains the local absolute path with the OS user name. The old A-01 path also stays in the pushed history (`6d3c981`) | `git ls-files`; commit `ef32ce5` |
+| F-1 | important | A compiled Python file (`capture.cpython-314.pyc`, created by a Claude smoke test) was committed and pushed; it contains the local absolute path with the OS user name. The old A-01 path also stays in the pushed history (`1966aac`) | `git ls-files`; commit `bc6c888` |
 | F-2 | minor | The `<repo>` path mask and the tester-email mask apply to every interface in the code; `parity.md` lists them for A-01 and B-03 only | `capture.py:98-106`; `parity.md:46-55` |
 | F-3 | minor | Stale dates and states: README "last capture 2026-12-01", parity "Captured 2026-12-01", known-defects header range, dashboard | `golden/README.md:34`; `parity.md:16-17`; `known-defects.md:5`; `dashboard.md` |
 | F-4 | minor | `parity.md:39` lists the volatile headers without `Server` (lines 10 and 43 include it) | `parity.md:39` |
 | F-5 | minor | Sort ties broken by `ctid` (physical order), not a business key; four tie groups remain, so step 3 must compare tied rows as a multiset | `capture.py:215-231`; `B-01/expected/after.db.json`, D-25 duplicate |
-| F-6 | minor | MANIFEST records HEAD `998e3ab`, but the capture code that ran was committed afterwards in `ef32ce5` | `MANIFEST.txt:4` |
+| F-6 | minor | MANIFEST records HEAD `687a9c7`, but the capture code that ran was committed afterwards in `bc6c888` | `MANIFEST.txt:4` |
 | F-7 | minor | D-29 text says "5 open lunches"; 3 are inside D..D+4. The log line is local only | `known-defects.md:37` |
 | N-9 | minor | Signature lines are in commits that also hold AI-written edits; confirm in person | `git log` |
 
@@ -185,3 +185,4 @@ Not checked: a live replay against the legacy (no parity suite yet); screenshot 
   - F-1: Tanguy Serrand chose to **rewrite the history** of `modernisation-trial` (drop the `.pyc`, mask the local path in every version of A-01) and force-push.
   - F-2..F-4, F-6, F-7: housekeeping by Claude, done with the gate record (editorial corrections to `parity.md`, no change in what is compared).
   - F-5: carried to step 3 (tied rows compared as a multiset).
+- **After the decision:** history of `modernisation-trial` rewritten and force-pushed on 2026-12-03 (F-1). Commit hashes in this file, in `records/` and in `golden/MANIFEST.txt` were updated to the rewritten ones; contents are unchanged.

@@ -1,7 +1,7 @@
 capturedAt: 2026-12-03T08:49:45Z
 localDate: 2026-12-03
 timezone: CET (Europe/Paris)
-headCommit: 998e3ab802ec0235c621b0110443874fc5712f9f (legacy code as of the baseline in STATE.md, see workingTreeLegacyClean)
+headCommit: 687a9c717b39a18c44d62cc37cbdf852ab7d59c3 (legacy code as of the baseline in STATE.md, see workingTreeLegacyClean)
 workingTreeLegacyClean: 0 changed legacy files
 java.version = 25.0.3
 user.country = NL

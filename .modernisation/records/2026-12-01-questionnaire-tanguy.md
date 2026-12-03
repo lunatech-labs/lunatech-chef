@@ -34,4 +34,4 @@ Options for 8-25: a) correct, keep; b) correct for the migration, review after g
 | 24 | R-061 | a |
 | 25 | R-073, R-074 | a |
 
-The full question texts are the plain-language rule summaries of `rules.md` and the inventory groups of `inventory.md` at commit e6593de.
+The full question texts are the plain-language rule summaries of `rules.md` and the inventory groups of `inventory.md` at commit 63ac634.

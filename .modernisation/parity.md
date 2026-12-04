@@ -3,7 +3,7 @@
 Tell the tests exactly what to compare and what to mask. Too strict wastes weeks. Too loose hides real gaps.
 Nothing here counts until a human has signed it (see bottom).
 
-**Status: SIGNED a third time by Tanguy Serrand (tech lead and app owner) on 2026-12-03**, after masking the `Server` header (gate 1, second session, see "Changes after gate 1"). Earlier signatures: twice on 2026-12-01. Proposed by Claude on 2026-11-26; comparison choices made by Tanguy Serrand on 2026-11-26 and 2026-12-01.
+**Status: SIGNED a fourth time by Tanguy Serrand (tech lead and app owner) on 2026-12-04**, after the step 2 change to A-23 (see "Decision recorded 2026-12-03, step 2"). Earlier signatures: 2026-12-01 (twice) and 2026-12-03.
 
 | Interface type        | Interfaces                                     | Must be the same                                                                                                                                                                                                                                                                                                                                                                                                 | Free to differ (mask)                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Comparison method                                                                                                                                                                                                                                                                                                  |
 | --------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -45,6 +45,12 @@ Nothing here counts until a human has signed it (see bottom).
 
 Editorial corrections after the third signature (Claude, 2026-12-03, gate 1 findings F-2..F-4): the `Server` header added to the line above, capture dates updated, the email and path masks described as applied everywhere (as the capture already did when signed). No change in what is compared.
 
+## Decision recorded 2026-12-03, step 2 (Tanguy Serrand, tech lead and app owner)
+
+| Topic | Decision | Consequence to know |
+| --- | --- | --- |
+| A-23 `create-missing-field` (POST `/offices` with a missing field, D-21) | **Status and `Content-Type` only, plus: the body must be valid JSON.** The exact body is not compared | The legacy answers with the serialised Jackson exception: 76 KB with 3 JVM stack traces (212 frames, Ktor, Netty and Jackson line numbers, JDK version). No other stack could reproduce it except as a replay of that one input. The JSON check stops an HTML page or an empty body from passing. The real fix (a clean error message without a stack trace) is IB-29, after go-live. Every other error text stays literal (decision 2026-11-26, ADR-001) |
+
 ## Project-specific masks
 
 | Interface ID         | Field or pattern                                             | Reason                                                                                                                       |
@@ -55,6 +61,7 @@ Editorial corrections after the third signature (Claude, 2026-12-03, gate 1 find
 | S-xx (screens), B-03 | Weekday names → `<weekday D±n>` (the weekday of that offset) | Data is relative to the day of capture; the offset keeps a wrong-day error visible                                           |
 | all (only B-03 holds it) | Test Slack member's email → `slack-member@example.test`  | Personal data of the tester                                                                                                  |
 | all (only A-01 holds it) | Local checkout path → `<repo>`                           | Holds the OS user name of the person who captured                                                                            |
+| A-23 `create-missing-field` | Body: compared only as "is valid JSON" (decision 2026-12-03, step 2) | Serialised JVM exception with stack traces (D-21); fix after go-live (IB-29) |
 | A-01                 | Whole response                                               | Depends on whether the SPA was built. So D-26 (500 with the server path when there is no build) is **not** checked by parity |
 
 ## How to run the parity suite
@@ -70,4 +77,6 @@ Editorial corrections after the third signature (Claude, 2026-12-03, gate 1 find
 - Signed again by: Tanguy Serrand
 - Date:01/12/2026 (second signature; changed on 2026-12-03, see Status)
 - Signed again by: Tanguy Serrand
-- Date:03/12/2026
+- Date:03/12/2026 (third signature; changed in step 2 the same day, see Status)
+- Signed again by: Tanguy Serrand
+- Date: 04/12/2026 (fourth signature, after the step 2 change to A-23; given in the Claude Code session)

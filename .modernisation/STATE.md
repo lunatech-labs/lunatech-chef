@@ -6,14 +6,14 @@
 - **Can the legacy run locally:** yes (`gradle devRun`: Postgres + Keycloak in Docker)
 - **Baseline commit:** `098abd874ea3fe01eb3c20fd6625288f2f62bb29` (branch `modernisation-trial`)
 - **Working tree clean at baseline:** no. Only setup changes were present: `.gitignore` no longer ignores `/.claude` (plus a trailing newline), and `.claude/` (the modernise skills) was untracked. No legacy source file was modified.
-- **New code location:** (set in step 2, also added to `allowPaths` in `.modernisation/guard.json`)
-- **Target stack:** (set in step 2)
+- **New code location:** `rust/` (Cargo workspace at the repository root; in `allowPaths` of `.modernisation/guard.json` since 2026-12-03, ADR-002)
+- **Target stack:** Rust (axum, sqlx with PostgreSQL, tokio), same shape, same database and schema (frozen at V12), React SPA unchanged (ADR-002); switch by double run (ADR-003); rollback by keeping the legacy warm, go/no-go owner Tanguy Serrand (ADR-004)
 - **Started:** 2026-11-26
 
 | Step | Status | Gate signed by | Date |
 |---|---|---|---|
 | 1. Understand | gate signed | Tanguy Serrand (tech lead and app owner, for both sides) | 2026-12-03 |
-| 2. Decide | not started | | |
+| 2. Decide | waiting for gate | | |
 | 3. Build and prove | not started | | |
 | 4. Switch | not started | | |
 
@@ -30,6 +30,8 @@ Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, 
 | Q-5 | Who calls `GET /health-check` (A-02)? | Operations | 1 || Caller not given. Keep as legacy; a real health check is a nice-to-have (IB-21, D-24). (Leonor (client, built the legacy), walkthrough 2026-11-27, records/2026-11-27-walkthrough-leonor.md with Tanguy Serrand) |
 | Q-7 | Provide a **test** Slack workspace with a bot token and signing secret (never the Lunatech workspace) to capture B-03/E-02/I-02 golden data. Note: the legacy base URL is hard-coded to slack.com, so capture goes to Slack's real API for that test workspace. | App owner + Slack admin | 1 || Done 2026-12-01: test workspace `chef-golden-test` created by Tanguy Serrand (bot token kept outside the repo in ~/.config/chef-golden/slack.env); B-03/E-02/I-02 captured. Follow-up agreed with Leonor (client, built the legacy), walkthrough 2026-11-27, records/2026-11-27-walkthrough-leonor.md with Tanguy Serrand |
 | Q-6 | Production runtime facts: cron env overrides, JVM timezone and locale, single instance, contents of `override.conf`. | Operations (Clever Cloud) | 1 || Keep as legacy, review later (IB-22). **The facts themselves were not given**: cron overrides, JVM timezone and locale, instance count, override.conf remain unknown (RK-02 stays open). (Leonor (client, built the legacy), walkthrough 2026-11-27, records/2026-11-27-walkthrough-leonor.md with Tanguy Serrand) |
+| Q-8 | How does the legacy's Flyway 13 (default configuration, `DBEvolution.kt:8`) react to an applied migration it does not know in `flyway_schema_history`? It must be checked before the point of no return rules can rely on it (ADR-004 rule 1) | Tech lead (local test) | 2 | |
+| Q-9 | Delivery lead: confirm the effort estimate in `backlog.md` (48-79 person-days, U-00..U-12) | Delivery lead | 2 | |
 
 ## Log
 
@@ -57,3 +59,8 @@ Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, 
 - 2026-12-03 D-29 (returning user alone never reactivated) captured as B-03 run 4 on the test workspace instead of being left as a gap, at Tanguy Serrand's request: 0 messages, member still inactive. Base capture re-run first (no email leak)
 - 2026-12-03 parity table signed a third time by Tanguy Serrand (tech lead and app owner) after masking the Server header
 - 2026-12-03 gate 1 held a third time: 7/7 criteria pass (criterion 7 by accepted gap). Decision by Tanguy Serrand (tech lead and app owner): **continue**, gate 1 signed. F-1 (.pyc with a local path, committed by Claude) handled by rewriting the branch history, as decided by Tanguy Serrand
+- 2026-12-03 step 2 started
+- 2026-12-03 step 2 decisions taken by Tanguy Serrand (tech lead and app owner): keep all 29 known defects, parity unchanged with literal error texts (ADR-001); Rust axum + sqlx + tokio, same shape, same database, SPA kept, code in rust/ (ADR-002); double run with nightly DB copy and replay, legacy acts, Rust stubbed (ADR-003); keep legacy warm, point of no return 4 weeks with 2 month ends, go/no-go owner Tanguy Serrand (ADR-004). Backlog U-00..U-12, pilot U-01
+- 2026-12-03 step 2 review of the draft design by modernise-target-architect and modernise-target-stack (review mode). Decisions by Tanguy Serrand: A-23 body compared as valid JSON only (parity.md changed, to be signed again; IB-29); table-ownership map with executor-passing services; mixed-replay parity harness; probe cases in U-00; env-var config; test-only fixed clock; emails logged at debug only; keep-legacy-warm rules (frozen schema on both sides, rollback order, same domain, point of no return decided by Tanguy Serrand with Benoit or Nicolas). Agent profiles revised, waiting for the tech lead's confirmation
+- 2026-12-04 target agent profiles confirmed by Tanguy Serrand (tech lead), recorded as of 2026-12-03 as requested, with the three requested additions (jobs and integrations dependency rules, no clock calls outside clock.rs checked by grep, Q-6 items provisional). parity.md signed a fourth time by Tanguy Serrand after the A-23 change
+- 2026-12-04 step 2 set to waiting for gate: 4 ADRs accepted (Tanguy Serrand), both target agents specialised and confirmed, backlog U-00..U-12 with pilot U-01, context layer 2 written, spec uplift: not worth it (ADR-002), go/no-go owner Tanguy Serrand (ADR-004). Open: Q-6, Q-8, Q-9

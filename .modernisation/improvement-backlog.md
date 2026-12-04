@@ -38,3 +38,4 @@ Rules: nothing here is built during the migration. An item moves out only throug
 | IB-26 | Deleting a dish should not change past menus (R-022) | data quality | History rewritten | Questionnaire answer, Tanguy Serrand, 2026-12-01 (Q16) | 1 | low |
 | IB-27 | Recurring rules whose next date is today or past should catch up instead of stopping forever (R-042, D-05) | improvement | Lunches silently stop appearing | Questionnaire answer, Tanguy Serrand, 2026-12-01 (Q21) | 1 | high |
 | IB-28 | Recurring generation: skip weekends, public holidays and days that already have a lunch (R-043) | improvement | Unwanted lunches | Questionnaire answer, Tanguy Serrand, 2026-12-01 (Q22) | 1 | low |
+| IB-29 | Return a clean error message without a stack trace on POST `/offices` with a bad body (D-21; today the serialised Jackson exception, 76 KB, JVM frames and versions) | security | Leaks internals; huge error body | Step 2 decision, Tanguy Serrand, 2026-12-03 | 2 | medium |

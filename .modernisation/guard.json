@@ -1,5 +1,12 @@
 {
   "_comment": "Template written by /modernise init. legacyPaths must not be modified. allowPaths may be written even inside a legacy path. Step 2 adds the new-code location to allowPaths.",
-  "legacyPaths": ["."],
-  "allowPaths": [".modernisation", ".claude", "CLAUDE.md"]
+  "legacyPaths": [
+    "."
+  ],
+  "allowPaths": [
+    ".modernisation",
+    ".claude",
+    "CLAUDE.md",
+    "rust"
+  ]
 }

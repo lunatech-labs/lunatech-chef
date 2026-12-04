@@ -14,7 +14,98 @@ The caller says which mode. If it does not, use **review**.
 
 ## Stack profile
 <!-- STACK-PROFILE:BEGIN -->
-Not specialised yet. `/modernise-decide` fills this block after decision 2 is signed, from ADR-002 and `.modernisation/context/02-build.md`: target language and framework with versions, build tool, test framework and the parity test command, approved and forbidden libraries, coding standards and naming, configuration and secrets handling, packaging and deployment conventions, and a short list of traps specific to the move from the legacy technology (for example transaction and session semantics, date and number handling, character encodings, null handling, ordering of collections, lazy loading). Until then, read those files directly and tell the caller the profile is missing.
+Specialised by `/modernise-decide` on 2026-12-03 from ADR-002 and `.modernisation/context/02-build.md`. It was revised the same day after the review-mode run. **Confirmed by Tanguy Serrand (tech lead), 2026-12-03**, with three additions: stricter dependency directions (see the architect profile), the clock-only rule, and items that depend on Q-6 marked **provisional**. Crate versions are pinned when the pilot U-01 is scaffolded, in `rust/Cargo.lock`, and then listed here. Until then no version is approved, and every claim about a crate must be re-checked against the pinned version.
+
+- **Language and build:** Rust stable, edition 2024, Cargo workspace `rust/`. `cargo fmt` and `cargo clippy -- -D warnings` must be clean.
+- **Approved crates (ADR-002):**
+  - axum, tokio;
+  - sqlx, postgres feature, plain SQL;
+  - serde and serde_json;
+  - chrono and chrono-tz; uuid;
+  - tokio-cron-scheduler, behind our own Quartz-syntax parser;
+  - jsonwebtoken, which only verifies: the JWKS is fetched with reqwest and cached by `kid` like the legacy, 10 keys for 24 h with refetch limited to 10 per minute (`Application.kt:109-113`);
+  - reqwest; lettre; rust_xlsxwriter;
+  - hmac and sha2; base64;
+  - tower-http only to serve `frontend/build`;
+  - tracing and tracing-subscriber.
+
+  Any other crate needs a tech lead review.
+- **Forbidden:** any ORM; migration tools, except sqlx-cli for `cargo sqlx prepare`; the axum `Json` extractor for request bodies; the tower-http CORS layer; `unsafe` without review; global mutable state other than the legacy's by-email user cache (D-18).
+- **Build:** the sqlx offline data `.sqlx/` is committed, and builds run with `SQLX_OFFLINE=true`, because Clever Cloud has no database at build time. **Provisional (Q-6)**, to settle in U-11: who builds `frontend/build` in the Rust deploy, and the Clever Cloud runtime and `CC_RUN_COMMAND`.
+- **Tests:**
+  - parity first: `python3 -I .modernisation/golden/parity/run_parity.py --target http://localhost:8090 [--only IDS]`. It is built in U-00 as a mixed replay of the whole sequence, and recorded in `parity.md`;
+  - `cargo test` for pure logic;
+  - the test database is the local golden Postgres created by the legacy's Flyway, never production.
+- **Configuration:**
+  - env vars only, with the legacy names and the `application.conf` defaults: `PORT`, `POSTGRESQL_ADDON_*`, `POSTGRES_MAX_POOL_SIZE` (default 5), `JWK_PROVIDER`, `JWK_ISSUER`, `JWT_CLIENT_ID`, `MAILPACE_*`, `SENDGRID_PORT`, `EMAIL_RECIPIENTS`, `SLACKBOT_*`, `SLACK_USER_TOKEN`, `SLACK_SIGNING_SECRET`, `RECURRENT_SCHEDULES_*`, `MONTHLY_REPORTS_*`;
+  - **provisional (Q-6):** the production `override.conf` is unknown, and so are the values it may set;
+  - the `CHEF_FIXED_TODAY` clock only works in the `test-clock` feature;
+  - no secret in code, tests or golden data.
+
+**Traps moving from Kotlin/Ktor/Ktorm/Jackson/Quartz to Rust (checked in the step 2 review):**
+
+1. **Error texts are literal, and built by rules, not from samples:**
+   - java.time parse messages (A-07): the index and the wording depend on the input; check them against JDK 25;
+   - PgJDBC texts (A-14) are built from the server's fields: severity, message, `\n  Detail:`;
+   - "Failed to convert request body to class X" (A-38, and dishes `Dishes.kt:53,77`): X is the right class and package, `domain.NewDish` versus `routes.UpdatedDish`;
+   - "Invalid UUID" (`Dishes.kt:60,71,82`), and the JDK "Invalid UUID string: …" (A-06);
+   - **A-23 only** compares status, Content-Type and valid JSON (D-21; fix in IB-29).
+2. **Wire format:**
+   - dates are `[y,m,d]` arrays (`Application.kt:196-200`);
+   - `officeUuid` is `""` in `GET /me` only (`Me.kt:34`), JSON `null` elsewhere: Jackson writes nulls and never omits them, so use `Option` without `skip_serializing_if`;
+   - Kotlin defaults fill missing fields (dish flags false, description "", `Dish.kt:5-16`);
+   - PUT is a full replace;
+   - 201 and 200 with an empty body carry **no** Content-Type.
+3. **Jackson leniency differs from serde.** Jackson:
+   - fails on unknown properties;
+   - lets the last duplicate key win;
+   - accepts trailing tokens;
+   - coerces scalars;
+   - reads `[y,m,d]` or datetime strings for a `LocalDate`.
+
+   Follow the U-00 probe cases. Read the body as `Bytes` and deserialise **after** the auth checks. The order is 401, then 403, then invalid UUID, then the body (`AdminAuthorization.kt:44`: only GET is exempt).
+4. **NULL handling:** `is_attending` NULL means "no answer". Use `Option<bool>` and convert only where the legacy does (`AttendancesWithScheduleInfoService.kt:71`). Ktorm turns NULL into defaults on read: zero UUID, `""`, `false`, `0`, today (`Utils.kt:5-8`, `Schedules.kt:24-25`).
+5. **Ordering:** use each legacy ORDER BY exactly, and add none where it has none (`OfficesService.kt:26`, `RecurrentSchedulesService.kt:24`). Sort in SQL, with PostgreSQL collation. Kotlin `groupBy` keeps first-seen order (`ExcelService.kt:69,79`), so group in a `Vec`, not a hash or B-tree map.
+6. **"Today":**
+   - jobs and most endpoints use the JVM zone;
+   - Slack uses `Europe/Amsterdam` (`LunchReminderService.kt:29`);
+   - never use `CURRENT_DATE` or `now()` in SQL;
+   - no `Utc::now()`, `Local::now()` or `SystemTime::now()` outside `clock.rs`. Reviews check this with `grep -rnE 'Utc::now|Local::now|SystemTime::now' rust/ | grep -v clock.rs`, which must find nothing;
+   - **provisional (Q-6):** the production JVM zone and locale are unknown. Until Q-6 is answered, use the capture's zone (Europe/Paris, the same offset as Amsterdam) and the locale `en_NL`, as configuration.
+7. **Quartz cron** (`application.conf:55-71`, env overrides):
+   - a seconds field, `?`, day names, `L`, `W`, `#`, and an optional year;
+   - days of the week numbered 1 = SUN;
+   - fires in the JVM zone.
+
+   Parse with Quartz semantics and unit-test the three defaults. Never rely on the crate's dialect.
+8. **Week numbers:** `weekOfWeekBasedYear` with `en_NL` (`ExcelService.kt:27-28`) is ISO, so chrono's ISO week matches. B1 is a string cell (`ExcelService.kt:116-121`).
+9. **axum defaults that break parity:**
+   - `String` responses get `text/plain; charset=utf-8` in lower case; set `text/plain; charset=UTF-8` explicitly;
+   - `get` routes answer HEAD, and a wrong method gets 405 with `Allow`;
+   - the legacy answers come from the probe cases.
+
+   The SPA fallback serves `index.html` for unknown GETs (`Application.kt:255-257`). Auth goes on `route_layer`.
+10. **Headers:** every header must match except `Date`, `Content-Length`, `Connection`, `Transfer-Encoding` and `Server`. hyper writes header names in lower case, and the harness compares them case-insensitively. Add no `vary`.
+11. **JWT** (`Application.kt:207-209`, `KeycloakAuth.kt:37-73`):
+    - issuer is checked; `aud` must contain the client id;
+    - `roles` is read leniently: missing, not an array or not strings means "not admin", never 401;
+    - `email_verified` must be the boolean `true` and `email` a string, otherwise 401 `Token is not valid or has expired`;
+    - a JWKS fetch failure gives 401;
+    - jsonwebtoken's 60 s leeway, `nbf` and `iat` behaviour must match the legacy (probe case).
+12. **UUIDs:** Java `UUID.fromString` accepts `0-0-0-0-0` and rejects forms without dashes, in braces, or with `urn:`; the uuid crate does the opposite. Write a parser that matches Java, and check it against the probe cases.
+13. **Ktorm writes and SMALLINT:**
+    - no transaction where the legacy has none;
+    - the dish delete removes the `dishes_on_menus` links first, even for an unknown uuid, then answers 500 (`DishesService.kt:74-83`);
+    - `attendances_count`: deserialise as `i32`, bind `$1::int4`, and let PostgreSQL raise "smallint out of range".
+14. **Slack:**
+    - legacy attachments, not blocks; button values `{uuid}_{true|false}`; callback ids `City_Weekday` (`SlackMessages.kt:33,41`);
+    - HMAC v0 signature with a 300 s window (`SlackInteraction.kt:25`);
+    - the order is "read open lunches, then sync activity", with the early returns (D-28, D-29).
+15. **Report:**
+    - xlsx compared cell by cell with bold headers;
+    - sheet names "Week n" or "No attendants";
+    - A-47 returns Base64 text (`Reports.kt:38-41`);
+    - the email attachment is `report.xlsx`, MIME `application/vnd.ms-excel` (`MRJob.kt:59`).
 <!-- STACK-PROFILE:END -->
 
 ## Inputs

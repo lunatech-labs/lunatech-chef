@@ -35,7 +35,12 @@ How the shadow gets data:
    - Only the legacy fires the jobs and talks to Slack and SMTP.
    - In production the Rust scheduler is off.
    - In the nightly replay, the Rust jobs run at the legacy's firing times, with Slack and SMTP pointed at recording stubs. The recorded messages are compared with what the legacy really sent.
-3. **One flag to flip at cut-over:** Rust becomes primary and acts on the outside world. The legacy becomes the stubbed shadow and the rollback path (ADR-004).
+3. **One flag to flip at cut-over:** Rust becomes primary and acts on the outside world. The legacy becomes the rollback path (ADR-004). Its jobs and Slack are **switched off**, not stubbed: its Slack base URL is hard-coded (`SlackApiClient.kt:55`).
+
+**Open before U-12 starts** (gate 2 conditions, 2026-12-04):
+- **I-1, replay clock:** how the shadow gets the "today" of the original request during the nightly replay. ADR-002 forbids a fixed date in the release binary.
+- **I-2, authentication during the replay:** captured Keycloak tokens have expired by then, and Slack signatures are only valid for 300 s (`SlackInteraction.kt:25`). How do replayed requests authenticate? For example: a shadow issuer and JWKS, and a shadow signing secret.
+- **I-3, owners:** production request capture (where it runs, how long it is kept), production access and config (Q-6), and the staging environment for the rollback rehearsal.
 
 ## Consequences
 - Production needs a request capture: method, path, query, body, user, time. It runs in front of the legacy, at the proxy or in Clever Cloud logs. It holds personal data, so it is stored in production only, kept for a limited time, and never copied into the repository.

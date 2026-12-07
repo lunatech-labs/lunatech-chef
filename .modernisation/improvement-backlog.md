@@ -4,12 +4,6 @@ Everything noticed that is worth doing after go-live, so scope stays honest and 
 
 | ID | Item | Type | Why it matters | Source | Found in step | Suggested priority |
 |---|---|---|---|---|---|---|
-
-Type values: `improvement` (new or better behaviour), `debt` (code, tests, structure), `performance`, `security`, `operations`, `data quality`, `client request` (asked during the project, sent here by the PO).
-
-Source: who raised it (module, user, reviewer finding, gate review). Priority is a suggestion: the client's decision owner and the PO order this list.
-
-Rules: nothing here is built during the migration. An item moves out only through a signed scope decision.
 | IB-01 | N+1 queries in every `*WithInfo` service and in menus listing | performance | One query per row; grows with data | M-05, M-06, M-08, M-09 scans | 1 | medium |
 | IB-02 | No indexes on `schedules.date`, `schedules.office_uuid`, `attendances.schedule_uuid`, `attendances.user_uuid`, `external_attendances.schedule_uuid` | performance | Full scans on every listing | db/migration V5-V9 | 1 | medium |
 | IB-03 | No unique constraints: (schedule, user) on attendances, schedule on external_attendances, (menu, dish) on dishes_on_menus | data quality | Duplicates possible | db/migration V4, V8, V9 | 1 | medium |
@@ -39,3 +33,11 @@ Rules: nothing here is built during the migration. An item moves out only throug
 | IB-27 | Recurring rules whose next date is today or past should catch up instead of stopping forever (R-042, D-05) | improvement | Lunches silently stop appearing | Questionnaire answer, Tanguy Serrand, 2026-12-01 (Q21) | 1 | high |
 | IB-28 | Recurring generation: skip weekends, public holidays and days that already have a lunch (R-043) | improvement | Unwanted lunches | Questionnaire answer, Tanguy Serrand, 2026-12-01 (Q22) | 1 | low |
 | IB-29 | Return a clean error message without a stack trace on POST `/offices` with a bad body (D-21; today the serialised Jackson exception, 76 KB, JVM frames and versions) | security | Leaks internals; huge error body | Step 2 decision, Tanguy Serrand, 2026-12-03 | 2 | medium |
+| IB-30 | Modernise the frontend (look and code) once the Rust backend is live: same functionality and exact texts (`parity.md` screens rule) | improvement | Kept unchanged in this migration (ADR-002) | Gate 2 finding m-5, 2026-12-04 | 2 | low |
+
+
+Type values: `improvement` (new or better behaviour), `debt` (code, tests, structure), `performance`, `security`, `operations`, `data quality`, `client request` (asked during the project, sent here by the PO).
+
+Source: who raised it (module, user, reviewer finding, gate review). Priority is a suggestion: the client's decision owner and the PO order this list.
+
+Rules: nothing here is built during the migration. An item moves out only through a signed scope decision.

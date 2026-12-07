@@ -13,6 +13,11 @@ Initial register, step 1 (2026-11-26). Owners are proposals until a human accept
 | RK-07 | Data in production may not match migrations or contain orphans hidden by mapper sentinels (IB-06) | Data migration surprises in step 4 | Medium | Ask for an anonymised schema + row counts; run integrity queries in step 4 | Operations |
 | RK-08 | D-05 (stuck recurrent rules) and D-11 (Slack pagination) may already be hurting production silently | Users miss lunches; wrong inactive flags | Medium | Query production read-only for rules with past `next_date` and the count of inactive users (operations) | Operations |
 | RK-09 | Single person knows the system; no business documentation | Knowledge loss | Medium | Context pack + rules reviewed by the business | PO |
+| RK-10 | The double run captures production requests that hold personal data (users, emails, answers) | Leak of personal data; GDPR | Medium | Capture and replay stay in production; limited retention; never copied into the repository (ADR-003); owner to name before U-12 (gate 2, I-3) | Tech lead |
+| RK-11 | JVM framework error texts (java.time, PgJDBC, Ktor) must be rebuilt in Rust; wordings vary with the input | Parity failures, slow units | Medium | Probe cases in U-00; templates built from rules, not samples (ADR-001); A-23 compared as valid JSON only | Tech lead |
+| RK-12 | Double-run tooling (U-12) is large and depends on design gaps I-1 (replay clock), I-2 (replay authentication) and owners nobody has named (I-3) | Double run late or not possible; switch delayed | High | Decide I-1, I-2 and name the I-3 owners before U-12 starts (gate 2 condition) | Tech lead |
+| RK-13 | How the legacy's Flyway reacts to an unknown applied migration is not known (Q-8) | Rollback could fail if a migration slips in | Low while the schema is frozen on both sides (ADR-004 rule 1) | Local test before the rollback rehearsal | Tech lead |
+| RK-14 | Every decision and signature rests on one person (Tanguy Serrand: tech lead, app owner, decider of all ADRs, parity signatory, go/no-go owner); the client sponsor has not signed in the repository | Decisions not backed by the client; single point of failure | Medium | Accepted at gate 2 (I-5); extends RK-04 and RK-09 | Tanguy Serrand |
 
 ## Cost of ownership (legacy)
 

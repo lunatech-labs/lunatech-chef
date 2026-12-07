@@ -32,6 +32,7 @@ The screens must keep the same functionality and texts; their look may change (p
   - tokio-cron-scheduler (jobs), jsonwebtoken (Keycloak JWKS), lettre (SMTP);
   - reqwest (Slack Web API), rust_xlsxwriter (report);
   - serde / serde_json (JSON), hmac and sha2 (Slack signatures);
+  - also approved through the confirmed stack profile: chrono, uuid, tracing and tracing-subscriber; Rust edition 2024;
   - added after the step 2 review: chrono-tz (`Europe/Amsterdam`), base64 (A-47), tower-http only to serve `frontend/build` (its CORS layer adds a `vary` header, so CORS is written by hand), and sqlx-cli **only** for `cargo sqlx prepare`. The offline query data (`.sqlx/`) is committed and builds run with `SQLX_OFFLINE=true`, because there is no database at build time on Clever Cloud.
   - Exact versions are pinned in `rust/Cargo.lock` when the pilot is scaffolded. No other library without a tech lead review.
 - **Frontend:** keep the React SPA in `frontend/` unchanged in this migration. The Rust backend serves its build as the legacy does (A-01). Frontend modernisation is out of scope and goes to the improvement backlog.

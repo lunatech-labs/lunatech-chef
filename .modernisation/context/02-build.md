@@ -22,7 +22,7 @@ rust/                    Cargo workspace (the only place new code is written; gu
     src/main.rs          startup: config, DB pool, V12 check, scheduler, router
     src/config.rs        legacy application.conf keys and env vars, same names and defaults
     src/http/            axum routers, one file per module (dishes.rs, offices.rs, ...)
-    src/service/         business logic, one file per module, plain functions over a sqlx pool
+    src/service/         business logic, one file per module, plain functions over a sqlx executor (pool, connection or transaction)
     src/db/              SQL rows and queries (sqlx), no ORM
     src/auth.rs          Keycloak JWKS verification, ChefPrincipal
     src/errors.rs        error responses, legacy texts and templates

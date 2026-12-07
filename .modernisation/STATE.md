@@ -13,7 +13,7 @@
 | Step | Status | Gate signed by | Date |
 |---|---|---|---|
 | 1. Understand | gate signed | Tanguy Serrand (tech lead and app owner, for both sides) | 2026-12-03 |
-| 2. Decide | waiting for gate | | |
+| 2. Decide | gate signed | Tanguy Serrand (tech lead and app owner, for both sides) | 2026-12-04 |
 | 3. Build and prove | not started | | |
 | 4. Switch | not started | | |
 
@@ -32,6 +32,7 @@ Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, 
 | Q-6 | Production runtime facts: cron env overrides, JVM timezone and locale, single instance, contents of `override.conf`. | Operations (Clever Cloud) | 1 || Keep as legacy, review later (IB-22). **The facts themselves were not given**: cron overrides, JVM timezone and locale, instance count, override.conf remain unknown (RK-02 stays open). (Leonor (client, built the legacy), walkthrough 2026-11-27, records/2026-11-27-walkthrough-leonor.md with Tanguy Serrand) |
 | Q-8 | How does the legacy's Flyway 13 (default configuration, `DBEvolution.kt:8`) react to an applied migration it does not know in `flyway_schema_history`? It must be checked before the point of no return rules can rely on it (ADR-004 rule 1) | Tech lead (local test) | 2 | |
 | Q-9 | Delivery lead: confirm the effort estimate in `backlog.md` (48-79 person-days, U-00..U-12) | Delivery lead | 2 | |
+| Q-10 | Before U-12: replay clock (I-1), replay authentication and Slack signatures (I-2), owners of production request capture, production access and staging (I-3) | Tanguy Serrand, operations | 2 (gate 2) | |
 
 ## Log
 
@@ -64,3 +65,4 @@ Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, 
 - 2026-12-03 step 2 review of the draft design by modernise-target-architect and modernise-target-stack (review mode). Decisions by Tanguy Serrand: A-23 body compared as valid JSON only (parity.md changed, to be signed again; IB-29); table-ownership map with executor-passing services; mixed-replay parity harness; probe cases in U-00; env-var config; test-only fixed clock; emails logged at debug only; keep-legacy-warm rules (frozen schema on both sides, rollback order, same domain, point of no return decided by Tanguy Serrand with Benoit or Nicolas). Agent profiles revised, waiting for the tech lead's confirmation
 - 2026-12-04 target agent profiles confirmed by Tanguy Serrand (tech lead), recorded as of 2026-12-03 as requested, with the three requested additions (jobs and integrations dependency rules, no clock calls outside clock.rs checked by grep, Q-6 items provisional). parity.md signed a fourth time by Tanguy Serrand after the A-23 change
 - 2026-12-04 step 2 set to waiting for gate: 4 ADRs accepted (Tanguy Serrand), both target agents specialised and confirmed, backlog U-00..U-12 with pilot U-01, context layer 2 written, spec uplift: not worth it (ADR-002), go/no-go owner Tanguy Serrand (ADR-004). Open: Q-6, Q-8, Q-9
+- 2026-12-04 gate 2 held: 6/6 criteria pass, 6 important findings. Decision by Tanguy Serrand (tech lead and app owner): **continue**, gate 2 signed. Point of no return reworded (later of 4 weeks and one B-02 run), sponsor names removed from ADR-004, RK-10..RK-14 added, I-5 accepted. Conditions before U-12 in Q-10

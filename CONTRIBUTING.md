@@ -1,7 +1,7 @@
 # Contributing
 
 Everyone is welcome to contribute to the application or make suggestions, but you may want to check first with the
-project contact person Leonor Boga @leo-bogastry.
+project contact person which is currently Willam-Jan.
 
 # Setup development environment
 
@@ -163,5 +163,4 @@ $ git checkout master
 ```
 
 On clever-cloud you can see `Lunatech-chef` in the list of deployed applications and also `Lunatech-chef-api-database`
-running a
-postgres DB that supports `Lunatech-chef`.
+running a postgres DB that supports `Lunatech-chef`.

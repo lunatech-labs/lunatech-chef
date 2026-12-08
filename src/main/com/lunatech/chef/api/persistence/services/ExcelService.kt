@@ -13,6 +13,7 @@ import java.util.Locale
 class ExcelService {
     data class ReportEntryWeek(
         val weekNumber: Int,
+        val date: LocalDate,
         val name: String,
         val city: String,
         val externalAttendees: Int,
@@ -33,6 +34,7 @@ class ExcelService {
             report.map { entry ->
                 ReportEntryWeek(
                     toWeekNumber(entry.date),
+                    entry.date,
                     entry.name,
                     entry.city,
                     entry.externalAttendees,
@@ -66,7 +68,7 @@ class ExcelService {
             workbook.createSheet("No attendants")
         } else {
             report
-                .groupBy { (week, _, _, _) -> week }
+                .groupBy { it.weekNumber }
                 .forEach { (weekNumber, reportByWeek) ->
                     val sheet = workbook.createSheet("Week $weekNumber")
                     sheet.defaultColumnWidth = defaultColumnWidth
@@ -76,36 +78,44 @@ class ExcelService {
                         weekNumber = weekNumber.toString(),
                         cellStyle = cellStyle,
                     )
-                    reportByWeek.groupBy { (_, _, city, _) -> city }.toList().withIndex().forEach { indexedValue ->
-                        val columnIndex = indexedValue.index * columnsPerCity
-                        val (city, reportByCity) = indexedValue.value
-                        val row = sheet.getRow(startingRow) ?: sheet.createRow(startingRow)
-                        val users = reportByCity.map { (_, name, _, _) -> name }
-                        val externalAttendees = reportByCity.first().externalAttendees
 
-                        writeCell(
-                            row,
-                            "$city: ${users.size} internal attendees",
-                            cellStyle,
-                            columnIndex,
-                        )
+                    reportByWeek
+                        .groupBy { it.city to it.date }
+                        .toList()
+                        .sortedWith(compareBy({ it.first.first }, { it.first.second }))
+                        .withIndex()
+                        .forEach { indexedValue ->
+                            val columnIndex = indexedValue.index * columnsPerCity
+                            val (city, date) = indexedValue.value.first
+                            val reportByCityAndDate = indexedValue.value.second
+                            val row = sheet.getRow(startingRow) ?: sheet.createRow(startingRow)
+                            val users = reportByCityAndDate.map { it.name }
+                            val externalAttendees = reportByCityAndDate.first().externalAttendees
+                            val label = "$city ($date)"
 
-                        writeCell(
-                            row,
-                            "$city: $externalAttendees external attendees",
-                            cellStyle,
-                            columnIndex + 1,
-                        )
+                            writeCell(
+                                row,
+                                "$label: ${users.size} internal attendees",
+                                cellStyle,
+                                columnIndex,
+                            )
 
-                        writeCell(
-                            row,
-                            "Total: ${users.size + externalAttendees}",
-                            cellStyle,
-                            columnIndex + 2,
-                        )
+                            writeCell(
+                                row,
+                                "$label: $externalAttendees external attendees",
+                                cellStyle,
+                                columnIndex + 1,
+                            )
 
-                        writeUserData(sheet, users, columnIndex)
-                    }
+                            writeCell(
+                                row,
+                                "Total: ${users.size + externalAttendees}",
+                                cellStyle,
+                                columnIndex + 2,
+                            )
+
+                            writeUserData(sheet, users, columnIndex)
+                        }
                 }
         }
     }

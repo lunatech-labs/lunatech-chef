@@ -81,8 +81,8 @@ class ExcelServiceTest {
         workbookOf(report).use { workbook ->
             val sheet = workbook.getSheetAt(0)
             val headerRow = sheet.getRow(2)
-            assertEquals("Rotterdam: 2 internal attendees", headerRow.getCell(0).stringCellValue)
-            assertEquals("Rotterdam: 3 external attendees", headerRow.getCell(1).stringCellValue)
+            assertEquals("Rotterdam ($date): 2 internal attendees", headerRow.getCell(0).stringCellValue)
+            assertEquals("Rotterdam ($date): 3 external attendees", headerRow.getCell(1).stringCellValue)
             assertEquals("Total: 5", headerRow.getCell(2).stringCellValue)
             assertTrue(workbook.getFontAt(headerRow.getCell(2).cellStyle.fontIndex).bold)
 
@@ -104,16 +104,45 @@ class ExcelServiceTest {
         workbookOf(report).use { workbook ->
             val sheet = workbook.getSheetAt(0)
             val headerRow = sheet.getRow(2)
-            assertEquals("Rotterdam: 2 internal attendees", headerRow.getCell(0).stringCellValue)
-            assertEquals("Rotterdam: 3 external attendees", headerRow.getCell(1).stringCellValue)
-            assertEquals("Total: 5", headerRow.getCell(2).stringCellValue)
-            assertEquals("Amsterdam: 1 internal attendees", headerRow.getCell(3).stringCellValue)
-            assertEquals("Amsterdam: 2 external attendees", headerRow.getCell(4).stringCellValue)
-            assertEquals("Total: 3", headerRow.getCell(5).stringCellValue)
+            assertEquals("Amsterdam ($date): 1 internal attendees", headerRow.getCell(0).stringCellValue)
+            assertEquals("Amsterdam ($date): 2 external attendees", headerRow.getCell(1).stringCellValue)
+            assertEquals("Total: 3", headerRow.getCell(2).stringCellValue)
+            assertEquals("Rotterdam ($date): 2 internal attendees", headerRow.getCell(3).stringCellValue)
+            assertEquals("Rotterdam ($date): 3 external attendees", headerRow.getCell(4).stringCellValue)
+            assertEquals("Total: 5", headerRow.getCell(5).stringCellValue)
+
+            assertEquals("Carl", sheet.getRow(4).getCell(0).stringCellValue)
+            assertEquals("Alice", sheet.getRow(4).getCell(3).stringCellValue)
+            assertEquals("Bob", sheet.getRow(5).getCell(3).stringCellValue)
+        }
+    }
+
+    @Test
+    fun `separates attendees of the same city into their own columns per lunch date`() {
+        val mondayDate = LocalDate.of(2024, 1, 8)
+        val thursdayDate = LocalDate.of(2024, 1, 11)
+        val report =
+            listOf(
+                AttendeeReportEntry(mondayDate, "Alice", "Rotterdam", externalAttendees = 1),
+                AttendeeReportEntry(thursdayDate, "Bob", "Rotterdam", externalAttendees = 2),
+                AttendeeReportEntry(thursdayDate, "Carl", "Rotterdam", externalAttendees = 2),
+            )
+
+        workbookOf(report).use { workbook ->
+            assertEquals(1, workbook.numberOfSheets, "both dates fall within the same week")
+
+            val sheet = workbook.getSheetAt(0)
+            val headerRow = sheet.getRow(2)
+            assertEquals("Rotterdam ($mondayDate): 1 internal attendees", headerRow.getCell(0).stringCellValue)
+            assertEquals("Rotterdam ($mondayDate): 1 external attendees", headerRow.getCell(1).stringCellValue)
+            assertEquals("Total: 2", headerRow.getCell(2).stringCellValue)
+            assertEquals("Rotterdam ($thursdayDate): 2 internal attendees", headerRow.getCell(3).stringCellValue)
+            assertEquals("Rotterdam ($thursdayDate): 2 external attendees", headerRow.getCell(4).stringCellValue)
+            assertEquals("Total: 4", headerRow.getCell(5).stringCellValue)
 
             assertEquals("Alice", sheet.getRow(4).getCell(0).stringCellValue)
-            assertEquals("Bob", sheet.getRow(5).getCell(0).stringCellValue)
-            assertEquals("Carl", sheet.getRow(4).getCell(3).stringCellValue)
+            assertEquals("Bob", sheet.getRow(4).getCell(3).stringCellValue)
+            assertEquals("Carl", sheet.getRow(5).getCell(3).stringCellValue)
         }
     }
 

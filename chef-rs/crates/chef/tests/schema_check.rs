@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used)] // test binary: panics are the failure signal
 
-use chef::store::{is_expected_version, schema_version};
+use chef::store::{check_schema, schema_version};
 use sqlx::PgPool;
 
 async fn history(pool: &PgPool, rows: &[(&str, bool)]) {
@@ -31,7 +31,7 @@ fn range(to: u32) -> Vec<(String, bool)> {
 async fn check(pool: &PgPool, rows: Vec<(String, bool)>) -> bool {
     let rows: Vec<(&str, bool)> = rows.iter().map(|(v, ok)| (v.as_str(), *ok)).collect();
     history(pool, &rows).await;
-    is_expected_version(&schema_version(pool).await.unwrap())
+    check_schema(pool).await.is_ok()
 }
 
 #[sqlx::test(migrations = false)]
@@ -67,4 +67,5 @@ async fn baseline_rows_without_version_are_ignored(pool: PgPool) {
 #[sqlx::test(migrations = false)]
 async fn missing_history_table_is_an_error(pool: PgPool) {
     assert!(schema_version(&pool).await.is_err());
+    assert!(check_schema(&pool).await.is_err());
 }

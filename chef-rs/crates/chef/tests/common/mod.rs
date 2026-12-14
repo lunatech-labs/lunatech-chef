@@ -4,6 +4,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use chef::config::Config;
 use chef::domain::clock::FixedClock;
 use chef::{AppState, app};
 use chrono::NaiveDate;
@@ -13,11 +14,25 @@ pub fn capture_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2026, 12, 14).unwrap()
 }
 
+/// Settings with only the required variables set, everything else at the legacy default.
+pub fn test_config() -> Config {
+    Config::from_lookup(|name| match name {
+        "POSTGRESQL_ADDON_HOST" => Some("127.0.0.1".into()),
+        "POSTGRESQL_ADDON_PORT" => Some("1".into()),
+        "POSTGRESQL_ADDON_DB" | "POSTGRESQL_ADDON_USER" | "POSTGRESQL_ADDON_PASSWORD" => {
+            Some("test".into())
+        }
+        "MAILPACE_API_KEY" => Some("test".into()),
+        _ => None,
+    })
+    .unwrap()
+}
+
 /// A state whose pool never connects (no route of U-00a touches the database).
 pub fn state(static_root: &Path) -> AppState {
     let pool =
         PgPoolOptions::new().connect_lazy_with(PgConnectOptions::new().host("127.0.0.1").port(1));
-    let mut s = AppState::new(pool, Arc::new(FixedClock(capture_day())));
+    let mut s = AppState::new(test_config(), pool, Arc::new(FixedClock::on(capture_day())));
     s.static_root = static_root.to_path_buf();
     s
 }

@@ -18,9 +18,13 @@ pub fn text(status: StatusCode, body: impl Into<String>) -> Response {
     res
 }
 
-/// An exception that no handler caught: status plus message, as the engine answers it.
-pub fn unhandled(status: StatusCode, message: &str) -> Response {
-    text(status, message)
+/// An exception that no handler caught, as the engine answers it: status plus the message as text,
+/// or the bare status when the exception has no message (Ktor `DefaultEnginePipeline.kt:109-111`).
+pub fn unhandled(status: StatusCode, message: Option<&str>) -> Response {
+    match message {
+        Some(m) => text(status, m),
+        None => empty(status),
+    }
 }
 
 /// A status with no body and no content type (golden `A-01/expected/001`, `A-04/expected/019`).

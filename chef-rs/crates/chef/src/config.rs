@@ -236,6 +236,14 @@ mod tests {
         assert!(!c.monthly_reports.enabled);
         assert_eq!(c.monthly_reports.cron, "0 0 2 1 * ?");
         assert_eq!(c.log_level, "INFO");
+        assert_eq!(
+            c.jwt.jwk_provider,
+            "https://keycloak.lunatech.com/realms/lunatech/protocol/openid-connect/certs"
+        );
+        assert_eq!(c.slackbot.token, "");
+        assert_eq!(c.slackbot.signing_secret, "");
+        assert_eq!(c.slackbot.api_base_url, "https://slack.com/api");
+        assert_eq!(c.monthly_report_email.from, "chef@lunatech.nl");
         assert_eq!(c.ktor_env, "prod");
     }
 

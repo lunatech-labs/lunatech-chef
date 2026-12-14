@@ -21,6 +21,26 @@ fn level(name: &str) -> LevelFilter {
     }
 }
 
+/// Ctrl-C or SIGTERM (Clever Cloud stops instances with SIGTERM).
+async fn shutdown_signal() {
+    let ctrl_c = async {
+        let _ = tokio::signal::ctrl_c().await;
+    };
+    #[cfg(unix)]
+    let term = async {
+        if let Ok(mut s) = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
+        {
+            s.recv().await;
+        }
+    };
+    #[cfg(not(unix))]
+    let term = std::future::pending::<()>();
+    tokio::select! {
+        _ = ctrl_c => {},
+        _ = term => {},
+    }
+}
+
 #[tokio::main]
 async fn main() -> ExitCode {
     let config = match Config::from_env() {
@@ -45,33 +65,27 @@ async fn main() -> ExitCode {
 
     // B-04 is retired (ADR-002 amendment 1): the legacy Flyway owns the schema. Refuse to run on
     // anything but V12. The check lives here, not in `app`, so tests on the raw schema still run.
-    match store::schema_version(&pool).await {
-        Ok(v) if store::is_expected_version(&v) => {
-            info!("Schema at V{}", store::EXPECTED_SCHEMA_VERSION)
-        }
-        Ok(v) => {
-            error!(
-                "Refusing to start: schema version {v:?}, expected V{}",
-                store::EXPECTED_SCHEMA_VERSION
-            );
-            return ExitCode::FAILURE;
-        }
-        Err(e) => {
-            error!("Refusing to start: cannot read flyway_schema_history: {e}");
-            return ExitCode::FAILURE;
-        }
+    if let Err(reason) = store::check_schema(&pool).await {
+        error!("Refusing to start: {reason}");
+        return ExitCode::FAILURE;
     }
+    info!("Schema at V{}", store::EXPECTED_SCHEMA_VERSION);
 
-    let state = AppState::new(pool, Arc::new(AmsterdamClock));
-    let listener = match tokio::net::TcpListener::bind(("0.0.0.0", config.port)).await {
+    let port = config.port;
+    let state = AppState::new(config, pool, Arc::new(AmsterdamClock));
+    let listener = match tokio::net::TcpListener::bind(("0.0.0.0", port)).await {
         Ok(l) => l,
         Err(e) => {
-            error!("Cannot listen on port {}: {e}", config.port);
+            error!("Cannot listen on port {port}: {e}");
             return ExitCode::FAILURE;
         }
     };
     info!("The chef app is ready to roll");
-    if let Err(e) = axum::serve(listener, app(state)).await {
+    let served = axum::serve(listener, app(state))
+        .with_graceful_shutdown(shutdown_signal())
+        .await;
+    info!("Time to clean up");
+    if let Err(e) = served {
         error!("Server stopped: {e}");
         return ExitCode::FAILURE;
     }

@@ -12,6 +12,7 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     services:
@@ -27,9 +28,9 @@ jobs:
     env:
       DATABASE_URL: postgres://postgres@localhost:5432/postgres
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install the pinned toolchain
         working-directory: chef-rs
-        run: rustup show active-toolchain || rustup toolchain install
+        run: rustup toolchain install
       - name: Verify
         run: ./chef-rs/verify.sh

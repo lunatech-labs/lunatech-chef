@@ -3,7 +3,7 @@
 
 use std::time::Duration;
 
-use sqlx::postgres::{PgConnectOptions, PgPool, PgPoolOptions};
+use sqlx::postgres::{PgConnectOptions, PgPool, PgPoolOptions, PgSslMode};
 
 use crate::config::DatabaseConfig;
 
@@ -14,7 +14,9 @@ pub fn pool_options(max_pool_size: u32) -> PgPoolOptions {
         .max_lifetime(Duration::from_secs(5 * 60))
 }
 
-/// Connection settings from the legacy `POSTGRESQL_ADDON_*` variables.
+/// Connection settings from the legacy `POSTGRESQL_ADDON_*` variables. TLS mode is set explicitly
+/// to `prefer`, the pgjdbc default the legacy used, so a stray `PGSSLMODE` cannot change it.
+/// Note: sqlx still reads `PGOPTIONS`, `PGAPPNAME` and `.pgpass` when set; none is set in production.
 pub fn connect_options(cfg: &DatabaseConfig) -> Result<PgConnectOptions, String> {
     let port: u16 = cfg
         .port
@@ -25,7 +27,8 @@ pub fn connect_options(cfg: &DatabaseConfig) -> Result<PgConnectOptions, String>
         .port(port)
         .database(&cfg.db)
         .username(&cfg.user)
-        .password(&cfg.password))
+        .password(&cfg.password)
+        .ssl_mode(PgSslMode::Prefer))
 }
 
 /// Opens the pool lazily: no connection until the first query.
@@ -53,6 +56,17 @@ pub fn parse_version(v: &str) -> Option<Vec<u64>> {
 
 /// The only schema version this service runs on (B-04 retired, ADR-002 amendment 1).
 pub const EXPECTED_SCHEMA_VERSION: u64 = 12;
+
+/// The startup decision of `main.rs`: `Ok` to start, `Err` with the reason to refuse.
+pub async fn check_schema(pool: &PgPool) -> Result<(), String> {
+    match schema_version(pool).await {
+        Ok(v) if is_expected_version(&v) => Ok(()),
+        Ok(v) => Err(format!(
+            "schema version {v:?}, expected V{EXPECTED_SCHEMA_VERSION}"
+        )),
+        Err(e) => Err(format!("cannot read flyway_schema_history: {e}")),
+    }
+}
 
 /// True when the latest successful Flyway version is exactly 12.
 pub fn is_expected_version(v: &Option<Vec<u64>>) -> bool {

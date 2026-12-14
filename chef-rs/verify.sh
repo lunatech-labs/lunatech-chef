@@ -9,10 +9,15 @@ cd "$(dirname "$0")"
 cargo fmt --all --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
+# The shipped binary without dev-dependencies (their sqlx features must not leak into it).
+cargo build --locked -p chef --bin chef
 
-# One crypto provider (ADR-002 amendment 2): no native-tls, openssl or ring in the service.
-if cargo tree -p chef -e normal,features --locked --target all | grep -E '(^|[ ─])(native-tls|openssl|openssl-sys|ring) v' ; then
+# One crypto provider (ADR-002 amendment 2): no native-tls, openssl or ring in what the service
+# builds for this host, normal and dev dependencies included. A failing `cargo tree` fails verify.
+tree="$(cargo tree -p chef -e normal,dev,build --locked --prefix none --no-dedupe)"
+if grep -E '^(native-tls|openssl|openssl-sys|ring) v' <<<"$tree"; then
   echo "verify: a forbidden TLS/crypto crate is in the dependency tree" >&2
   exit 1
 fi
+grep -q '^aws-lc-rs v' <<<"$tree" || { echo "verify: aws-lc-rs missing from the dependency tree" >&2; exit 1; }
 echo "verify: OK"

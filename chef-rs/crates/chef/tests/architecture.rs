@@ -1,183 +1,331 @@
 //! Architecture rules of `.modernisation/context/02-build.md`, enforced by scanning the sources.
 //! Written first in U-00a: every later unit must keep it green.
+//!
+//! The scan works on identifiers, not substrings: comments and string literals are removed, then
+//! the code is split into identifier tokens. A forbidden crate or layer name is caught however it
+//! is reached: `use axum as web`, `crate::{http, store}`, `super::super::store`. A layer must not
+//! use another layer's name as an identifier at all, which also keeps the code readable.
+//! DDL is searched inside string literals, where SQL lives.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)] // test binary: panics are the failure signal
 
 use std::fs;
 use std::path::{Path, PathBuf};
 
+fn src() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("src")
+}
+
 fn rust_files(dir: &Path) -> Vec<PathBuf> {
     let mut out = Vec::new();
-    if let Ok(entries) = fs::read_dir(dir) {
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if path.is_dir() {
-                out.extend(rust_files(&path));
-            } else if path.extension().is_some_and(|e| e == "rs") {
-                out.push(path);
-            }
+    for entry in fs::read_dir(dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display())) {
+        let path = entry.unwrap().path();
+        if path.is_dir() {
+            out.extend(rust_files(&path));
+        } else if path.extension().is_some_and(|e| e == "rs") {
+            out.push(path);
         }
     }
     out
 }
 
-fn src() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("src")
+fn prev_is_ident(b: &[char], i: usize) -> bool {
+    i > 0 && (b[i - 1].is_alphanumeric() || b[i - 1] == '_')
 }
 
-/// Strips `//` comments so that documentation may name forbidden things.
-fn code_of(path: &Path) -> String {
-    let text = fs::read_to_string(path).unwrap_or_default();
-    text.lines()
-        .map(|l| match l.find("//") {
-            Some(i) => &l[..i],
-            None => l,
-        })
-        .collect::<Vec<_>>()
-        .join("\n")
+/// Splits Rust source into (code without comments and literals, contents of string literals).
+fn lex(text: &str) -> (String, Vec<String>) {
+    let b: Vec<char> = text.chars().collect();
+    let (mut code, mut strings) = (String::new(), Vec::new());
+    let mut i = 0;
+    while i < b.len() {
+        let c = b[i];
+        let next = b.get(i + 1).copied();
+        if c == '/' && next == Some('/') {
+            while i < b.len() && b[i] != '\n' {
+                i += 1;
+            }
+        } else if c == '/' && next == Some('*') {
+            let mut depth = 0;
+            while i < b.len() {
+                if b[i] == '/' && b.get(i + 1) == Some(&'*') {
+                    depth += 1;
+                    i += 2;
+                } else if b[i] == '*' && b.get(i + 1) == Some(&'/') {
+                    depth -= 1;
+                    i += 2;
+                    if depth == 0 {
+                        break;
+                    }
+                } else {
+                    i += 1;
+                }
+            }
+            code.push(' ');
+        } else if c == 'r' && (next == Some('"') || next == Some('#')) && !prev_is_ident(&b, i) {
+            let mut j = i + 1;
+            let mut hashes = 0;
+            while j < b.len() && b[j] == '#' {
+                hashes += 1;
+                j += 1;
+            }
+            if j < b.len() && b[j] == '"' {
+                j += 1;
+                let start = j;
+                while j < b.len()
+                    && !(b[j] == '"' && (0..hashes).all(|k| b.get(j + 1 + k) == Some(&'#')))
+                {
+                    j += 1;
+                }
+                strings.push(b[start..j.min(b.len())].iter().collect());
+                i = j + 1 + hashes;
+                code.push(' ');
+            } else {
+                code.push(c);
+                i += 1;
+            }
+        } else if c == '"' {
+            let mut j = i + 1;
+            let mut s = String::new();
+            while j < b.len() && b[j] != '"' {
+                if b[j] == '\\' {
+                    j += 1;
+                }
+                if j < b.len() {
+                    s.push(b[j]);
+                }
+                j += 1;
+            }
+            strings.push(s);
+            i = j + 1;
+            code.push(' ');
+        } else if c == '\'' && next.is_some() && b.get(i + 2) == Some(&'\'') {
+            i += 3; // char literal 'x'
+            code.push(' ');
+        } else {
+            code.push(c);
+            i += 1;
+        }
+    }
+    (code, strings)
 }
 
-fn violations(layer: &str, forbidden: &[&str]) -> Vec<String> {
+fn identifiers(code: &str) -> Vec<String> {
+    code.split(|c: char| !(c.is_alphanumeric() || c == '_'))
+        .filter(|t| !t.is_empty())
+        .map(str::to_string)
+        .collect()
+}
+
+/// Every identifier in `layer` (a directory, or `name.rs`) checked against `forbidden`.
+fn assert_clean(layer: &str, forbidden: &[&str], why: &str) {
+    let path = src().join(layer);
+    assert!(
+        path.exists(),
+        "layer {layer} is missing: {}",
+        path.display()
+    );
+    let files = if path.is_dir() {
+        rust_files(&path)
+    } else {
+        vec![path]
+    };
+    assert!(!files.is_empty(), "layer {layer} has no source file");
     let mut found = Vec::new();
-    let dir = src().join(layer);
-    for file in rust_files(&dir) {
-        let code = code_of(&file);
-        for needle in forbidden {
-            if code.contains(needle) {
-                found.push(format!("{}: uses `{}`", file.display(), needle));
+    for f in &files {
+        let (code, _) = lex(&fs::read_to_string(f).unwrap());
+        for id in identifiers(&code) {
+            if forbidden.contains(&id.as_str()) {
+                found.push(format!("{}: `{}`", f.display(), id));
             }
         }
     }
-    found
+    found.dedup();
+    assert!(found.is_empty(), "{why}:\n{}", found.join("\n"));
 }
 
-const FRAMEWORK_CRATES: &[&str] = &[
-    "axum::",
-    "sqlx::",
-    "reqwest::",
-    "lettre::",
-    "tokio::",
-    "rust_xlsxwriter::",
-    "tower_http::",
-    "croner::",
+const FRAMEWORKS: [&str; 8] = [
+    "axum",
+    "sqlx",
+    "reqwest",
+    "lettre",
+    "tokio",
+    "rust_xlsxwriter",
+    "tower_http",
+    "croner",
 ];
 
 #[test]
 fn domain_is_pure() {
-    let mut forbidden: Vec<&str> = FRAMEWORK_CRATES.to_vec();
-    forbidden.extend([
-        "crate::http",
-        "crate::store",
-        "crate::jobs",
-        "crate::integrations",
-    ]);
-    let v = violations("domain", &forbidden);
-    assert!(
-        v.is_empty(),
-        "domain must not depend on frameworks or outer layers:\n{}",
-        v.join("\n")
+    let mut f: Vec<&str> = FRAMEWORKS.to_vec();
+    f.extend(["http", "store", "jobs", "integrations"]);
+    assert_clean(
+        "domain",
+        &f,
+        "domain must not depend on frameworks or outer layers",
     );
 }
 
 #[test]
 fn store_depends_on_domain_only() {
-    let v = violations(
+    assert_clean(
         "store",
         &[
-            "crate::http",
-            "crate::jobs",
-            "crate::integrations",
-            "axum::",
-            "reqwest::",
-            "lettre::",
+            "http",
+            "jobs",
+            "integrations",
+            "axum",
+            "reqwest",
+            "lettre",
+            "tower_http",
         ],
+        "store may only use domain",
     );
-    assert!(v.is_empty(), "store may only use domain:\n{}", v.join("\n"));
 }
 
 #[test]
 fn integrations_depend_on_domain_only() {
-    let v = violations(
+    assert_clean(
         "integrations",
-        &[
-            "crate::http",
-            "crate::jobs",
-            "crate::store",
-            "axum::",
-            "sqlx::",
-        ],
-    );
-    assert!(
-        v.is_empty(),
-        "integrations may only use domain:\n{}",
-        v.join("\n")
+        &["http", "jobs", "store", "axum", "sqlx", "tower_http"],
+        "integrations may only use domain",
     );
 }
 
 #[test]
 fn http_has_no_sql_and_no_direct_integrations() {
-    let v = violations("http", &["sqlx::", "crate::jobs", "crate::integrations"]);
-    assert!(
-        v.is_empty(),
-        "http must reach the database through store and integrations through domain traits:\n{}",
-        v.join("\n")
+    assert_clean(
+        "http",
+        &[
+            "sqlx",
+            "jobs",
+            "integrations",
+            "reqwest",
+            "lettre",
+            "rust_xlsxwriter",
+            "croner",
+        ],
+        "http must reach the database through store and integrations through domain traits",
     );
 }
 
 #[test]
 fn jobs_use_integrations_through_traits() {
-    let v = violations(
+    assert_clean(
         "jobs",
-        &["crate::http", "crate::integrations", "axum::", "sqlx::"],
-    );
-    assert!(
-        v.is_empty(),
-        "jobs may use domain and store only:\n{}",
-        v.join("\n")
+        &[
+            "http",
+            "integrations",
+            "axum",
+            "sqlx",
+            "tower_http",
+            "reqwest",
+            "lettre",
+            "rust_xlsxwriter",
+        ],
+        "jobs may use domain and store only (outside systems through domain traits)",
     );
 }
 
 #[test]
 fn config_is_a_leaf() {
+    assert_clean(
+        "config.rs",
+        &["domain", "http", "store", "jobs", "integrations"],
+        "config must be a leaf",
+    );
+}
+
+/// Only the known roots: `lib.rs`, `main.rs`, `config.rs` and the five layer folders.
+#[test]
+fn src_root_holds_only_known_entries() {
+    let allowed = [
+        "lib.rs",
+        "main.rs",
+        "config.rs",
+        "domain",
+        "http",
+        "store",
+        "integrations",
+        "jobs",
+    ];
+    let mut extra = Vec::new();
+    for entry in fs::read_dir(src()).unwrap() {
+        let name = entry.unwrap().file_name().to_string_lossy().to_string();
+        if !allowed.contains(&name.as_str()) {
+            extra.push(name);
+        }
+    }
+    assert!(
+        extra.is_empty(),
+        "unknown entries at the root of src/ (put code in a layer): {extra:?}"
+    );
+}
+
+/// No sqlx compile-time macros (02-build.md): they need a live schema to build, and `migrate!`
+/// would embed migrations. The dev-only `macros`/`migrate` features must stay test-only.
+#[test]
+fn no_sqlx_compile_time_macros() {
     let mut found = Vec::new();
-    let file = src().join("config.rs");
-    let code = code_of(&file);
-    for needle in [
-        "crate::domain",
-        "crate::http",
-        "crate::store",
-        "crate::jobs",
-        "crate::integrations",
-    ] {
-        if code.contains(needle) {
-            found.push(format!("config.rs uses `{needle}`"));
+    for f in rust_files(&src()) {
+        let (code, _) = lex(&fs::read_to_string(&f).unwrap());
+        let compact: String = code.split_whitespace().collect();
+        for m in [
+            "query!(",
+            "query_as!(",
+            "query_scalar!(",
+            "query_file!(",
+            "query_as_unchecked!(",
+            "migrate!(",
+        ] {
+            if compact.contains(m) {
+                found.push(format!("{}: `{}`", f.display(), m));
+            }
         }
     }
     assert!(
         found.is_empty(),
-        "config must be a leaf:\n{}",
+        "runtime sqlx queries only:\n{}",
         found.join("\n")
     );
 }
 
+/// DDL inside string literals (where SQL lives), whitespace-normalised.
 #[test]
 fn no_ddl_outside_tests() {
-    let ddl = [
-        "create table",
-        "alter table",
-        "drop table",
-        "create index",
-        "drop index",
-        "create schema",
-        "drop schema",
-        "truncate ",
+    const VERBS: [&str; 3] = ["create", "alter", "drop"];
+    const OBJECTS: [&str; 14] = [
+        "table",
+        "index",
+        "unique",
+        "type",
+        "sequence",
+        "database",
+        "schema",
+        "view",
+        "function",
+        "extension",
+        "trigger",
+        "materialized",
+        "or",
+        "temporary",
     ];
     let mut found = Vec::new();
-    for file in rust_files(&src()) {
-        let code = code_of(&file).to_lowercase();
-        for needle in ddl {
-            if code.contains(needle) {
-                found.push(format!("{}: contains `{}`", file.display(), needle));
+    for f in rust_files(&src()) {
+        let (_, strings) = lex(&fs::read_to_string(&f).unwrap());
+        for s in strings {
+            let words: Vec<String> = s
+                .to_lowercase()
+                .split_whitespace()
+                .map(str::to_string)
+                .collect();
+            for w in words.windows(2) {
+                if VERBS.contains(&w[0].as_str()) && OBJECTS.contains(&w[1].as_str()) {
+                    found.push(format!("{}: `{} {}`", f.display(), w[0], w[1]));
+                }
+            }
+            if words.iter().any(|w| w == "truncate") {
+                found.push(format!("{}: `truncate`", f.display()));
             }
         }
     }
@@ -188,22 +336,60 @@ fn no_ddl_outside_tests() {
     );
 }
 
+/// "Today" comes from the injected Clock: no time function in SQL, and no wall-clock call
+/// outside the default Clock (`domain/clock.rs`).
 #[test]
-fn no_sql_in_time_functions() {
-    // The only wall-clock read allowed is the default Clock implementation.
+fn time_only_from_the_clock() {
     let clock = src().join("domain").join("clock.rs");
     let mut found = Vec::new();
-    for file in rust_files(&src()).into_iter().filter(|f| *f != clock) {
-        let code = code_of(&file).to_lowercase();
-        for needle in ["current_date", "now()"] {
-            if code.contains(needle) {
-                found.push(format!("{}: contains `{}`", file.display(), needle));
+    for f in rust_files(&src()) {
+        let (code, strings) = lex(&fs::read_to_string(&f).unwrap());
+        for s in &strings {
+            let l = s.to_lowercase();
+            let words = l.split_whitespace().collect::<Vec<_>>().join(" ");
+            let sql_time = [
+                "current_date",
+                "current_timestamp",
+                "current_time",
+                "localtimestamp",
+                "localtime",
+                "now()",
+                "clock_timestamp(",
+                "statement_timestamp(",
+                "transaction_timestamp(",
+            ];
+            if sql_time.iter().any(|t| words.contains(t)) {
+                found.push(format!("{}: SQL time function", f.display()));
+            }
+        }
+        if f != clock {
+            for w in identifiers(&code).windows(2) {
+                if (w[0] == "Utc" || w[0] == "Local" || w[0] == "SystemTime") && w[1] == "now" {
+                    found.push(format!("{}: `{}::now`", f.display(), w[0]));
+                }
             }
         }
     }
     assert!(
         found.is_empty(),
-        "\"today\" comes from the injected Clock, never from SQL or now() (ADR-002 amendment 1):\n{}",
+        "\"today\" comes from the injected Clock (ADR-002 amendment 1):\n{}",
         found.join("\n")
+    );
+}
+
+/// The scanner itself must catch the bypasses a substring match missed.
+#[test]
+fn scanner_catches_known_bypasses() {
+    let src = "use crate::{http, store};\nuse super::super::store as s;\nuse axum as web; // tokio\nconst Q: &str = \"CREATE  UNIQUE INDEX x\";\nlet u = \"http://x // y\";";
+    let (code, strings) = lex(src);
+    let ids = identifiers(&code);
+    for needle in ["http", "store", "axum"] {
+        assert!(ids.iter().any(|i| i == needle), "{needle}");
+    }
+    assert!(!ids.iter().any(|i| i == "tokio"), "comments are ignored");
+    assert!(strings.iter().any(|s| s == "CREATE  UNIQUE INDEX x"));
+    assert!(
+        strings.iter().any(|s| s == "http://x // y"),
+        "// inside a string is not a comment"
     );
 }

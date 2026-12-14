@@ -11,3 +11,45 @@ use std::pin::Pin;
 /// `Arc<dyn Trait + Send + Sync>` in the application state.
 /// `TokenVerifier` (U-00c), `Mailer` (U-08) and `SlackApi` (U-09) copy this shape.
 pub type BoxFuture<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
+
+#[cfg(test)]
+mod tests {
+    use super::BoxFuture;
+    use std::sync::Arc;
+
+    /// The pattern later traits copy: object-safe, `Send`, held behind `Arc<dyn ...>`.
+    trait Greeter: Send + Sync {
+        fn greet<'a>(&'a self, name: &'a str) -> BoxFuture<'a, String>;
+    }
+
+    struct Hello;
+
+    impl Greeter for Hello {
+        fn greet<'a>(&'a self, name: &'a str) -> BoxFuture<'a, String> {
+            Box::pin(async move { format!("hello {name}") })
+        }
+    }
+
+    fn assert_send<T: Send>(_: &T) {}
+
+    #[test]
+    fn async_trait_pattern_is_object_safe_and_send() {
+        let g: Arc<dyn Greeter + Send + Sync> = Arc::new(Hello);
+        let fut = g.greet("chef");
+        assert_send(&fut);
+        let out = futures_lite_block_on(fut);
+        assert_eq!(out, "hello chef");
+    }
+
+    /// Minimal executor for a future that never waits (no tokio in domain).
+    fn futures_lite_block_on<F: std::future::Future>(f: F) -> F::Output {
+        use std::task::{Context, Poll, Waker};
+        let mut f = std::pin::pin!(f);
+        let mut cx = Context::from_waker(Waker::noop());
+        loop {
+            if let Poll::Ready(v) = f.as_mut().poll(&mut cx) {
+                return v;
+            }
+        }
+    }
+}

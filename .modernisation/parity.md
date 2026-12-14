@@ -14,7 +14,7 @@ Kept by the lead, checked by the proof hat. A change here, a new mask above all,
 | Batches | B-01, B-03 | Which rows are created or changed (schedules, attendances, guest rows, `next_date`, `is_inactive`); which runs pick which rules | Run time within the cron minute; log lines; Quartz internals | DB state after one triggered run, compared by business keys (office, menu, date, user) |
 | Reports (workbook) | F-01 (via A-18, E-01) | Sheet names and order; every non-empty cell value and its position | Workbook bytes, styles, fonts, column widths, POI metadata, zip order | Cell dump (`capture.py` `dump_xlsx`) compared exactly |
 | Emails | E-01 | From, to, subject, plain-text body, attachment file name, attachment content (as F-01), attachment MIME type (D-1-06) | Message-ID, Date header, MIME boundaries, transfer encoding, the SMTP conversation | Local SMTP sink (mailpit), compared field by field |
-| Slack messages | E-02, E-03, A-02 | Message text, attachment fields and buttons, button values, callback id, reply texts, which users get how many messages | Slack request ids, timestamps, HTTP client headers | Fake Slack endpoint (needs a configurable base URL in the new system, see IMP) and the existing `SlackMessagesTest` cases. **Gap today**: outbound Slack is hard-coded to slack.com (`SlackApiClient.kt:55`). Gap accepted by the decider on 2026-12-14. Until a fake Slack exists, the reference is `SlackMessagesTest` and `LunchReminderServiceTest` |
+| Slack messages | E-02, E-03, A-02 | Message text, attachment fields and buttons, button values, callback id, reply texts, which users get how many messages | Slack request ids, timestamps, HTTP client headers | Fake Slack endpoint (needs a configurable base URL in the new system, IMP-1-11) and the existing `SlackMessagesTest` cases. **Gap today**: outbound Slack is hard-coded to slack.com (`SlackApiClient.kt:55`). Gap accepted by the decider on 2026-12-14. Until a fake Slack exists, the reference is `SlackMessagesTest` and `LunchReminderServiceTest` |
 | Database | I-05 | Business data after each golden step: the 9 tables, `is_deleted` flags, tri-state `is_attending`, counts | Technical UUIDs (by label), physical order, Flyway history table | Table dump by business keys after the golden scenario |
 
 ## Project-specific masks
@@ -40,4 +40,4 @@ Kept by the lead, checked by the proof hat. A change here, a new mask above all,
 
 - Signed by: Matheo Brise, decider (stated in chat; also the lead and the proof hat, see RK-1-06 and RK-1-08)
 - Date: 2026-12-14
-- Scope: the whole table, the five project-specific masks, and the outbound Slack gap (Slack messages row) with its replacement reference
+- Scope: the whole table, the six project-specific mask rows (presented in chat as five: the two error-body masks were described together), and the outbound Slack gap (Slack messages row) with its replacement reference

@@ -1,6 +1,6 @@
 # Context pack, layer 1: what the system does
 
-Lunatech Chef, legacy at baseline `aa5c15a`. Written in step 1 (2026-12-14). Short on purpose: it points to the detail, it does not copy it. Reviewed and approved by Matheo Brise (business expert and decider) on 2026-12-14. Inventory and rules were confirmed the same day.
+Lunatech Chef, legacy at baseline `aa5c15a`. Written in step 1 (2026-12-14). Short on purpose: it points to the detail, it does not copy it. Reviewed and approved by Matheo Brise (business expert and decider) on 2026-12-14, and corrected the same day after the gate 1 agent check (stale seats, parity status, register ranges). A second team member has not reviewed it (solo run).
 
 ## In one paragraph
 
@@ -12,9 +12,9 @@ Lunatech Chef plans the shared office lunches at Lunatech. Admins keep a catalog
 |---|---|---|
 | Employee (any Keycloak user with a verified email) | Says yes or no to lunches, sees who joins, picks an office, opts out | S-03, S-04, S-05; Slack DMs |
 | Admin (Keycloak client role `admin`, held by the `backoffice` and `hrm` groups per CLAUDE.md) | Manages offices, dishes, menus, lunches, users; sets guest counts; downloads reports | S-06..S-11 |
-| Finance (`finance@lunatech.nl` by default) | Receives the monthly report | E-01 |
-| Operations | Runs it on Clever Cloud (one XS instance, CLAUDE.md), Keycloak, Slack app, SMTP | M-1-06 |
-| Client seats (decider, business expert, operations) | Not named yet | Q-1-01 |
+| Finance (`finance@lunatech.nl` by default) | Receives the monthly report and relies on its exact layout | E-01 |
+| Operations | Runs it on Clever Cloud (a single instance; JVM Europe/Amsterdam, en_NL), Keycloak, Slack app, SMTP | M-1-06 |
+| Client seats (decider, business expert, operations) | All three held by Matheo Brise, also the Lunatech lead (Q-1-01, RK-1-08) | `TEAM.md` |
 
 ## Glossary
 
@@ -43,10 +43,10 @@ Backend 4,560 lines of Kotlin (80 files), frontend 4,929 lines of JS/JSX (51 fil
 | Business rules | [`rules.md`](../rules.md), lane 1, R-1-01..R-1-26 |
 | Data dictionary | migrations `src/main/resources/db/migration/V1..V12`, summarised per module; schema golden is a gap ([`golden/B-04`](../golden/B-04/README.md)) |
 | Golden datasets | [`golden/README.md`](../golden/README.md): 121 steps, 20 interfaces captured; gaps are screens, the SPA, outbound Slack and the schema |
-| What must be the same | [`parity.md`](../parity.md) (draft, not signed) |
+| What must be the same | [`parity.md`](../parity.md) (signed by the decider, 2026-12-14) |
 | Bugs kept on purpose | [`known-defects.md`](../known-defects.md), D-1-01..D-1-21 |
-| Open questions | [`questions.md`](../questions.md), Q-1-01..Q-1-13 |
-| Risks | [`risks.md`](../risks.md), RK-1-01..RK-1-07 |
+| Open questions | [`questions.md`](../questions.md), Q-1-01..Q-1-13 (open: Q-1-02, Q-1-11; partly open: Q-1-05) |
+| Risks | [`risks.md`](../risks.md), RK-1-01..RK-1-09 |
 | Later, not now | [`improvement-backlog.md`](../improvement-backlog.md) |
 
 ## Things that surprise newcomers

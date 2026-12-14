@@ -1,0 +1,7 @@
+{
+  "step": 112,
+  "actor": "admin",
+  "method": "DELETE",
+  "path": "/recurrentschedules/{{recurrent:R3}}",
+  "body": null
+}

@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "uuid": "{{menu:Menu B}}",
+    "name": "Menu B",
+    "dishesUuids": [
+      "{{dish:Fish}}",
+      "{{dish:Tomato soup}}"
+    ],
+    "isDeleted": false
+  }
+}

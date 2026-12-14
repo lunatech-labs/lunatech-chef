@@ -17,7 +17,7 @@ Kept by the lead. It changes at init, at a step change and at a gate, and at no 
 
 | Step | Status | Gate signed by | Date |
 |---|---|---|---|
-| 1. Understand | not started | | |
+| 1. Understand | in progress | | |
 | 2. Decide | not started | | |
 | 3. Build and prove | not started | | |
 | 4. Switch | not started | | |
@@ -29,3 +29,4 @@ Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, 
 One line per step change or gate. The detail is in git, in the pull requests and in the gate reports.
 
 - 2026-12-14 workspace initialised (independent of `origin/modernisation-trial`, see RK-1-01)
+- 2026-12-14 step 1 started on `understand/split` (solo: split, lane and consolidate on one branch)

@@ -1,0 +1,13 @@
+{
+  "step": 87,
+  "actor": "anonymous",
+  "method": "POST",
+  "path": "/slack",
+  "body": null,
+  "rawBody": "payload={\"callback_id\": \"Rotterdam_Friday\", \"actions\": [{\"name\": \"decision\", \"value\": \"{{new-4}}_true\"}]}",
+  "headers": {
+    "X-Slack-Request-Timestamp": "<computed>",
+    "X-Slack-Signature": "<computed>",
+    "Content-Type": "application/x-www-form-urlencoded"
+  }
+}

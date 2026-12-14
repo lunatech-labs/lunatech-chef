@@ -1,0 +1,7 @@
+{
+  "step": 33,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/menusWithDishesInfo",
+  "body": null
+}

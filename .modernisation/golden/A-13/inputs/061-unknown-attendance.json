@@ -1,0 +1,9 @@
+{
+  "step": 61,
+  "actor": "admin",
+  "method": "PUT",
+  "path": "/attendances/{{new-3}}",
+  "body": {
+    "isAttending": true
+  }
+}

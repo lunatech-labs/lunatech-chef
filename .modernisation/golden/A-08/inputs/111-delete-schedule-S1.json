@@ -1,0 +1,7 @@
+{
+  "step": 111,
+  "actor": "admin",
+  "method": "DELETE",
+  "path": "/schedules/{{schedule:S1}}",
+  "body": null
+}

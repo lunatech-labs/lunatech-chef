@@ -14,3 +14,13 @@ Rules: nothing here is built during the migration. An item moves out only throug
 
 | ID | Item | Type | Why it matters | Source | Found in (step or unit) | Suggested priority |
 |---|---|---|---|---|---|---|
+| IMP-1-01 | Remove N+1 queries in the "with info" services and menu listing | performance | One query per row for every list screen | `persistence/services/*WithScheduleInfoService.kt`, `SchedulesWithMenuInfoService.kt`, `MenusService.kt:31-48` | step 1 | medium |
+| IMP-1-02 | Add unique keys: attendances (schedule, user), dishes_on_menus (menu, dish); consider case-insensitive user email | data quality | Duplicates are possible today | `mig/V4`, `mig/V8`, `mig/V11` | step 1 | medium |
+| IMP-1-03 | Replace the unbounded in-process user cache, or make it safe for more than one instance | operations | Stale users across instances; rolled-back user can stay cached | `persistence/services/UsersService.kt:34-35,147-148` | step 1 | low |
+| IMP-1-04 | One explicit time zone for all dates (jobs, deletes, enrolment, frontend) | improvement | Today the jobs, server and browser can disagree on "today" | D-1-03, D-1-08, D-1-09 | step 1 | high |
+| IMP-1-05 | Quartz: shut down on stop; persistent job store or misfire policy; single-instance guarantee | operations | Missed runs are lost; duplicate runs with two instances | `Application.kt:217-220`, `quartz.properties:7` | step 1 | medium |
+| IMP-1-06 | Clean up config names (`SENDGRID_PORT`, `SLACK_USER_TOKEN`) and make `MailerConfig` optional when reports are off | operations | Leftover names from a provider change | `application.conf:39-58`, `Application.kt:105` | step 1 | low |
+| IMP-1-07 | Update CLAUDE.md: React 19 + Vite (not React 18 / CRA), Ktor plugin 3.6.2 | debt | Docs drift misleads newcomers and agents | `frontend/package.json:22-57`, `build.gradle.kts` | step 1 | low |
+| IMP-1-08 | Delete confirmations in admin lists; show attendance and report errors to the user | improvement | Deletes are immediate; failures only logged to console | `frontend/src/components/admin/*/List*.jsx`, `ReportsActionCreators.js:37-39` | step 1 | low |
+| IMP-1-09 | Define page components outside `Main` to avoid remounting routes on every Redux change | debt | Typed input can be lost on background refresh | `frontend/src/components/Main.jsx:196-400` | step 1 | low |
+| IMP-1-10 | Remove dead code: `UUIDSerializer` (kotlinx, not referenced anywhere in `src/main`), `WhoIsJoining` `handleSave`/`externalCount` button | debt | Noise | `api/serialization/UUIDSerializer.kt:10`, `frontend/src/components/WhoIsJoining.jsx:177-180` | step 1 | low |

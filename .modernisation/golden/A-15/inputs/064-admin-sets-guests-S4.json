@@ -1,0 +1,9 @@
+{
+  "step": 64,
+  "actor": "admin",
+  "method": "PUT",
+  "path": "/externalAttendances/{{external:S4}}",
+  "body": {
+    "attendancesCount": 2
+  }
+}

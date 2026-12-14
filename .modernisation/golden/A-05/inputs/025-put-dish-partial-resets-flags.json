@@ -1,0 +1,9 @@
+{
+  "step": 25,
+  "actor": "admin",
+  "method": "PUT",
+  "path": "/dishes/{{dish:Bread}}",
+  "body": {
+    "name": "Bread"
+  }
+}

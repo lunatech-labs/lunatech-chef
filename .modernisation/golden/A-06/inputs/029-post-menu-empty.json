@@ -1,0 +1,10 @@
+{
+  "step": 29,
+  "actor": "admin",
+  "method": "POST",
+  "path": "/menus",
+  "body": {
+    "name": "Menu Empty",
+    "dishesUuids": []
+  }
+}

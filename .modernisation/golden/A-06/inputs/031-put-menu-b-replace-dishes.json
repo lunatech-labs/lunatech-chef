@@ -1,0 +1,13 @@
+{
+  "step": 31,
+  "actor": "admin",
+  "method": "PUT",
+  "path": "/menus/{{menu:Menu B}}",
+  "body": {
+    "name": "Menu B",
+    "dishesUuids": [
+      "{{dish:Fish}}",
+      "{{dish:Tomato soup}}"
+    ]
+  }
+}

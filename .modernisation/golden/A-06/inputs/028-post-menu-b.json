@@ -1,0 +1,12 @@
+{
+  "step": 28,
+  "actor": "admin",
+  "method": "POST",
+  "path": "/menus",
+  "body": {
+    "name": "Menu B",
+    "dishesUuids": [
+      "{{dish:Fish}}"
+    ]
+  }
+}

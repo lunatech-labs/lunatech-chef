@@ -1,0 +1,7 @@
+{
+  "step": 24,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/dishes",
+  "body": null
+}

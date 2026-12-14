@@ -1,0 +1,4 @@
+{
+  "trigger": "B-02 cron, report for the month before the capture day",
+  "step": 105
+}

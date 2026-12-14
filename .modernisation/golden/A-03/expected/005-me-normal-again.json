@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "isAdmin": false,
+    "uuid": "{{user:normal}}",
+    "name": "Normal User",
+    "emailAddress": "normal.user@lunatech.nl",
+    "officeUuid": "",
+    "optOutLunches": false
+  }
+}

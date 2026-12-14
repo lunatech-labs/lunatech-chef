@@ -1,0 +1,7 @@
+{
+  "step": 104,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/recurrentschedules/{{recurrent:R3}}",
+  "body": null
+}

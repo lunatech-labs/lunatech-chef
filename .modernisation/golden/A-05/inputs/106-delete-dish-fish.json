@@ -1,0 +1,7 @@
+{
+  "step": 106,
+  "actor": "admin",
+  "method": "DELETE",
+  "path": "/dishes/{{dish:Fish}}",
+  "body": null
+}

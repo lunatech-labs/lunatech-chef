@@ -1,0 +1,612 @@
+{
+  "captured_on": "2026-12-14",
+  "legacy_baseline": "aa5c15a",
+  "jvm": "-Duser.timezone=Europe/Amsterdam -Duser.language=en -Duser.country=NL",
+  "steps": [
+    {
+      "step": 1,
+      "interface": "A-01",
+      "file": "001-health"
+    },
+    {
+      "step": 2,
+      "interface": "A-03",
+      "file": "002-me-no-token"
+    },
+    {
+      "step": 3,
+      "interface": "A-03",
+      "file": "003-me-normal-first-login"
+    },
+    {
+      "step": 4,
+      "interface": "A-03",
+      "file": "004-me-admin-first-login"
+    },
+    {
+      "step": 5,
+      "interface": "A-03",
+      "file": "005-me-normal-again"
+    },
+    {
+      "step": 6,
+      "interface": "A-03",
+      "file": "006-me-unverified-email"
+    },
+    {
+      "step": 7,
+      "interface": "A-03",
+      "file": "007-anonymous-offices"
+    },
+    {
+      "step": 8,
+      "interface": "A-03",
+      "file": "008-anonymous-schedulesWithMenusInfo"
+    },
+    {
+      "step": 9,
+      "interface": "A-03",
+      "file": "009-anonymous-users"
+    },
+    {
+      "step": 10,
+      "interface": "A-03",
+      "file": "010-anonymous-reports"
+    },
+    {
+      "step": 11,
+      "interface": "A-03",
+      "file": "011-anonymous-put-attendance"
+    },
+    {
+      "step": 12,
+      "interface": "A-04",
+      "file": "012-post-office-as-normal-forbidden"
+    },
+    {
+      "step": 13,
+      "interface": "A-04",
+      "file": "013-post-office-rotterdam"
+    },
+    {
+      "step": 14,
+      "interface": "A-04",
+      "file": "014-post-office-amsterdam"
+    },
+    {
+      "step": 15,
+      "interface": "A-04",
+      "file": "015-post-office-invalid-body"
+    },
+    {
+      "step": 16,
+      "interface": "A-04",
+      "file": "016-list-offices-as-normal"
+    },
+    {
+      "step": 17,
+      "interface": "A-04",
+      "file": "017-get-office"
+    },
+    {
+      "step": 18,
+      "interface": "A-04",
+      "file": "018-get-office-invalid-uuid"
+    },
+    {
+      "step": 19,
+      "interface": "A-04",
+      "file": "019-get-office-unknown"
+    },
+    {
+      "step": 20,
+      "interface": "A-04",
+      "file": "020-put-office"
+    },
+    {
+      "step": 21,
+      "interface": "A-05",
+      "file": "021-post-dish-soup"
+    },
+    {
+      "step": 22,
+      "interface": "A-05",
+      "file": "022-post-dish-bread"
+    },
+    {
+      "step": 23,
+      "interface": "A-05",
+      "file": "023-post-dish-fish"
+    },
+    {
+      "step": 24,
+      "interface": "A-05",
+      "file": "024-list-dishes"
+    },
+    {
+      "step": 25,
+      "interface": "A-05",
+      "file": "025-put-dish-partial-resets-flags"
+    },
+    {
+      "step": 26,
+      "interface": "A-05",
+      "file": "026-get-dish-after-partial-put"
+    },
+    {
+      "step": 27,
+      "interface": "A-06",
+      "file": "027-post-menu-a"
+    },
+    {
+      "step": 28,
+      "interface": "A-06",
+      "file": "028-post-menu-b"
+    },
+    {
+      "step": 29,
+      "interface": "A-06",
+      "file": "029-post-menu-empty"
+    },
+    {
+      "step": 30,
+      "interface": "A-06",
+      "file": "030-list-menus"
+    },
+    {
+      "step": 31,
+      "interface": "A-06",
+      "file": "031-put-menu-b-replace-dishes"
+    },
+    {
+      "step": 32,
+      "interface": "A-06",
+      "file": "032-get-menu-b"
+    },
+    {
+      "step": 33,
+      "interface": "A-07",
+      "file": "033-list-menus-with-dishes"
+    },
+    {
+      "step": 34,
+      "interface": "A-07",
+      "file": "034-get-menu-with-dishes"
+    },
+    {
+      "step": 35,
+      "interface": "A-07",
+      "file": "035-get-menu-with-dishes-invalid-uuid"
+    },
+    {
+      "step": 36,
+      "interface": "A-08",
+      "file": "036-post-schedule-as-normal-forbidden"
+    },
+    {
+      "step": 37,
+      "interface": "A-08",
+      "file": "037-post-schedule-S1"
+    },
+    {
+      "step": 38,
+      "interface": "A-08",
+      "file": "038-post-schedule-S2"
+    },
+    {
+      "step": 39,
+      "interface": "A-08",
+      "file": "039-post-schedule-S3"
+    },
+    {
+      "step": 40,
+      "interface": "A-08",
+      "file": "040-post-schedule-S4"
+    },
+    {
+      "step": 41,
+      "interface": "A-08",
+      "file": "041-post-schedule-S5"
+    },
+    {
+      "step": 42,
+      "interface": "A-08",
+      "file": "042-list-schedules"
+    },
+    {
+      "step": 43,
+      "interface": "A-08",
+      "file": "043-get-schedule"
+    },
+    {
+      "step": 44,
+      "interface": "A-08",
+      "file": "044-put-schedule-move-date"
+    },
+    {
+      "step": 45,
+      "interface": "A-09",
+      "file": "045-list-from-today"
+    },
+    {
+      "step": 46,
+      "interface": "A-09",
+      "file": "046-list-from-today-rotterdam"
+    },
+    {
+      "step": 47,
+      "interface": "A-09",
+      "file": "047-list-all"
+    },
+    {
+      "step": 48,
+      "interface": "A-09",
+      "file": "048-get-one"
+    },
+    {
+      "step": 49,
+      "interface": "A-09",
+      "file": "049-bad-fromdate"
+    },
+    {
+      "step": 50,
+      "interface": "A-14",
+      "file": "050-own-from-today"
+    },
+    {
+      "step": 51,
+      "interface": "A-14",
+      "file": "051-own-all"
+    },
+    {
+      "step": 52,
+      "interface": "A-14",
+      "file": "052-own-rotterdam"
+    },
+    {
+      "step": 53,
+      "interface": "A-14",
+      "file": "053-other-users-as-normal"
+    },
+    {
+      "step": 54,
+      "interface": "A-13",
+      "file": "054-normal-yes-S1"
+    },
+    {
+      "step": 55,
+      "interface": "A-13",
+      "file": "055-normal-no-S2"
+    },
+    {
+      "step": 56,
+      "interface": "A-13",
+      "file": "056-normal-yes-S4-past"
+    },
+    {
+      "step": 57,
+      "interface": "A-13",
+      "file": "057-normal-edits-admin-forbidden"
+    },
+    {
+      "step": 58,
+      "interface": "A-13",
+      "file": "058-admin-edits-normal-S3"
+    },
+    {
+      "step": 59,
+      "interface": "A-13",
+      "file": "059-admin-yes-S1"
+    },
+    {
+      "step": 60,
+      "interface": "A-13",
+      "file": "060-admin-yes-S4-past"
+    },
+    {
+      "step": 61,
+      "interface": "A-13",
+      "file": "061-unknown-attendance"
+    },
+    {
+      "step": 62,
+      "interface": "A-13",
+      "file": "062-post-attendance-for-other-forbidden"
+    },
+    {
+      "step": 63,
+      "interface": "A-15",
+      "file": "063-normal-sets-guests-S1"
+    },
+    {
+      "step": 64,
+      "interface": "A-15",
+      "file": "064-admin-sets-guests-S4"
+    },
+    {
+      "step": 65,
+      "interface": "A-15",
+      "file": "065-admin-sets-guests-S5-nobody-joining"
+    },
+    {
+      "step": 66,
+      "interface": "A-16",
+      "file": "066-list-from-today"
+    },
+    {
+      "step": 67,
+      "interface": "A-16",
+      "file": "067-list-all-rotterdam"
+    },
+    {
+      "step": 68,
+      "interface": "A-10",
+      "file": "068-from-today"
+    },
+    {
+      "step": 69,
+      "interface": "A-10",
+      "file": "069-all-amsterdam"
+    },
+    {
+      "step": 70,
+      "interface": "A-17",
+      "file": "070-list-as-normal-forbidden"
+    },
+    {
+      "step": 71,
+      "interface": "A-17",
+      "file": "071-list-as-admin"
+    },
+    {
+      "step": 72,
+      "interface": "A-17",
+      "file": "072-get-own"
+    },
+    {
+      "step": 73,
+      "interface": "A-17",
+      "file": "073-get-other-forbidden"
+    },
+    {
+      "step": 74,
+      "interface": "A-17",
+      "file": "074-put-own-office-and-optout"
+    },
+    {
+      "step": 75,
+      "interface": "A-17",
+      "file": "075-get-own-after-optout"
+    },
+    {
+      "step": 76,
+      "interface": "A-17",
+      "file": "076-put-own-without-optout-resets"
+    },
+    {
+      "step": 77,
+      "interface": "A-17",
+      "file": "077-get-own-after-reset"
+    },
+    {
+      "step": 78,
+      "interface": "A-18",
+      "file": "078-report-as-normal-forbidden"
+    },
+    {
+      "step": 79,
+      "interface": "A-18",
+      "file": "079-report-month-of-D+1"
+    },
+    {
+      "step": 80,
+      "interface": "A-18",
+      "file": "080-report-previous-month"
+    },
+    {
+      "step": 81,
+      "interface": "A-18",
+      "file": "081-report-empty-month"
+    },
+    {
+      "step": 82,
+      "interface": "A-18",
+      "file": "082-report-missing-params"
+    },
+    {
+      "step": 83,
+      "interface": "A-02",
+      "file": "083-slack-yes"
+    },
+    {
+      "step": 84,
+      "interface": "A-02",
+      "file": "084-slack-no"
+    },
+    {
+      "step": 85,
+      "interface": "A-02",
+      "file": "085-slack-yes-underscore-office"
+    },
+    {
+      "step": 86,
+      "interface": "A-02",
+      "file": "086-slack-bad-value"
+    },
+    {
+      "step": 87,
+      "interface": "A-02",
+      "file": "087-slack-unknown-attendance"
+    },
+    {
+      "step": 88,
+      "interface": "A-02",
+      "file": "088-slack-bad-signature"
+    },
+    {
+      "step": 89,
+      "interface": "A-02",
+      "file": "089-slack-stale-timestamp"
+    },
+    {
+      "step": 90,
+      "interface": "A-02",
+      "file": "090-slack-no-payload"
+    },
+    {
+      "step": 91,
+      "interface": "A-14",
+      "file": "091-admin-after-slack"
+    },
+    {
+      "step": 92,
+      "interface": "A-11",
+      "file": "092-post-rec-R1-due"
+    },
+    {
+      "step": 93,
+      "interface": "A-11",
+      "file": "093-post-rec-R2-today"
+    },
+    {
+      "step": 94,
+      "interface": "A-11",
+      "file": "094-post-rec-R3-later"
+    },
+    {
+      "step": 95,
+      "interface": "A-06",
+      "file": "095-post-menu-c"
+    },
+    {
+      "step": 96,
+      "interface": "A-11",
+      "file": "096-post-rec-R4-menu-c"
+    },
+    {
+      "step": 97,
+      "interface": "A-06",
+      "file": "097-delete-menu-c-before-job"
+    },
+    {
+      "step": 98,
+      "interface": "B-01",
+      "file": "098-schedules-after-job"
+    },
+    {
+      "step": 99,
+      "interface": "B-01",
+      "file": "099-all-schedules-after-job"
+    },
+    {
+      "step": 100,
+      "interface": "B-01",
+      "file": "100-recurrent-after-job"
+    },
+    {
+      "step": 101,
+      "interface": "A-12",
+      "file": "101-list-rotterdam"
+    },
+    {
+      "step": 102,
+      "interface": "A-12",
+      "file": "102-get-R3"
+    },
+    {
+      "step": 103,
+      "interface": "A-11",
+      "file": "103-put-R3"
+    },
+    {
+      "step": 104,
+      "interface": "A-11",
+      "file": "104-get-R3"
+    },
+    {
+      "step": 105,
+      "interface": "E-01",
+      "file": "105-monthly-report-email"
+    },
+    {
+      "step": 106,
+      "interface": "A-05",
+      "file": "106-delete-dish-fish"
+    },
+    {
+      "step": 107,
+      "interface": "A-07",
+      "file": "107-menu-b-after-dish-delete"
+    },
+    {
+      "step": 108,
+      "interface": "A-06",
+      "file": "108-delete-menu-b"
+    },
+    {
+      "step": 109,
+      "interface": "A-04",
+      "file": "109-delete-office-amsterdam"
+    },
+    {
+      "step": 110,
+      "interface": "A-04",
+      "file": "110-get-deleted-office"
+    },
+    {
+      "step": 111,
+      "interface": "A-08",
+      "file": "111-delete-schedule-S1"
+    },
+    {
+      "step": 112,
+      "interface": "A-11",
+      "file": "112-delete-R3"
+    },
+    {
+      "step": 113,
+      "interface": "A-08",
+      "file": "113-schedules-after-deletes"
+    },
+    {
+      "step": 114,
+      "interface": "A-10",
+      "file": "114-who-is-joining-after-deletes"
+    },
+    {
+      "step": 115,
+      "interface": "A-17",
+      "file": "115-delete-normal-user"
+    },
+    {
+      "step": 116,
+      "interface": "A-17",
+      "file": "116-list-after-delete"
+    },
+    {
+      "step": 117,
+      "interface": "A-03",
+      "file": "117-me-deleted-user"
+    },
+    {
+      "step": 118,
+      "interface": "A-18",
+      "file": "118-report-previous-month-after-user-delete"
+    },
+    {
+      "step": 119,
+      "interface": "A-13",
+      "file": "119-post-duplicate-attendance"
+    },
+    {
+      "step": 120,
+      "interface": "A-14",
+      "file": "120-admin-after-duplicate"
+    },
+    {
+      "step": 121,
+      "interface": "A-18",
+      "file": "121-report-previous-month-after-duplicate"
+    }
+  ]
+}

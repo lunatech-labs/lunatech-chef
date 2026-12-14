@@ -1,0 +1,216 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": [
+    {
+      "uuid": "{{attendance:normal:S5}}",
+      "userUuid": "{{user:normal}}",
+      "scheduleUuid": "{{schedule:S5}}",
+      "menu": {
+        "uuid": "{{menu:Menu B}}",
+        "name": "Menu B",
+        "dishes": [
+          {
+            "uuid": "{{dish:Tomato soup}}",
+            "name": "Tomato soup",
+            "description": "With basil",
+            "isVegetarian": true,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": true,
+            "isLactoseFree": false,
+            "isDeleted": false
+          },
+          {
+            "uuid": "{{dish:Fish}}",
+            "name": "Fish",
+            "description": "Grilled",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": true,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "date": "D+9",
+      "office": "Rotterdam",
+      "isAttending": false
+    },
+    {
+      "uuid": "{{attendance:normal:S3}}",
+      "userUuid": "{{user:normal}}",
+      "scheduleUuid": "{{schedule:S3}}",
+      "menu": {
+        "uuid": "{{menu:Menu A}}",
+        "name": "Menu A",
+        "dishes": [
+          {
+            "uuid": "{{dish:Tomato soup}}",
+            "name": "Tomato soup",
+            "description": "With basil",
+            "isVegetarian": true,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": true,
+            "isLactoseFree": false,
+            "isDeleted": false
+          },
+          {
+            "uuid": "{{dish:Bread}}",
+            "name": "Bread",
+            "description": "",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "date": "D+3",
+      "office": "Amsterdam",
+      "isAttending": false
+    },
+    {
+      "uuid": "{{attendance:normal:S1}}",
+      "userUuid": "{{user:normal}}",
+      "scheduleUuid": "{{schedule:S1}}",
+      "menu": {
+        "uuid": "{{menu:Menu A}}",
+        "name": "Menu A",
+        "dishes": [
+          {
+            "uuid": "{{dish:Tomato soup}}",
+            "name": "Tomato soup",
+            "description": "With basil",
+            "isVegetarian": true,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": true,
+            "isLactoseFree": false,
+            "isDeleted": false
+          },
+          {
+            "uuid": "{{dish:Bread}}",
+            "name": "Bread",
+            "description": "",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "date": "D+1",
+      "office": "Rotterdam",
+      "isAttending": false
+    },
+    {
+      "uuid": "{{attendance:normal:S2}}",
+      "userUuid": "{{user:normal}}",
+      "scheduleUuid": "{{schedule:S2}}",
+      "menu": {
+        "uuid": "{{menu:Menu B}}",
+        "name": "Menu B",
+        "dishes": [
+          {
+            "uuid": "{{dish:Tomato soup}}",
+            "name": "Tomato soup",
+            "description": "With basil",
+            "isVegetarian": true,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": true,
+            "isLactoseFree": false,
+            "isDeleted": false
+          },
+          {
+            "uuid": "{{dish:Fish}}",
+            "name": "Fish",
+            "description": "Grilled",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": true,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "date": "D+1",
+      "office": "Rotterdam",
+      "isAttending": false
+    },
+    {
+      "uuid": "{{attendance:normal:S4}}",
+      "userUuid": "{{user:normal}}",
+      "scheduleUuid": "{{schedule:S4}}",
+      "menu": {
+        "uuid": "{{menu:Menu A}}",
+        "name": "Menu A",
+        "dishes": [
+          {
+            "uuid": "{{dish:Tomato soup}}",
+            "name": "Tomato soup",
+            "description": "With basil",
+            "isVegetarian": true,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": true,
+            "isLactoseFree": false,
+            "isDeleted": false
+          },
+          {
+            "uuid": "{{dish:Bread}}",
+            "name": "Bread",
+            "description": "",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "date": "D-34",
+      "office": "Rotterdam",
+      "isAttending": false
+    }
+  ]
+}

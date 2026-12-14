@@ -1,0 +1,55 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": [
+    {
+      "uuid": "{{schedule:S4}}",
+      "menuUuid": "{{menu:Menu A}}",
+      "date": "D-34",
+      "officeUuid": "{{office:Rotterdam}}",
+      "isDeleted": false
+    },
+    {
+      "uuid": "{{schedule:S2}}",
+      "menuUuid": "{{menu:Menu B}}",
+      "date": "D+1",
+      "officeUuid": "{{office:Rotterdam}}",
+      "isDeleted": false
+    },
+    {
+      "uuid": "{{schedule:S1}}",
+      "menuUuid": "{{menu:Menu A}}",
+      "date": "D+1",
+      "officeUuid": "{{office:Rotterdam}}",
+      "isDeleted": false
+    },
+    {
+      "uuid": "{{schedule:S3}}",
+      "menuUuid": "{{menu:Menu A}}",
+      "date": "D+3",
+      "officeUuid": "{{office:Amsterdam}}",
+      "isDeleted": false
+    },
+    {
+      "uuid": "{{schedule:from-R1}}",
+      "menuUuid": "{{menu:Menu A}}",
+      "date": "D+4",
+      "officeUuid": "{{office:Rotterdam}}",
+      "isDeleted": false
+    },
+    {
+      "uuid": "{{schedule:from-R4}}",
+      "menuUuid": "{{menu:Menu C}}",
+      "date": "D+5",
+      "officeUuid": "{{office:Rotterdam}}",
+      "isDeleted": false
+    },
+    {
+      "uuid": "{{schedule:S5}}",
+      "menuUuid": "{{menu:Menu B}}",
+      "date": "D+9",
+      "officeUuid": "{{office:Rotterdam}}",
+      "isDeleted": false
+    }
+  ]
+}

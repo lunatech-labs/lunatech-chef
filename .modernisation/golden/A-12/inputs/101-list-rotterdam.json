@@ -1,0 +1,7 @@
+{
+  "step": 101,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/recurrentSchedulesWithMenusInfo?office={{office:Rotterdam}}",
+  "body": null
+}

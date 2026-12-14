@@ -1,0 +1,10 @@
+{
+  "step": 74,
+  "actor": "normal",
+  "method": "PUT",
+  "path": "/users/{{user:normal}}",
+  "body": {
+    "officeUuid": "{{office:Rotterdam}}",
+    "optOutLunches": true
+  }
+}

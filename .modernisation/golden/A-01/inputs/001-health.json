@@ -1,0 +1,7 @@
+{
+  "step": 1,
+  "actor": "anonymous",
+  "method": "GET",
+  "path": "/health-check",
+  "body": null
+}

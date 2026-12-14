@@ -1,0 +1,9 @@
+{
+  "step": 55,
+  "actor": "normal",
+  "method": "PUT",
+  "path": "/attendances/{{attendance:normal:S2}}",
+  "body": {
+    "isAttending": false
+  }
+}

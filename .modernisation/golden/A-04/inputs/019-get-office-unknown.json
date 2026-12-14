@@ -1,0 +1,7 @@
+{
+  "step": 19,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/offices/{{new-2}}",
+  "body": null
+}

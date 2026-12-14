@@ -1,0 +1,48 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": [
+    {
+      "uuid": "{{dish:Bread}}",
+      "name": "Bread",
+      "description": "Sourdough",
+      "isVegetarian": true,
+      "isHalal": false,
+      "hasNuts": false,
+      "hasSeafood": false,
+      "hasPork": false,
+      "hasBeef": false,
+      "isGlutenFree": false,
+      "isLactoseFree": true,
+      "isDeleted": false
+    },
+    {
+      "uuid": "{{dish:Fish}}",
+      "name": "Fish",
+      "description": "Grilled",
+      "isVegetarian": false,
+      "isHalal": false,
+      "hasNuts": false,
+      "hasSeafood": true,
+      "hasPork": false,
+      "hasBeef": false,
+      "isGlutenFree": false,
+      "isLactoseFree": false,
+      "isDeleted": false
+    },
+    {
+      "uuid": "{{dish:Tomato soup}}",
+      "name": "Tomato soup",
+      "description": "With basil",
+      "isVegetarian": true,
+      "isHalal": false,
+      "hasNuts": false,
+      "hasSeafood": false,
+      "hasPork": false,
+      "hasBeef": false,
+      "isGlutenFree": true,
+      "isLactoseFree": false,
+      "isDeleted": false
+    }
+  ]
+}

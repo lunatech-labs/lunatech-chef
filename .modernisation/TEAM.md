@@ -48,9 +48,9 @@ What each person owns right now. The lead updates this table at the split of ste
 
 | Lane | Step 1: legacy paths to read | Step 3: units | Step 4: part |
 |---|---|---|---|
-| 1 | `.` (whole repository) | | |
+| 1 | `.` (whole repository), read as six module groups: M-1-01 attendance and sign-up, M-1-02 planning, M-1-03 users and auth, M-1-04 reports and email, M-1-05 Slack reminders, M-1-06 platform (cut confirmed by Matheo Brise, 2026-12-14) | | |
 
-**Shared, owned by the lead:** (legacy paths nobody else reads: build files, configuration, schema, shared utilities)
+**Shared, owned by the lead:** `build.gradle.kts`, `settings.gradle.kts`, `gradle/`, `clevercloud/`, `docker-compose.yml`, `dockerdev/`, `src/main/resources/` (config and Flyway migrations), `frontend/package.json`, `frontend/vite.config.js`. Solo run: the lead reads them as M-1-06.
 
 ## What is yours, what is shared
 

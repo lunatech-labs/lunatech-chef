@@ -1,0 +1,11 @@
+{
+  "step": 39,
+  "actor": "admin",
+  "method": "POST",
+  "path": "/schedules",
+  "body": {
+    "menuUuid": "{{menu:Menu A}}",
+    "officeUuid": "{{office:Amsterdam}}",
+    "date": "D+2"
+  }
+}

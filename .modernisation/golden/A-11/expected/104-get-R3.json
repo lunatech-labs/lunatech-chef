@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "uuid": "{{recurrent:R3}}",
+    "menuUuid": "{{menu:Menu A}}",
+    "officeUuid": "{{office:Amsterdam}}",
+    "repetitionDays": 21,
+    "nextDate": "D+20",
+    "isDeleted": false
+  }
+}

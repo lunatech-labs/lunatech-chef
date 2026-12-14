@@ -1,0 +1,160 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": [
+    {
+      "uuid": "{{new-5}}",
+      "userUuid": "{{user:admin}}",
+      "scheduleUuid": "{{schedule:from-R4}}",
+      "menu": {
+        "uuid": "{{menu:Menu C}}",
+        "name": "Menu C",
+        "dishes": [
+          {
+            "uuid": "{{dish:Bread}}",
+            "name": "Bread",
+            "description": "",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "date": "D+5",
+      "office": "Rotterdam",
+      "isAttending": false
+    },
+    {
+      "uuid": "{{new-6}}",
+      "userUuid": "{{user:admin}}",
+      "scheduleUuid": "{{schedule:from-R1}}",
+      "menu": {
+        "uuid": "{{menu:Menu A}}",
+        "name": "Menu A",
+        "dishes": [
+          {
+            "uuid": "{{dish:Tomato soup}}",
+            "name": "Tomato soup",
+            "description": "With basil",
+            "isVegetarian": true,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": true,
+            "isLactoseFree": false,
+            "isDeleted": false
+          },
+          {
+            "uuid": "{{dish:Bread}}",
+            "name": "Bread",
+            "description": "",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "date": "D+4",
+      "office": "Rotterdam",
+      "isAttending": false
+    },
+    {
+      "uuid": "{{attendance:admin:S4}}",
+      "userUuid": "{{user:admin}}",
+      "scheduleUuid": "{{schedule:S4}}",
+      "menu": {
+        "uuid": "{{menu:Menu A}}",
+        "name": "Menu A",
+        "dishes": [
+          {
+            "uuid": "{{dish:Tomato soup}}",
+            "name": "Tomato soup",
+            "description": "With basil",
+            "isVegetarian": true,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": true,
+            "isLactoseFree": false,
+            "isDeleted": false
+          },
+          {
+            "uuid": "{{dish:Bread}}",
+            "name": "Bread",
+            "description": "",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "date": "D-34",
+      "office": "Rotterdam",
+      "isAttending": true
+    },
+    {
+      "uuid": "{{new-7}}",
+      "userUuid": "{{user:admin}}",
+      "scheduleUuid": "{{schedule:S4}}",
+      "menu": {
+        "uuid": "{{menu:Menu A}}",
+        "name": "Menu A",
+        "dishes": [
+          {
+            "uuid": "{{dish:Tomato soup}}",
+            "name": "Tomato soup",
+            "description": "With basil",
+            "isVegetarian": true,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": true,
+            "isLactoseFree": false,
+            "isDeleted": false
+          },
+          {
+            "uuid": "{{dish:Bread}}",
+            "name": "Bread",
+            "description": "",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "date": "D-34",
+      "office": "Rotterdam",
+      "isAttending": true
+    }
+  ]
+}

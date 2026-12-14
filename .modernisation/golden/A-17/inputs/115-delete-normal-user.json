@@ -1,0 +1,7 @@
+{
+  "step": 115,
+  "actor": "admin",
+  "method": "DELETE",
+  "path": "/users/{{user:normal}}",
+  "body": null
+}

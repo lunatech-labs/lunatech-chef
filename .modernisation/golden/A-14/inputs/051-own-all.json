@@ -1,0 +1,7 @@
+{
+  "step": 51,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/attendancesWithScheduleInfo/{{user:normal}}",
+  "body": null
+}

@@ -1,0 +1,7 @@
+{
+  "step": 18,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/offices/not-a-uuid",
+  "body": null
+}

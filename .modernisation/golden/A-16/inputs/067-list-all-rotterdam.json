@@ -1,0 +1,7 @@
+{
+  "step": 67,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/externalAttendancesWithScheduleInfo?office={{office:Rotterdam}}",
+  "body": null
+}

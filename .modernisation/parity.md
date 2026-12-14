@@ -4,28 +4,37 @@ Tell the tests exactly what to compare and what to mask. Too strict wastes weeks
 Nothing here counts until a human has signed it (see bottom).
 Kept by the lead, checked by the proof hat. A change here, a new mask above all, is its own small pull request (`shared/mask-...`), signed by the client's decider and merged before the unit that needs it. It is never part of a unit's pull request.
 
-| Interface type | Must be the same | Free to differ (mask) | Comparison method |
-|---|---|---|---|
-| Web pages | HTML structure and visible content | Cookies, session IDs, CSRF tokens, dates | |
-| Login | Who gets in, and what they may see | Token format, signatures, hashing | |
-| APIs | Fields, values, status codes | Header order, JSON key order | |
-| Batch and files | Rows and fields produced | File dates, run IDs, line endings | |
-| Database | Business data after each action | Technical IDs, sequences, audit columns | |
-| Emails and reports | | | |
+**Status: DRAFT by the lead (Matheo Brise), 2026-12-14. Not signed.** The decider seat is still empty (Q-1-01). In this solo run the lead also wears the proof hat. That breaks the rule that the proof hat is never the lead, and gate 1 must say so.
 
-Adjust the rows to this project. Add project-specific masks below.
+| Interface type | Inventory IDs | Must be the same | Free to differ (mask) | Comparison method |
+|---|---|---|---|---|
+| Screens | S-01..S-12 | Routes, who can open each screen, visible fields, the labels and texts users read, the API calls each action makes (method, path, body) | Markup structure, CSS, component library, bundle | API-level parity first (the screens only call A-*). Plus one scripted browser walk-through per screen, compared for visible text and the calls made. Masks: none beyond the column on the left |
+| Login and authorisation | I-01, A-03, all A-* | Who gets 200, 401 or 403 on every endpoint (normal, admin, anonymous, unverified email); first-login provisioning (name from email, enrolment); `/me` fields | Token format, JWKS caching, signature algorithm details | Golden cases with dev-realm users. Status code and body compared exactly |
+| HTTP APIs | A-01..A-19 | Status code; JSON field names and values; date format (`[y,m,d]` arrays); text bodies of errors and of `/slack` replies; `Content-Type` main type; base64 body of `/reports` (D-1-05) | UUID values (compared by label, see masks); JSON key order; whitespace and indentation; header order; `charset` parameter | Replay `golden/A-*/inputs` in step order. Compare normalised JSON to `expected`. **List order is compared** unless a mask below says otherwise |
+| Batches | B-01, B-03 | Which rows are created or changed (schedules, attendances, guest rows, `next_date`, `is_inactive`); which runs pick which rules | Run time within the cron minute; log lines; Quartz internals | DB state after one triggered run, compared by business keys (office, menu, date, user) |
+| Reports (workbook) | F-01 (via A-18, E-01) | Sheet names and order; every non-empty cell value and its position | Workbook bytes, styles, fonts, column widths, POI metadata, zip order | Cell dump (`capture.py` `dump_xlsx`) compared exactly |
+| Emails | E-01 | From, to, subject, plain-text body, attachment file name, attachment content (as F-01), attachment MIME type (D-1-06) | Message-ID, Date header, MIME boundaries, transfer encoding, the SMTP conversation | Local SMTP sink (mailpit), compared field by field |
+| Slack messages | E-02, E-03, A-02 | Message text, attachment fields and buttons, button values, callback id, reply texts, which users get how many messages | Slack request ids, timestamps, HTTP client headers | Fake Slack endpoint (needs a configurable base URL in the new system, see IMP) and the existing `SlackMessagesTest` cases. **Gap today**: outbound Slack is hard-coded to slack.com (`SlackApiClient.kt:55`) |
+| Database | I-05 | Business data after each golden step: the 9 tables, `is_deleted` flags, tri-state `is_attending`, counts | Technical UUIDs (by label), physical order, Flyway history table | Table dump by business keys after the golden scenario |
 
 ## Project-specific masks
 
 | Interface ID | Field or pattern | Reason |
 |---|---|---|
+| all | Any UUID → a label (`{{office:Rotterdam}}`, `{{schedule:S1}}`, `{{UUID?}}`) | Random by design. The new system must return **the same entity**, not the same value |
+| all | Any date → `D±n` relative to the capture day (Europe/Amsterdam) | Golden data is replayed on another day. Week numbers in sheet names are **not** masked: compare legacy and new on the same day, or re-capture |
+| A-04, A-11, A-12, B-01 | Order of lists with **no** `ORDER BY` in the legacy: `GET /offices` (`OfficesService.kt:26-31`), `GET /recurrentschedules` (`RecurrentSchedulesService.kt:24-29`), `GET /recurrentSchedulesWithMenusInfo` (`RecurrentSchedulesWithMenuInfoService.kt:25,33`), and the dish UUIDs inside a menu (`MenusService.kt:41-45`, `MenusWithDishesNamesService.kt:28-37`) | PostgreSQL gives no order guarantee. Compare as sets. PROPOSAL, to be signed |
+| A-08, A-09, A-10, A-14, A-16, B-01 | Lists ordered **by date only** (`SchedulesService.kt:30` asc; `SchedulesWithMenuInfoService.kt:30,54`, `SchedulesWithAttendanceInfoService.kt:49`, `AttendancesWithScheduleInfoService.kt:51`, `ExternalAttendancesWithScheduleInfoService.kt:48` desc) | Compare in date order. Rows with the same date (S1 and S2 on D+1 in the scenario) are compared as a set. PROPOSAL, to be signed. Two captures gave the same order, but that is luck, not a guarantee |
+| A-04 | Body of `POST /offices` on error (serialised exception object, D-1-11) | Contains JVM internals (class names, stack trace). Compare the status code and the presence of a body only. PROPOSAL, to be signed |
+| A-* error bodies | Exception message texts on 400 from Jackson or Ktor (`"Failed to convert request body..."`) | Framework wording. Compare the status code only. PROPOSAL, to be signed |
 
 ## How to run the parity suite
 
+- **Capture (legacy):** `.modernisation/golden/capture/run-legacy.sh` (local isolated stack on ports 55432, 58081, 51025/58025 and 18080; never production).
 - **Verify command:** (filled in with the harness, step 3: one command that runs everything CI runs)
-- **One unit only:** (how to run the parity tests of a single unit)
-- **Where the report goes:**
-- **Safe to run by several people at once:** yes / no (no fixed ports, no shared database)
+- **One unit only:** (step 3)
+- **Where the report goes:** (step 3)
+- **Safe to run by several people at once:** no. The capture uses fixed local ports. It is safe on separate machines.
 
 ## Sign-off
 

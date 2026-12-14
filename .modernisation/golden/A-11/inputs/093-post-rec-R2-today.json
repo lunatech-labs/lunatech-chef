@@ -1,0 +1,12 @@
+{
+  "step": 93,
+  "actor": "admin",
+  "method": "POST",
+  "path": "/recurrentschedules",
+  "body": {
+    "menuUuid": "{{menu:Menu B}}",
+    "officeUuid": "{{office:Rotterdam}}",
+    "repetitionDays": 14,
+    "nextDate": "D+0"
+  }
+}

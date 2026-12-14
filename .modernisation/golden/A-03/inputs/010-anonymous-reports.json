@@ -1,0 +1,7 @@
+{
+  "step": 10,
+  "actor": "anonymous",
+  "method": "GET",
+  "path": "/reports?year=2026&month=1",
+  "body": null
+}

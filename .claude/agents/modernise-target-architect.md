@@ -28,7 +28,7 @@ Specialised in step 2 (2026-12-14) from ADR-002 (with amendment 1) and `.moderni
 - **Data:** the shared PostgreSQL database, 9 legacy tables unchanged (`src/main/resources/db/migration/V1..V12`). Never migrate; no DDL outside tests. Soft delete via `is_deleted` exactly as the legacy does, including the cascades and their gaps (D-1-19, D-1-21). Writes keep a shape the legacy can read (rollback, ADR-004).
 - **Errors:** reproduce the legacy status codes and texts. 400 with the message, `Invalid UUID`, 401 `Token is not valid or has expired`, 403 `Administrator rights required`, 404 with no body, 500 on an unexpected write count. Masks are only those in `parity.md`.
 - **Observability:** `tracing` to stdout, level `LOGLEVEL`, field `user` = the caller's email. No secrets in logs.
-- **Lead-owned shared files:** `chef-rs/Cargo.toml`, `crates/chef/Cargo.toml`, `src/config.rs`, `src/http/mod.rs`, `src/main.rs`, `.github/workflows/chef-rs.yml`. A unit touches them minimally and says so.
+- **Lead-owned shared files:** `chef-rs/Cargo.toml`, `crates/chef/Cargo.toml`, `crates/chef/src/lib.rs` (router and state assembly), `config.rs`, `main.rs`, `.github/workflows/chef-rs.yml`. A unit touches them minimally and says so (same list as `02-build.md`).
 - **Clock:** "today" comes from the injected `Clock` (Europe/Amsterdam); never `CURRENT_DATE` or `now()` in SQL.
 - **Forbidden:**
   - SQL in `http`;

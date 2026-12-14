@@ -20,7 +20,7 @@ Target: Rust in `chef-rs/`, the same shape, a shared database and the frontend u
 | U-09 | **Slack reminders and callbacks.** Reminder selection and messages, the inactive sync (D-1-15, D-1-16), signed callbacks, a configurable base URL (IMP-1-11) | A-02, B-03, E-02, E-03, I-02, I-03 | `golden/A-02`. Outbound: accepted gap, reference `SlackMessagesTest` and `LunchReminderServiceTest` | M | high | U-03, U-06 | 4 | Matheo Brise | agent only (solo, gap) |
 
 **Golden steps owned outside their interface folder.** The anonymous 401 steps of A-03 go to the unit that owns each route: 007 → U-01, 008 → U-04, 009 → U-03, 010 → U-07, 011 → U-06. Steps whose state needs a later unit are **deferred** and listed in each brief:
-- U-04's steps 098-104 and 113 need B-01 (U-05);
+- U-04's steps 101-104 and 113 need B-01 (U-05). Steps 098-100 are B-01's own steps, owned by U-05;
 - U-06's step 091 needs the Slack answers (U-09);
 - U-06's steps 114 and 120 need B-01.
 
@@ -49,7 +49,7 @@ The full 121-step replay runs at the end of every wave and at gate 3 (`context/0
 - **U-00:**
   - backend: `Application.kt`, `auth/`, `config/`, `persistence/Database.kt`, `DBEvolution.kt`, `persistence/schemas/Utils.kt`, `serialization/`, `routes/HealthCheck.kt`, `routes/RouteUtils.kt`;
   - each unit owns the `domain/` and `persistence/schemas/` files of its own entities (for example U-01 owns `domain/Office.kt` and `schemas/Offices.kt`). Entities shared by several units go to the first unit that needs them, in wave order;
-  - build and resources: `src/main/resources/`, `build.gradle.kts`, `clevercloud/`, `docker-compose.yml`, `dockerdev/`;
+  - build and resources: `src/main/resources/`, `build.gradle.kts`, `docker-compose.yml`, `dockerdev/`;
   - frontend: `frontend/` (copied unchanged).
 - **U-01:** `routes/Offices.kt`, `OfficesService.kt`. U-01 also builds the **shared soft-delete cascade helper**, which U-02 reuses for menus (`MenusService.kt:117-163` copies `OfficesService.kt:60-106`).
 - **U-02:** `routes/Dishes.kt`, `Menus.kt`, `MenusWithDishesInfo.kt`; services `Dishes*`, `Menus*`.
@@ -75,6 +75,7 @@ The frontend is copied once, by U-00. Each unit owns the screen walk-through of 
   - `gradle/`, `gradlew*`, `settings.gradle.kts`, `http-client*.json*`.
 
   U-00 decides what replaces the build files.
+- **The legacy CI** `.github/workflows/main.yml` is left unchanged (02-build.md); it belongs to no unit.
 - **Deployment files, to step 4 (switch, packaging and deploy part):** `clevercloud/`, `.clever.json`, `.nvmrc`, `.github/dependabot.yml`, `.gitignore`, `gradle.properties`. Changing any of them needs `allowPaths` widened by the lead in step 4.
 - **Left over:** none.
 
@@ -88,7 +89,7 @@ The frontend is copied once, by U-00. Each unit owns the screen walk-through of 
 
 **Splits.** A unit that turns out too big is split by the lead, here, on the base branch, before work goes on. U-00 is the most likely candidate: harness apart from platform.
 
-**Estimates (for delivery to confirm, not commitments).** These are rough person-days for one engineer working with Claude.
+**Estimates (for delivery to confirm, not commitments).** These are written here because the decide skill asks for them. `TEAM.md` says durations belong to the delivery lead; no delivery lead is named yet, so this is an exception, noted at gate 2. These are rough person-days for one engineer working with Claude.
 
 | Unit | U-00 | U-01 | U-02 | U-03 | U-04 | U-05 | U-06 | U-07 | U-08 | U-09 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|

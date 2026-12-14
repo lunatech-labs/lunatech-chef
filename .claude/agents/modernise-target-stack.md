@@ -30,9 +30,9 @@ Specialised in step 2 (2026-12-14) from ADR-002 (with amendment 1) and `.moderni
   - one database per test via `#[sqlx::test]`;
   - servers bind to port 0;
   - parity tests come from the `parity` crate replaying `.modernisation/golden/`.
-- **Standards:** rustfmt; clippy warnings are errors; no `unsafe`; no `unwrap()` or `expect()` outside tests and startup. JSON, route, query-parameter and environment-variable names are exactly the legacy ones.
-- **Configuration and secrets:** read from the environment with the legacy names (`PORT`, `POSTGRESQL_ADDON_*`, `POSTGRES_MAX_POOL_SIZE`, `JWK_PROVIDER`, `JWK_ISSUER`, `JWT_CLIENT_ID`, `MAILPACE_SMTP_SERVER`, `MAILPACE_API_KEY`, `SENDGRID_PORT`, `EMAIL_RECIPIENTS`, `SLACK_USER_TOKEN`, `SLACK_SIGNING_SECRET`, `SLACKBOT_ENABLED`, `SLACKBOT_CRON`, `RECURRENT_SCHEDULES_*`, `MONTHLY_REPORTS_*`, `LOGLEVEL`), plus a Slack API base URL (IMP-1-11). Never commit secrets, never read `override.conf`.
-- **Packaging:** one binary. It serves `chef-rs/frontend/build` (as `Application.kt:225-257`). It is deployed on the same Clever Cloud app at cut-over (ADR-003); details come in step 4.
+- **Standards:** rustfmt; clippy warnings are errors; no `unsafe`; no `unwrap()` or `expect()` outside tests (denied by lint, as in `02-build.md`). JSON, route, query-parameter and environment-variable names are exactly the legacy ones.
+- **Configuration and secrets:** read from the environment with the legacy names (`KTOR_ENV`, `PORT`, `POSTGRESQL_ADDON_*`, `POSTGRES_MAX_POOL_SIZE`, `JWK_PROVIDER`, `JWK_ISSUER`, `JWT_CLIENT_ID`, `MAILPACE_SMTP_SERVER`, `MAILPACE_API_KEY`, `SENDGRID_PORT`, `EMAIL_RECIPIENTS`, `SLACK_USER_TOKEN`, `SLACK_SIGNING_SECRET`, `SLACKBOT_ENABLED`, `SLACKBOT_CRON`, `RECURRENT_SCHEDULES_*`, `MONTHLY_REPORTS_*`, `LOGLEVEL`), plus a Slack API base URL (IMP-1-11). Never commit secrets, never read `override.conf`.
+- **Packaging:** one binary. It serves `chef-rs/frontend/build` (as `Application.kt:225-257`) and takes the same URL at cut-over (ADR-003). Whether it runs on the same Clever Cloud app or a new one is decided in step 4 (ADR-002 amendment 1).
 - **Traps when moving from Kotlin/Ktor/JVM to Rust** (check every unit):
   1. **Dates:** Jackson writes `LocalDate` as `[y,m,d]` arrays, not strings. "today" is `LocalDate.now()` in Europe/Amsterdam (the production JVM zone). The Slack window uses explicit Amsterdam time.
   2. **Weeks:** the legacy uses `WeekFields.of(Locale.getDefault())`, which is ISO weeks under en_NL. Use ISO weeks; never the US Sunday-start week.
@@ -48,7 +48,7 @@ Specialised in step 2 (2026-12-14) from ADR-002 (with amendment 1) and `.moderni
   12. **JWT:** java-jwt has leeway 0; jsonwebtoken defaults to 60 s, so set it to 0. `exp` is required, issuer and audience are exact, and `email_verified` must be JSON `true`. A non-array `roles` claim means no roles.
   13. **Names from email:** Kotlin `titlecase` (`ß` → `Ss`) differs from Rust `to_uppercase`. Test accented names.
   14. **Database error texts:** routes return `exception.message` on 400. pgjdbc messages differ from sqlx's; this is a known gap, to raise with the decider if a golden case hits it.
-  15. **Slack HMAC:** compare the lowercase hex strings in constant time; the window is ±300 s with `abs`; a missing secret gives 401 with an empty body.
+  15. **Slack HMAC:** compare the lowercase hex strings in constant time; the window is ±300 s with `abs`; a missing secret, a bad signature and a stale timestamp all give 401 with an **empty body** (golden `A-02/expected/088`, `089`). Never the JWT 401 text on `/slack`.
 <!-- STACK-PROFILE:END -->
 
 ## Inputs

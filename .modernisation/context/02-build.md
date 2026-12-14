@@ -12,7 +12,7 @@ Lunatech Chef, target written in step 2 (2026-12-14) and revised after the targe
   - a single instance.
 - **The shared PostgreSQL database**, with the 9 legacy tables unchanged:
   - the service never migrates, and contains no DDL outside tests;
-  - at startup it may only **read** `flyway_schema_history` to check that the schema is at V12, if the decider retires B-04 that way (see the backlog).
+  - B-04 is retired (ADR-002 amendment 1). At startup, `main.rs` only **reads** `flyway_schema_history` and refuses to start below V12. The check lives in `main.rs`, not in `app(state)`, so tests built from the raw V*.sql fixture (no history table) are not affected.
 - **Layers** in `crates/chef/src`, each with its allowed dependencies:
   - `domain`: pure code. Types, date windows, "today" arithmetic, name-from-email, the report grouping and ISO weeks, the workbook cell model, the Slack message content. No framework crate: no axum, sqlx, reqwest, lettre, tokio or rust_xlsxwriter. It defines the traits the other layers implement (`Clock`, `TokenVerifier`, `Mailer`, `SlackApi`).
   - `store` → `domain`. **One function per legacy service operation**, with the legacy transaction boundary. Cross-table writes are allowed where the legacy does them (office, menu and schedule deletes, user delete, `insertWithEnrolment`). No transaction where the legacy has none (D-1-13).
@@ -22,7 +22,7 @@ Lunatech Chef, target written in step 2 (2026-12-14) and revised after the targe
   - `config` is a leaf. Every layer may read it.
 - **Enforced by a test.** U-00 writes `crates/chef/tests/architecture.rs` first. It scans `src/<layer>/**/*.rs` and fails on:
   - an import in the wrong direction;
-  - `axum`, `sqlx`, `reqwest`, `lettre` or `tokio` in `domain`;
+  - `axum`, `sqlx`, `reqwest`, `lettre`, `tokio`, `rust_xlsxwriter` or `tower-http` in `domain`;
   - `sqlx::` in `http`;
   - `CREATE`, `ALTER` or `DROP` outside `tests/`.
 
@@ -98,7 +98,7 @@ chef-rs/
   2. **A harness manifest.** It lives in `crates/parity/` (the golden files are never edited) and records what the capture did not:
      - the job trigger points (B-01 ran between steps 097 and 098; B-02 ran at step 105);
      - the Slack signature variants per step (a wrong secret at 088, a stale timestamp at 089);
-     - the owner unit of every step.
+     - the owner unit of every step (exactly one per step; for example B-01's steps 098-100 belong to U-05).
   3. **The clock is pinned to 2026-12-14** (Europe/Amsterdam). Jobs are called directly through their functions; nothing waits for a cron.
   4. **Per-unit acceptance.** A unit is accepted on **its own steps**, whose prerequisite state is either already built or seeded by SQL the brief names. Steps that need a later unit are **deferred** and listed in the brief.
   5. **Full replay.** All 121 steps run at the end of every wave and at gate 3.

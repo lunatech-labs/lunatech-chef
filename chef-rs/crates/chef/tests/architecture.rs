@@ -99,6 +99,15 @@ fn lex(text: &str) -> (String, Vec<String>) {
             strings.push(s);
             i = j + 1;
             code.push(' ');
+        } else if c == '\'' && next == Some('\\') {
+            // escaped char literal '\n', '\'', '\"', '\u{..}': skip to the closing quote
+            let mut j = i + 2;
+            j += 1;
+            while j < b.len() && b[j] != '\'' {
+                j += 1;
+            }
+            i = j + 1;
+            code.push(' ');
         } else if c == '\'' && next.is_some() && b.get(i + 2) == Some(&'\'') {
             i += 3; // char literal 'x'
             code.push(' ');
@@ -262,30 +271,66 @@ fn src_root_holds_only_known_entries() {
     );
 }
 
-/// No sqlx compile-time macros (02-build.md): they need a live schema to build, and `migrate!`
-/// would embed migrations. The dev-only `macros`/`migrate` features must stay test-only.
+/// No sqlx compile-time macros (02-build.md): any `query…!(` or `migrate!(`. `verify.sh` also builds
+/// the binary without dev-dependencies, where these macros are not even enabled.
 #[test]
 fn no_sqlx_compile_time_macros() {
     let mut found = Vec::new();
     for f in rust_files(&src()) {
         let (code, _) = lex(&fs::read_to_string(&f).unwrap());
         let compact: String = code.split_whitespace().collect();
-        for m in [
-            "query!(",
-            "query_as!(",
-            "query_scalar!(",
-            "query_file!(",
-            "query_as_unchecked!(",
-            "migrate!(",
-        ] {
-            if compact.contains(m) {
-                found.push(format!("{}: `{}`", f.display(), m));
+        for (i, _) in compact.match_indices("!(") {
+            let ident: String = compact[..i]
+                .chars()
+                .rev()
+                .take_while(|c| c.is_alphanumeric() || *c == '_')
+                .collect::<String>()
+                .chars()
+                .rev()
+                .collect();
+            if ident.starts_with("query") || ident == "migrate" {
+                found.push(format!("{}: `{}!`", f.display(), ident));
             }
         }
     }
     assert!(
         found.is_empty(),
         "runtime sqlx queries only:\n{}",
+        found.join("\n")
+    );
+}
+
+/// Nothing may pull code into the crate around the layer folders or rename a crate.
+#[test]
+fn no_module_tricks() {
+    let mut found = Vec::new();
+    for f in rust_files(&src()) {
+        let (code, _) = lex(&fs::read_to_string(&f).unwrap());
+        let compact: String = code.split_whitespace().collect::<Vec<_>>().join(" ");
+        for trick in [
+            "extern crate",
+            "#[path",
+            "include!(",
+            "include_str!(",
+            "include_bytes!(",
+        ] {
+            if compact.contains(trick) {
+                found.push(format!("{}: `{}`", f.display(), trick));
+            }
+        }
+    }
+    // lib.rs may not re-export a framework crate under another name.
+    let (lib, _) = lex(&fs::read_to_string(src().join("lib.rs")).unwrap());
+    for line in lib.lines().filter(|l| l.contains("pub use")) {
+        for fw in FRAMEWORKS {
+            if identifiers(line).iter().any(|i| i == fw) {
+                found.push(format!("lib.rs re-exports `{fw}`"));
+            }
+        }
+    }
+    assert!(
+        found.is_empty(),
+        "module tricks are not allowed:\n{}",
         found.join("\n")
     );
 }

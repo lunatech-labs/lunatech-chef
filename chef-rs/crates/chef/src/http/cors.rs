@@ -183,13 +183,13 @@ pub async fn cors(req: Request, next: Next) -> Response {
     // unknown Access-Control-Request-Method is refused (CORSUtils.kt:119-121).
     if is_options {
         let method_ok = requested_method.as_deref().is_some_and(method_allowed);
+        // A value that is not readable text cannot name an allowed header: refused, as Ktor
+        // finds no match for it in its allowed set.
         let headers_ok = req
             .headers()
             .get_all(header::ACCESS_CONTROL_REQUEST_HEADERS)
             .iter()
-            .filter_map(|v| v.to_str().ok())
-            .flat_map(|v| v.split(','))
-            .all(header_allowed);
+            .all(|v| v.to_str().is_ok_and(|v| v.split(',').all(header_allowed)));
         if !method_ok || !headers_ok {
             return forbidden();
         }

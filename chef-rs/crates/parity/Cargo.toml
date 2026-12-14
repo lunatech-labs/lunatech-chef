@@ -1,0 +1,12 @@
+# Parity harness (dev only). Stub in U-00a; U-00b fills it.
+[package]
+name = "parity"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

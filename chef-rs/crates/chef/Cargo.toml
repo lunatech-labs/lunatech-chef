@@ -1,0 +1,34 @@
+# The lead owns this file. A unit adds only the dependencies it needs.
+[package]
+name = "chef"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "chef"
+path = "src/main.rs"
+
+[dependencies]
+tokio.workspace = true
+axum.workspace = true
+tower-http.workspace = true
+sqlx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+reqwest.workspace = true
+# macros + migrate are needed only by #[sqlx::test(migrations = false)] in tests.
+sqlx = { workspace = true, features = ["macros", "migrate"] }

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# The one verify command (02-build.md "Building in parallel"). CI runs exactly this.
+# Needs only DATABASE_URL: a Postgres where the tests may create databases (CREATEDB).
+# Use one Postgres per session or CI job: sqlx test cleanup may drop other runs' test databases.
+set -euo pipefail
+cd "$(dirname "$0")"
+: "${DATABASE_URL:?set DATABASE_URL to a Postgres the tests may create databases on}"
+
+cargo fmt --all --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+
+# One crypto provider (ADR-002 amendment 2): no native-tls, openssl or ring in the service.
+if cargo tree -p chef -e normal,features --locked --target all | grep -E '(^|[ ─])(native-tls|openssl|openssl-sys|ring) v' ; then
+  echo "verify: a forbidden TLS/crypto crate is in the dependency tree" >&2
+  exit 1
+fi
+echo "verify: OK"

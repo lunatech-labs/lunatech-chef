@@ -1,0 +1,86 @@
+//! Database access. One function per legacy service operation, with the legacy transaction
+//! boundaries. The service never migrates (ADR-002): the schema is the legacy Flyway V1..V12.
+
+use std::time::Duration;
+
+use sqlx::postgres::{PgConnectOptions, PgPool, PgPoolOptions};
+
+use crate::config::DatabaseConfig;
+
+/// Hikari settings of `persistence/Database.kt`: pool size from config, 5-minute max lifetime.
+pub fn pool_options(max_pool_size: u32) -> PgPoolOptions {
+    PgPoolOptions::new()
+        .max_connections(max_pool_size)
+        .max_lifetime(Duration::from_secs(5 * 60))
+}
+
+/// Connection settings from the legacy `POSTGRESQL_ADDON_*` variables.
+pub fn connect_options(cfg: &DatabaseConfig) -> Result<PgConnectOptions, String> {
+    let port: u16 = cfg
+        .port
+        .parse()
+        .map_err(|_| format!("POSTGRESQL_ADDON_PORT is not a port: {:?}", cfg.port))?;
+    Ok(PgConnectOptions::new()
+        .host(&cfg.host)
+        .port(port)
+        .database(&cfg.db)
+        .username(&cfg.user)
+        .password(&cfg.password))
+}
+
+/// Opens the pool lazily: no connection until the first query.
+pub fn connect_lazy(cfg: &DatabaseConfig) -> Result<PgPool, String> {
+    Ok(pool_options(cfg.max_pool_size).connect_lazy_with(connect_options(cfg)?))
+}
+
+/// The highest successfully applied Flyway version, compared numerically (the `version` column is
+/// a varchar, so a text `max()` would say "9" > "12"). Read-only. `None` when no version row exists.
+pub async fn schema_version(pool: &PgPool) -> Result<Option<Vec<u64>>, sqlx::Error> {
+    let rows: Vec<(String,)> = sqlx::query_as(
+        "SELECT version FROM flyway_schema_history WHERE success = true AND version IS NOT NULL",
+    )
+    .fetch_all(pool)
+    .await?;
+    Ok(rows.iter().filter_map(|(v,)| parse_version(v)).max())
+}
+
+/// Flyway versions are dot- or underscore-separated numbers (`12`, `1.1`, `2_3`).
+pub fn parse_version(v: &str) -> Option<Vec<u64>> {
+    v.split(['.', '_'])
+        .map(|p| p.trim().parse::<u64>().ok())
+        .collect()
+}
+
+/// The only schema version this service runs on (B-04 retired, ADR-002 amendment 1).
+pub const EXPECTED_SCHEMA_VERSION: u64 = 12;
+
+/// True when the latest successful Flyway version is exactly 12.
+pub fn is_expected_version(v: &Option<Vec<u64>>) -> bool {
+    v.as_deref() == Some(&[EXPECTED_SCHEMA_VERSION][..])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn versions_compare_numerically() {
+        let mut vs: Vec<Vec<u64>> = ["1", "2", "9", "10", "11", "12"]
+            .iter()
+            .filter_map(|v| parse_version(v))
+            .collect();
+        vs.sort();
+        assert_eq!(vs.last(), Some(&vec![12]));
+        assert_eq!(parse_version("1.1"), Some(vec![1, 1]));
+        assert_eq!(parse_version("x"), None);
+    }
+
+    #[test]
+    fn only_twelve_is_expected() {
+        assert!(is_expected_version(&Some(vec![12])));
+        assert!(!is_expected_version(&Some(vec![11])));
+        assert!(!is_expected_version(&Some(vec![13])));
+        assert!(!is_expected_version(&Some(vec![12, 1])));
+        assert!(!is_expected_version(&None));
+    }
+}

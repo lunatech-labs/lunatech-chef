@@ -66,7 +66,7 @@ The full 121-step replay runs at the end of every wave and at gate 3 (`context/0
 - **U-08:** `schedulers/monthlyreports/`.
 - **U-09:** `slackbot/`, `schedulers/slackbot/`, `routes/SlackInteraction.kt`, `AttendancesForSlackbotService.kt`.
 
-The frontend is copied once, by U-00. Each unit owns the screen walk-through of its screens (the gap accepted at gate 1).
+The frontend is copied once, by U-00a. Each unit owns the screen walk-through of its screens (the gap accepted at gate 1).
 
 - **Split files:** `AttendancesService.kt` and `ExternalAttendancesService.kt` serve two units. U-04 owns the inserts made at planning; U-06 owns answering and updates.
 - **Read-only references, not migrated:**
@@ -75,7 +75,7 @@ The frontend is copied once, by U-00. Each unit owns the screen walk-through of 
   - `README.md`, `CONTRIBUTING.md`;
   - `gradle/`, `gradlew*`, `settings.gradle.kts`, `http-client*.json*`.
 
-  U-00 decides what replaces the build files.
+  U-00a decides what replaces the build files.
 - **The legacy CI** `.github/workflows/main.yml` is left unchanged (02-build.md); it belongs to no unit.
 - **Deployment files, to step 4 (switch, packaging and deploy part):** `clevercloud/`, `.clever.json`, `.nvmrc`, `.github/dependabot.yml`, `.gitignore`, `gradle.properties`. Changing any of them needs `allowPaths` widened by the lead in step 4.
 - **Left over:** none.

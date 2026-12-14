@@ -1,6 +1,6 @@
 # Context pack, layer 1: what the system does
 
-Lunatech Chef, legacy at baseline `aa5c15a`. Written in step 1 (2026-12-14). Short on purpose: it points to the detail, it does not copy it. Everything here is `UNCONFIRMED` by the business until gate 1.
+Lunatech Chef, legacy at baseline `aa5c15a`. Written in step 1 (2026-12-14). Short on purpose: it points to the detail, it does not copy it. Reviewed and approved by Matheo Brise (business expert and decider) on 2026-12-14. Inventory and rules were confirmed the same day.
 
 ## In one paragraph
 

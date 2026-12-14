@@ -13,11 +13,11 @@ Kept by the lead. It changes at init, at a step change and at a gate, and at no 
 - **New code location:** (set in step 2, also added to `allowPaths` in `.modernisation/guard.json`)
 - **Target stack:** (set in step 2)
 - **Started:** 2026-12-14
-- **Team:** one person (solo run). No independent human review; every gate report says so.
+- **Team:** one person (solo run). No independent human review; every gate report says so. Matheo Brise also holds the client seats: decider, business expert and operations (RK-1-08).
 
 | Step | Status | Gate signed by | Date |
 |---|---|---|---|
-| 1. Understand | in progress | | |
+| 1. Understand | waiting for gate | | |
 | 2. Decide | not started | | |
 | 3. Build and prove | not started | | |
 | 4. Switch | not started | | |
@@ -30,3 +30,4 @@ One line per step change or gate. The detail is in git, in the pull requests and
 
 - 2026-12-14 workspace initialised (independent of `origin/modernisation-trial`, see RK-1-01)
 - 2026-12-14 step 1 started on `understand/split` (solo: split, lane and consolidate on one branch)
+- 2026-12-14 step 1 consolidated: inventory (45) and rules (26) confirmed, parity signed, gaps accepted; waiting for gate 1

@@ -33,7 +33,7 @@ What the legacy actually does, recorded so that the new system can be compared t
 Captured: A-01 to A-18, B-01, E-01 (with B-02, F-01, E-03 and E-04). 121 steps. Two complete captures on 2026-12-14, each on a fresh database, gave identical files (checked on the 109-step version of the scenario; the 121-step version was captured once).
 
 - Authorisation: anonymous (401) is captured on `/me`, `/offices`, `/schedulesWithMenusInfo`, `/users`, `/reports` and `PUT /attendances`. It is **not** captured on every endpoint (gap). The unverified-email user is captured on `/me` only.
-- `A-04/expected/009` contains a serialised Java stack trace that includes the JDK version (D-1-11). It changes with the JDK, so it needs the proposed mask in `parity.md`. Gaps: see the README in `S-screens/`, `A-19/`, `B-03/`, `B-04/`.
+- `A-04/expected/009` contains a serialised Java stack trace that includes the JDK version (D-1-11). It changes with the JDK, so it needs the proposed mask in `parity.md`. Gaps: see the README in `S-screens/`, `A-19/`, `B-03/`, `B-04/`. All four were accepted in writing by the decider on 2026-12-14. No extra golden cases were asked for at this stage (Q-1-10).
 
 ## Cases the business should consider adding
 

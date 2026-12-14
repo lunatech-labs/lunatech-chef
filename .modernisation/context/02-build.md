@@ -111,7 +111,7 @@ chef-rs/
   - first-login enrolment once lunches exist (R-1-17).
 - **Fakes in process, no network:**
   - Keycloak: the harness mints tokens with a test RSA key and serves the JWKS on port 0;
-  - SMTP: a `Mailer` trait, with a test implementation that keeps the built message, checked for its fields, `Content-Type: application/vnd.ms-excel` and `filename="report.xlsx"`;
+  - SMTP: for **parity**, the harness runs a local SMTP sink: a minimal SMTP listener on port 0 inside the `parity` crate (or mailpit where the lead provides one). The real lettre transport sends to it, and the harness compares the same fields as `golden/E-01`: from, to, subject, text, attachment name, MIME type and workbook cells (`parity.md`, Emails row, confirmed at gate 2). A `Mailer` fake that keeps the built message is allowed for unit tests only;
   - Slack: an axum fake behind the configurable base URL (IMP-1-11).
 - **Defects:** a test that reproduces a kept defect names it (`d_1_21_...`).
 

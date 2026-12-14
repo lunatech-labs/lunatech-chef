@@ -193,6 +193,28 @@ class Recorder:
         print("%-5s %3d %-6s %-55s %s" % (iface, self.step, method, path[:55], status))
         return status, parsed
 
+    def cors_case(self, iface, name, method, path, headers):
+        """Records status, body and the CORS-related response headers (names lower-cased)."""
+        self.step += 1
+        req = urllib.request.Request(self.http.base + path, method=method, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                status, hdrs, raw = r.status, r.headers, r.read()
+        except urllib.error.HTTPError as e:
+            status, hdrs, raw = e.code, e.headers, e.read()
+        keep = {}
+        for k in hdrs.keys():
+            lk = k.lower()
+            if lk.startswith("access-control-") or lk in ("vary", "allow"):
+                keep[lk] = hdrs.get(k)
+        stem = "%03d-%s" % (self.step, name)
+        (self.raw / (stem + ".body")).write_bytes(raw)
+        expected = {"status": status, "contentType": hdrs.get("Content-Type", ""),
+                    "body": parse_body(hdrs.get("Content-Type", ""), raw), "corsHeaders": dict(sorted(keep.items()))}
+        inp = {"step": self.step, "actor": "anonymous", "method": method, "path": path, "headers": headers}
+        self.pending.append((iface, stem, inp, expected))
+        print("%-5s %3d %-6s %-55s %s" % (iface, self.step, method, path[:55], status))
+
     def observe(self, iface, name, inp, expected):
         self.step += 1
         stem = "%03d-%s" % (self.step, name)
@@ -488,6 +510,21 @@ def main():
     R.case("A-13", "post-duplicate-attendance", "POST", "/attendances", "admin", {"scheduleUuid": S["S4"], "userUuid": me_a["uuid"], "isAttending": True})
     R.case("A-14", "admin-after-duplicate", "GET", "/attendancesWithScheduleInfo/" + me_a["uuid"], "admin")
     R.case("A-18", "report-previous-month-after-duplicate", "GET", "/reports?year=%d&month=%d" % (prev_month_day.year, prev_month_day.month), "admin", xlsx_b64=True)
+
+    # ---- CORS (added 2026-12-14, ADR-002 amendment 2). Appended at the end so earlier step numbers do not move.
+    origin = "http://localhost:3000"
+    R.cors_case("CORS", "preflight-put-allowed", "OPTIONS", "/offices",
+                {"Origin": origin, "Access-Control-Request-Method": "PUT", "Access-Control-Request-Headers": "authorization,content-type"})
+    R.cors_case("CORS", "preflight-delete-allowed", "OPTIONS", "/offices",
+                {"Origin": origin, "Access-Control-Request-Method": "DELETE"})
+    R.cors_case("CORS", "preflight-patch-refused", "OPTIONS", "/offices",
+                {"Origin": origin, "Access-Control-Request-Method": "PATCH"})
+    R.cors_case("CORS", "preflight-header-refused", "OPTIONS", "/offices",
+                {"Origin": origin, "Access-Control-Request-Method": "GET", "Access-Control-Request-Headers": "x-custom"})
+    R.cors_case("CORS", "get-health-with-origin", "GET", "/health-check", {"Origin": origin})
+    R.cors_case("CORS", "get-offices-with-origin-no-token", "GET", "/offices", {"Origin": origin})
+    R.cors_case("CORS", "patch-offices-with-origin", "PATCH", "/offices", {"Origin": origin})
+    R.cors_case("CORS", "get-health-no-origin", "GET", "/health-check", {})
 
     R.flush()
     meta = {"captured_on": TODAY.isoformat(), "legacy_baseline": "aa5c15a",

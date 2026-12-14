@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "contentType": "",
+  "body": null,
+  "corsHeaders": {
+    "access-control-allow-headers": "Access-Control-Allow-Headers, Access-Control-Allow-Origin, Authorization, Content-Type",
+    "access-control-allow-methods": "DELETE, GET, HEAD, OPTIONS, POST, PUT",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "86400"
+  }
+}

@@ -24,8 +24,8 @@ One line per person, one lane number each. Lane 1 is the lead.
 | Seat | Name | Decides |
 |---|---|---|
 | Decider | Matheo Brise (stated in chat, 2026-12-14; also the lead, see RK-1-08) | The four decisions, the parity table, exceptions to "keep the bugs", continue, adjust or stop at each gate |
-| Business expert | TBD (Q-1-01) | What is live or dead in the inventory, whether a rule is right, which golden cases matter |
-| Operations | TBD (Q-1-01) | Whether the runbook and the rollback work in their reality |
+| Business expert | Matheo Brise (stated in chat, 2026-12-14; also lead and decider, RK-1-08) | What is live or dead in the inventory, whether a rule is right, which golden cases matter |
+| Operations | Matheo Brise (stated in chat, 2026-12-14; also lead and decider, RK-1-08) | Whether the runbook and the rollback work in their reality |
 
 ## Who can say yes
 

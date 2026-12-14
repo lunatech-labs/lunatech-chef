@@ -1,0 +1,9 @@
+{
+  "step": 126,
+  "actor": "anonymous",
+  "method": "GET",
+  "path": "/health-check",
+  "headers": {
+    "Origin": "http://localhost:3000"
+  }
+}

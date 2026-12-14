@@ -607,6 +607,46 @@
       "step": 121,
       "interface": "A-18",
       "file": "121-report-previous-month-after-duplicate"
+    },
+    {
+      "step": 122,
+      "interface": "CORS",
+      "file": "122-preflight-put-allowed"
+    },
+    {
+      "step": 123,
+      "interface": "CORS",
+      "file": "123-preflight-delete-allowed"
+    },
+    {
+      "step": 124,
+      "interface": "CORS",
+      "file": "124-preflight-patch-refused"
+    },
+    {
+      "step": 125,
+      "interface": "CORS",
+      "file": "125-preflight-header-refused"
+    },
+    {
+      "step": 126,
+      "interface": "CORS",
+      "file": "126-get-health-with-origin"
+    },
+    {
+      "step": 127,
+      "interface": "CORS",
+      "file": "127-get-offices-with-origin-no-token"
+    },
+    {
+      "step": 128,
+      "interface": "CORS",
+      "file": "128-patch-offices-with-origin"
+    },
+    {
+      "step": 129,
+      "interface": "CORS",
+      "file": "129-get-health-no-origin"
     }
   ]
 }

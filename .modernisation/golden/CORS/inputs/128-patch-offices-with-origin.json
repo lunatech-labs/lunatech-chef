@@ -1,0 +1,9 @@
+{
+  "step": 128,
+  "actor": "anonymous",
+  "method": "PATCH",
+  "path": "/offices",
+  "headers": {
+    "Origin": "http://localhost:3000"
+  }
+}

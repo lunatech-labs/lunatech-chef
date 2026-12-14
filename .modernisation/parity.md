@@ -40,10 +40,10 @@ Kept by the lead, checked by the proof hat. A change here, a new mask above all,
 ## How to run the parity suite
 
 - **Capture (legacy):** `.modernisation/golden/capture/run-legacy.sh` (local isolated stack on ports 55432, 58081, 51025/58025 and 18080; never production).
-- **Verify command:** (filled in with the harness, step 3: one command that runs everything CI runs)
+- **Verify command:** `DATABASE_URL=<postgres with CREATEDB> chef-rs/verify.sh`. It runs fmt, clippy (`-D warnings`), every workspace test (the parity replay joins with U-00b), the crypto-provider check and the build of the binary without dev-dependencies. CI runs exactly this (`.github/workflows/chef-rs.yml`). Recorded by the lead on 2026-12-14 (U-00a).
 - **One unit only:** (step 3)
 - **Where the report goes:** (step 3)
-- **Safe to run by several people at once:** no. The capture uses fixed local ports. It is safe on separate machines.
+- **Safe to run by several people at once:** the verify command, yes: port 0 and one database per test. Use one Postgres per session, because sqlx's test cleanup may drop other runs' test databases. The legacy capture (`run-legacy.sh`), no: it uses fixed local ports, so run it on separate machines.
 
 ## Sign-off
 

@@ -1,0 +1,31 @@
+# Modernisation state
+
+Kept by the lead. It changes at init, at a step change and at a gate, and at no other time. Who is doing what is in the unit files and on the branches: `/modernise status` builds the board from them. Open questions are in `questions.md`.
+
+- **Project:** Lunatech Chef
+- **Kit version:** 0.2.0 (a79b64c)
+- **Base branch:** `modernisation` (cut from `master` at the baseline commit; nobody commits on it after the set-up commit)
+- **Legacy code path:** `.` (whole repository)
+- **Legacy stack:** Kotlin + Ktor 3.3, Ktorm, PostgreSQL, Flyway, Quartz (backend); React 18 + Redux Toolkit, React Router, React Bootstrap (frontend); Keycloak (auth); hosted on Clever Cloud
+- **Can the legacy run locally:** partly (`gradle devRun` starts Postgres + Keycloak in Docker; which parts cannot run locally is `UNCONFIRMED`, see Q-1-02)
+- **Baseline commit:** `aa5c15a4ce0e2c5269b303fa272d57405d1d04cd` (`master`, "Merge pull request #980")
+- **Working tree clean at baseline:** yes. A local-only `docker-compose.yml` change (Postgres host port 5432 → 5433) was stashed before init and is not part of the baseline.
+- **New code location:** (set in step 2, also added to `allowPaths` in `.modernisation/guard.json`)
+- **Target stack:** (set in step 2)
+- **Started:** 2026-12-14
+- **Team:** one person (solo run). No independent human review; every gate report says so.
+
+| Step | Status | Gate signed by | Date |
+|---|---|---|---|
+| 1. Understand | not started | | |
+| 2. Decide | not started | | |
+| 3. Build and prove | not started | | |
+| 4. Switch | not started | | |
+
+Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, `stopped`.
+
+## Milestones
+
+One line per step change or gate. The detail is in git, in the pull requests and in the gate reports.
+
+- 2026-12-14 workspace initialised (independent of `origin/modernisation-trial`, see RK-1-01)

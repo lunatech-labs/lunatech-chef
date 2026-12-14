@@ -48,7 +48,7 @@ What each person owns right now. The lead updates this table at the split of ste
 
 | Lane | Step 1: legacy paths to read | Step 3: units | Step 4: part |
 |---|---|---|---|
-| 1 | `.` (whole repository), read as six module groups: M-1-01 attendance and sign-up, M-1-02 planning, M-1-03 users and auth, M-1-04 reports and email, M-1-05 Slack reminders, M-1-06 platform (cut confirmed by Matheo Brise, 2026-12-14) | | |
+| 1 | `.` (whole repository), read as six module groups: M-1-01 attendance and sign-up, M-1-02 planning, M-1-03 users and auth, M-1-04 reports and email, M-1-05 Slack reminders, M-1-06 platform (cut confirmed by Matheo Brise, 2026-12-14) | U-00..U-09 (all units; assignment confirmed by the lead, 2026-12-14; reviewer: agents only, solo) | packaging and deploy, plus every other part (step 4) |
 
 **Shared, owned by the lead:** `build.gradle.kts`, `settings.gradle.kts`, `gradle/`, `clevercloud/`, `docker-compose.yml`, `dockerdev/`, `src/main/resources/` (config and Flyway migrations), `frontend/package.json`, `frontend/vite.config.js`. Solo run: the lead reads them as M-1-06.
 

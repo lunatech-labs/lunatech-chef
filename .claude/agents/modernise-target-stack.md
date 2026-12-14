@@ -14,7 +14,41 @@ The caller says which mode. If it does not, use **review**.
 
 ## Stack profile
 <!-- STACK-PROFILE:BEGIN -->
-Not specialised yet. `/modernise-decide` fills this block after decision 2 is signed, from ADR-002 and `.modernisation/context/02-build.md`: target language and framework with versions, build tool, test framework and the parity test command, approved and forbidden libraries, coding standards and naming, configuration and secrets handling, packaging and deployment conventions, and a short list of traps specific to the move from the legacy technology (for example transaction and session semantics, date and number handling, character encodings, null handling, ordering of collections, lazy loading). Until then, read those files directly and tell the caller the profile is missing.
+Specialised in step 2 (2026-12-14) from ADR-002 (with amendment 1) and `.modernisation/context/02-build.md`; revised after the review-mode runs. Confirmed by the lead, Matheo Brise, on 2026-12-14.
+
+- **Language and toolchain:** Rust (stable). The toolchain is pinned in `chef-rs/rust-toolchain.toml` by U-00. The local toolchain seen on 2026-12-14 is cargo 1.88.0: U-00 decides whether to pin it or upgrade.
+- **Approved crates:**
+  - service (ADR-002): `tokio`, `axum`, `sqlx` (postgres), `serde`, `serde_json`, `jsonwebtoken`, `reqwest`, `rust_xlsxwriter`, `lettre`, `tokio-cron-scheduler`, `hmac`, `sha2`, `chrono`, `chrono-tz`, `tracing`;
+  - service (amendment 1): `uuid`, `base64`, `tower-http`, `tracing-subscriber`, `serde_urlencoded`;
+  - harness only: `regex`, `zip`, `quick-xml`.
+
+  TLS is rustls everywhere. Versions and features are pinned in U-00 and frozen in `Cargo.lock`. Anything else needs the lead's approval and an ADR-002 amendment. Never invent a crate, a feature flag or an API: check it against the pinned version's docs.
+- **SQL:** runtime `sqlx::query` and `query_as` with `FromRow` only; no `query!` or `query_as!` macros. The test schema comes from the parity fixture (V1..V12 sorted numerically, `#[sqlx::test(migrations = false)]`).
+- **Request decoding:** no axum `Json`, `Path<Uuid>` or typed `Query` extractors on parity routes. Use raw bytes and raw parameters, through the shared legacy-compatible decoders (02-build.md).
+- **Build and test:**
+  - verify command `chef-rs/verify.sh` = `cargo fmt --check` + `cargo clippy --all-targets -- -D warnings` + `cargo test --workspace`, with `DATABASE_URL` set to a Postgres the tests may create databases on;
+  - one database per test via `#[sqlx::test]`;
+  - servers bind to port 0;
+  - parity tests come from the `parity` crate replaying `.modernisation/golden/`.
+- **Standards:** rustfmt; clippy warnings are errors; no `unsafe`; no `unwrap()` or `expect()` outside tests and startup. JSON, route, query-parameter and environment-variable names are exactly the legacy ones.
+- **Configuration and secrets:** read from the environment with the legacy names (`PORT`, `POSTGRESQL_ADDON_*`, `POSTGRES_MAX_POOL_SIZE`, `JWK_PROVIDER`, `JWK_ISSUER`, `JWT_CLIENT_ID`, `MAILPACE_SMTP_SERVER`, `MAILPACE_API_KEY`, `SENDGRID_PORT`, `EMAIL_RECIPIENTS`, `SLACK_USER_TOKEN`, `SLACK_SIGNING_SECRET`, `SLACKBOT_ENABLED`, `SLACKBOT_CRON`, `RECURRENT_SCHEDULES_*`, `MONTHLY_REPORTS_*`, `LOGLEVEL`), plus a Slack API base URL (IMP-1-11). Never commit secrets, never read `override.conf`.
+- **Packaging:** one binary. It serves `chef-rs/frontend/build` (as `Application.kt:225-257`). It is deployed on the same Clever Cloud app at cut-over (ADR-003); details come in step 4.
+- **Traps when moving from Kotlin/Ktor/JVM to Rust** (check every unit):
+  1. **Dates:** Jackson writes `LocalDate` as `[y,m,d]` arrays, not strings. "today" is `LocalDate.now()` in Europe/Amsterdam (the production JVM zone). The Slack window uses explicit Amsterdam time.
+  2. **Weeks:** the legacy uses `WeekFields.of(Locale.getDefault())`, which is ISO weeks under en_NL. Use ISO weeks; never the US Sunday-start week.
+  3. **Cron:** Quartz syntax has a seconds field, `?`, and day names (`MON,TUE`). Quartz numbers days 1 = SUN; POSIX parsers use 0 = SUN. tokio-cron-scheduler's plain constructors may run in UTC (UNCONFIRMED: check the pinned version for a time-zone variant). Always evaluate in Europe/Amsterdam, and prove it with next-fire-time tables that include a DST week.
+  4. **Null handling:** Ktorm mappers turn NULLs into defaults (zero UUID, "", false, `LocalDate.now()`). `is_attending` NULL comes back as `false` in the outputs (R-1-02).
+  5. **Ordering:** reproduce every `ORDER BY` exactly (date asc or desc, name asc); where the legacy has none, `parity.md` compares as sets. Kotlin `groupBy` keeps first-seen order: use a `Vec`, never a `HashMap`, and never a `BTreeMap` for weeks (December/January). Never sort names in Rust: Postgres collation decides.
+  6. **Transactions:** only the legacy's transactional blocks are transactional (`UsersService.delete`, `insertWithEnrolment`, office, menu and schedule deletes). Keep the others non-transactional, as the defects D-1-13 show.
+  7. **Report query:** `selectDistinct` over (date, name, city, country, guest count), then grouping by (city, date). This causes D-1-07 and D-1-20.
+  8. **Base64:** `/reports` returns the xlsx base64-encoded under the xlsx content type (D-1-05).
+  9. **Request decoding:** Kotlin data-class defaults decide which missing JSON fields fall back to false or "" (D-1-12), and which are rejected (400 from Jackson).
+  10. **UUID and date parsing:** some routes use `toUUIDOrNull` (400 `Invalid UUID`, exact text). Others use `UUID.fromString` or `LocalDate.parse` (400 through StatusPages, body masked by the JVM-parse mask in `parity.md`). Java and the `uuid` crate accept different UUID forms, and Java's `LocalDate.parse` is stricter than chrono. The decoders follow Java's acceptance rules.
+  11. **Email:** the attachment MIME type is `application/vnd.ms-excel` (D-1-06), and the body names the month in English upper case. simple-java-mail splits `EMAIL_RECIPIENTS` on `,` and `;`. Sending sits behind the `Mailer` trait.
+  12. **JWT:** java-jwt has leeway 0; jsonwebtoken defaults to 60 s, so set it to 0. `exp` is required, issuer and audience are exact, and `email_verified` must be JSON `true`. A non-array `roles` claim means no roles.
+  13. **Names from email:** Kotlin `titlecase` (`ß` → `Ss`) differs from Rust `to_uppercase`. Test accented names.
+  14. **Database error texts:** routes return `exception.message` on 400. pgjdbc messages differ from sqlx's; this is a known gap, to raise with the decider if a golden case hits it.
+  15. **Slack HMAC:** compare the lowercase hex strings in constant time; the window is ±300 s with `abs`; a missing secret gives 401 with an empty body.
 <!-- STACK-PROFILE:END -->
 
 ## Inputs

@@ -29,6 +29,13 @@ Kept by the lead, checked by the proof hat. A change here, a new mask above all,
 | A-* error bodies | Exception message texts on 400 from Jackson or Ktor (`"Failed to convert request body..."`) | Framework wording. Compare the status code only. Signed 2026-12-14 |
 | A-04, A-07, A-08, A-09, A-11, A-12, A-14, A-16, A-18 | Body of a 400 caused by a JVM parse failure: UUID (`Invalid UUID string: ...`, `A-07/expected/035`), date (`Text '...' could not be parsed at index 0`, `A-09/expected/049`), number (`For input string: ...`, `routes/Reports.kt:30-31`), month (`Invalid value for MonthOfYear ...`, `ReportService.kt:66`) | JVM wording that a Rust parser cannot produce naturally. Compare the status code (400) only. Signed by the decider, Matheo Brise, on 2026-12-14 (step 2, after the target stack review). The status code and the `Invalid UUID` text from `toUUIDOrNull` routes stay exact |
 
+## Accepted differences (not masks, not defect fixes)
+
+| Where | Difference | Signed |
+|---|---|---|
+| B-04 Flyway at startup (`Application.kt:118`) | Retired. The Rust service only checks, read-only, that `flyway_schema_history` is at V12, and refuses to start otherwise | Matheo Brise, decider, 2026-12-14 (ADR-002 amendment 1) |
+| Users looked up by email (`UsersService.kt:34-35`) | The legacy caches users in memory for ever. The Rust service does not, so manual database fixes take effect immediately | Matheo Brise, decider, 2026-12-14 (ADR-002 amendment 1) |
+
 ## How to run the parity suite
 
 - **Capture (legacy):** `.modernisation/golden/capture/run-legacy.sh` (local isolated stack on ports 55432, 58081, 51025/58025 and 18080; never production).

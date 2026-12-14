@@ -1,6 +1,19 @@
 {
   "_comment": "Template written by /modernise init. legacyPaths must not be modified. allowPaths may be written even inside a legacy path; step 2 adds the new-code location. protectedBranches move by pull request only: a commit there asks first, a commit on any other branch does not. Init adds the base branch.",
-  "legacyPaths": ["."],
-  "allowPaths": [".modernisation", ".claude", "CLAUDE.md"],
-  "protectedBranches": ["main", "master", "production", "modernisation"]
+  "legacyPaths": [
+    "."
+  ],
+  "allowPaths": [
+    ".modernisation",
+    ".claude",
+    "CLAUDE.md",
+    "chef-rs",
+    ".github/workflows/chef-rs.yml"
+  ],
+  "protectedBranches": [
+    "main",
+    "master",
+    "production",
+    "modernisation"
+  ]
 }

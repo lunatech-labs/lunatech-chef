@@ -45,7 +45,7 @@
   Exact versions are pinned in U-00 from the current stable releases and then frozen in `Cargo.lock`. Any other crate needs the lead's approval and an amendment to this ADR.
 - **Frontend:** kept unchanged. `frontend/` is copied as is into `chef-rs/frontend/`. Its build output is served by the Rust service, like `Application.kt:225-257`. It is rewritten only after go-live, if ever.
 - **New code location:** `chef-rs/` at the repository root, a Cargo workspace. Never inside the legacy tree.
-- **Spec uplift:** PROPOSED, not decided yet: not taken. The shape is the same, so the legacy code and the golden datasets are the spec. The decider confirms this at the plan checkpoint.
+- **Spec uplift:** not taken. The shape is the same, so the legacy code and the golden datasets are the spec, plus targeted unit tests: cron fire times, JWT edge cases, a December/January report (decider, 2026-12-14).
 
 ## Consequences
 - **Parity:**
@@ -57,3 +57,32 @@
 
 ## Instruction for task briefs
 Write Rust in `chef-rs/` with only the crates approved in ADR-002. Use the existing tables as they are and never migrate. Match the legacy's JSON, date arrays, error texts, cron semantics and workbook cells exactly as in `golden/`.
+
+## Amendment 1 (2026-12-14, after the target-architect and target-stack reviews)
+
+- **Decided by:** Matheo Brise, client decider (stated in chat).
+- **More approved crates for the service:**
+  - `uuid` (v4 generation, serde);
+  - `base64` (the `/reports` body, D-1-05);
+  - `tower-http` (CORS as in `Application.kt:170-180`; static files and the SPA fallback as in `:225-257`);
+  - `tracing-subscriber` (stdout, level from `LOGLEVEL`);
+  - `serde_urlencoded` (the `/slack` form body, decoded after the HMAC check on the raw body).
+- **Approved crates for the parity harness only (dev):**
+  - `regex` (the UUID and date normaliser, as in `capture.py`);
+  - `zip` and `quick-xml` (reading the workbook cells, as in `capture.py` `dump_xlsx`).
+- **TLS:** one backend for every crate: **rustls**. Feature flags are chosen in U-00.
+- **User cache: not reproduced.** The legacy keeps users by email in memory for ever (`UsersService.kt:34-35`), so fixes made by hand in the database stay invisible until a restart. The Rust service reads the database on every lookup. This is an **accepted, signed difference**: it shows only after manual database edits, which no golden case covers. It is not a defect fix (IMP-1-03 stays in the backlog for the design question).
+- **JVM parse-error texts:** a new mask, signed on branch `shared/mask-jvm-parse-texts` (`parity.md`).
+- **Environment variables to carry over**, the exhaustive list from `application.conf` and `logback.xml`:
+  - `KTOR_ENV`, `PORT`;
+  - `POSTGRESQL_ADDON_HOST`, `POSTGRESQL_ADDON_PORT`, `POSTGRESQL_ADDON_DB`, `POSTGRESQL_ADDON_USER`, `POSTGRESQL_ADDON_PASSWORD`, `POSTGRES_MAX_POOL_SIZE`;
+  - `JWK_PROVIDER`, `JWK_ISSUER`, `JWT_CLIENT_ID`;
+  - `EMAIL_RECIPIENTS`, `MAILPACE_SMTP_SERVER`, `MAILPACE_API_KEY`, `SENDGRID_PORT`;
+  - `SLACKBOT_ENABLED`, `SLACK_USER_TOKEN`, `SLACK_SIGNING_SECRET`, `SLACKBOT_CRON`;
+  - `RECURRENT_SCHEDULES_ENABLED`, `RECURRENT_SCHEDULES_CRON`, `MONTHLY_REPORTS_ENABLED`, `MONTHLY_REPORTS_CRON`;
+  - `LOGLEVEL`.
+
+  Defaults are as in `application.conf`. The Slack `publicUrl` stays `https://lunch.lunatech.nl` (`application.conf:57`, with no environment override). One new setting: the Slack API base URL (IMP-1-11), default `https://slack.com/api`.
+- **Test seam: an injected clock.** "Today" comes from a clock held in the application state, defaulting to the Europe/Amsterdam wall clock. The parity harness pins it to the capture day (`golden/capture/last-capture.json`, 2026-12-14). Jobs take "today" as an argument, as `LunchReminderService.kt:29` already does. SQL never uses `CURRENT_DATE` or `now()`. The Slack timestamp check stays on the wall clock. Production behaviour does not change.
+- **B-04 retired** (decider, 2026-12-14). The Rust service does not run Flyway. At startup it reads `flyway_schema_history`, read-only, and refuses to start unless the latest successful version is 12. U-00 builds the check. This is an accepted difference (`parity.md`).
+- **Deployment** (Clever Cloud runtime, `.clever.json`, `clevercloud/`, the frontend build at deploy time) is a **"packaging and deploy" part of step 4**, owned by Matheo Brise (decider, 2026-12-14). It also settles whether the same Clever Cloud app can change runtime or a new app takes the domain, which matters for the rollback timing in ADR-004.

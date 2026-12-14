@@ -1,0 +1,127 @@
+# Context pack, layer 2: how we build
+
+Lunatech Chef, target written in step 2 (2026-12-14) and revised after the target-architect and target-stack reviews the same day.
+
+- Decisions: [ADR-001](decisions/ADR-001-parity-and-bugs.md) (parity and bugs), [ADR-002](decisions/ADR-002-target-shape-and-stack.md) (shape and stack, with amendment 1), [ADR-003](decisions/ADR-003-switch.md) (big bang), [ADR-004](decisions/ADR-004-safety-net.md) (rollback).
+- Plan: [`backlog.md`](../backlog.md).
+
+## Target architecture
+
+- **One Rust service**, the same shape as the legacy:
+  - one HTTP API, three scheduled jobs, the React build served as static files;
+  - a single instance.
+- **The shared PostgreSQL database**, with the 9 legacy tables unchanged:
+  - the service never migrates, and contains no DDL outside tests;
+  - at startup it may only **read** `flyway_schema_history` to check that the schema is at V12, if the decider retires B-04 that way (see the backlog).
+- **Layers** in `crates/chef/src`, each with its allowed dependencies:
+  - `domain`: pure code. Types, date windows, "today" arithmetic, name-from-email, the report grouping and ISO weeks, the workbook cell model, the Slack message content. No framework crate: no axum, sqlx, reqwest, lettre, tokio or rust_xlsxwriter. It defines the traits the other layers implement (`Clock`, `TokenVerifier`, `Mailer`, `SlackApi`).
+  - `store` → `domain`. **One function per legacy service operation**, with the legacy transaction boundary. Cross-table writes are allowed where the legacy does them (office, menu and schedule deletes, user delete, `insertWithEnrolment`). No transaction where the legacy has none (D-1-13).
+  - `integrations` → `domain`. Implements `TokenVerifier` (the Keycloak JWKS), `SlackApi` and `Mailer` (lettre), and writes the workbook bytes (rust_xlsxwriter, from the `domain` cell model).
+  - `http` → `domain`, `store`, and `integrations` only through the `domain` traits held in the application state. A route orchestrates only what the legacy route orchestrates (for example `routes/Schedules.kt:49-73`).
+  - `jobs` → `domain`, `store`, and `integrations` through the traits.
+  - `config` is a leaf. Every layer may read it.
+- **Enforced by a test.** U-00 writes `crates/chef/tests/architecture.rs` first. It scans `src/<layer>/**/*.rs` and fails on:
+  - an import in the wrong direction;
+  - `axum`, `sqlx`, `reqwest`, `lettre` or `tokio` in `domain`;
+  - `sqlx::` in `http`;
+  - `CREATE`, `ALTER` or `DROP` outside `tests/`.
+
+## Repository layout
+
+```
+chef-rs/
+  Cargo.toml            workspace (the lead's file), with [workspace.lints]
+  Cargo.lock            committed, versions frozen in U-00
+  rust-toolchain.toml   a recent stable toolchain, pinned in U-00 (local cargo is 1.88)
+  crates/
+    chef/               library + binary: src/lib.rs exposes `app(state) -> Router` and the job functions; src/main.rs only wires them
+      src/{lib.rs, main.rs, config.rs, http/, jobs/, domain/, store/, integrations/}
+      tests/architecture.rs
+    parity/             dev-only harness: golden replay, label binding, D±n dates, xlsx cell dump, schema fixture
+  frontend/             copy of the legacy frontend/, without node_modules/ and build/
+  verify.sh             the one verify command
+.github/workflows/chef-rs.yml   CI for chef-rs (the lead's file)
+```
+
+**Files every unit touches, owned by the lead.** A unit changes them as little as it can, and says so in its report:
+- `chef-rs/Cargo.toml`, `crates/chef/Cargo.toml`;
+- `crates/chef/src/lib.rs` (the router and state assembly), `config.rs`, `main.rs`;
+- `.github/workflows/chef-rs.yml`.
+
+## Standards and naming
+
+- **Crates:** only ADR-002 and its amendment 1, at the versions pinned in U-00, with rustls for TLS. Anything else needs the lead's approval and another ADR-002 amendment.
+- **Formatting and lints:** `rustfmt` defaults. `clippy` with warnings as errors, plus `unwrap_used` and `expect_used` denied outside tests (set in `[workspace.lints]`). No `unsafe`.
+- **SQL:** runtime `sqlx::query` and `query_as` with `FromRow` only. **No compile-time macros** (`query!`, `query_as!`), so that clippy and CI need neither a live schema nor `sqlx-cli`. Every `ORDER BY` is copied from the legacy exactly.
+- **Names:** JSON field names, routes, query parameters and environment variables are exactly the legacy ones (ADR-002 amendment 1 lists the variables).
+- **Time:**
+  - "today" comes from the injected `Clock`, which defaults to the Europe/Amsterdam wall clock. SQL never uses `CURRENT_DATE` or `now()`. Jobs take "today" as an argument.
+  - Weeks are ISO weeks (en_NL).
+  - Cron expressions are evaluated in Europe/Amsterdam, never in UTC.
+- **Ordering in memory:** group in first-seen order, using a `Vec` of pairs, never a `HashMap`, and never `BTreeMap` for weeks (D-1-08). Never sort names in Rust: take the database order.
+
+## Request decoding and errors (parity, not taste)
+
+- **No axum `Json`, `Path<Uuid>` or typed `Query` extractors on parity routes.** They answer 415, 422 or their own 400 texts. Take the raw body (`Bytes`) and the raw parameters, and decode them through shared helpers that answer the way the legacy does:
+  - 400 with the message;
+  - `Invalid UUID` (the `toUUIDOrNull` routes);
+  - 400 through the StatusPages path (the `UUID.fromString` and `LocalDate.parse` routes; body masked, `parity.md`).
+- **Kotlin data-class defaults decide missing fields.** Missing `optOutLunches` or a dish flag becomes `false` or `""` (D-1-12). A missing non-defaulted field gives 400.
+- **Status codes and texts:**
+  - 401 `Token is not valid or has expired`;
+  - 403 `Administrator rights required`;
+  - 404 with an empty body;
+  - 500 on an unexpected write count;
+  - a route catch-all gives 400 with a message (D-1-11).
+  - `POST /offices` errors still answer `application/json`: the mask covers the body only.
+- **JWT exactly as java-jwt:**
+  - leeway 0, `exp` required, issuer and audience exact (string or array);
+  - `email_verified` must be JSON `true`, and the `email` claim must be present;
+  - a `roles` claim that is not an array of strings means no roles, not an invalid token;
+  - an unknown `kid` refetches the JWKS, cached as `Application.kt:109-113`.
+
+## JSON
+
+- Dates are `[year, month, day]` arrays, through one serde helper.
+- Output may be compact: whitespace is masked.
+- `/reports` answers the workbook in base64 under the xlsx content type (D-1-05).
+
+## Observability
+
+`tracing` and `tracing-subscriber` to stdout. The level comes from `LOGLEVEL` (default INFO). The span field `user` carries the caller's email, as the legacy's MDC does (`logback.xml`). No secrets in logs.
+
+## Test patterns
+
+- **Test schema.** Use `#[sqlx::test(migrations = false)]` plus one fixture in `parity`. The fixture reads `src/main/resources/db/migration/V*.sql`, **sorts the files by version number** (1, 2, …, 12; never lexically), and runs each file with a raw, multi-statement execute. Every test gets its own database.
+- **Parity replay.** The golden steps form one stateful scenario, so U-00 builds the replay this way:
+  1. **Label binding.** The harness binds labels to UUIDs from the expected bodies and the list responses, using the binding rules ported from `capture.py`. `{{new-N}}` inputs get fresh UUIDs. Outputs are normalised against the bound map, never renumbered.
+  2. **A harness manifest.** It lives in `crates/parity/` (the golden files are never edited) and records what the capture did not:
+     - the job trigger points (B-01 ran between steps 097 and 098; B-02 ran at step 105);
+     - the Slack signature variants per step (a wrong secret at 088, a stale timestamp at 089);
+     - the owner unit of every step.
+  3. **The clock is pinned to 2026-12-14** (Europe/Amsterdam). Jobs are called directly through their functions; nothing waits for a cron.
+  4. **Per-unit acceptance.** A unit is accepted on **its own steps**, whose prerequisite state is either already built or seeded by SQL the brief names. Steps that need a later unit are **deferred** and listed in the brief.
+  5. **Full replay.** All 121 steps run at the end of every wave and at gate 3.
+- **Extra tests the golden data does not cover:**
+  - cron next-fire tables in Europe/Amsterdam, including a DST week, for the default and capture expressions (Quartz numbers days 1 = SUN and allows `?`);
+  - JWT edge cases: expired by 1 s, unverified email, `roles` not an array;
+  - a December/January report (ISO weeks across the year);
+  - names with accents and German ß (Kotlin `titlecase`);
+  - seeded cascades for office and menu deletes with lunches at D-1, D0, D+1 and D+3;
+  - first-login enrolment once lunches exist (R-1-17).
+- **Fakes in process, no network:**
+  - Keycloak: the harness mints tokens with a test RSA key and serves the JWKS on port 0;
+  - SMTP: a `Mailer` trait, with a test implementation that keeps the built message, checked for its fields, `Content-Type: application/vnd.ms-excel` and `filename="report.xlsx"`;
+  - Slack: an axum fake behind the configurable base URL (IMP-1-11).
+- **Defects:** a test that reproduces a kept defect names it (`d_1_21_...`).
+
+## Building in parallel
+
+U-00 must deliver three things before anyone builds a second unit:
+1. **One verify command**, `chef-rs/verify.sh`: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --workspace`. It needs only `DATABASE_URL` pointing at a Postgres the tests may create databases on. Use one Postgres per session or CI job, because the sqlx test cleanup may drop other runs' databases.
+2. **Tests that several sessions can run at once:** port 0, one database per test, no shared files written.
+3. **CI** that runs the verify command on every pull request to `modernisation`, with a Postgres service container. It lives in `.github/workflows/chef-rs.yml`, scoped to `chef-rs/**` and `.modernisation/golden/**`. The legacy `main.yml` is left alone.
+
+## Gold example
+
+(Filled in after the pilot U-01: the offices unit, as the pattern every unit copies. It includes the shared soft-delete cascade helper that U-02 reuses for menus.)

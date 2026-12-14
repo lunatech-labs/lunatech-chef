@@ -10,15 +10,15 @@ Kept by the lead. It changes at init, at a step change and at a gate, and at no 
 - **Can the legacy run locally:** partly (`gradle devRun` starts Postgres + Keycloak in Docker; which parts cannot run locally is `UNCONFIRMED`, see Q-1-02)
 - **Baseline commit:** `aa5c15a4ce0e2c5269b303fa272d57405d1d04cd` (`master`, "Merge pull request #980")
 - **Working tree clean at baseline:** yes. A local-only `docker-compose.yml` change (Postgres host port 5432 → 5433) was stashed before init and is not part of the baseline.
-- **New code location:** (set in step 2, also added to `allowPaths` in `.modernisation/guard.json`)
-- **Target stack:** (set in step 2)
+- **New code location:** `chef-rs/` (Cargo workspace) and `.github/workflows/chef-rs.yml`; both added to `allowPaths` in `.modernisation/guard.json` (ADR-002)
+- **Target stack:** Rust (tokio, axum, sqlx/postgres, serde, jsonwebtoken, reqwest, rust_xlsxwriter, lettre, tokio-cron-scheduler, hmac/sha2, chrono/chrono-tz, tracing); same shape, shared database, React frontend unchanged (ADR-002)
 - **Started:** 2026-12-14
 - **Team:** one person (solo run). No independent human review; every gate report says so. Matheo Brise also holds the client seats: decider, business expert and operations (RK-1-08).
 
 | Step | Status | Gate signed by | Date |
 |---|---|---|---|
 | 1. Understand | gate signed | Matheo Brise (client decider and Lunatech lead), with accepted gaps | 2026-12-14 |
-| 2. Decide | in progress | | |
+| 2. Decide | waiting for gate | | |
 | 3. Build and prove | not started | | |
 | 4. Switch | not started | | |
 
@@ -33,3 +33,4 @@ One line per step change or gate. The detail is in git, in the pull requests and
 - 2026-12-14 step 1 consolidated: inventory (45) and rules (26) confirmed, parity signed, gaps accepted; waiting for gate 1
 - 2026-12-14 gate 1 signed by Matheo Brise (decider and lead): continue, with criteria 3 and 8 accepted as gaps (`gates/gate-1.md`)
 - 2026-12-14 step 2 started on `decide/session` (solo: decisions and plan on one branch)
+- 2026-12-14 step 2 decisions taken (ADR-001..004, amendment 1), backlog and context layer 2 written, target agents specialised and confirmed; waiting for gate 2

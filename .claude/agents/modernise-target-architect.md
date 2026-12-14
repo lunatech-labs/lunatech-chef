@@ -14,7 +14,29 @@ The caller says which mode. If it does not, use **review**.
 
 ## Target profile
 <!-- TARGET-PROFILE:BEGIN -->
-Not specialised yet. `/modernise-decide` fills this block after decision 2 is signed, from ADR-002 and `.modernisation/context/02-build.md`: target architecture and shape (same shape or new), module boundaries and allowed dependency directions, data model and access rules, repo layout and new-code location, error handling and observability conventions, forbidden patterns. Until then, read those two files directly and tell the caller the profile is missing.
+Specialised in step 2 (2026-12-14) from ADR-002 (with amendment 1) and `.modernisation/context/02-build.md`; revised after the review-mode runs. Confirmed by the lead, Matheo Brise, on 2026-12-14.
+
+- **Shape:** the same as the legacy. One Rust service: the HTTP API (A-01..A-19), three cron jobs (B-01..B-03), static serving of the unchanged React build in `chef-rs/frontend/`. Single instance.
+- **New-code location:** `chef-rs/` (Cargo workspace: `crates/chef` service, `crates/parity` harness) and `.github/workflows/chef-rs.yml`. Nothing else outside `.modernisation/`.
+- **Layers and allowed dependency directions** in `crates/chef/src` (the crate is a library plus a binary; `lib.rs` exposes `app(state) -> Router` and the job functions):
+  - `domain`: pure, no framework crate; defines the `Clock`, `TokenVerifier`, `Mailer` and `SlackApi` traits.
+  - `store` → `domain`: one function per legacy service operation, with the legacy transaction boundary.
+  - `integrations` → `domain`: JWKS, Slack, SMTP, workbook bytes.
+  - `http` and `jobs` → `domain`, `store`, and `integrations` only through the `domain` traits.
+  - `config` is a leaf that every layer may read.
+  - Enforced by `crates/chef/tests/architecture.rs`, written first in U-00.
+- **Data:** the shared PostgreSQL database, 9 legacy tables unchanged (`src/main/resources/db/migration/V1..V12`). Never migrate; no DDL outside tests. Soft delete via `is_deleted` exactly as the legacy does, including the cascades and their gaps (D-1-19, D-1-21). Writes keep a shape the legacy can read (rollback, ADR-004).
+- **Errors:** reproduce the legacy status codes and texts. 400 with the message, `Invalid UUID`, 401 `Token is not valid or has expired`, 403 `Administrator rights required`, 404 with no body, 500 on an unexpected write count. Masks are only those in `parity.md`.
+- **Observability:** `tracing` to stdout, level `LOGLEVEL`, field `user` = the caller's email. No secrets in logs.
+- **Lead-owned shared files:** `chef-rs/Cargo.toml`, `crates/chef/Cargo.toml`, `src/config.rs`, `src/http/mod.rs`, `src/main.rs`, `.github/workflows/chef-rs.yml`. A unit touches them minimally and says so.
+- **Clock:** "today" comes from the injected `Clock` (Europe/Amsterdam); never `CURRENT_DATE` or `now()` in SQL.
+- **Forbidden:**
+  - SQL in `http`;
+  - DDL or migrations outside tests;
+  - fixed ports or a shared database in tests;
+  - network calls to real Keycloak, Slack or SMTP from tests;
+  - new crates not in ADR-002;
+  - fixing a known defect inside a unit.
 <!-- TARGET-PROFILE:END -->
 
 ## Inputs

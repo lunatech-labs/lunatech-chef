@@ -18,7 +18,7 @@ Kept by the lead. It changes at init, at a step change and at a gate, and at no 
 | Step | Status | Gate signed by | Date |
 |---|---|---|---|
 | 1. Understand | gate signed | Matheo Brise (client decider and Lunatech lead), with accepted gaps | 2026-12-14 |
-| 2. Decide | not started | | |
+| 2. Decide | in progress | | |
 | 3. Build and prove | not started | | |
 | 4. Switch | not started | | |
 
@@ -32,3 +32,4 @@ One line per step change or gate. The detail is in git, in the pull requests and
 - 2026-12-14 step 1 started on `understand/split` (solo: split, lane and consolidate on one branch)
 - 2026-12-14 step 1 consolidated: inventory (45) and rules (26) confirmed, parity signed, gaps accepted; waiting for gate 1
 - 2026-12-14 gate 1 signed by Matheo Brise (decider and lead): continue, with criteria 3 and 8 accepted as gaps (`gates/gate-1.md`)
+- 2026-12-14 step 2 started on `decide/session` (solo: decisions and plan on one branch)

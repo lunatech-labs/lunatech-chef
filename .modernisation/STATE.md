@@ -19,7 +19,7 @@ Kept by the lead. It changes at init, at a step change and at a gate, and at no 
 |---|---|---|---|
 | 1. Understand | gate signed | Matheo Brise (client decider and Lunatech lead), with accepted gaps | 2026-12-14 |
 | 2. Decide | gate signed | Matheo Brise (client decider and Lunatech lead), with accepted gaps | 2026-12-14 |
-| 3. Build and prove | not started | | |
+| 3. Build and prove | in progress | | |
 | 4. Switch | not started | | |
 
 Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, `stopped`.
@@ -35,3 +35,4 @@ One line per step change or gate. The detail is in git, in the pull requests and
 - 2026-12-14 step 2 started on `decide/session` (solo: decisions and plan on one branch)
 - 2026-12-14 step 2 decisions taken (ADR-001..004, amendment 1), backlog and context layer 2 written, target agents specialised and confirmed; waiting for gate 2
 - 2026-12-14 gate 2 signed by Matheo Brise (decider and lead): continue, with criterion 2 (no human reviewer per unit) and process exceptions accepted; conditions: target agents review the U-01 brief, re-derive the cut-over window after Q-1-05 (`gates/gate-2.md`)
+- 2026-12-14 step 3 started: U-00 split into U-00a and U-00b by the lead; U-00a in progress

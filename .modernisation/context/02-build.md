@@ -50,14 +50,15 @@ chef-rs/
 
 ## Standards and naming
 
-- **Crates:** only ADR-002 and its amendment 1, at the versions pinned in U-00, with rustls for TLS. Anything else needs the lead's approval and another ADR-002 amendment.
+- **Crates:** only ADR-002 and its amendments 1 and 2, at the versions pinned in U-00a. TLS is rustls with the single aws-lc-rs crypto provider. Anything else needs the lead's approval and another ADR-002 amendment.
 - **Formatting and lints:** `rustfmt` defaults. `clippy` with warnings as errors, plus `unwrap_used` and `expect_used` denied outside tests (set in `[workspace.lints]`). No `unsafe`.
 - **SQL:** runtime `sqlx::query` and `query_as` with `FromRow` only. **No compile-time macros** (`query!`, `query_as!`), so that clippy and CI need neither a live schema nor `sqlx-cli`. Every `ORDER BY` is copied from the legacy exactly.
 - **Names:** JSON field names, routes, query parameters and environment variables are exactly the legacy ones (ADR-002 amendment 1 lists the variables).
 - **Time:**
   - "today" comes from the injected `Clock`, which defaults to the Europe/Amsterdam wall clock. SQL never uses `CURRENT_DATE` or `now()`. Jobs take "today" as an argument.
   - Weeks are ISO weeks (en_NL).
-  - Cron expressions are evaluated in Europe/Amsterdam, never in UTC.
+- **CORS:** a custom middleware reproducing Ktor's CORS: 403 on a refused preflight or method, `Access-Control-Max-Age: 86400`, sorted allow lists. Checked against `golden/CORS`.
+  - Cron expressions are evaluated in Europe/Amsterdam with `croner` (Quartz weekdays) and a tokio loop, never in UTC (ADR-002 amendment 2).
 - **Ordering in memory:** group in first-seen order, using a `Vec` of pairs, never a `HashMap`, and never `BTreeMap` for weeks (D-1-08). Never sort names in Rust: take the database order.
 
 ## Request decoding and errors (parity, not taste)
@@ -88,7 +89,7 @@ chef-rs/
 
 ## Observability
 
-`tracing` and `tracing-subscriber` to stdout. The level comes from `LOGLEVEL` (default INFO). The span field `user` carries the caller's email, as the legacy's MDC does (`logback.xml`). No secrets in logs.
+`tracing` and `tracing-subscriber` to stdout. The level comes from `LOGLEVEL` (default INFO). The legacy's logback pattern has an MDC `user` slot, but nothing ever sets it (`logback.xml:4` is the only reference). So **no caller email is logged**: that would add personal data the legacy never wrote. No secrets in logs.
 
 ## Test patterns
 

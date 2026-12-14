@@ -8,11 +8,12 @@ Target: Rust in `chef-rs/`, the same shape, a shared database and the frontend u
 
 | Unit | What | Interfaces | Golden data | Size | Risk | Depends on | Wave | Owner | Reviewer |
 |---|---|---|---|---|---|---|---|---|---|
-| U-00a | **Skeleton and platform.** Cargo workspace (`chef` library plus binary, `parity` dev crate stub), pinned toolchain and crates. Configuration with the legacy environment names. HTTP pipeline: CORS, the error mapping of D-1-11, JSON with `[y,m,d]` dates, legacy-compatible raw decoders. Auth core: JWKS, issuer, audience, `email_verified`, `roles`, admin and own-or-admin checks, user lookup by email without a cache. Injected `Clock`. DB pool. Health check. SPA serving with `chef-rs/frontend/` copied unchanged. V12 startup check (B-04). Architecture test. `verify.sh`. CI | A-01, A-19, B-04 (retired: replaced by the read-only V12 startup check), I-01, I-05 (and the auth part of every A-*) | `golden/A-01`; the 401 and 403 paths on a test-only route | M | high | none | 0 | Matheo Brise | agent only (solo, gap) |
-| U-00b | **Parity harness.** Test schema fixture (V1..V12 sorted numerically). Golden replay with label binding ported from `capture.py`. `D±n` dates against a clock pinned to 2026-12-14. Harness manifest (job trigger points, Slack signature variants, one owner per step). Workbook cell dump (`zip` + `quick-xml`). Local SMTP sink on port 0. Fake Keycloak (test RSA key, JWKS on port 0). Fake Slack base. Per-unit and full replay entry points | none (harness for all) | all, as a replay engine; proven on `golden/A-01` and the A-03 anonymous steps through U-00a's routes | M | high | U-00a | 0 | Matheo Brise | agent only (solo, gap) |
-| U-01 | **Pilot: offices.** CRUD with soft delete and the cascade to future lunches (R-1-13). Becomes the gold example | A-04, S-06 | `golden/A-04`, plus A-03 step 007 (anonymous `/offices`) and seeded cascade tests | S | low | U-00a, U-00b | 0 | Matheo Brise (lead at the keyboard) | agent only (solo, gap) |
+| U-00a | **Skeleton and platform.** Cargo workspace (`chef` library plus binary, `parity` dev crate stub), pinned toolchain and crates, lints. Configuration with the legacy environment names and their required-or-default rules. CORS as Ktor (custom middleware, `golden/CORS`). Unhandled-error shape (status plus message, as the Ktor engine does). Injected `Clock`. DB pool (5-minute max lifetime). Health check. SPA serving with `chef-rs/frontend/` copied from tracked files only. V12 startup check (B-04). Architecture test. `verify.sh`. CI | A-01, A-19, B-04 (retired: replaced by the read-only V12 startup check), I-05 | `golden/A-01`, `golden/CORS` | M | medium | none | 0 | Matheo Brise | agent only (solo, gap) |
+| U-00c | **Auth core and legacy decoders.** Keycloak JWKS verifier: java-jwt rules, `iss` and `aud` required, `exp` required (accepted difference), leeway 0, `nbf` and `iat`. Principal `{email, is_admin, user}` with the user looked up by exact email (no `is_deleted` filter, no cache). Guards `adminOnlyWrites`, `adminOnly`, `mayManageUser`, per route, in the order 401, 403, then decoding. Legacy decoders: the JDK UUID rules (`toUUIDOrNull` and `UUID.fromString`), the Jackson body rules (UUID, `LocalDate` forms, unknown field gives 400, Kotlin defaults), strict query `LocalDate.parse`, query first-value and empty-value rules. 401, 403, 400 and 404 helpers | I-01 (and the auth part of every A-*) | the A-03 anonymous and unverified 401 shapes on a test-only route (not in the binary); JWT edge cases from `KeycloakJwtAuthTest.kt` | M | high | U-00a | 0 | Matheo Brise | agent only (solo, gap) |
+| U-00b | **Parity harness.** Test schema fixture (V1..V12 sorted numerically). Golden replay with label binding ported from `capture.py`. `D±n` dates against a clock pinned to 2026-12-14. Harness manifest (job trigger points, Slack signature variants, one owner per step). Workbook cell dump (`zip` + `quick-xml`). Local SMTP sink on port 0. Fake Keycloak (test RSA key, JWKS on port 0). Fake Slack base. Per-unit and full replay entry points | none (harness for all) | all, as a replay engine; proven on `golden/A-01`, `golden/CORS` and the A-03 anonymous steps through U-00c's guards | M | high | U-00a, U-00c | 0 | Matheo Brise | agent only (solo, gap) |
+| U-01 | **Pilot: offices.** CRUD with soft delete and the cascade to future lunches (R-1-13). Becomes the gold example | A-04, S-06 | `golden/A-04`, plus A-03 step 007 (anonymous `/offices`) and seeded cascade tests | S | low | U-00a, U-00b, U-00c | 0 | Matheo Brise (lead at the keyboard) | agent only (solo, gap) |
 | U-02 | **Catalogue: dishes and menus.** CRUD, partial-update defaults (D-1-12), dish delete removing it from menus, the "menus with dishes" views | A-05, A-06, A-07, S-07, S-08 | `golden/A-05..A-07` | M | low | U-01 | 1 | Matheo Brise | agent only (solo, gap) |
-| U-03 | **Users and provisioning.** `/me` with first-login enrolment (R-1-17, D-1-10, D-1-17) and the `/users` CRUD with its authorisation | A-03, A-17, S-01, S-02, S-05, S-10, S-12 | `golden/A-03` (except steps 007, 008, 010, 011), `golden/A-17`, and a seeded first-login enrolment test | M | medium | U-00a, U-00b | 1 | Matheo Brise | agent only (solo, gap) |
+| U-03 | **Users and provisioning.** `/me` with first-login enrolment (R-1-17, D-1-10, D-1-17) and the `/users` CRUD with its authorisation | A-03, A-17, S-01, S-02, S-05, S-10, S-12 | `golden/A-03` (except steps 007, 008, 010, 011), `golden/A-17`, and a seeded first-login enrolment test | M | medium | U-00a, U-00b, U-00c | 1 | Matheo Brise | agent only (solo, gap) |
 | U-04 | **Lunches: schedules and recurrent schedules.** CRUD. Enrolling all users when a lunch is planned (R-1-01). Guest row. Cascades. The "with menus" views | A-08, A-09, A-11, A-12, S-09 | `golden/A-08`, `A-09`, `A-11`, `A-12` | L | medium | U-01, U-02, U-03 | 2 | Matheo Brise | agent only (solo, gap) |
 | U-05 | **Recurrent schedules job.** Quartz cron semantics in Europe/Amsterdam; window (today, today+7]; D-1-09, D-1-19, D-1-13 | B-01 | `golden/B-01` | S | medium | U-04 | 3 | Matheo Brise | agent only (solo, gap) |
 | U-06 | **Attendance and guests.** Answering (R-1-03, own or admin), the user's list (R-1-02), "who is joining", guest counts (D-1-14) | A-10, A-13, A-14, A-15, A-16, S-03, S-04 | `golden/A-10`, `A-13..A-16` | M | medium | U-03, U-04 | 3 | Matheo Brise | agent only (solo, gap) |
@@ -31,7 +32,7 @@ The full 121-step replay runs at the end of every wave and at gate 3 (`context/0
 
 | Wave | Units |
 |---|---|
-| 0 | U-00a, U-00b, U-01 |
+| 0 | U-00a, U-00c, U-00b, U-01 (in this order) |
 | 1 | U-02, U-03 |
 | 2 | U-04 |
 | 3 | U-05, U-06 |
@@ -43,12 +44,12 @@ The full 121-step replay runs at the end of every wave and at gate 3 (`context/0
 - A-01..A-19 → U-00a (A-01, A-19), U-01 (A-04), U-02 (A-05..A-07), U-03 (A-03, A-17), U-04 (A-08, A-09, A-11, A-12), U-06 (A-10, A-13..A-16), U-07 (A-18), U-09 (A-02);
 - B-01 → U-05; B-02 → U-08; B-03 → U-09; B-04 → U-00a;
 - F-01 → U-07;
-- I-01, I-05 → U-00a; I-02, I-03 → U-09; I-04 → U-08;
+- I-01 → U-00c; I-05 → U-00a; I-02, I-03 → U-09; I-04 → U-08;
 - E-01 → U-08; E-02, E-03 → U-09; E-04 → U-07.
 
 **Legacy paths per unit:**
 - **U-00a** (U-00b reads only `.modernisation/golden/` and `src/main/resources/db/migration/`):
-  - backend: `Application.kt`, `auth/`, `config/`, `persistence/Database.kt`, `DBEvolution.kt`, `persistence/schemas/Utils.kt`, `serialization/`, `routes/HealthCheck.kt`, `routes/RouteUtils.kt`;
+  - backend: `Application.kt`, `auth/`, `config/`, `persistence/Database.kt`, `DBEvolution.kt`, `persistence/schemas/Utils.kt`, `routes/HealthCheck.kt`, `routes/RouteUtils.kt`;
   - each unit owns the `domain/` and `persistence/schemas/` files of its own entities (for example U-01 owns `domain/Office.kt` and `schemas/Offices.kt`). Entities shared by several units go to the first unit that needs them, in wave order;
   - build and resources: `src/main/resources/`, `build.gradle.kts`, `docker-compose.yml`, `dockerdev/`;
   - frontend: `frontend/` (copied unchanged).
@@ -88,10 +89,10 @@ The frontend is copied once, by U-00a. Each unit owns the screen walk-through of
 - soft-delete query helpers;
 - the user lookup by email.
 
-**Splits.** A unit that turns out too big is split by the lead, here, on the base branch, before work goes on. **2026-12-14: U-00 split into U-00a (skeleton and platform) and U-00b (parity harness), decided by the lead, Matheo Brise.**
+**Splits.** A unit that turns out too big is split by the lead, here, on the base branch, before work goes on. **2026-12-14: U-00 split into U-00a (skeleton and platform) and U-00b (parity harness); then U-00a split again into U-00a (platform) and U-00c (auth core and decoders), after the stack review of the U-00a brief. Both decided by the lead, Matheo Brise.**
 
 **Estimates (for delivery to confirm, not commitments).** These are written here because the decide skill asks for them. `TEAM.md` says durations belong to the delivery lead; no delivery lead is named yet, so this is an exception, noted at gate 2. These are rough person-days for one engineer working with Claude.
 
-| Unit | U-00a + U-00b | U-01 | U-02 | U-03 | U-04 | U-05 | U-06 | U-07 | U-08 | U-09 | Total |
+| Unit | U-00a + U-00b + U-00c | U-01 | U-02 | U-03 | U-04 | U-05 | U-06 | U-07 | U-08 | U-09 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Days | 5-8 | 1-2 | 2-3 | 2-4 | 3-5 | 1-2 | 3-4 | 3-5 | 1-2 | 3-5 | 24-40 |

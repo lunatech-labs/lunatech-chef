@@ -14,7 +14,7 @@ The caller says which mode. If it does not, use **review**.
 
 ## Target profile
 <!-- TARGET-PROFILE:BEGIN -->
-Specialised in step 2 (2026-12-14) from ADR-002 (with amendment 1) and `.modernisation/context/02-build.md`; revised after the review-mode runs. Confirmed by the lead, Matheo Brise, on 2026-12-14.
+Specialised in step 2 (2026-12-14) from ADR-002 (with amendments 1 and 2) and `.modernisation/context/02-build.md`; revised after the review-mode runs. Confirmed by the lead, Matheo Brise, on 2026-12-14.
 
 - **Shape:** the same as the legacy. One Rust service: the HTTP API (A-01..A-19), three cron jobs (B-01..B-03), static serving of the unchanged React build in `chef-rs/frontend/`. Single instance.
 - **New-code location:** `chef-rs/` (Cargo workspace: `crates/chef` service, `crates/parity` harness) and `.github/workflows/chef-rs.yml`. Nothing else outside `.modernisation/`.
@@ -27,7 +27,7 @@ Specialised in step 2 (2026-12-14) from ADR-002 (with amendment 1) and `.moderni
   - Enforced by `crates/chef/tests/architecture.rs`, written first in U-00.
 - **Data:** the shared PostgreSQL database, 9 legacy tables unchanged (`src/main/resources/db/migration/V1..V12`). Never migrate; no DDL outside tests. Soft delete via `is_deleted` exactly as the legacy does, including the cascades and their gaps (D-1-19, D-1-21). Writes keep a shape the legacy can read (rollback, ADR-004).
 - **Errors:** reproduce the legacy status codes and texts. 400 with the message, `Invalid UUID`, 401 `Token is not valid or has expired`, 403 `Administrator rights required`, 404 with no body, 500 on an unexpected write count. Masks are only those in `parity.md`.
-- **Observability:** `tracing` to stdout, level `LOGLEVEL`, field `user` = the caller's email. No secrets in logs.
+- **Observability:** `tracing` to stdout, level `LOGLEVEL`. No caller email in logs (the legacy's MDC `user` is never set). No secrets in logs.
 - **Lead-owned shared files:** `chef-rs/Cargo.toml`, `crates/chef/Cargo.toml`, `crates/chef/src/lib.rs` (router and state assembly), `config.rs`, `main.rs`, `.github/workflows/chef-rs.yml`. A unit touches them minimally and says so (same list as `02-build.md`).
 - **Clock:** "today" comes from the injected `Clock` (Europe/Amsterdam); never `CURRENT_DATE` or `now()` in SQL.
 - **Forbidden:**

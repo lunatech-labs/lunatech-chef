@@ -27,6 +27,7 @@ Kept by the lead, checked by the proof hat. A change here, a new mask above all,
 | A-08, A-09, A-10, A-14, A-16, B-01 | Lists ordered **by date only** (`SchedulesService.kt:30` asc; `SchedulesWithMenuInfoService.kt:30,54`, `SchedulesWithAttendanceInfoService.kt:49`, `AttendancesWithScheduleInfoService.kt:51`, `ExternalAttendancesWithScheduleInfoService.kt:48` desc) | Compare in date order. Rows with the same date (S1 and S2 on D+1 in the scenario) are compared as a set. Signed 2026-12-14. Two captures gave the same order, but that is luck, not a guarantee |
 | A-04 | Body of `POST /offices` on error (serialised exception object, D-1-11) | Contains JVM internals (class names, stack trace). Compare the status code and the presence of a body only. Signed 2026-12-14 |
 | A-* error bodies | Exception message texts on 400 from Jackson or Ktor (`"Failed to convert request body..."`) | Framework wording. Compare the status code only. Signed 2026-12-14 |
+| A-04, A-07, A-08, A-09, A-11, A-12, A-14, A-16, A-18 | Body of a 400 caused by a JVM parse failure: UUID (`Invalid UUID string: ...`, `A-07/expected/035`), date (`Text '...' could not be parsed at index 0`, `A-09/expected/049`), number (`For input string: ...`, `routes/Reports.kt:30-31`), month (`Invalid value for MonthOfYear ...`, `ReportService.kt:66`) | JVM wording that a Rust parser cannot produce naturally. Compare the status code (400) only. Signed by the decider, Matheo Brise, on 2026-12-14 (step 2, after the target stack review). The status code and the `Invalid UUID` text from `toUUIDOrNull` routes stay exact |
 
 ## How to run the parity suite
 
@@ -40,4 +41,5 @@ Kept by the lead, checked by the proof hat. A change here, a new mask above all,
 
 - Signed by: Matheo Brise, decider (stated in chat; also the lead and the proof hat, see RK-1-06 and RK-1-08)
 - Date: 2026-12-14
+- Amended 2026-12-14 by the decider: a seventh mask row (JVM parse-error bodies), on branch `shared/mask-jvm-parse-texts`.
 - Scope: the whole table, the six project-specific mask rows (presented in chat as five: the two error-body masks were described together), and the outbound Slack gap (Slack messages row) with its replacement reference

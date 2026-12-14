@@ -12,7 +12,7 @@ Lunatech Chef, target written in step 2 (2026-12-14) and revised after the targe
   - a single instance.
 - **The shared PostgreSQL database**, with the 9 legacy tables unchanged:
   - the service never migrates, and contains no DDL outside tests;
-  - B-04 is retired (ADR-002 amendment 1). At startup, `main.rs` only **reads** `flyway_schema_history` and refuses to start below V12. The check lives in `main.rs`, not in `app(state)`, so tests built from the raw V*.sql fixture (no history table) are not affected.
+  - B-04 is retired (ADR-002 amendment 1). At startup, `main.rs` only **reads** `flyway_schema_history` and refuses to start unless the latest successful version is **exactly** V12, as ADR-002 amendment 1 says. The check lives in `main.rs`, not in `app(state)`, so tests built from the raw V*.sql fixture (no history table) are not affected.
 - **Layers** in `crates/chef/src`, each with its allowed dependencies:
   - `domain`: pure code. Types, date windows, "today" arithmetic, name-from-email, the report grouping and ISO weeks, the workbook cell model, the Slack message content. No framework crate: no axum, sqlx, reqwest, lettre, tokio or rust_xlsxwriter. It defines the traits the other layers implement (`Clock`, `TokenVerifier`, `Mailer`, `SlackApi`).
   - `store` → `domain`. **One function per legacy service operation**, with the legacy transaction boundary. Cross-table writes are allowed where the legacy does them (office, menu and schedule deletes, user delete, `insertWithEnrolment`). No transaction where the legacy has none (D-1-13).

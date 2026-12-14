@@ -4,7 +4,7 @@ Tell the tests exactly what to compare and what to mask. Too strict wastes weeks
 Nothing here counts until a human has signed it (see bottom).
 Kept by the lead, checked by the proof hat. A change here, a new mask above all, is its own small pull request (`shared/mask-...`), signed by the client's decider and merged before the unit that needs it. It is never part of a unit's pull request.
 
-**Status: DRAFT by the lead (Matheo Brise), 2026-12-14. Not signed.** The decider seat is still empty (Q-1-01). In this solo run the lead also wears the proof hat. That breaks the rule that the proof hat is never the lead, and gate 1 must say so.
+**Status: SIGNED by the decider (Matheo Brise), 2026-12-14, as drafted.** Drafted by the lead (the same person, RK-1-08). No separate proof-hat review took place. In this solo run the lead also wears the proof hat, which breaks the rule that the proof hat is never the lead (RK-1-06). Gate 1 must say so.
 
 | Interface type | Inventory IDs | Must be the same | Free to differ (mask) | Comparison method |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ Kept by the lead, checked by the proof hat. A change here, a new mask above all,
 | Batches | B-01, B-03 | Which rows are created or changed (schedules, attendances, guest rows, `next_date`, `is_inactive`); which runs pick which rules | Run time within the cron minute; log lines; Quartz internals | DB state after one triggered run, compared by business keys (office, menu, date, user) |
 | Reports (workbook) | F-01 (via A-18, E-01) | Sheet names and order; every non-empty cell value and its position | Workbook bytes, styles, fonts, column widths, POI metadata, zip order | Cell dump (`capture.py` `dump_xlsx`) compared exactly |
 | Emails | E-01 | From, to, subject, plain-text body, attachment file name, attachment content (as F-01), attachment MIME type (D-1-06) | Message-ID, Date header, MIME boundaries, transfer encoding, the SMTP conversation | Local SMTP sink (mailpit), compared field by field |
-| Slack messages | E-02, E-03, A-02 | Message text, attachment fields and buttons, button values, callback id, reply texts, which users get how many messages | Slack request ids, timestamps, HTTP client headers | Fake Slack endpoint (needs a configurable base URL in the new system, see IMP) and the existing `SlackMessagesTest` cases. **Gap today**: outbound Slack is hard-coded to slack.com (`SlackApiClient.kt:55`) |
+| Slack messages | E-02, E-03, A-02 | Message text, attachment fields and buttons, button values, callback id, reply texts, which users get how many messages | Slack request ids, timestamps, HTTP client headers | Fake Slack endpoint (needs a configurable base URL in the new system, see IMP) and the existing `SlackMessagesTest` cases. **Gap today**: outbound Slack is hard-coded to slack.com (`SlackApiClient.kt:55`). Gap accepted by the decider on 2026-12-14. Until a fake Slack exists, the reference is `SlackMessagesTest` and `LunchReminderServiceTest` |
 | Database | I-05 | Business data after each golden step: the 9 tables, `is_deleted` flags, tri-state `is_attending`, counts | Technical UUIDs (by label), physical order, Flyway history table | Table dump by business keys after the golden scenario |
 
 ## Project-specific masks
@@ -23,10 +23,10 @@ Kept by the lead, checked by the proof hat. A change here, a new mask above all,
 |---|---|---|
 | all | Any UUID → a label (`{{office:Rotterdam}}`, `{{schedule:S1}}`, `{{UUID?}}`) | Random by design. The new system must return **the same entity**, not the same value |
 | all | Any date → `D±n` relative to the capture day (Europe/Amsterdam) | Golden data is replayed on another day. Week numbers in sheet names are **not** masked: compare legacy and new on the same day, or re-capture |
-| A-04, A-11, A-12, B-01 | Order of lists with **no** `ORDER BY` in the legacy: `GET /offices` (`OfficesService.kt:26-31`), `GET /recurrentschedules` (`RecurrentSchedulesService.kt:24-29`), `GET /recurrentSchedulesWithMenusInfo` (`RecurrentSchedulesWithMenuInfoService.kt:25,33`), and the dish UUIDs inside a menu (`MenusService.kt:41-45`, `MenusWithDishesNamesService.kt:28-37`) | PostgreSQL gives no order guarantee. Compare as sets. PROPOSAL, to be signed |
-| A-08, A-09, A-10, A-14, A-16, B-01 | Lists ordered **by date only** (`SchedulesService.kt:30` asc; `SchedulesWithMenuInfoService.kt:30,54`, `SchedulesWithAttendanceInfoService.kt:49`, `AttendancesWithScheduleInfoService.kt:51`, `ExternalAttendancesWithScheduleInfoService.kt:48` desc) | Compare in date order. Rows with the same date (S1 and S2 on D+1 in the scenario) are compared as a set. PROPOSAL, to be signed. Two captures gave the same order, but that is luck, not a guarantee |
-| A-04 | Body of `POST /offices` on error (serialised exception object, D-1-11) | Contains JVM internals (class names, stack trace). Compare the status code and the presence of a body only. PROPOSAL, to be signed |
-| A-* error bodies | Exception message texts on 400 from Jackson or Ktor (`"Failed to convert request body..."`) | Framework wording. Compare the status code only. PROPOSAL, to be signed |
+| A-04, A-11, A-12, B-01 | Order of lists with **no** `ORDER BY` in the legacy: `GET /offices` (`OfficesService.kt:26-31`), `GET /recurrentschedules` (`RecurrentSchedulesService.kt:24-29`), `GET /recurrentSchedulesWithMenusInfo` (`RecurrentSchedulesWithMenuInfoService.kt:25,33`), and the dish UUIDs inside a menu (`MenusService.kt:41-45`, `MenusWithDishesNamesService.kt:28-37`) | PostgreSQL gives no order guarantee. Compare as sets. Signed 2026-12-14 |
+| A-08, A-09, A-10, A-14, A-16, B-01 | Lists ordered **by date only** (`SchedulesService.kt:30` asc; `SchedulesWithMenuInfoService.kt:30,54`, `SchedulesWithAttendanceInfoService.kt:49`, `AttendancesWithScheduleInfoService.kt:51`, `ExternalAttendancesWithScheduleInfoService.kt:48` desc) | Compare in date order. Rows with the same date (S1 and S2 on D+1 in the scenario) are compared as a set. Signed 2026-12-14. Two captures gave the same order, but that is luck, not a guarantee |
+| A-04 | Body of `POST /offices` on error (serialised exception object, D-1-11) | Contains JVM internals (class names, stack trace). Compare the status code and the presence of a body only. Signed 2026-12-14 |
+| A-* error bodies | Exception message texts on 400 from Jackson or Ktor (`"Failed to convert request body..."`) | Framework wording. Compare the status code only. Signed 2026-12-14 |
 
 ## How to run the parity suite
 
@@ -38,5 +38,6 @@ Kept by the lead, checked by the proof hat. A change here, a new mask above all,
 
 ## Sign-off
 
-- Signed by:
-- Date:
+- Signed by: Matheo Brise, decider (stated in chat; also the lead and the proof hat, see RK-1-06 and RK-1-08)
+- Date: 2026-12-14
+- Scope: the whole table, the five project-specific masks, and the outbound Slack gap (Slack messages row) with its replacement reference

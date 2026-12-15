@@ -5,16 +5,16 @@
 
 mod common;
 
-use std::collections::BTreeMap;
-
 use axum::Router;
-use axum::extract::{Path, RawQuery};
+use axum::extract::Path;
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
 use chef::AppState;
+use chef::http::auth::Principal;
 use chef::http::decode::{
-    Params, decode_query, kotlin_to_int, local_date_parse, to_uuid_or_null, uuid_from_string,
+    LegacyParams, Params, decode_query, kotlin_to_int, local_date_parse, to_uuid_or_null,
+    uuid_from_string,
 };
 use common::*;
 use serde_json::{Value, json};
@@ -66,7 +66,7 @@ fn oracle_local_date_parse() {
     let n = check("localdate_parse", |s| {
         local_date_parse(s).ok().map(|d| json!(d.to_string()))
     });
-    assert_eq!(n, 35);
+    assert_eq!(n, 42);
 }
 
 #[test]
@@ -75,21 +75,56 @@ fn oracle_kotlin_to_int() {
     assert_eq!(n, 22);
 }
 
+/// The query of a request target as hyper hands it over (`Uri::query`): after the first `?`,
+/// up to a `#`.
+fn query_of(target: &str) -> &str {
+    let target = target.split('#').next().unwrap_or("");
+    target.split_once('?').map_or("", |(_, q)| q)
+}
+
+/// The parameter map with its names in insertion order, as `{"value": .., "order": [..]}`.
+fn as_oracle(m: Vec<(String, Vec<String>)>) -> Value {
+    let order: Vec<&String> = m.iter().map(|(k, _)| k).collect();
+    let value: serde_json::Map<String, Value> =
+        m.iter().map(|(k, v)| (k.clone(), json!(v))).collect();
+    json!({"value": value, "order": order})
+}
+
+/// The Netty kinds compare the names' insertion order too (`order` in the fixture).
+fn check_netty(kind: &str) -> usize {
+    let cases = oracle(kind);
+    let mut wrong = Vec::new();
+    for c in &cases {
+        let input = c["input"].as_str().unwrap();
+        let got = decode_query(query_of(input)).ok().map(as_oracle);
+        let expected = if c["ok"].as_bool().unwrap() {
+            Some(json!({"value": c["value"], "order": c["order"]}))
+        } else {
+            None
+        };
+        if got != expected {
+            wrong.push(format!("{input:?}: got {got:?}, legacy {expected:?}"));
+        }
+    }
+    assert!(
+        wrong.is_empty(),
+        "{kind}: {} of {} differ:\n{}",
+        wrong.len(),
+        cases.len(),
+        wrong.join("\n")
+    );
+    cases.len()
+}
+
 #[test]
 fn oracle_netty_query() {
-    let n = check("netty_query", |uri| {
-        // the oracle decodes whole URIs ("/p?..."): the query is what follows the first '?' or '#'
-        let start = uri.find(['?', '#']).unwrap_or(uri.len());
-        let raw = &uri[start..];
-        let raw = raw
-            .strip_prefix('?')
-            .unwrap_or(if raw.starts_with('#') { "" } else { raw });
-        decode_query(raw).ok().map(|m| {
-            let map: BTreeMap<String, Value> = m.into_iter().map(|(k, v)| (k, json!(v))).collect();
-            json!(map)
-        })
-    });
-    assert_eq!(n, 36);
+    assert_eq!(check_netty("netty_query"), 36);
+}
+
+/// Raw non-ASCII bytes in the target: Netty reads them as ISO-8859-1 (`é` is `Ã©`).
+#[test]
+fn oracle_netty_raw_target() {
+    assert_eq!(check_netty("netty_raw_target"), 9);
 }
 
 #[test]
@@ -123,8 +158,7 @@ fn bad_request() -> Response {
 
 /// `SchedulesWithMenusInfo.kt:24-28`: `fromdate` by `LocalDate.parse`, `office` by
 /// `UUID.fromString`, each only when present.
-async fn schedules_filter(RawQuery(q): RawQuery) -> Response {
-    let params = Params::new(&decode_query(q.as_deref().unwrap_or("")).unwrap(), &[]);
+async fn schedules_filter(LegacyParams(params): LegacyParams) -> Response {
     let date = params.get("fromdate").map(local_date_parse).transpose();
     let office = params.get("office").map(uuid_from_string).transpose();
     match (date, office) {
@@ -134,11 +168,7 @@ async fn schedules_filter(RawQuery(q): RawQuery) -> Response {
 }
 
 /// `Offices.kt:52`: `call.parameters[UUID_PARAM].toUUIDOrNull()`.
-async fn office_by_uuid(Path(uuid): Path<String>, RawQuery(q): RawQuery) -> Response {
-    let params = Params::new(
-        &decode_query(q.as_deref().unwrap_or("")).unwrap(),
-        &[("uuid".into(), uuid)],
-    );
+async fn office_by_uuid(LegacyParams(params): LegacyParams) -> Response {
     match to_uuid_or_null(params.get("uuid")) {
         Some(u) => u.to_string().into_response(),
         None => (StatusCode::BAD_REQUEST, "Invalid UUID").into_response(),
@@ -146,8 +176,7 @@ async fn office_by_uuid(Path(uuid): Path<String>, RawQuery(q): RawQuery) -> Resp
 }
 
 /// `Reports.kt:30-31`: `year` and `month` by `toInt()`. The month check is U-07's.
-async fn reports(RawQuery(q): RawQuery) -> Response {
-    let params = Params::new(&decode_query(q.as_deref().unwrap_or("")).unwrap(), &[]);
+async fn reports(LegacyParams(params): LegacyParams) -> Response {
     let year = params.get("year").map(kotlin_to_int).transpose();
     let month = params.get("month").map(kotlin_to_int).transpose();
     match (year, month) {
@@ -156,8 +185,24 @@ async fn reports(RawQuery(q): RawQuery) -> Response {
     }
 }
 
+/// `Offices.kt`: `GET /offices` reads no parameter; `POST /offices` is guarded (an admin token).
+async fn offices_list() -> &'static str {
+    "[]"
+}
+
+async fn offices_create(_who: Principal) -> StatusCode {
+    StatusCode::CREATED
+}
+
+/// A route with a path parameter that is not `uuid`, to show the path value is used only by name.
+async fn path_only(Path(_id): Path<String>, LegacyParams(params): LegacyParams) -> String {
+    format!("{:?}", params.get("id"))
+}
+
 fn routes() -> Router<AppState> {
     Router::new()
+        .route("/offices", get(offices_list).post(offices_create))
+        .route("/things/{id}", get(path_only))
         .route("/schedulesWithMenusInfo", get(schedules_filter))
         .route("/offices/{uuid}", get(office_by_uuid))
         .route("/reports", get(reports))
@@ -185,10 +230,16 @@ async fn serve() -> String {
 
 /// Raw request (no client-side URL normalisation), as the capture sent it.
 async fn raw_get(base: &str, path: &str) -> (u16, String) {
+    raw(base, "GET", path).await
+}
+
+async fn raw(base: &str, method: &str, path: &str) -> (u16, String) {
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
     let addr = base.trim_start_matches("http://");
     let mut stream = tokio::net::TcpStream::connect(addr).await.unwrap();
-    let req = format!("GET {path} HTTP/1.1\r\nHost: {addr}\r\nConnection: close\r\n\r\n");
+    let req = format!(
+        "{method} {path} HTTP/1.1\r\nHost: {addr}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+    );
     stream.write_all(req.as_bytes()).await.unwrap();
     let mut buf = Vec::new();
     stream.read_to_end(&mut buf).await.unwrap();
@@ -288,7 +339,7 @@ async fn golden_to_int_160_to_164() {
 }
 
 #[tokio::test]
-async fn golden_bad_percent_is_400_everywhere_before_auth() {
+async fn golden_bad_percent_is_400_on_routed_calls_165_169_171() {
     let base = serve().await;
     for n in ["165", "169", "170", "171"] {
         let (inp, exp) = step(n);
@@ -296,4 +347,55 @@ async fn golden_bad_percent_is_400_everywhere_before_auth() {
         assert_eq!(json!(status), exp["status"], "step {n}");
         assert_eq!(json!(body), exp["body"], "step {n}: same text");
     }
+}
+
+#[tokio::test]
+async fn golden_bad_percent_only_on_routed_calls_172_to_176() {
+    let base = serve().await;
+    for n in ["172", "173", "174", "175", "176"] {
+        let (inp, exp) = step(n);
+        let method = inp["method"].as_str().unwrap();
+        let (status, body) = raw(&base, method, inp["path"].as_str().unwrap()).await;
+        assert_eq!(json!(status), exp["status"], "step {n}: {method}");
+        let expected_body = exp["body"].as_str().unwrap_or("");
+        assert_eq!(body, expected_body, "step {n}: body");
+    }
+}
+
+#[tokio::test]
+async fn bad_percent_beats_authentication_and_good_query_reaches_it() {
+    let base = serve().await;
+    // 176 is the golden step; a good query on the same guarded route still gets the 401
+    let (status, _) = raw(&base, "POST", "/offices?a=1").await;
+    assert_eq!(
+        status, 401,
+        "authentication still runs when the query decodes"
+    );
+}
+
+#[tokio::test]
+async fn golden_unicode_names_177_178_are_an_accepted_difference() {
+    // parity.md, input boundary (signed 2026-12-15): names match ignoring ASCII case only. The
+    // legacy finds `uuıd` / `uuİd` as `uuid` (Amsterdam); the new system keeps the path value.
+    let base = serve().await;
+    for n in ["177", "178"] {
+        let (inp, exp) = step(n);
+        assert_eq!(exp["status"], json!(200), "step {n}: the legacy answered");
+        let (status, body) = raw_get(&base, &bind(inp["path"].as_str().unwrap())).await;
+        assert_eq!(status, 200, "step {n}");
+        assert_eq!(
+            body, ROTTERDAM,
+            "step {n}: classified difference, path value kept"
+        );
+    }
+}
+
+#[tokio::test]
+async fn path_parameters_reach_legacy_params_by_name() {
+    let base = serve().await;
+    let (status, body) = raw_get(&base, "/things/a%2Db?ID=q").await;
+    assert_eq!(status, 200);
+    assert_eq!(body, "Some(\"q\")", "query first, names without case");
+    let (_, body) = raw_get(&base, "/things/a%2Db").await;
+    assert_eq!(body, "Some(\"a-b\")", "percent-decoded path value");
 }

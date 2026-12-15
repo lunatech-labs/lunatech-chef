@@ -13,8 +13,11 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use axum::Router;
+use axum::http::Method;
+use axum::http::StatusCode;
 use axum::middleware;
-use axum::routing::get;
+use axum::response::{IntoResponse, Response};
+use axum::routing::{MethodRouter, any_service, get};
 use sqlx::PgPool;
 use tower_http::services::{ServeDir, ServeFile};
 
@@ -56,6 +59,20 @@ impl AppState {
     }
 }
 
+/// An SPA route: GET and HEAD reach `service` (a bad query on them is a 400); another method is
+/// an empty 404 with no `Allow` header (golden DECODE 171-173, 175; CORS 122).
+fn spa_route(route: MethodRouter<AppState>) -> MethodRouter<AppState> {
+    route.layer(middleware::from_fn(spa_guard))
+}
+
+async fn spa_guard(req: axum::extract::Request, next: middleware::Next) -> Response {
+    if req.method() == Method::GET || req.method() == Method::HEAD {
+        http::decode::reject_bad_query(req, next).await
+    } else {
+        StatusCode::NOT_FOUND.into_response()
+    }
+}
+
 /// The whole HTTP application.
 pub fn app(state: AppState) -> Router {
     app_with_routes(state, Router::new())
@@ -69,12 +86,16 @@ pub fn app_with_routes(state: AppState, extra: Router<AppState>) -> Router {
     // with 200 (Ktor `singlePageApplication { react(...) }`).
     let spa = ServeDir::new(&state.static_root).fallback(ServeFile::new(&index));
 
+    // The bad-query 400 runs only on calls that match a route (`http::decode::reject_bad_query`);
+    // the 405 of a known path with another method is set after it, so it escapes the check
+    // (DECODE 174).
     Router::new()
         .route("/health-check", get(http::health::health_check))
-        .route_service("/", ServeFile::new(&index))
         .merge(extra)
-        .fallback_service(spa)
-        .layer(middleware::from_fn(http::decode::reject_bad_query))
+        .route_layer(middleware::from_fn(http::decode::reject_bad_query))
+        .method_not_allowed_fallback(|| async { StatusCode::METHOD_NOT_ALLOWED })
+        .route("/", spa_route(any_service(ServeFile::new(&index))))
+        .route("/{*path}", spa_route(any_service(spa)))
         .layer(middleware::from_fn(http::cors::cors))
         .with_state(state)
 }

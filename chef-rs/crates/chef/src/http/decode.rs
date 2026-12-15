@@ -3,8 +3,11 @@
 //! and `golden/DECODE`. Java strings are UTF-16: lengths and characters here are UTF-16 code units.
 //! Errors become a 400 in the routes; their texts are masked by `parity.md`.
 
-use axum::extract::Request;
+use std::sync::Arc;
+
+use axum::extract::{FromRequestParts, RawPathParams, Request};
 use axum::http::StatusCode;
+use axum::http::request::Parts;
 use axum::middleware::Next;
 use axum::response::Response;
 use chrono::NaiveDate;
@@ -147,7 +150,10 @@ pub fn uuid_from_string(s: &str) -> Result<Uuid, DecodeError> {
         | ((seg(d1 + 1, d2)? & 0xffff) << 16)
         | (seg(d2 + 1, d3)? & 0xffff);
     let lsb = ((seg(d3 + 1, d4)? & 0xffff) << 48) | (seg(d4 + 1, u.len())? & 0xffff_ffff_ffff);
-    Ok(Uuid::from_u64_pair(msb as u64, lsb as u64))
+    Ok(Uuid::from_u64_pair(
+        msb.cast_unsigned(),
+        lsb.cast_unsigned(),
+    ))
 }
 
 /// `String?.toUUIDOrNull()` (`RouteUtils.kt:8`).
@@ -219,7 +225,8 @@ pub fn local_date_parse(s: &str) -> Result<JavaLocalDate, DecodeError> {
     let num = |d: &[u8]| d.iter().fold(0i64, |a, c| a * 10 + i64::from(c - b'0'));
     let year = num(&rest[..year_len]) * if sign < 0 { -1 } else { 1 };
     let (month, day) = (num(&tail[1..3]), num(&tail[4..6]));
-    if year.abs() > 999_999_999 || !(1..=12).contains(&month) {
+    // strict ISO: "-0000" is "minus zero not allowed" (`NumberPrinterParser`, SignStyle.EXCEEDS_PAD)
+    if (sign < 0 && year == 0) || year.abs() > 999_999_999 || !(1..=12).contains(&month) {
         return Err(err());
     }
     let days = match month {
@@ -386,9 +393,11 @@ pub type QueryMap = Vec<(String, Vec<String>)>;
 
 /// Netty `QueryStringDecoder(uri, UTF-8, true, 1024, true).parameters()` on the raw query
 /// (the part after `?`): `&` separates, `;` is a normal character, `#` stops, a leading `=` is
-/// skipped, empty names are dropped, the first 1024 parameters are kept.
+/// skipped, empty names are dropped, the first 1024 parameters are kept. Netty's request-line
+/// decoder reads every raw byte as one ISO-8859-1 character, so raw (not percent-encoded)
+/// non-ASCII bytes stay Latin-1 characters here too; only `%XX` runs are decoded as UTF-8.
 pub fn decode_query(raw: &str) -> Result<QueryMap, DecodeError> {
-    let s: Vec<char> = raw.chars().collect();
+    let s: Vec<char> = raw.bytes().map(char::from).collect();
     let mut params: QueryMap = Vec::new();
     let mut limit = 1024;
     let (mut name_start, mut value_start): (usize, Option<usize>) = (0, None);
@@ -444,8 +453,11 @@ pub fn decode_query(raw: &str) -> Result<QueryMap, DecodeError> {
     Ok(params)
 }
 
-/// Ktor `call.parameters`: the query values, then the path parameters whose name is missing;
-/// names compared without (ASCII) case; `get` gives the first value.
+/// Ktor `call.parameters` as the routes read it (`parameters[name]`, the first value): the query
+/// values first, then the path parameters. Ktor's `appendMissing` also appends a path value under
+/// an existing name when the value differs; `get` never sees it, and `getAll` is not reproduced.
+/// Names match ignoring ASCII case only: Ktor's open-addressing map can also find some non-ASCII
+/// spellings (`uuıd`), an accepted difference (`parity.md`, input boundary; DECODE 177-178).
 #[derive(Debug, Clone, Default)]
 pub struct Params {
     entries: Vec<(String, String)>,
@@ -474,14 +486,50 @@ impl Params {
     }
 }
 
-/// A query that Netty cannot decode is a 400 `Unable to decode query parameters` on every path,
-/// before routing and authentication (`NettyApplicationRequest.kt:36-41`; golden DECODE 165,
-/// 169-171). Runs inside the CORS layer, as Ktor's CORS plugin runs first.
-pub async fn reject_bad_query(req: Request, next: Next) -> Response {
-    if let Some(q) = req.uri().query()
-        && let Err(e) = decode_query(q)
-    {
-        return text(StatusCode::BAD_REQUEST, e.0);
+/// The query of the call, decoded once by [`reject_bad_query`] and read by [`LegacyParams`].
+#[derive(Clone)]
+struct DecodedQuery(Arc<QueryMap>);
+
+/// A query that Netty cannot decode is a 400 `Unable to decode query parameters`, before
+/// authentication, on every call that matches a route (golden DECODE 165, 169-171, 173, 176).
+/// Ktor builds the routing call's `parameters` eagerly once a route resolved (`RoutingNode.kt:244`,
+/// `RoutingRoot.kt:129`); a call that matches no route keeps its 404 or 405 (DECODE 172, 174,
+/// 175). So this runs as a `route_layer`, inside CORS. The message is Ktor's
+/// (`NettyApplicationRequest.kt:36-41`).
+pub async fn reject_bad_query(mut req: Request, next: Next) -> Response {
+    match decode_query(req.uri().query().unwrap_or("")) {
+        Ok(map) => {
+            req.extensions_mut().insert(DecodedQuery(Arc::new(map)));
+            next.run(req).await
+        }
+        Err(e) => text(StatusCode::BAD_REQUEST, e.0),
     }
-    next.run(req).await
+}
+
+/// `call.parameters` for a handler: the query decoded by [`reject_bad_query`] plus the path
+/// parameters of the matched route.
+pub struct LegacyParams(pub Params);
+
+impl<S: Send + Sync> FromRequestParts<S> for LegacyParams {
+    type Rejection = Response;
+
+    async fn from_request_parts(parts: &mut Parts, state: &S) -> Result<Self, Response> {
+        let query = match parts.extensions.get::<DecodedQuery>() {
+            Some(q) => Arc::clone(&q.0),
+            // a route outside the layer: decode here, with the same answer
+            None => Arc::new(
+                decode_query(parts.uri.query().unwrap_or(""))
+                    .map_err(|e| text(StatusCode::BAD_REQUEST, e.0))?,
+            ),
+        };
+        let path: Vec<(String, String)> = RawPathParams::from_request_parts(parts, state)
+            .await
+            .map(|p| {
+                p.iter()
+                    .map(|(k, v)| (k.to_owned(), v.to_owned()))
+                    .collect()
+            })
+            .unwrap_or_default();
+        Ok(LegacyParams(Params::new(&query, &path)))
+    }
 }

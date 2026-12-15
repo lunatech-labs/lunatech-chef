@@ -53,6 +53,8 @@ for (String s : uuids) {
 
 String[] dates = {
     "2026-12-14", "2026-1-5", "2026-01-5", "14-12-2026", "2026-02-30", "2024-02-29", "2026-02-29", "1900-02-29", "2000-02-29", "2100-02-29", "-0400-02-29", "-0100-02-29",
+    // added from the U-00d1 review: strict ISO rejects a negative year zero ("minus zero not allowed")
+    "-0000-01-01", "-00000-01-01", "-000000000-01-01", "-0000000000-01-01", "+00000-01-01", "+0000000000-01-01", "-0000-02-29",
     "2026-12-14 ", " 2026-12-14", "+2026-12-14", "02026-12-14", "+12026-12-14", "12026-12-14",
     "2026-12-14T10:00", "", "2026/12/14", "-0001-01-01", "2026-13-01", "2026-00-10", "2026-12-00",
     "0000-01-01", "9999-12-31", "+10000-01-01", "10000-01-01", "2026-12-14Z", "２０２６-12-14", "-2026-12-14",
@@ -87,15 +89,34 @@ String[] queries = {
     queries[queries.length - 2] = many + "z=%zz";
     queries[queries.length - 1] = many + "z=1";
 }
-for (String q : queries) {
-    ObjectNode n = cases.addObject(); n.put("kind", "netty_query"); n.put("input", q);
+// "order" lists the parameter names in Netty's insertion order (a JSON object may not keep it).
+void nettyCase(String kind, String input, String uri) {
+    ObjectNode n = cases.addObject(); n.put("kind", kind); n.put("input", input);
     try {
-        Map<String, List<String>> ps = new QueryStringDecoder(q, HttpConstants.DEFAULT_CHARSET, true, 1024, true).parameters();
+        Map<String, List<String>> ps = new QueryStringDecoder(uri, HttpConstants.DEFAULT_CHARSET, true, 1024, true).parameters();
         ObjectNode v = n.putObject("value");
-        for (Map.Entry<String, List<String>> e : ps.entrySet()) { ArrayNode a = v.putArray(e.getKey()); for (String x : e.getValue()) a.add(x); }
+        ArrayNode order = n.putArray("order");
+        for (Map.Entry<String, List<String>> e : ps.entrySet()) { ArrayNode a = v.putArray(e.getKey()); for (String x : e.getValue()) a.add(x); order.add(e.getKey()); }
         n.put("ok", true);
         ObjectNode vv = (ObjectNode) n.remove("value"); n.set("value", vv);
+        ArrayNode oo = (ArrayNode) n.remove("order"); n.set("order", oo);
     } catch (Throwable t) { err(n, t); }
+}
+for (String q : queries) nettyCase("netty_query", q, q);
+
+// Raw (not percent-encoded) bytes in the request target, sent as UTF-8 through Netty's own HTTP
+// codec, as the legacy server receives them: the request line is read byte by byte as ISO-8859-1.
+// Added from the U-00d1 review.
+String[] rawTargets = {
+    "/p?a=\u00e9", "/p?uuid=\uff11-1-1-1-1", "/p?year=\uff12\uff10\uff12\uff13&month=1", "/p?a=%C3%A9\u00e9",
+    "/p?\u00e9=1", "/p?a=\u20ac%zz", "/p?a=\ud83d\ude00", "/p?a=\u0131&\u0131=2", "/p?a=\u00e9%"
+};
+for (String t : rawTargets) {
+    io.netty.channel.embedded.EmbeddedChannel ch = new io.netty.channel.embedded.EmbeddedChannel(new io.netty.handler.codec.http.HttpServerCodec());
+    ch.writeInbound(io.netty.buffer.Unpooled.wrappedBuffer(("GET " + t + " HTTP/1.1\r\nHost: x\r\n\r\n").getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+    io.netty.handler.codec.http.HttpRequest hr = ch.readInbound();
+    if (hr.decoderResult().isFailure()) { ObjectNode n = cases.addObject(); n.put("kind", "netty_raw_target"); n.put("input", t); err(n, hr.decoderResult().cause()); }
+    else nettyCase("netty_raw_target", t, hr.uri());
 }
 
 void dto(String cls, String json) throws Exception {

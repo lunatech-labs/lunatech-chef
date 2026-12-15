@@ -2,5 +2,6 @@
 
 pub mod auth;
 pub mod cors;
+pub mod decode;
 pub mod errors;
 pub mod health;

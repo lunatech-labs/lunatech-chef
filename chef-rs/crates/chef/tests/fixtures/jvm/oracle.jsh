@@ -52,7 +52,7 @@ for (String s : uuids) {
 }
 
 String[] dates = {
-    "2026-12-14", "2026-1-5", "2026-01-5", "14-12-2026", "2026-02-30", "2024-02-29", "2026-02-29",
+    "2026-12-14", "2026-1-5", "2026-01-5", "14-12-2026", "2026-02-30", "2024-02-29", "2026-02-29", "1900-02-29", "2000-02-29", "2100-02-29", "-0400-02-29", "-0100-02-29",
     "2026-12-14 ", " 2026-12-14", "+2026-12-14", "02026-12-14", "+12026-12-14", "12026-12-14",
     "2026-12-14T10:00", "", "2026/12/14", "-0001-01-01", "2026-13-01", "2026-00-10", "2026-12-00",
     "0000-01-01", "9999-12-31", "+10000-01-01", "10000-01-01", "2026-12-14Z", "２０２６-12-14", "-2026-12-14",
@@ -75,8 +75,18 @@ String[] queries = {
     "/p?fromdate=2026-12-14", "/p?FROMDATE=2026-12-14", "/p?fromdate=", "/p?fromdate", "/p?a=1&a=2",
     "/p?a=%zz", "/p?a=%", "/p?a=%4", "/p?a=1;b=2", "/p?a=+x+", "/p?a=%2B", "/p?a+b=1", "/p?a=%FF", "/p?a=%C3%A9",
     "/p?&a=1&&b=", "/p?=1", "/p", "/p?", "/p?a=1#frag", "/p?a=%20x", "/p?a=1=2", "/p?A=1&a=2",
-    "/p?a=%E2%82", "/p?a=%ED%A0%80", "/p?a=%F4%90%80%80", "/p?a=%C0%AF", "/p?a=%u0041", "/p?a=%e9", "/p?a=%2", "/p?%zz=1", "/p?a=b%26c=d"
+    "/p?a=%E2%82", "/p?a=%ED%A0%80", "/p?a=%F4%90%80%80", "/p?a=%C0%AF", "/p?a=%u0041", "/p?a=%e9", "/p?a=%2", "/p?%zz=1", "/p?a=b%26c=d",
+    // added after the U-00d1 break-it check: a surrogate pair in CESU form, malformed3 length 2,
+    // and the 1024-parameter limit (a bad escape after it, and a 1025th name)
+    "/p?a=%ED%A0%80%ED%B0%80", "/p?a=%E2%82%41", "/p?a=%F0%9F%98%80"
 };
+{
+    StringBuilder many = new StringBuilder("/p?");
+    for (int i = 0; i < 1024; i++) many.append("k").append(i).append("=1&");
+    queries = Arrays.copyOf(queries, queries.length + 2);
+    queries[queries.length - 2] = many + "z=%zz";
+    queries[queries.length - 1] = many + "z=1";
+}
 for (String q : queries) {
     ObjectNode n = cases.addObject(); n.put("kind", "netty_query"); n.put("input", q);
     try {

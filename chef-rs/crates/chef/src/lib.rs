@@ -74,6 +74,7 @@ pub fn app_with_routes(state: AppState, extra: Router<AppState>) -> Router {
         .route_service("/", ServeFile::new(&index))
         .merge(extra)
         .fallback_service(spa)
+        .layer(middleware::from_fn(http::decode::reject_bad_query))
         .layer(middleware::from_fn(http::cors::cors))
         .with_state(state)
 }

@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "contentType": "text/html; charset=UTF-8",
+  "body": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n  <meta charset=\"utf-8\" />\n  <link rel=\"icon\" href=\"/lunatech-logo-small.png\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  <meta name=\"theme-color\" content=\"#000000\" />\n  <meta name=\"description\" content=\"Lunatech Chef lunch planner\" />\n  <link rel=\"manifest\" href=\"/manifest.json\" />\n  <title>Lunatech Chef</title>\n  <script type=\"module\" crossorigin src=\"/assets/index-Bk_Obq9a.js\"></script>\n  <link rel=\"stylesheet\" crossorigin href=\"/assets/index-CBE-yOYu.css\">\n</head>\n\n<body>\n  <noscript>You need to enable JavaScript to run this app.</noscript>\n  <div id=\"root\"></div>\n</body>\n\n</html>\n",
+  "headers": {
+    "allow": null
+  }
+}

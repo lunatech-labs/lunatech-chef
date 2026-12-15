@@ -649,6 +649,13 @@ def main():
     R.raw_case("DECODE", "path-bad-percent-with-origin", "GET", "/nope/%zz", None, o, keep_headers=KC)
     R.raw_case("DECODE", "head-with-origin", "HEAD", "/offices", "admin", o, keep_headers=KC)
     R.raw_case("DECODE", "query-bad-percent-with-origin", "GET", "/offices?a=%zz", "admin", o, keep_headers=KC)
+    # Empty path segments and trailing slashes (third review of U-00d1)
+    R.raw_case("DECODE", "empty-segment-health", "GET", "//health-check", None, keep_headers=K)
+    R.raw_case("DECODE", "empty-segment-offices-list", "GET", "//offices", "admin", keep_headers=K)
+    R.raw_case("DECODE", "empty-segment-office", "GET", "/offices//" + rtm, "admin", keep_headers=K)
+    R.raw_case("DECODE", "trailing-slash-office", "GET", "/offices/" + rtm + "/", "admin", keep_headers=K)
+    R.raw_case("DECODE", "trailing-slash-health", "GET", "/health-check/", None, keep_headers=K)
+    R.raw_case("DECODE", "empty-segment-post-anonymous", "POST", "//offices", None, keep_headers=K)
 
     R.flush()
     meta = {"captured_on": TODAY.isoformat(), "legacy_baseline": "aa5c15a",

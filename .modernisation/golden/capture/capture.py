@@ -643,6 +643,12 @@ def main():
     R.raw_case("DECODE", "head-api", "HEAD", "/offices", "admin", keep_headers=K)
     R.raw_case("DECODE", "head-api-bad-query", "HEAD", "/offices?a=%zz", "admin", keep_headers=K)
     R.raw_case("DECODE", "wrong-method-allow-header", "PATCH", "/offices", "admin", keep_headers=K)
+    # CORS headers on the routing edge's answers (break-it check of U-00d1)
+    o = {"Origin": "http://localhost:3000"}
+    KC = ("Allow", "Access-Control-Allow-Origin", "Vary")
+    R.raw_case("DECODE", "path-bad-percent-with-origin", "GET", "/nope/%zz", None, o, keep_headers=KC)
+    R.raw_case("DECODE", "head-with-origin", "HEAD", "/offices", "admin", o, keep_headers=KC)
+    R.raw_case("DECODE", "query-bad-percent-with-origin", "GET", "/offices?a=%zz", "admin", o, keep_headers=KC)
 
     R.flush()
     meta = {"captured_on": TODAY.isoformat(), "legacy_baseline": "aa5c15a",

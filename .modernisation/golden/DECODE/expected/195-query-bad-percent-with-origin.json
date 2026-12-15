@@ -1,0 +1,10 @@
+{
+  "status": 400,
+  "contentType": "text/plain; charset=UTF-8",
+  "body": "Unable to decode query parameters",
+  "headers": {
+    "allow": null,
+    "access-control-allow-origin": "*",
+    "vary": null
+  }
+}

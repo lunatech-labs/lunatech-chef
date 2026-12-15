@@ -1,0 +1,10 @@
+{
+  "status": 405,
+  "contentType": "",
+  "body": null,
+  "headers": {
+    "allow": null,
+    "access-control-allow-origin": "*",
+    "vary": null
+  }
+}

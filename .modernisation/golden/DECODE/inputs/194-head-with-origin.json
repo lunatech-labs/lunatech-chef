@@ -1,0 +1,10 @@
+{
+  "step": 194,
+  "actor": "admin",
+  "method": "HEAD",
+  "path": "/offices",
+  "headers": {
+    "Origin": "http://localhost:3000"
+  },
+  "rawBodyLatin1": null
+}

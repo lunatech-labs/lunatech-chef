@@ -1,0 +1,3490 @@
+[ {
+  "kind" : "uuid_fromString",
+  "input" : "123e4567-e89b-12d3-a456-426614174000",
+  "ok" : true,
+  "value" : "123e4567-e89b-12d3-a456-426614174000"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "123E4567-E89B-12D3-A456-426614174000",
+  "ok" : true,
+  "value" : "123e4567-e89b-12d3-a456-426614174000"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "00000000-0000-0000-0000-000000000000",
+  "ok" : true,
+  "value" : "00000000-0000-0000-0000-000000000000"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "ffffffff-ffff-ffff-ffff-ffffffffffff",
+  "ok" : true,
+  "value" : "ffffffff-ffff-ffff-ffff-ffffffffffff"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-1-1",
+  "ok" : true,
+  "value" : "00000001-0001-0001-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "0-0-0-0-0",
+  "ok" : true,
+  "value" : "00000000-0000-0000-0000-000000000000"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "a-b-c-d-e",
+  "ok" : true,
+  "value" : "0000000a-000b-000c-000d-00000000000e"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "123e4567-e89b-12d3-a456-42661417400",
+  "ok" : true,
+  "value" : "123e4567-e89b-12d3-a456-042661417400"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "123e4567-e89b-12d3-a456-4266141740000",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "123e4567e89b12d3a456426614174000",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "{123e4567-e89b-12d3-a456-426614174000}",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "urn:uuid:123e4567-e89b-12d3-a456-426614174000",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "nope",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "+1-1-1-1-1",
+  "ok" : true,
+  "value" : "00000001-0001-0001-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "-1-1-1-1-1",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-+1-1-1-1",
+  "ok" : true,
+  "value" : "00000001-0001-0001-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "+1-+1-+1-+1-+1",
+  "ok" : true,
+  "value" : "00000001-0001-0001-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "123e4567-e89b-12d3-a456-42661417400g",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "fffffffff-1-1-1-1",
+  "ok" : true,
+  "value" : "ffffffff-0001-0001-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-fffff-1-1-1",
+  "ok" : true,
+  "value" : "00000001-ffff-0001-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-fffff-1-1",
+  "ok" : true,
+  "value" : "00000001-0001-ffff-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-fffff-1",
+  "ok" : true,
+  "value" : "00000001-0001-0001-ffff-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-1-fffffffffffff",
+  "ok" : true,
+  "value" : "00000001-0001-0001-0001-ffffffffffff"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-1-ffffffffffff",
+  "ok" : true,
+  "value" : "00000001-0001-0001-0001-ffffffffffff"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-1-fffffffffffffffff",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-11111-1-1-1",
+  "ok" : true,
+  "value" : "00000001-1111-0001-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : " 123e4567-e89b-12d3-a456-426614174000",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "123e4567-e89b-12d3-a456-426614174000 ",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1--1-1-1",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-1",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-1-1-1",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "-1-1-1-1",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "123e4567-e89b-12d3-a456_426614174000",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "123e4567+e89b-12d3-a456-426614174000",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "0x1-1-1-1-1",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-1-0x1",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "１-1-1-1-1",
+  "ok" : true,
+  "value" : "00000001-0001-0001-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "١-1-1-1-1",
+  "ok" : true,
+  "value" : "00000001-0001-0001-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "१-1-1-1-1",
+  "ok" : true,
+  "value" : "00000001-0001-0001-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "１２３e4567-e89b-12d3-a456-426614174000",
+  "ok" : true,
+  "value" : "123e4567-e89b-12d3-a456-426614174000"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "123e4567-e89b-12d3-a456-４２６614174000",
+  "ok" : true,
+  "value" : "123e4567-e89b-12d3-a456-426614174000"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-1-1 ",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-1-",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "123E4567-e89b-12D3-a456-426614174000",
+  "ok" : true,
+  "value" : "123e4567-e89b-12d3-a456-426614174000"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-1-00000000000000001",
+  "ok" : true,
+  "value" : "00000001-0001-0001-0001-000000000001"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "1-1-1-1-1\u0000",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "uuid_fromString",
+  "input" : "\u00011-1-1-1-1",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-12-14",
+  "ok" : true,
+  "value" : "2026-12-14"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-1-5",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-01-5",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "14-12-2026",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-02-30",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2024-02-29",
+  "ok" : true,
+  "value" : "2024-02-29"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-02-29",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-12-14 ",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : " 2026-12-14",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "+2026-12-14",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "02026-12-14",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "+12026-12-14",
+  "ok" : true,
+  "value" : "+12026-12-14"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "12026-12-14",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-12-14T10:00",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026/12/14",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "-0001-01-01",
+  "ok" : true,
+  "value" : "-0001-01-01"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-13-01",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-00-10",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-12-00",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "0000-01-01",
+  "ok" : true,
+  "value" : "0000-01-01"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "9999-12-31",
+  "ok" : true,
+  "value" : "9999-12-31"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "+10000-01-01",
+  "ok" : true,
+  "value" : "+10000-01-01"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "10000-01-01",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-12-14Z",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "２０２６-12-14",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "-2026-12-14",
+  "ok" : true,
+  "value" : "-2026-12-14"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "+999999999-12-31",
+  "ok" : true,
+  "value" : "+999999999-12-31"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "+1000000000-01-01",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "localdate_parse",
+  "input" : "2026-12-14\n",
+  "ok" : false,
+  "error" : "java.time.format.DateTimeParseException"
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "1",
+  "ok" : true,
+  "value" : 1
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "+1",
+  "ok" : true,
+  "value" : 1
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "-1",
+  "ok" : true,
+  "value" : -1
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "01",
+  "ok" : true,
+  "value" : 1
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : " 1",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "1 ",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "x",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "1.0",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "2147483647",
+  "ok" : true,
+  "value" : 2147483647
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "2147483648",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "-2147483648",
+  "ok" : true,
+  "value" : -2147483648
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "１",
+  "ok" : true,
+  "value" : 1
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "+",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "-",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "0x1",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "1_0",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "٣",
+  "ok" : true,
+  "value" : 3
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "-0",
+  "ok" : true,
+  "value" : 0
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "+0",
+  "ok" : true,
+  "value" : 0
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "00000000000000000000001",
+  "ok" : true,
+  "value" : 1
+}, {
+  "kind" : "kotlin_toInt",
+  "input" : "-2147483649",
+  "ok" : false,
+  "error" : "java.lang.NumberFormatException"
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?fromdate=2026-12-14",
+  "ok" : true,
+  "value" : {
+    "fromdate" : [ "2026-12-14" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?FROMDATE=2026-12-14",
+  "ok" : true,
+  "value" : {
+    "FROMDATE" : [ "2026-12-14" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?fromdate=",
+  "ok" : true,
+  "value" : {
+    "fromdate" : [ "" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?fromdate",
+  "ok" : true,
+  "value" : {
+    "fromdate" : [ "" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=1&a=2",
+  "ok" : true,
+  "value" : {
+    "a" : [ "1", "2" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%zz",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%4",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=1;b=2",
+  "ok" : true,
+  "value" : {
+    "a" : [ "1;b=2" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=+x+",
+  "ok" : true,
+  "value" : {
+    "a" : [ " x " ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%2B",
+  "ok" : true,
+  "value" : {
+    "a" : [ "+" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a+b=1",
+  "ok" : true,
+  "value" : {
+    "a b" : [ "1" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%FF",
+  "ok" : true,
+  "value" : {
+    "a" : [ "�" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%C3%A9",
+  "ok" : true,
+  "value" : {
+    "a" : [ "é" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?&a=1&&b=",
+  "ok" : true,
+  "value" : {
+    "a" : [ "1" ],
+    "b" : [ "" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?=1",
+  "ok" : true,
+  "value" : {
+    "1" : [ "" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p",
+  "ok" : true,
+  "value" : { }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?",
+  "ok" : true,
+  "value" : { }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=1#frag",
+  "ok" : true,
+  "value" : {
+    "a" : [ "1" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%20x",
+  "ok" : true,
+  "value" : {
+    "a" : [ " x" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=1=2",
+  "ok" : true,
+  "value" : {
+    "a" : [ "1=2" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?A=1&a=2",
+  "ok" : true,
+  "value" : {
+    "A" : [ "1" ],
+    "a" : [ "2" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%E2%82",
+  "ok" : true,
+  "value" : {
+    "a" : [ "�" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%ED%A0%80",
+  "ok" : true,
+  "value" : {
+    "a" : [ "�" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%F4%90%80%80",
+  "ok" : true,
+  "value" : {
+    "a" : [ "����" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%C0%AF",
+  "ok" : true,
+  "value" : {
+    "a" : [ "��" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%u0041",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%e9",
+  "ok" : true,
+  "value" : {
+    "a" : [ "�" ]
+  }
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=%2",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?%zz=1",
+  "ok" : false,
+  "error" : "java.lang.IllegalArgumentException"
+}, {
+  "kind" : "netty_query",
+  "input" : "/p?a=b%26c=d",
+  "ok" : true,
+  "value" : {
+    "a" : [ "b&c=d" ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":\"Rotterdam\",\"country\":\"Netherlands\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "Rotterdam",
+    "country" : "Netherlands"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":\"Paris\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":\"R\",\"country\":\"N\",\"extra\":1}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":null,\"country\":\"N\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":5,\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "5",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":5.5,\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "5.5",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":1e2,\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "1e2",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":true,\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "true",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":{\"a\":1},\"country\":\"N\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":[\"a\"],\"country\":\"N\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"City\":\"R\",\"country\":\"N\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":\"R\",\"country\":\"N\"} trailing",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":\"R\",\"city\":\"S\",\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "S",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":\"\",\"country\":\"\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "",
+    "country" : ""
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":\"Ünïcode\",\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "Ünïcode",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":\"a\\u0000b\",\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "a\u0000b",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{\"city\":\"R\",\"country\":\"N\"}{}",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":\"Rotterdam\",\"country\":\"Netherlands\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "Rotterdam",
+    "country" : "Netherlands"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":\"Paris\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":\"R\",\"country\":\"N\",\"extra\":1}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":null,\"country\":\"N\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":5,\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "5",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":5.5,\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "5.5",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":1e2,\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "1e2",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":true,\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "true",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":{\"a\":1},\"country\":\"N\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":[\"a\"],\"country\":\"N\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"City\":\"R\",\"country\":\"N\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":\"R\",\"country\":\"N\"} trailing",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":\"R\",\"city\":\"S\",\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "S",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":\"\",\"country\":\"\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "",
+    "country" : ""
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":\"Ünïcode\",\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "Ünïcode",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":\"a\\u0000b\",\"country\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "city" : "a\u0000b",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{\"city\":\"R\",\"country\":\"N\"}{}",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"description\":\"d\",\"isVegetarian\":true,\"isHalal\":true,\"hasNuts\":true,\"hasSeafood\":true,\"hasPork\":true,\"hasBeef\":true,\"isGlutenFree\":true,\"isLactoseFree\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "d",
+    "isVegetarian" : true,
+    "isHalal" : true,
+    "hasNuts" : true,
+    "hasSeafood" : true,
+    "hasPork" : true,
+    "hasBeef" : true,
+    "isGlutenFree" : true,
+    "isLactoseFree" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"true\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"false\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"yes\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":1}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":0}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":2}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":-1}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":1.5}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":null}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"description\":null}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"description\":7}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "7",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"TRUE\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"True\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\" true\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":[]}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":{}}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"description\":\"d\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"Soup\",\"vegetarian\":true}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"description\":\"d\",\"isVegetarian\":true,\"isHalal\":true,\"hasNuts\":true,\"hasSeafood\":true,\"hasPork\":true,\"hasBeef\":true,\"isGlutenFree\":true,\"isLactoseFree\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "d",
+    "isVegetarian" : true,
+    "isHalal" : true,
+    "hasNuts" : true,
+    "hasSeafood" : true,
+    "hasPork" : true,
+    "hasBeef" : true,
+    "isGlutenFree" : true,
+    "isLactoseFree" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"true\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"false\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"yes\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":1}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":0}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":2}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":-1}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":1.5}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":null}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"description\":null}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"description\":7}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "7",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"TRUE\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"True\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\"\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":\" true\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "Soup",
+    "description" : "",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":[]}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"isVegetarian\":{}}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"description\":\"d\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"Soup\",\"vegetarian\":true}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[\"123e4567-e89b-12d3-a456-426614174000\"]}",
+  "ok" : true,
+  "value" : {
+    "name" : "M",
+    "dishesUuids" : [ "123e4567-e89b-12d3-a456-426614174000" ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[]}",
+  "ok" : true,
+  "value" : {
+    "name" : "M",
+    "dishesUuids" : [ ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{\"name\":\"M\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":null}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[null]}",
+  "ok" : true,
+  "value" : {
+    "name" : "M",
+    "dishesUuids" : [ null ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[\"nope\"]}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[\"\"]}",
+  "ok" : true,
+  "value" : {
+    "name" : "M",
+    "dishesUuids" : [ null ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[5]}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[\"123e4567-e89b-12d3-a456-426614174000\",\"123e4567-e89b-12d3-a456-426614174000\"]}",
+  "ok" : true,
+  "value" : {
+    "name" : "M",
+    "dishesUuids" : [ "123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174000" ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[\"1-1-1-1-1\"]}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewMenuWithDishesUuid",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[\"123e4567-e89b-12d3-a456-426614174000\"]}",
+  "ok" : true,
+  "value" : {
+    "name" : "M",
+    "dishesUuids" : [ "123e4567-e89b-12d3-a456-426614174000" ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[]}",
+  "ok" : true,
+  "value" : {
+    "name" : "M",
+    "dishesUuids" : [ ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":null}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[null]}",
+  "ok" : true,
+  "value" : {
+    "name" : "M",
+    "dishesUuids" : [ null ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[\"nope\"]}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[\"\"]}",
+  "ok" : true,
+  "value" : {
+    "name" : "M",
+    "dishesUuids" : [ null ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[5]}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[\"123e4567-e89b-12d3-a456-426614174000\",\"123e4567-e89b-12d3-a456-426614174000\"]}",
+  "ok" : true,
+  "value" : {
+    "name" : "M",
+    "dishesUuids" : [ "123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174000" ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[\"1-1-1-1-1\"]}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[2026,12,15],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":20437,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2025, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T10:00:00\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\" 2026-12-15 \",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"15-12-2026\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-1-5\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":null,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[2026,2,30],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[2026,12],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15Z\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"20437\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":20437.5,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T10:00:00Z\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[\"2026\",\"12\",\"15\"],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"+12026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 12026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":-1,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 1969, 12, 31 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":true,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":{},\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[2026,12,15,1],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T25:00\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T10:00:00+02:00\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T23:30:00Z\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"123E4567-E89B-12D3-A456-426614174000\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":null,\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"1-1-1-1-1\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\"EjRWeJASNFZ4kBI0VniQEg==\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "12345678-9012-3456-7890-123456789012",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":\" 123e4567-e89b-12d3-a456-426614174000 \",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{\"menuUuid\":5,\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewSchedule",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[2026,12,15],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":20437,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2025, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T10:00:00\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\" 2026-12-15 \",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"15-12-2026\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-1-5\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":null,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[2026,2,30],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[2026,12],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15Z\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"20437\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":20437.5,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T10:00:00Z\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[\"2026\",\"12\",\"15\"],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"+12026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 12026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":-1,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 1969, 12, 31 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":true,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":{},\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[2026,12,15,1],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T25:00\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T10:00:00+02:00\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T23:30:00Z\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123E4567-E89B-12D3-A456-426614174000\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":null,\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"1-1-1-1-1\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"EjRWeJASNFZ4kBI0VniQEg==\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "12345678-9012-3456-7890-123456789012",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\" 123e4567-e89b-12d3-a456-426614174000 \",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":5,\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":7,\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 7,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":\"7\",\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 7,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":7.9,\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 7,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":null,\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 0,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":\"\",\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 0,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":true,\"nextDate\":\"2026-12-22\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":3000000000,\"nextDate\":\"2026-12-22\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":-7,\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : -7,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":1e1,\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 10,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":\"x\",\"nextDate\":\"2026-12-22\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 0,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewRecurrentSchedule",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":7,\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 7,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":\"7\",\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 7,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":7.9,\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 7,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":null,\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 0,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":\"\",\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 0,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":true,\"nextDate\":\"2026-12-22\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":3000000000,\"nextDate\":\"2026-12-22\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":-7,\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : -7,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":1e1,\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 10,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"repetitionDays\":\"x\",\"nextDate\":\"2026-12-22\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"nextDate\":\"2026-12-22\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "repetitionDays" : 0,
+    "nextDate" : [ 2026, 12, 22 ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedRecurrentSchedule",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "{\"name\":\"N\",\"emailAddress\":\"n@x\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "N",
+    "emailAddress" : "n@x",
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "{\"name\":\"N\",\"emailAddress\":\"n@x\",\"officeUuid\":null}",
+  "ok" : true,
+  "value" : {
+    "name" : "N",
+    "emailAddress" : "n@x",
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "{\"name\":\"N\",\"emailAddress\":\"n@x\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"optOutLunches\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "N",
+    "emailAddress" : "n@x",
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "optOutLunches" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "{\"name\":\"N\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "{\"name\":\"N\",\"emailAddress\":\"n@x\",\"officeUuid\":\"\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "N",
+    "emailAddress" : "n@x",
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "{\"name\":\"N\",\"emailAddress\":null}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":null}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"optOutLunches\":true}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "optOutLunches" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"123E4567-E89B-12D3-A456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"nope\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"1-1-1-1-1\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"\"}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"EjRWeJASNFZ4kBI0VniQEg==\"}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : "12345678-9012-3456-7890-123456789012",
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"123e4567e89b12d3a456426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":5}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"optOutLunches\":null}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"optOutLunches\":\"true\"}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : null,
+    "optOutLunches" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\" 123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"   \"}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{} trailing",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{}{}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":true}",
+  "ok" : true,
+  "value" : {
+    "scheduleUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "userUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "isAttending" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":false}",
+  "ok" : true,
+  "value" : {
+    "scheduleUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "userUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "isAttending" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":\"false\"}",
+  "ok" : true,
+  "value" : {
+    "scheduleUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "userUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "isAttending" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":0}",
+  "ok" : true,
+  "value" : {
+    "scheduleUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "userUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "isAttending" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":1}",
+  "ok" : true,
+  "value" : {
+    "scheduleUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "userUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "isAttending" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":null}",
+  "ok" : true,
+  "value" : {
+    "scheduleUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "userUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "isAttending" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "scheduleUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "userUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "isAttending" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":true}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{} trailing",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{}{}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"isAttending\":true}",
+  "ok" : true,
+  "value" : {
+    "isAttending" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{}",
+  "ok" : true,
+  "value" : {
+    "isAttending" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"isAttending\":\"true\"}",
+  "ok" : true,
+  "value" : {
+    "isAttending" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"isAttending\":null}",
+  "ok" : true,
+  "value" : {
+    "isAttending" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"attending\":true}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"isAttending\":\"no\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{} trailing",
+  "ok" : true,
+  "value" : {
+    "isAttending" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{}{}",
+  "ok" : true,
+  "value" : {
+    "isAttending" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":3}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 3
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"3\"}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 3
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":3.7}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 3
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":3.0}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 3
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":-1}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : -1
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":99999999999}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":2147483647}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 2147483647
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":2147483648}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":true}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":null}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 0
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"x\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"\"}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 0
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":1e2}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 100
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\" 3\"}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 3
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"3.5\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":-3.7}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : -3
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":[3]}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 0
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "[]",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "\"x\"",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "null",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "5",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{} trailing",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 0
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{}{}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 0
+  }
+} ]

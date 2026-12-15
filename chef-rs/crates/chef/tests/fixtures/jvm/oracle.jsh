@@ -1,0 +1,195 @@
+// JVM oracle for the legacy decoders (U-00d1 scalar kinds; U-00d2 the jackson kind). Records what the LEGACY runtime does, so the Rust
+// decoders are tested against evidence, not memory. Read-only on the legacy.
+//
+// Run from the repository root, after `.modernisation/golden/capture/run-legacy.sh` has built
+// build/install/lunatech-chef (installDist), with the legacy toolchain JDK 25:
+//   JDK25=~/.gradle/jdks/eclipse_adoptium-25-aarch64-os_x.2/jdk-25.0.5.1+2/Contents/Home
+//   CP=$(sed -n 's/^CLASSPATH=//p' build/install/lunatech-chef/bin/lunatech-chef | sed "s#\$APP_HOME#$PWD/build/install/lunatech-chef#g")
+//   $JDK25/bin/jshell -s -J-Duser.timezone=Europe/Amsterdam -J-Duser.language=en -J-Duser.country=NL \
+//       --class-path "$CP" chef-rs/crates/chef/tests/fixtures/jvm/oracle.jsh \
+//       > chef-rs/crates/chef/tests/fixtures/jvm/jvm-oracle.json
+//
+// The mapper is built as Ktor's `jackson { INDENT_OUTPUT; registerModule(JavaTimeModule()) }` does
+// (JacksonConverter.kt:173-189): ObjectMapper(), the block, then registerKotlinModule(); bodies are
+// read with readerFor(type).readValue(bytes) (JacksonConverter.kt:95-106).
+
+import com.fasterxml.jackson.databind.*;
+import com.fasterxml.jackson.databind.node.*;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.module.kotlin.ExtensionsKt;
+import io.netty.handler.codec.http.QueryStringDecoder;
+import io.netty.handler.codec.http.HttpConstants;
+import java.time.LocalDate;
+import java.util.*;
+
+ObjectMapper legacy = new ObjectMapper();
+legacy.configure(SerializationFeature.INDENT_OUTPUT, true);
+legacy.registerModule(new JavaTimeModule());
+ExtensionsKt.registerKotlinModule(legacy);
+ObjectMapper out = new ObjectMapper();
+ArrayNode cases = out.createArrayNode();
+
+void err(ObjectNode n, Throwable t) { n.put("ok", false); n.put("error", t.getClass().getName()); n.remove("value"); }
+
+String[] uuids = {
+    "123e4567-e89b-12d3-a456-426614174000", "123E4567-E89B-12D3-A456-426614174000",
+    "00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff",
+    "1-1-1-1-1", "0-0-0-0-0", "a-b-c-d-e", "123e4567-e89b-12d3-a456-42661417400",
+    "123e4567-e89b-12d3-a456-4266141740000", "123e4567e89b12d3a456426614174000",
+    "{123e4567-e89b-12d3-a456-426614174000}", "urn:uuid:123e4567-e89b-12d3-a456-426614174000",
+    "", "nope", "+1-1-1-1-1", "-1-1-1-1-1", "1-+1-1-1-1", "+1-+1-+1-+1-+1", "123e4567-e89b-12d3-a456-42661417400g",
+    "fffffffff-1-1-1-1", "1-fffff-1-1-1", "1-1-fffff-1-1", "1-1-1-fffff-1", "1-1-1-1-fffffffffffff",
+    "1-1-1-1-ffffffffffff", "1-1-1-1-fffffffffffffffff", "1-11111-1-1-1", " 123e4567-e89b-12d3-a456-426614174000",
+    "123e4567-e89b-12d3-a456-426614174000 ", "1--1-1-1", "1-1-1-1", "1-1-1-1-1-1", "-1-1-1-1",
+    "123e4567-e89b-12d3-a456_426614174000", "123e4567+e89b-12d3-a456-426614174000",
+    "0x1-1-1-1-1", "1-1-1-1-0x1", "１-1-1-1-1", "١-1-1-1-1", "१-1-1-1-1",
+    "１２３e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-４２６614174000", "1-1-1-1-1 ", "1-1-1-1-",
+    "123E4567-e89b-12D3-a456-426614174000", "1-1-1-1-00000000000000001", "1-1-1-1-1\u0000", "\u00011-1-1-1-1"
+};
+for (String s : uuids) {
+    ObjectNode n = cases.addObject(); n.put("kind", "uuid_fromString"); n.put("input", s);
+    try { n.put("ok", true); n.put("value", UUID.fromString(s).toString()); } catch (Throwable t) { err(n, t); }
+}
+
+String[] dates = {
+    "2026-12-14", "2026-1-5", "2026-01-5", "14-12-2026", "2026-02-30", "2024-02-29", "2026-02-29",
+    "2026-12-14 ", " 2026-12-14", "+2026-12-14", "02026-12-14", "+12026-12-14", "12026-12-14",
+    "2026-12-14T10:00", "", "2026/12/14", "-0001-01-01", "2026-13-01", "2026-00-10", "2026-12-00",
+    "0000-01-01", "9999-12-31", "+10000-01-01", "10000-01-01", "2026-12-14Z", "２０２６-12-14", "-2026-12-14",
+    "+999999999-12-31", "+1000000000-01-01", "2026-12-14\n"
+};
+for (String s : dates) {
+    ObjectNode n = cases.addObject(); n.put("kind", "localdate_parse"); n.put("input", s);
+    try { n.put("ok", true); n.put("value", LocalDate.parse(s).toString()); } catch (Throwable t) { err(n, t); }
+}
+
+// Kotlin String.toInt() is java.lang.Integer.parseInt (radix 10).
+String[] ints = { "1", "+1", "-1", "01", " 1", "1 ", "", "x", "1.0", "2147483647", "2147483648", "-2147483648", "１", "+", "-", "0x1", "1_0", "٣", "-0", "+0", "00000000000000000000001", "-2147483649" };
+for (String s : ints) {
+    ObjectNode n = cases.addObject(); n.put("kind", "kotlin_toInt"); n.put("input", s);
+    try { n.put("ok", true); n.put("value", Integer.parseInt(s)); } catch (Throwable t) { err(n, t); }
+}
+
+// Netty QueryStringDecoder exactly as NettyApplicationRequest builds it (uri, UTF-8, hasPath, 1024, semicolon normal).
+String[] queries = {
+    "/p?fromdate=2026-12-14", "/p?FROMDATE=2026-12-14", "/p?fromdate=", "/p?fromdate", "/p?a=1&a=2",
+    "/p?a=%zz", "/p?a=%", "/p?a=%4", "/p?a=1;b=2", "/p?a=+x+", "/p?a=%2B", "/p?a+b=1", "/p?a=%FF", "/p?a=%C3%A9",
+    "/p?&a=1&&b=", "/p?=1", "/p", "/p?", "/p?a=1#frag", "/p?a=%20x", "/p?a=1=2", "/p?A=1&a=2",
+    "/p?a=%E2%82", "/p?a=%ED%A0%80", "/p?a=%F4%90%80%80", "/p?a=%C0%AF", "/p?a=%u0041", "/p?a=%e9", "/p?a=%2", "/p?%zz=1", "/p?a=b%26c=d"
+};
+for (String q : queries) {
+    ObjectNode n = cases.addObject(); n.put("kind", "netty_query"); n.put("input", q);
+    try {
+        Map<String, List<String>> ps = new QueryStringDecoder(q, HttpConstants.DEFAULT_CHARSET, true, 1024, true).parameters();
+        ObjectNode v = n.putObject("value");
+        for (Map.Entry<String, List<String>> e : ps.entrySet()) { ArrayNode a = v.putArray(e.getKey()); for (String x : e.getValue()) a.add(x); }
+        n.put("ok", true);
+        ObjectNode vv = (ObjectNode) n.remove("value"); n.set("value", vv);
+    } catch (Throwable t) { err(n, t); }
+}
+
+void dto(String cls, String json) throws Exception {
+    ObjectNode n = cases.addObject(); n.put("kind", "jackson"); n.put("class", cls); n.put("input", json);
+    try {
+        Object v = legacy.readerFor(legacy.constructType(Class.forName(cls))).readValue(json.getBytes("UTF-8"));
+        n.put("ok", true);
+        n.set("value", legacy.readTree(legacy.writeValueAsString(v)));
+    } catch (Throwable t) { err(n, t); }
+}
+
+String U = "123e4567-e89b-12d3-a456-426614174000";
+String D = "com.lunatech.chef.api.domain.";
+String R = "com.lunatech.chef.api.routes.";
+String[] common = { "[]", "\"x\"", "", "null", "5", "{} trailing", "{}{}" };
+
+for (String c : new String[] { D + "NewOffice", R + "UpdatedOffice" }) {
+    for (String j : new String[] {
+        "{\"city\":\"Rotterdam\",\"country\":\"Netherlands\"}", "{\"city\":\"Paris\"}", "{}",
+        "{\"city\":\"R\",\"country\":\"N\",\"extra\":1}", "{\"city\":null,\"country\":\"N\"}",
+        "{\"city\":5,\"country\":\"N\"}", "{\"city\":5.5,\"country\":\"N\"}", "{\"city\":1e2,\"country\":\"N\"}", "{\"city\":true,\"country\":\"N\"}",
+        "{\"city\":{\"a\":1},\"country\":\"N\"}", "{\"city\":[\"a\"],\"country\":\"N\"}", "{\"City\":\"R\",\"country\":\"N\"}",
+        "{\"city\":\"R\",\"country\":\"N\"} trailing", "{\"city\":\"R\",\"city\":\"S\",\"country\":\"N\"}",
+        "{\"city\":\"\",\"country\":\"\"}", "{\"city\":\"Ünïcode\",\"country\":\"N\"}", "{\"city\":\"a\\u0000b\",\"country\":\"N\"}",
+        "{\"city\":\"R\",\"country\":\"N\"}{}"
+    }) dto(c, j);
+    for (String j : common) dto(c, j);
+}
+
+for (String c : new String[] { D + "NewDish", R + "UpdatedDish" }) {
+    for (String j : new String[] {
+        "{\"name\":\"Soup\"}", "{\"name\":\"Soup\",\"description\":\"d\",\"isVegetarian\":true,\"isHalal\":true,\"hasNuts\":true,\"hasSeafood\":true,\"hasPork\":true,\"hasBeef\":true,\"isGlutenFree\":true,\"isLactoseFree\":true}",
+        "{\"name\":\"Soup\",\"isVegetarian\":\"true\"}", "{\"name\":\"Soup\",\"isVegetarian\":\"false\"}", "{\"name\":\"Soup\",\"isVegetarian\":\"yes\"}",
+        "{\"name\":\"Soup\",\"isVegetarian\":1}", "{\"name\":\"Soup\",\"isVegetarian\":0}", "{\"name\":\"Soup\",\"isVegetarian\":2}", "{\"name\":\"Soup\",\"isVegetarian\":-1}",
+        "{\"name\":\"Soup\",\"isVegetarian\":1.5}", "{\"name\":\"Soup\",\"isVegetarian\":null}", "{\"name\":\"Soup\",\"description\":null}", "{\"name\":\"Soup\",\"description\":7}",
+        "{\"name\":\"Soup\",\"isVegetarian\":\"TRUE\"}", "{\"name\":\"Soup\",\"isVegetarian\":\"True\"}", "{\"name\":\"Soup\",\"isVegetarian\":\"\"}", "{\"name\":\"Soup\",\"isVegetarian\":\" true\"}",
+        "{\"name\":\"Soup\",\"isVegetarian\":[]}", "{\"name\":\"Soup\",\"isVegetarian\":{}}", "{}", "{\"description\":\"d\"}", "{\"name\":\"Soup\",\"vegetarian\":true}"
+    }) dto(c, j);
+    for (String j : common) dto(c, j);
+}
+
+for (String c : new String[] { D + "NewMenuWithDishesUuid", R + "UpdatedMenu" }) {
+    for (String j : new String[] {
+        "{\"name\":\"M\",\"dishesUuids\":[\"" + U + "\"]}", "{\"name\":\"M\",\"dishesUuids\":[]}", "{\"name\":\"M\"}",
+        "{\"name\":\"M\",\"dishesUuids\":null}", "{\"name\":\"M\",\"dishesUuids\":[null]}", "{\"name\":\"M\",\"dishesUuids\":\"" + U + "\"}",
+        "{\"name\":\"M\",\"dishesUuids\":[\"nope\"]}", "{\"name\":\"M\",\"dishesUuids\":[\"\"]}", "{\"name\":\"M\",\"dishesUuids\":[5]}",
+        "{\"name\":\"M\",\"dishesUuids\":[\"" + U + "\",\"" + U + "\"]}", "{\"name\":\"M\",\"dishesUuids\":[\"1-1-1-1-1\"]}"
+    }) dto(c, j);
+    for (String j : common) dto(c, j);
+}
+
+for (String c : new String[] { D + "NewSchedule", R + "UpdatedSchedule" }) {
+    for (String d : new String[] {
+        "\"2026-12-15\"", "[2026,12,15]", "20437", "\"2026-12-15T10:00:00\"", "\" 2026-12-15 \"", "\"15-12-2026\"",
+        "\"2026-1-5\"", "null", "\"\"", "[2026,2,30]", "[2026,12]", "\"2026-12-15Z\"", "\"20437\"", "20437.5",
+        "\"2026-12-15T10:00:00Z\"", "[\"2026\",\"12\",\"15\"]", "\"+12026-12-15\"", "-1", "true", "{}", "[2026,12,15,1]", "\"2026-12-15T25:00\"",
+        "\"2026-12-15T\"", "\"2026-12-15T10:00:00+02:00\"", "\"2026-12-15T23:30:00Z\""
+    }) dto(c, "{\"menuUuid\":\"" + U + "\",\"date\":" + d + ",\"officeUuid\":\"" + U + "\"}");
+    dto(c, "{\"date\":\"2026-12-15\",\"officeUuid\":\"" + U + "\"}");
+    for (String u : new String[] { "\"" + U.toUpperCase() + "\"", "\"\"", "null", "\"1-1-1-1-1\"", "\"EjRWeJASNFZ4kBI0VniQEg==\"", "\" " + U + " \"", "5" })
+        dto(c, "{\"menuUuid\":" + u + ",\"date\":\"2026-12-15\",\"officeUuid\":\"" + U + "\"}");
+    for (String j : common) dto(c, j);
+}
+
+for (String c : new String[] { D + "NewRecurrentSchedule", R + "UpdatedRecurrentSchedule" }) {
+    for (String r : new String[] { "7", "\"7\"", "7.9", "null", "\"\"", "true", "3000000000", "-7", "1e1", "\"x\"" })
+        dto(c, "{\"menuUuid\":\"" + U + "\",\"officeUuid\":\"" + U + "\",\"repetitionDays\":" + r + ",\"nextDate\":\"2026-12-22\"}");
+    dto(c, "{\"menuUuid\":\"" + U + "\",\"officeUuid\":\"" + U + "\",\"nextDate\":\"2026-12-22\"}");
+    for (String j : common) dto(c, j);
+}
+
+String NU = D + "NewUser";
+for (String j : new String[] {
+    "{\"name\":\"N\",\"emailAddress\":\"n@x\"}", "{\"name\":\"N\",\"emailAddress\":\"n@x\",\"officeUuid\":null}",
+    "{\"name\":\"N\",\"emailAddress\":\"n@x\",\"officeUuid\":\"" + U + "\",\"optOutLunches\":true}", "{\"name\":\"N\"}",
+    "{\"name\":\"N\",\"emailAddress\":\"n@x\",\"officeUuid\":\"\"}", "{\"name\":\"N\",\"emailAddress\":null}"
+}) dto(NU, j);
+for (String j : common) dto(NU, j);
+
+String UU = R + "UpdatedUser";
+for (String j : new String[] {
+    "{}", "{\"officeUuid\":null}", "{\"officeUuid\":\"" + U + "\",\"optOutLunches\":true}",
+    "{\"officeUuid\":\"" + U.toUpperCase() + "\"}", "{\"officeUuid\":\"nope\"}", "{\"officeUuid\":\"1-1-1-1-1\"}",
+    "{\"officeUuid\":\"\"}", "{\"officeUuid\":\"EjRWeJASNFZ4kBI0VniQEg==\"}", "{\"officeUuid\":\"123e4567e89b12d3a456426614174000\"}",
+    "{\"officeUuid\":5}", "{\"optOutLunches\":null}", "{\"optOutLunches\":\"true\"}", "{\"officeUuid\":\" " + U + "\"}", "{\"officeUuid\":\"   \"}"
+}) dto(UU, j);
+for (String j : common) dto(UU, j);
+
+String ATT = D + "NewAttendance";
+for (String b : new String[] { "true", "false", "\"false\"", "0", "1", "null" })
+    dto(ATT, "{\"scheduleUuid\":\"" + U + "\",\"userUuid\":\"" + U + "\",\"isAttending\":" + b + "}");
+dto(ATT, "{\"scheduleUuid\":\"" + U + "\",\"userUuid\":\"" + U + "\"}");
+dto(ATT, "{\"scheduleUuid\":\"" + U + "\",\"isAttending\":true}");
+for (String j : common) dto(ATT, j);
+
+String UATT = R + "UpdatedAttendance";
+for (String j : new String[] { "{\"isAttending\":true}", "{}", "{\"isAttending\":\"true\"}", "{\"isAttending\":null}", "{\"attending\":true}", "{\"isAttending\":\"no\"}" }) dto(UATT, j);
+for (String j : common) dto(UATT, j);
+
+String EXT = R + "UpdatedExternalAttendance";
+for (String c : new String[] { "3", "\"3\"", "3.7", "3.0", "-1", "99999999999", "2147483647", "2147483648", "true", "null", "\"x\"", "\"\"", "1e2", "\" 3\"", "\"3.5\"", "-3.7", "[3]" })
+    dto(EXT, "{\"attendancesCount\":" + c + "}");
+dto(EXT, "{}");
+for (String j : common) dto(EXT, j);
+
+System.out.println(out.writerWithDefaultPrettyPrinter().writeValueAsString(cases));
+/exit

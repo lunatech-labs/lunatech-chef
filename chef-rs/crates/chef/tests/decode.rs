@@ -502,3 +502,31 @@ async fn golden_routing_edge_keeps_cors_headers_193_to_195() {
         }
     }
 }
+
+/// Empty path segments are skipped by routing; a trailing slash is not (196-201). The 200 bodies
+/// belong to the routes' units: here, the status and which route answered (the SPA index or not).
+#[tokio::test]
+async fn golden_empty_segments_and_trailing_slash_196_to_201() {
+    let base = serve().await;
+    for n in ["196", "197", "198", "199", "200", "201"] {
+        let (inp, exp) = step(n);
+        let method = inp["method"].as_str().unwrap();
+        let path = bind(inp["path"].as_str().unwrap());
+        let (status, headers, body) = raw_with(&base, method, &path, "").await;
+        assert_eq!(json!(status), exp["status"], "step {n}: {method} {path}");
+        let legacy_spa = exp["contentType"]
+            .as_str()
+            .unwrap_or("")
+            .starts_with("text/html");
+        let got_spa = headers
+            .iter()
+            .any(|(k, v)| k == "content-type" && v.starts_with("text/html"));
+        assert_eq!(got_spa, legacy_spa, "step {n}: SPA index or route");
+        if n == "198" {
+            assert_eq!(
+                body, ROTTERDAM,
+                "step {n}: the uuid segment after the empty one"
+            );
+        }
+    }
+}

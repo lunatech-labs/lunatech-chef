@@ -91,6 +91,8 @@ pub fn app_with_routes(state: AppState, extra: Router<AppState>) -> Router {
     // Rule for every unit: API routes are added before `route_layer`, or they skip the 400; the
     // 405 of a known path with another method is set after it, so it escapes the check
     // (DECODE 174, 192). The SPA routes check their own query (`spa_route`).
+    // API routes are flat and method-specific: no `nest` (`LegacyParams` reads the full path) and
+    // no `any(..)` (HEAD arrives renamed and must match no route).
     let routes = Router::new()
         .route("/health-check", get(http::health::health_check))
         .merge(extra)

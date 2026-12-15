@@ -503,12 +503,12 @@ async fn golden_routing_edge_keeps_cors_headers_193_to_195() {
     }
 }
 
-/// Empty path segments are skipped by routing; a trailing slash is not (196-201). The 200 bodies
+/// Empty path segments are skipped by routing; a trailing slash is not (196-202). The 200 bodies
 /// belong to the routes' units: here, the status and which route answered (the SPA index or not).
 #[tokio::test]
 async fn golden_empty_segments_and_trailing_slash_196_to_201() {
     let base = serve().await;
-    for n in ["196", "197", "198", "199", "200", "201"] {
+    for n in ["196", "197", "198", "199", "200", "201", "202"] {
         let (inp, exp) = step(n);
         let method = inp["method"].as_str().unwrap();
         let path = bind(inp["path"].as_str().unwrap());

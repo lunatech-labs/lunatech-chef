@@ -15,7 +15,7 @@ use super::errors::text;
 /// - a path whose `%` escapes do not decode is a 400 `Url decode failed for <target>`, on every
 ///   method (`SegmentedPath.kt:48`, `RoutingRoot.kt:84-87`; DECODE 179-182);
 /// - empty path segments are skipped (`//offices` is `/offices`), a trailing slash is kept
-///   (`SegmentedPath`; DECODE 196-201);
+///   (`SegmentedPath`; DECODE 196-202);
 /// - HEAD matches no route: the legacy installs no `AutoHeadResponse` and its SPA does not enable
 ///   HEAD, so it gets 405 on an API path and 404 on an SPA path, query unread (DECODE 184-191).
 ///   axum's `get` would serve HEAD, so HEAD is routed under a method no route has.

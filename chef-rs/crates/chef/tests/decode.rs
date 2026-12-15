@@ -254,11 +254,21 @@ async fn raw(base: &str, method: &str, path: &str) -> (u16, String) {
 
 /// Status, lower-cased response headers, body.
 async fn raw_full(base: &str, method: &str, path: &str) -> (u16, Vec<(String, String)>, String) {
+    raw_with(base, method, path, "").await
+}
+
+/// `extra` is header lines, each ending in CRLF.
+async fn raw_with(
+    base: &str,
+    method: &str,
+    path: &str,
+    extra: &str,
+) -> (u16, Vec<(String, String)>, String) {
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
     let addr = base.trim_start_matches("http://");
     let mut stream = tokio::net::TcpStream::connect(addr).await.unwrap();
     let req = format!(
-        "{method} {path} HTTP/1.1\r\nHost: {addr}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+        "{method} {path} HTTP/1.1\r\nHost: {addr}\r\nContent-Length: 0\r\n{extra}Connection: close\r\n\r\n"
     );
     stream.write_all(req.as_bytes()).await.unwrap();
     let mut buf = Vec::new();
@@ -468,4 +478,27 @@ async fn path_parameters_are_ktor_decoded_segments() {
         body, "Some(\"\u{fffd}+x\")",
         "invalid UTF-8 replaced, plus kept"
     );
+}
+
+/// CORS runs before the routing edge: its headers are on the edge's answers (193-195).
+#[tokio::test]
+async fn golden_routing_edge_keeps_cors_headers_193_to_195() {
+    let base = serve().await;
+    for n in ["193", "194", "195"] {
+        let (inp, exp) = step(n);
+        let method = inp["method"].as_str().unwrap();
+        let path = inp["path"].as_str().unwrap();
+        let origin = inp["headers"]["Origin"].as_str().unwrap();
+        let (status, headers, body) =
+            raw_with(&base, method, path, &format!("Origin: {origin}\r\n")).await;
+        assert_eq!(json!(status), exp["status"], "step {n}");
+        assert_eq!(body, exp["body"].as_str().unwrap_or(""), "step {n}: body");
+        for (name, value) in exp["headers"].as_object().unwrap() {
+            let got = headers
+                .iter()
+                .find(|(k, _)| k == name)
+                .map(|(_, v)| v.as_str());
+            assert_eq!(got, value.as_str(), "step {n}: header {name}");
+        }
+    }
 }

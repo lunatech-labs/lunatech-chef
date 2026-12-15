@@ -8,7 +8,9 @@ cd "$(dirname "$0")"
 
 cargo fmt --all --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo test --workspace --locked
+# At most 4 test threads: sqlx's #[sqlx::test] databases share one parent pool capped at 20
+# connections; at 10 parallel tests (a 10-core laptop) runs stalled ~30 s on that pool.
+cargo test --workspace --locked -- --test-threads=4
 # The shipped binary without dev-dependencies (their sqlx features must not leak into it).
 cargo build --locked -p chef --bin chef
 

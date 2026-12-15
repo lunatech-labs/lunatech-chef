@@ -63,6 +63,11 @@ struct State {
     jwks: Option<Vec<Jwk>>,
     tokens: f64,
     refilled: Instant,
+    /// Number of loads finished so far, and the last failed one (key, sequence, error): callers
+    /// that waited for a load of the same key get its failure, as Guava waiters get the loader's
+    /// exception (`LocalCache.waitForValue`), instead of spending their own token.
+    loads: u64,
+    last_failure: Option<(String, u64, VerifyError)>,
 }
 
 pub struct KeycloakVerifier {
@@ -93,6 +98,8 @@ impl KeycloakVerifier {
                 jwks: None,
                 tokens: BUCKET_SIZE,
                 refilled: Instant::now(),
+                loads: 0,
+                last_failure: None,
             }),
             loading: tokio::sync::Mutex::new(()),
         }
@@ -119,10 +126,29 @@ impl KeycloakVerifier {
         if let Some(k) = self.cached(&cache_key) {
             return Ok(k);
         }
+        let seen = lock(&self.state).loads;
         let _load = self.loading.lock().await;
         if let Some(k) = self.cached(&cache_key) {
             return Ok(k); // loaded by a concurrent caller while this one waited
         }
+        if let Some((key, seq, err)) = &lock(&self.state).last_failure
+            && *key == cache_key
+            && *seq > seen
+        {
+            return Err(err.clone()); // the load this caller waited for failed
+        }
+        let result = self.load(kid, &cache_key).await;
+        let mut st = lock(&self.state);
+        st.loads += 1;
+        st.last_failure = match &result {
+            Ok(_) => None,
+            Err(e) => Some((cache_key, st.loads, e.clone())),
+        };
+        result
+    }
+
+    /// One cache load: a bucket token, then the kept JWKS, then a refetch.
+    async fn load(&self, kid: Option<&str>, cache_key: &str) -> Result<ResolvedKey, VerifyError> {
         {
             let mut st = lock(&self.state);
             let refill = st.refilled.elapsed().as_secs_f64() / REFILL_EVERY.as_secs_f64();
@@ -135,17 +161,20 @@ impl KeycloakVerifier {
             }
             st.tokens -= 1.0;
             if let Some(found) = st.jwks.as_ref().and_then(|j| find(j, kid)) {
-                insert(&mut st.cache, cache_key, found.clone());
+                insert(&mut st.cache, cache_key.to_string(), found.clone());
                 return Ok(found);
             }
         }
         let jwks = self.fetch().await?;
         let mut st = lock(&self.state);
         let found = find(&jwks, kid);
-        st.jwks = Some(jwks);
+        // "No keys found" makes UrlJwkProvider keep its previous JWKS.
+        if !jwks.is_empty() {
+            st.jwks = Some(jwks);
+        }
         match found {
             Some(key) => {
-                insert(&mut st.cache, cache_key, key.clone());
+                insert(&mut st.cache, cache_key.to_string(), key.clone());
                 Ok(key)
             }
             None => Err(VerifyError::Rejected),
@@ -170,10 +199,23 @@ impl KeycloakVerifier {
     }
 }
 
-/// `UrlJwkProvider.getAll` / `Jwk.fromValues`: no `keys` (missing or null) means no key found;
-/// a member of the wrong JSON type is a `ClassCastException`; a key without `kty` cannot be parsed.
+/// `UrlJwkProvider.getAll` / `Jwk.fromValues`:
+/// - the body is read as a JSON object: anything else is a read error (provider failure, 500), and
+///   a JSON `null` body is a `NullPointerException` (an error: empty 401);
+/// - no `keys` (missing or null) means no key found (401);
+/// - each key is cast in Java's order before the `kty` check: `kid`, `kty`, `alg`, `use`, `key_ops`,
+///   `x5u`, `x5c`, `x5t`; a wrong JSON type is a `ClassCastException` (an error: empty 401);
+/// - then a key without `kty` cannot be parsed (provider failure, 500).
+///
+/// `crv` is read later, only for EC keys, inside Ktor's `makeAlgorithm`, where a failure is caught
+/// and becomes a plain rejection (`JWTUtils.kt:103-108`).
 fn parse_jwks(doc: &Value) -> Result<Vec<Jwk>, VerifyError> {
-    let keys = match doc.get("keys") {
+    let obj = match doc {
+        Value::Object(o) => o,
+        Value::Null => return Err(VerifyError::Errored),
+        _ => return Err(VerifyError::ProviderFailed),
+    };
+    let keys = match obj.get("keys") {
         None | Some(Value::Null) => return Ok(Vec::new()),
         Some(Value::Array(keys)) => keys,
         Some(_) => return Err(VerifyError::Errored),
@@ -190,17 +232,35 @@ fn parse_jwks(doc: &Value) -> Result<Vec<Jwk>, VerifyError> {
                 Some(_) => Err(VerifyError::Errored),
             }
         };
-        let Some(kty) = text("kty")? else {
-            return Err(VerifyError::ProviderFailed); // "Failed to parse jwk from json"
+        let list = |name: &str| -> Result<(), VerifyError> {
+            match obj.get(name) {
+                None | Some(Value::Null) | Some(Value::Array(_)) => Ok(()),
+                Some(_) => Err(VerifyError::Errored),
+            }
         };
         let kid = text("kid")?.map(str::to_string);
+        let kty = text("kty")?;
         let alg = text("alg")?;
-        let crv = text("crv")?;
-        let get = |name: &str| text(name).ok().flatten();
-        out.push(Jwk {
-            kid,
-            resolved: resolve(kty, alg, crv, &get),
-        });
+        text("use")?;
+        list("key_ops")?;
+        text("x5u")?;
+        list("x5c")?;
+        text("x5t")?;
+        let Some(kty) = kty else {
+            return Err(VerifyError::ProviderFailed); // "Failed to parse jwk from json"
+        };
+        let resolved = if kty == "EC" {
+            match text("crv") {
+                Ok(crv) => resolve(kty, alg, crv, &|n: &str| text(n).ok().flatten()),
+                Err(_) => ResolvedKey {
+                    alg: None,
+                    key: None,
+                }, // caught in makeAlgorithm: 401
+            }
+        } else {
+            resolve(kty, alg, None, &|n: &str| text(n).ok().flatten())
+        };
+        out.push(Jwk { kid, resolved });
     }
     Ok(out)
 }
@@ -285,8 +345,8 @@ fn insert(cache: &mut HashMap<String, Entry>, kid: String, key: ResolvedKey) {
     );
 }
 
-/// `JWT.decode` (java-jwt `JWTDecoder`): three base64url parts, a JSON header with a string `alg`
-/// (and a string `kid` when present), and a payload that passes `decodable_payload`.
+/// `JWT.decode` (java-jwt `JWTDecoder`): three base64url parts, a JSON object header with an
+/// `alg`, and a JSON object payload that passes `decodable_payload`.
 fn decode_token(token: &str) -> Result<(String, Option<String>), VerifyError> {
     let mut parts = token.split('.');
     let (Some(h), Some(p), Some(_), None) =
@@ -308,15 +368,19 @@ fn decode_token(token: &str) -> Result<(String, Option<String>), VerifyError> {
     if !decodable_payload(&payload) {
         return Err(VerifyError::Rejected);
     }
-    let alg = match header.get("alg") {
-        Some(Value::String(a)) => a.clone(),
-        _ => return Err(VerifyError::Rejected),
+    // HeaderDeserializer.getString: `asText(null)` (strings as is, numbers and booleans as text,
+    // containers as ""). A missing `alg` fails decoding.
+    let as_text = |v: Option<&Value>| -> Option<String> {
+        match v {
+            None | Some(Value::Null) => None,
+            Some(Value::String(s)) => Some(s.clone()),
+            Some(Value::Number(n)) => Some(n.to_string()),
+            Some(Value::Bool(b)) => Some(b.to_string()),
+            Some(_) => Some(String::new()),
+        }
     };
-    let kid = match header.get("kid") {
-        None | Some(Value::Null) => None,
-        Some(Value::String(k)) => Some(k.clone()),
-        Some(_) => return Err(VerifyError::Rejected),
-    };
+    let alg = as_text(header.get("alg")).ok_or(VerifyError::Rejected)?;
+    let kid = as_text(header.get("kid"));
     Ok((alg, kid))
 }
 
@@ -449,11 +513,93 @@ mod tests {
             decode_token(&format!("{h}.{ok}")),
             Err(VerifyError::Rejected)
         );
+        let coerced = b(json!({"alg": "RS256", "kid": 5}));
+        assert_eq!(
+            decode_token(&format!("{coerced}.{ok}.sig")),
+            Ok(("RS256".into(), Some("5".into())))
+        );
+        assert_eq!(
+            decode_token(&format!("{h}.{}.sig", b(json!({"aud": {"a": 1}})))),
+            Ok(("RS256".into(), Some("k".into()))),
+            "aud of any type decodes"
+        );
         let none = b(json!({"alg": "none"}));
         assert_eq!(
             decode_token(&format!("{none}.{ok}.sig")),
             Ok(("none".into(), None)),
             "alg is free text"
+        );
+    }
+
+    #[test]
+    fn jwks_body_and_member_order() {
+        use serde_json::json;
+        assert!(
+            matches!(parse_jwks(&json!([])), Err(VerifyError::ProviderFailed)),
+            "not an object"
+        );
+        assert!(matches!(
+            parse_jwks(&json!("x")),
+            Err(VerifyError::ProviderFailed)
+        ));
+        assert!(
+            matches!(parse_jwks(&Value::Null), Err(VerifyError::Errored)),
+            "null body: NPE"
+        );
+        assert!(
+            matches!(
+                parse_jwks(&json!({"keys": [{"kid": 5}]})),
+                Err(VerifyError::Errored)
+            ),
+            "cast before the kty check"
+        );
+        for member in [
+            json!({"use": 1}),
+            json!({"x5c": "x"}),
+            json!({"key_ops": 1}),
+            json!({"x5t": []}),
+        ] {
+            let mut k = json!({"kty": "RSA"});
+            for (name, v) in member.as_object().into_iter().flatten() {
+                k[name] = v.clone();
+            }
+            assert!(
+                matches!(parse_jwks(&json!({"keys": [k]})), Err(VerifyError::Errored)),
+                "{member}"
+            );
+        }
+        assert!(
+            parse_jwks(&json!({"keys": [{"kty": "RSA", "crv": 5}]})).is_ok(),
+            "RSA never reads crv"
+        );
+        assert!(
+            parse_jwks(&json!({"keys": [{"kty": "EC", "crv": 5}]}))
+                .is_ok_and(|k| k[0].resolved.alg.is_none()),
+            "EC with a bad crv: rejected later, with the challenge text"
+        );
+    }
+
+    #[test]
+    fn header_members_coerce_as_as_text() {
+        use serde_json::json;
+        let b = |v: Value| URL_SAFE_NO_PAD.encode(v.to_string());
+        let ok = b(json!({"exp": 1}));
+        let h = b(json!({"alg": "RS256", "kid": {"a": 1}}));
+        assert_eq!(
+            decode_token(&format!("{h}.{ok}.sig")),
+            Ok(("RS256".into(), Some(String::new()))),
+            "container -> \"\""
+        );
+        let h = b(json!({"alg": "RS256", "kid": true}));
+        assert_eq!(
+            decode_token(&format!("{h}.{ok}.sig")),
+            Ok(("RS256".into(), Some("true".into())))
+        );
+        let h = b(json!({"kid": "k"}));
+        assert_eq!(
+            decode_token(&format!("{h}.{ok}.sig")),
+            Err(VerifyError::Rejected),
+            "alg required"
         );
     }
 }

@@ -912,3 +912,66 @@ async fn cors_step_127_all_headers(pool: PgPool) {
     assert_eq!(Value::Object(cors), exp["corsHeaders"]);
     assert_eq!(json!(res.status().as_u16()), exp["status"]);
 }
+
+/// A burst on an unknown kid waits for one load and shares its failure: one fetch, one token.
+#[sqlx::test(migrations = false)]
+async fn concurrent_unknown_kid_shares_one_failed_load(pool: PgPool) {
+    let (base, fake) = setup(&pool).await;
+    let ghost = sign_with(
+        Algorithm::RS256,
+        "rsa2048",
+        Some("ghost"),
+        &claims("g@lunatech.nl"),
+    );
+    let mut tasks = Vec::new();
+    for _ in 0..15 {
+        let (b, t) = (base.clone(), ghost.clone());
+        tasks.push(tokio::spawn(async move { bearer(&b, &t).await.0 }));
+    }
+    for t in tasks {
+        assert_eq!(t.await.unwrap(), 401);
+    }
+    assert_eq!(fake.fetches.load(Ordering::SeqCst), 1);
+    // 9 tokens are left: a real key still loads.
+    assert_eq!(bearer(&base, &sign(&claims("g@lunatech.nl"))).await.0, 200);
+}
+
+/// A JWKS body that is valid JSON but not an object is a read error: 500.
+#[sqlx::test(migrations = false)]
+async fn jwks_body_not_an_object_is_a_provider_failure(pool: PgPool) {
+    apply_legacy_schema(&pool).await;
+    let (url, _) = spawn_jwks(Jwks::Keys(json!([]))).await;
+    let base = server(pool, &url).await;
+    assert_eq!(bearer(&base, &sign(&claims("o@lunatech.nl"))).await.0, 500);
+}
+
+/// An empty `keys` on a refetch does not replace the JWKS kept from before ("No keys found"
+/// leaves `UrlJwkProvider`'s cached list in place).
+#[sqlx::test(migrations = false)]
+async fn empty_refetch_keeps_the_previous_jwks(pool: PgPool) {
+    let (base, fake) = setup(&pool).await;
+    assert_eq!(
+        bearer(&base, &sign(&claims("k@lunatech.nl"))).await.0,
+        200,
+        "loads the JWKS (rsa, ec, ...)"
+    );
+    *fake.answer.lock().await = Jwks::Keys(json!({"keys": []}));
+    let ghost = sign_with(
+        Algorithm::RS256,
+        "rsa2048",
+        Some("ghost"),
+        &claims("k@lunatech.nl"),
+    );
+    assert_eq!(bearer(&base, &ghost).await.0, 401, "refetch finds no keys");
+    let ec = sign_with(
+        Algorithm::ES256,
+        "ec256",
+        Some("ec"),
+        &claims("k@lunatech.nl"),
+    );
+    assert_eq!(
+        bearer(&base, &ec).await.0,
+        200,
+        "a never-used key of the kept JWKS still works"
+    );
+}

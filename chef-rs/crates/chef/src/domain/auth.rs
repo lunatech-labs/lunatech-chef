@@ -6,7 +6,7 @@ use serde_json::{Map, Value};
 
 use super::BoxFuture;
 
-/// Admin = this role of the `lunachef` client, in the flat `roles` claim (`AdminAuthorization.kt:17`).
+/// Admin = this role of the `lunachef` client, in the flat `roles` claim (`AdminAuthorization.kt:18`).
 pub const ADMIN_ROLE: &str = "admin";
 
 /// The text of the 401 challenge (`KeycloakAuth.kt:72-74`).
@@ -69,12 +69,13 @@ pub fn identity(claims: &Claims) -> Option<(String, bool)> {
     Some((email.clone(), is_admin))
 }
 
-/// A numeric date claim, as java-jwt reads it: an integral JSON number, or a float truncated
-/// toward zero; anything else (string, bool, out of range) is invalid.
 /// The largest second `java.time.Instant` can hold (`Instant.MAX`); java-jwt fails beyond it.
 pub const INSTANT_MAX_SECOND: i64 = 31_556_889_864_403_199;
+/// The smallest second `java.time.Instant` can hold (`Instant.MIN`).
 pub const INSTANT_MIN_SECOND: i64 = -31_557_014_167_219_200;
 
+/// A numeric date claim, as java-jwt reads it: an integral JSON number, or a float truncated
+/// toward zero, within `Instant`'s range; anything else (string, bool, out of range) is invalid.
 fn numeric_date(v: &Value) -> Result<Option<i64>, ()> {
     let in_range = |t: i64| (INSTANT_MIN_SECOND..=INSTANT_MAX_SECOND).contains(&t);
     match v {
@@ -121,16 +122,16 @@ fn audience_members(items: &[Value]) -> Option<Vec<String>> {
 }
 
 /// java-jwt `JWT.decode` decode-time checks (`PayloadDeserializer`): `exp`/`nbf`/`iat` must be
-/// numeric dates (or null), and `aud` a string, null, or an array of scalars. Anything else fails
-/// decoding before any key lookup.
+/// numeric dates (or null); an `aud` array must hold scalars. An `aud` of any other type is read
+/// as no audience at decode time (`getStringOrArray` returns null) and fails later, in
+/// `claims_valid`.
 pub fn decodable_payload(claims: &Claims) -> bool {
     let dates_ok = ["exp", "nbf", "iat"]
         .iter()
         .all(|n| claims.get(*n).map(numeric_date).unwrap_or(Ok(None)).is_ok());
     let aud_ok = match claims.get("aud") {
-        None | Some(Value::Null) | Some(Value::String(_)) => true,
         Some(Value::Array(items)) => audience_members(items).is_some(),
-        Some(_) => false,
+        _ => true,
     };
     dates_ok && aud_ok
 }

@@ -656,6 +656,7 @@ def main():
     R.raw_case("DECODE", "trailing-slash-office", "GET", "/offices/" + rtm + "/", "admin", keep_headers=K)
     R.raw_case("DECODE", "trailing-slash-health", "GET", "/health-check/", None, keep_headers=K)
     R.raw_case("DECODE", "empty-segment-post-anonymous", "POST", "//offices", None, keep_headers=K)
+    R.raw_case("DECODE", "empty-segment-and-trailing-slash", "GET", "/offices//" + rtm + "/", "admin", keep_headers=K)
 
     R.flush()
     meta = {"captured_on": TODAY.isoformat(), "legacy_baseline": "aa5c15a",

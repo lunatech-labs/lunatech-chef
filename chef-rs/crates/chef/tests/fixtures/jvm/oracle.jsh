@@ -255,7 +255,9 @@ String[] contentTypes = {
     "application/json;charset=windows-1252", "application/json ; charset = ISO-8859-1", "application/json;", "application/json;;", "application/json; x",
     "application/json; =x", "application/json; charset=utf-8; charset=latin1", "Application/Json; Charset=Latin1", "application/json\u00a0", "\u00a0application/json",
     "application/json\u0085", "application/*", "*/json", "application/json; charset=\"\"", "application/json; charset=\"a,b\"", "application/json; charset=ISO-8859-1,",
-    "application/json;q=0.5, text/plain", "/json", "application/json x"
+    "application/json;q=0.5, text/plain", "/json", "application/json x",
+    // added from the U-00d2a break-it check
+    "application/json; charset=\"ISO-8859-1\" ;x=1", "application/json; charset=\"ISO-8859-1\"x"
 };
 for (String h : contentTypes) {
     ObjectNode n = cases.addObject(); n.put("kind", "ktor_content_type"); n.put("input", h);
@@ -334,6 +336,9 @@ String[] objects = {
     "{\"city\":\"R\",\"country\":\"N\"} {\"city\":\"S\"}", "{\"city\":\"R\",\"country\":\"N\"}]", "{\"city\":1,\"country\":true}", "{\"city\":\"a\\u0000b\",\"country\":\"N\"}"
 };
 for (String o : objects) raw(UO, "bytes", u8(o));
+// added from the U-00d2a break-it check: near-literals in an otherwise valid object, floats over 1000 digits
+for (String c : new String[] { "trux", "nulx", "fals", "1." + "0".repeat(1000), "1" + "0".repeat(999) + ".0", "1." + "0".repeat(998) + "e1", "1." + "0".repeat(997) + "e1" })
+    raw(UO, "bytes", u8("{\"country\":\"N\",\"city\":" + c + "}"));
 
 System.out.println(out.writerWithDefaultPrettyPrinter().writeValueAsString(cases));
 /exit

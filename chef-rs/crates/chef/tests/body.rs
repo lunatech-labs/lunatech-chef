@@ -81,7 +81,7 @@ fn oracle_ktor_content_type() {
         }
     }
     report("ktor_content_type", cases.len(), &wrong);
-    assert_eq!(cases.len(), 50);
+    assert_eq!(cases.len(), 52);
     assert_eq!(outside, 1, "only windows-1252 is outside the boundary");
 }
 
@@ -108,6 +108,43 @@ fn oracle_charset_for_name() {
     report("charset_for_name", cases.len(), &wrong);
     assert_eq!(cases.len(), 38);
     assert_eq!(outside, 1, "only windows-1252 is outside the boundary");
+}
+
+/// `receive` itself over every recorded Content-Type: a body with a UTF-8 `é` decodes as `é` on
+/// the byte path, as `Ã©` on the Latin-1 path, and is refused when the legacy refused the header or
+/// the type.
+#[test]
+fn receive_follows_the_recorded_content_types() {
+    let body = "{\"city\":\"é\",\"country\":\"N\"}".as_bytes();
+    let mut checked = 0;
+    for c in oracle("ktor_content_type") {
+        let input = c["input"].as_str().unwrap();
+        let bytes: Vec<u8> = input
+            .chars()
+            .map(|ch| u8::try_from(u32::from(ch)).unwrap())
+            .collect();
+        let got = receive(Some(&bytes), body)
+            .and_then(|root| updated_office(&root))
+            .ok()
+            .map(|o| o.city);
+        let want = expected(&c).and_then(|v| {
+            if !v["json"].as_bool().unwrap() {
+                return None;
+            }
+            match v["path"].as_str().unwrap() {
+                "bytes" => Some("é".to_string()),
+                "reader:ISO-8859-1" => Some("Ã©".to_string()),
+                _ => Some("é".to_string()), // outside the boundary: read as UTF-8
+            }
+        });
+        assert_eq!(got, want, "{input:?}");
+        checked += 1;
+    }
+    assert_eq!(checked, 52);
+    assert!(
+        receive(None, body).is_err(),
+        "no Content-Type is */*, not JSON"
+    );
 }
 
 /// The value the oracle records for an office, or `null` for a JSON `null` root.
@@ -152,7 +189,7 @@ fn oracle_jackson_raw_offices() {
         }
     }
     report("jackson_raw", cases.len(), &wrong);
-    assert_eq!(cases.len(), 158);
+    assert_eq!(cases.len(), 165);
 }
 
 /// The existing `jackson` cases of the two office types (the other 13 types are U-00d2b's).

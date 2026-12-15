@@ -63,12 +63,13 @@ chef-rs/
 
 ## Request decoding and errors (parity, not taste)
 
-- **Request bodies are read by our own JSON tokenizer** in `http::decode` (lead, 2026-12-15), not by `serde_json::Value`. It keeps a number's text unchanged, skips a UTF-8 BOM, keeps keys in order (duplicates up to Jackson's early build), and stops after the root value as Jackson does. `serde_json` stays for responses and other uses.
+- **Request bodies are read by our own JSON tokenizer** in `http::json` (lead, 2026-12-15), not by `serde_json::Value`, from the raw `Bytes`. It keeps a number's text unchanged, keeps keys in order (duplicates up to Jackson's early build), checks UTF-8 only inside the tokens it reads, and stops after the root value as Jackson does. A UTF-8 BOM is skipped only on Jackson's byte path, not on the ISO-8859-1 path (U-00d2a). `serde_json` stays for responses and other uses.
+- **Request types are plain structs in `domain::requests`** (lead, 2026-12-15), so `store` can take them as the legacy services take `routes.Updated*`; `JavaLocalDate` lives in `domain::dates`. Decoding them is `http`'s job.
 - **No axum `Json`, `Path<Uuid>` or typed `Query` extractors on parity routes.** They answer 415, 422 or their own 400 texts. Take the raw body (`Bytes`) and the raw parameters, and decode them through shared helpers that answer the way the legacy does:
   - 400 with the message;
   - `Invalid UUID` (the `toUUIDOrNull` routes);
   - 400 through the StatusPages path (the `UUID.fromString` and `LocalDate.parse` routes; body masked, `parity.md`).
-- **Kotlin data-class defaults decide missing fields.** Missing `optOutLunches` or a dish flag becomes `false` or `""` (D-1-12). A missing non-defaulted field gives 400.
+- **Kotlin data-class defaults decide missing fields** (`KotlinValueInstantiator`, JVM oracle). Missing `optOutLunches` or a dish flag becomes `false` or `""` (D-1-12). A missing or `null` primitive (`Int`, `Boolean`) without a default becomes `0` or `false`, and a `null` primitive with a default becomes `0` or `false` too. A missing object field (`String`, `UUID`, `LocalDate`, `List`) takes its default, or `null` when nullable, else 400; a `null` into a non-null object field is 400 even with a default.
 - **Status codes and texts:**
   - 401 `Token is not valid or has expired`;
   - 403 `Administrator rights required`;

@@ -73,7 +73,7 @@ pub fn read_boolean(v: &Json) -> Result<bool, BodyError> {
 /// Primitive `int` (`StdDeserializer._parseIntPrimitive`): a JSON `null` is `0`; an integer token
 /// must fit in i32; a float token is read as f64, must lie in [-2147483648.0, 2147483647.0] and is
 /// truncated; a blank string is `0`; otherwise the trimmed text is `"null"` (`0`) or goes through
-/// `Integer.parseInt` (Unicode digits, a sign).
+/// `Integer.parseInt` (Unicode digits, a sign); a text longer than 1000 units is an error.
 pub fn read_int(v: &Json) -> Result<i32, BodyError> {
     match v {
         Json::Null => Ok(0),
@@ -94,6 +94,8 @@ pub fn read_int(v: &Json) -> Result<i32, BodyError> {
             }
             match java_trim(s) {
                 "null" => Ok(0),
+                // `validateIntegerLength` before the parse (`StdDeserializer.java:814-821`)
+                t if t.encode_utf16().count() > 1000 => Err(bad("int", "(too long)")),
                 t => kotlin_to_int(t).map_err(|_| bad("int", t)),
             }
         }

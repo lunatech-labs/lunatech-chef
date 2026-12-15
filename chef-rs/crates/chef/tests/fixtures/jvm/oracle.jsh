@@ -271,6 +271,41 @@ for (String d : new String[] { "\"+12026-12-15T10:00\"", "\"-2026-12-15T10:00\""
         "\"2026-12-15T1:00\"", "\"2026-12-15T10:00:61\"", "[2026,\"x\",15]", "[2026.5,12,15]", "[null,12,15]", "[\"2026\",12,15]", "\"20261215\"",
         "\"2026-12-15T10:00:00.123+01:00\"", "\"2026-12-15 10:00\"", "\"2026-12-15T\\u0000\"", "0", "-0", "1.0", "[2026,12,15,]" })
     dto(USC, "{\"menuUuid\":\"" + U + "\",\"date\":" + d + ",\"officeUuid\":\"" + U + "\"}");
+// added from the U-00d2b break-it check: a number read as UUID text; epoch days at the i64 ends
+for (String u : new String[] { "1234567890123456789012", "\"1234567890123456789012\"", "123456789012345678901234" })
+    dto(UUS, "{\"officeUuid\":" + u + "}");
+for (String d : new String[] { "9223372036854775807", "-9223372036854775808" })
+    dto(USC, "{\"menuUuid\":\"" + U + "\",\"date\":" + d + ",\"officeUuid\":\"" + U + "\"}");
+// added from the U-00d2b brief review
+for (String b : new String[] { "\" \"", "\"true \"", "\"　true\"", "\"\u0085true\"", "\" null \"", "\"NULL\"", "\"Null\"" }) {
+    dto(UATTN, "{\"isAttending\":" + b + "}");
+    dto(UUS, "{\"optOutLunches\":" + b + "}");
+}
+for (String i : new String[] { "\"" + "0".repeat(1001) + "3\"", "\"" + "0".repeat(999) + "3\"", "\" null \"", "\"NULL\"", "\" 3\"", "\"+\"", "\"-\"",
+        "\"１２３４５６７８９０\"", "\"-0000000003\"", "[]", "\"　3\"" })
+    dto(EXTN, "{\"attendancesCount\":" + i + "}");
+for (String u : new String[] { "-123456789012345678901", "1234567890123456789e+1", "\"AAAAAAAAAAAAAAAAAAA=AAA=\"", "\"A===AAAAAAAAAAAAAAAAAAAA\"",
+        "\"123e4567ée89b-12d3-a456-426614174000\"", "\"123e4567-e89b-12d3-a456-4266141740😀\"", "\"EjRWeJASNFZ4kBI0VniéEg\"", "\" " + U + "\"" }) {
+    dto(UUS, "{\"officeUuid\":" + u + "}");
+    dto(NATT, "{\"scheduleUuid\":" + u + ",\"userUuid\":\"" + U + "\",\"isAttending\":true}");
+}
+dto(UMN, "{\"name\":\"M\",\"dishesUuids\":[1234567890123456789012]}");
+for (String d : new String[] { "\" 2026-12-15\"", "\"2026-12-15T10:00:00,5\"", "\"2026-12-15T10:60\"", "\"2026-12-15T10:00:\"", "\"2026-12-15TZ\"",
+        "\"0000-01-01T00:00\"", "[3000000000,1,1]", "[2026,12,99999999999]", "[2026]", "[2026,[],15]", "[0,1,1]", "-9223372036854775809" })
+    dto(USC, "{\"menuUuid\":\"" + U + "\",\"date\":" + d + ",\"officeUuid\":\"" + U + "\"}");
+String BOOLS8 = "\"isVegetarian\":true,\"isHalal\":true,\"hasNuts\":true,\"hasSeafood\":true,\"hasPork\":true,\"hasBeef\":true,\"isGlutenFree\":true,\"isLactoseFree\":true";
+String BOOLS7 = "\"isVegetarian\":true,\"isHalal\":true,\"hasNuts\":true,\"hasSeafood\":true,\"hasPork\":true,\"hasBeef\":true,\"isGlutenFree\":true";
+for (String[] c : new String[][] {
+        { D + "NewUser", "{\"name\":null,\"emailAddress\":\"e\",\"officeUuid\":null,\"optOutLunches\":false,\"name\":\"N\"}" },
+        { D + "NewUser", "{\"name\":null,\"emailAddress\":\"e\",\"officeUuid\":null,\"name\":\"N\"}" },
+        { ND, "{\"name\":null,\"description\":\"d\"," + BOOLS8 + ",\"name\":\"S\"}" },
+        { ND, "{\"name\":null,\"description\":\"d\"," + BOOLS7 + ",\"name\":\"S\"}" },
+        { USC, "{\"menuUuid\":\"" + U + "\",\"date\":\"2026-12-15\",\"officeUuid\":\"" + U + "\",\"date\":[]}" },
+        { USC, "{\"menuUuid\":\"" + U + "\",\"date\":\"2026-12-15\",\"officeUuid\":\"" + U + "\",\"date\":\"\"}" },
+        { USC, "{\"menuUuid\":\"" + U + "\",\"date\":\"2026-12-15\",\"officeUuid\":\"" + U + "\",\"menuUuid\":\"  \"}" },
+        { EXTN, "{\"attendancesCount\":3,\"attendancesCount\":\" \"}" },
+        { NATT, "{\"scheduleUuid\":\"" + U + "\",\"userUuid\":\"" + U + "\",\"isAttending\":true,\"isAttending\":\"yes\"}" } })
+    dto(c[0], c[1]);
 // Build time and duplicates, with and without defaults
 for (String[] c : new String[][] {
         { ND, "{\"name\":\"S\",\"isVegetarian\":\"yes\",\"isVegetarian\":true}" }, { ND, "{\"name\":null,\"name\":\"S\"}" },

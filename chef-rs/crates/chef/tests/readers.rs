@@ -119,9 +119,9 @@ fn oracle_jackson_thirteen_types() {
         wrong.len(),
         wrong.join("\n")
     );
-    assert_eq!(checked, 512, "every jackson case of the 13 types");
+    assert_eq!(checked, 580, "every jackson case of the 13 types");
     assert_eq!(
-        late, 3,
-        "only the late-null duplicates are outside the boundary"
+        late, 6,
+        "only late values that decode to null in a non-null field are outside the boundary"
     );
 }

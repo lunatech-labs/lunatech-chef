@@ -7240,6 +7240,505 @@
   "error" : "com.fasterxml.jackson.databind.JsonMappingException"
 }, {
   "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":1234567890123456789012}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : "d76df8e7-aefc-f74d-76df-8e7aefcf74d7",
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"1234567890123456789012\"}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : "d76df8e7-aefc-f74d-76df-8e7aefcf74d7",
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":123456789012345678901234}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":9223372036854775807,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":-9223372036854775808,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"isAttending\":\" \"}",
+  "ok" : true,
+  "value" : {
+    "isAttending" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"optOutLunches\":\" \"}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"isAttending\":\"true \"}",
+  "ok" : true,
+  "value" : {
+    "isAttending" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"optOutLunches\":\"true \"}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : null,
+    "optOutLunches" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"isAttending\":\"　true\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"optOutLunches\":\"　true\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"isAttending\":\"true\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"optOutLunches\":\"true\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"isAttending\":\" null \"}",
+  "ok" : true,
+  "value" : {
+    "isAttending" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"optOutLunches\":\" null \"}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"isAttending\":\"NULL\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"optOutLunches\":\"NULL\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedAttendance",
+  "input" : "{\"isAttending\":\"Null\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"optOutLunches\":\"Null\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003\"}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 3
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\" null \"}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 0
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"NULL\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\" 3\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"+\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"-\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"１２３４５６７８９０\"}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 1234567890
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"-0000000003\"}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : -3
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":[]}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":\"　3\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":-123456789012345678901}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : "fb5db7e3-9ebb-f3dd-35db-7e39ebbf3dd3",
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":-123456789012345678901,\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":true}",
+  "ok" : true,
+  "value" : {
+    "scheduleUuid" : "fb5db7e3-9ebb-f3dd-35db-7e39ebbf3dd3",
+    "userUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "isAttending" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":1234567890123456789e+1}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : "d76df8e7-aefc-f74d-76df-8e7aefcf5efb",
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":1234567890123456789e+1,\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":true}",
+  "ok" : true,
+  "value" : {
+    "scheduleUuid" : "d76df8e7-aefc-f74d-76df-8e7aefcf5efb",
+    "userUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "isAttending" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"AAAAAAAAAAAAAAAAAAA=AAA=\"}",
+  "ok" : true,
+  "value" : {
+    "officeUuid" : "00000000-0000-0000-0000-000000000000",
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"AAAAAAAAAAAAAAAAAAA=AAA=\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":true}",
+  "ok" : true,
+  "value" : {
+    "scheduleUuid" : "00000000-0000-0000-0000-000000000000",
+    "userUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "isAttending" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"A===AAAAAAAAAAAAAAAAAAAA\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"A===AAAAAAAAAAAAAAAAAAAA\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":true}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"123e4567ée89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"123e4567ée89b-12d3-a456-426614174000\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":true}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"123e4567-e89b-12d3-a456-4266141740😀\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"123e4567-e89b-12d3-a456-4266141740😀\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":true}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\"EjRWeJASNFZ4kBI0VniéEg\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"EjRWeJASNFZ4kBI0VniéEg\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":true}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedUser",
+  "input" : "{\"officeUuid\":\" 123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\" 123e4567-e89b-12d3-a456-426614174000\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":true}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedMenu",
+  "input" : "{\"name\":\"M\",\"dishesUuids\":[1234567890123456789012]}",
+  "ok" : true,
+  "value" : {
+    "name" : "M",
+    "dishesUuids" : [ "d76df8e7-aefc-f74d-76df-8e7aefcf74d7" ]
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\" 2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T10:00:00,5\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T10:60\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15T10:00:\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15TZ\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"0000-01-01T00:00\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 0, 1, 1 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[3000000000,1,1],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[2026,12,99999999999],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[2026],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[2026,[],15],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[0,1,1],\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : [ 0, 1, 1 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":-9223372036854775809,\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "{\"name\":null,\"emailAddress\":\"e\",\"officeUuid\":null,\"optOutLunches\":false,\"name\":\"N\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewUser",
+  "input" : "{\"name\":null,\"emailAddress\":\"e\",\"officeUuid\":null,\"name\":\"N\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "N",
+    "emailAddress" : "e",
+    "officeUuid" : null,
+    "optOutLunches" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":null,\"description\":\"d\",\"isVegetarian\":true,\"isHalal\":true,\"hasNuts\":true,\"hasSeafood\":true,\"hasPork\":true,\"hasBeef\":true,\"isGlutenFree\":true,\"isLactoseFree\":true,\"name\":\"S\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":null,\"description\":\"d\",\"isVegetarian\":true,\"isHalal\":true,\"hasNuts\":true,\"hasSeafood\":true,\"hasPork\":true,\"hasBeef\":true,\"isGlutenFree\":true,\"name\":\"S\"}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "d",
+    "isVegetarian" : true,
+    "isHalal" : true,
+    "hasNuts" : true,
+    "hasSeafood" : true,
+    "hasPork" : true,
+    "hasBeef" : true,
+    "isGlutenFree" : true,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":[]}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : null,
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"\"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "date" : null,
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedSchedule",
+  "input" : "{\"menuUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"date\":\"2026-12-15\",\"officeUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"menuUuid\":\"  \"}",
+  "ok" : true,
+  "value" : {
+    "menuUuid" : null,
+    "date" : [ 2026, 12, 15 ],
+    "officeUuid" : "123e4567-e89b-12d3-a456-426614174000"
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedExternalAttendance",
+  "input" : "{\"attendancesCount\":3,\"attendancesCount\":\" \"}",
+  "ok" : true,
+  "value" : {
+    "attendancesCount" : 0
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewAttendance",
+  "input" : "{\"scheduleUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"userUuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"isAttending\":true,\"isAttending\":\"yes\"}",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson",
   "class" : "com.lunatech.chef.api.domain.NewDish",
   "input" : "{\"name\":\"S\",\"isVegetarian\":\"yes\",\"isVegetarian\":true}",
   "ok" : false,

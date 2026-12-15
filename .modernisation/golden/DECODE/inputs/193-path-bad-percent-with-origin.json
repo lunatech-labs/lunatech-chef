@@ -1,0 +1,10 @@
+{
+  "step": 193,
+  "actor": "anonymous",
+  "method": "GET",
+  "path": "/nope/%zz",
+  "headers": {
+    "Origin": "http://localhost:3000"
+  },
+  "rawBodyLatin1": null
+}

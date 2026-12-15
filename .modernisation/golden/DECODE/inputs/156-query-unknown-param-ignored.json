@@ -1,0 +1,8 @@
+{
+  "step": 156,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/schedulesWithMenusInfo?fromdate=D+0&zzz=1",
+  "headers": {},
+  "rawBodyLatin1": null
+}

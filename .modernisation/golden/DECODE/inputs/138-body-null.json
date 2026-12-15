@@ -1,0 +1,11 @@
+{
+  "step": 138,
+  "actor": "admin",
+  "method": "PUT",
+  "path": "/offices/{{office:Rotterdam}}",
+  "headers": {
+    "Content-Type": "application/json",
+    "Content-Length": "4"
+  },
+  "rawBodyLatin1": "null"
+}

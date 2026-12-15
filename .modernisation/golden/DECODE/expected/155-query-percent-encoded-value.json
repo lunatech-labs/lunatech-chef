@@ -1,0 +1,80 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": [
+    {
+      "uuid": "{{schedule:from-R4}}",
+      "menu": {
+        "uuid": "{{menu:Menu C}}",
+        "name": "Menu C",
+        "dishes": [
+          {
+            "uuid": "{{dish:Bread}}",
+            "name": "Bread",
+            "description": "",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "date": "D+5",
+      "office": {
+        "uuid": "{{office:Rotterdam}}",
+        "city": "Rotterdam",
+        "country": "Netherlands",
+        "isDeleted": false
+      }
+    },
+    {
+      "uuid": "{{schedule:from-R1}}",
+      "menu": {
+        "uuid": "{{menu:Menu A}}",
+        "name": "Menu A",
+        "dishes": [
+          {
+            "uuid": "{{dish:Tomato soup}}",
+            "name": "Tomato soup",
+            "description": "With basil",
+            "isVegetarian": true,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": true,
+            "isLactoseFree": false,
+            "isDeleted": false
+          },
+          {
+            "uuid": "{{dish:Bread}}",
+            "name": "Bread",
+            "description": "",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "date": "D+4",
+      "office": {
+        "uuid": "{{office:Rotterdam}}",
+        "city": "Rotterdam",
+        "country": "Netherlands",
+        "isDeleted": false
+      }
+    }
+  ]
+}

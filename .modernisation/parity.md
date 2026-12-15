@@ -36,6 +36,14 @@ Kept by the lead, checked by the proof hat. A change here, a new mask above all,
 | B-04 Flyway at startup (`Application.kt:118`) | Retired. The Rust service only checks, read-only, that `flyway_schema_history` is at V12, and refuses to start otherwise | Matheo Brise, decider, 2026-12-14 (ADR-002 amendment 1) |
 | JWT without `exp` | The legacy (java-jwt) accepts a signed token without `exp`; the Rust service rejects it with 401. Keycloak always sets `exp` | Matheo Brise, decider, 2026-12-14 (ADR-002 amendment 2) |
 | JWT signature keys | The legacy (java-jwt) verifies ES512 and RSA keys of any size. The Rust service (jsonwebtoken on aws-lc) cannot verify ES512, and rejects RSA keys under 2048 bits: such tokens get 401. Operations to confirm the production realm key (Q-1-14) | Matheo Brise, decider, 2026-12-15 |
+| Request input beyond what clients send | The Rust service does **not** reproduce these input classes. A request in them may get a different status or value than the legacy:
+- request charsets other than UTF-8, US-ASCII and ISO-8859-1 (with its aliases);
+- UTF-16/32 auto-detection of the body;
+- lone UTF-16 surrogate escapes;
+- a duplicate key arriving after all fields were seen (a late `null` into a non-null field);
+- request size limits (axum's defaults instead of Netty's 4096-byte request line and 8192-byte headers).
+
+Everything the JVM oracle and `golden/DECODE` record is reproduced. | Matheo Brise, decider, 2026-12-15 |
 | Users looked up by email (`UsersService.kt:34-35`) | The legacy caches users in memory for ever. The Rust service does not, so manual database fixes take effect immediately | Matheo Brise, decider, 2026-12-14 (ADR-002 amendment 1) |
 
 ## How to run the parity suite
@@ -53,4 +61,5 @@ Kept by the lead, checked by the proof hat. A change here, a new mask above all,
 - Amended 2026-12-14 by the decider: a seventh mask row (JVM parse-error bodies), on branch `shared/mask-jvm-parse-texts`; its scope was corrected at gate 2 (`shared/parity-gate2`). Also at gate 2: the Database row was aligned with gate 1, the Emails method was confirmed, and the "Accepted differences" table (user cache, B-04) was signed with ADR-002 amendment 1.
 - Amended 2026-12-14 by the decider (`shared/parity-cors-jwt`): CORS headers must be the same; JWT `exp` required is an accepted difference.
 - Amended 2026-12-15 by the decider (`shared/parity-jwt-keys`): JWT signature keys (ES512, RSA under 2048 bits) are an accepted difference.
+- Amended 2026-12-15 by the decider (`shared/parity-input-boundary`): input classes beyond what clients send are an accepted difference.
 - Scope: the whole table, the six project-specific mask rows (presented in chat as five: the two error-body masks were described together), and the outbound Slack gap (Slack messages row) with its replacement reference

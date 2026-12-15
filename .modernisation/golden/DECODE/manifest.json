@@ -1,0 +1,203 @@
+{
+  "captured_on": "2026-12-15",
+  "legacy_baseline": "aa5c15a",
+  "jvm": "-Duser.timezone=Europe/Amsterdam -Duser.language=en -Duser.country=NL",
+  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023). Steps 165-168 were added later the same day, in a second capture run whose steps 130-164 came out identical (except the raw UUID in input 159, now recorded as a label).",
+  "steps": [
+    {
+      "step": 130,
+      "interface": "DECODE",
+      "file": "130-body-json"
+    },
+    {
+      "step": 131,
+      "interface": "DECODE",
+      "file": "131-body-no-content-type"
+    },
+    {
+      "step": 132,
+      "interface": "DECODE",
+      "file": "132-body-text-plain"
+    },
+    {
+      "step": 133,
+      "interface": "DECODE",
+      "file": "133-body-json-utf8-charset"
+    },
+    {
+      "step": 134,
+      "interface": "DECODE",
+      "file": "134-body-json-upper-case-type"
+    },
+    {
+      "step": 135,
+      "interface": "DECODE",
+      "file": "135-body-vnd-json"
+    },
+    {
+      "step": 136,
+      "interface": "DECODE",
+      "file": "136-body-malformed-content-type"
+    },
+    {
+      "step": 137,
+      "interface": "DECODE",
+      "file": "137-body-empty"
+    },
+    {
+      "step": 138,
+      "interface": "DECODE",
+      "file": "138-body-null"
+    },
+    {
+      "step": 139,
+      "interface": "DECODE",
+      "file": "139-body-array"
+    },
+    {
+      "step": 140,
+      "interface": "DECODE",
+      "file": "140-body-unknown-field"
+    },
+    {
+      "step": 141,
+      "interface": "DECODE",
+      "file": "141-body-trailing-token"
+    },
+    {
+      "step": 142,
+      "interface": "DECODE",
+      "file": "142-body-latin1-charset"
+    },
+    {
+      "step": 143,
+      "interface": "DECODE",
+      "file": "143-read-back-latin1"
+    },
+    {
+      "step": 144,
+      "interface": "DECODE",
+      "file": "144-body-utf8-bytes-latin1-charset"
+    },
+    {
+      "step": 145,
+      "interface": "DECODE",
+      "file": "145-read-back-utf8-as-latin1"
+    },
+    {
+      "step": 146,
+      "interface": "DECODE",
+      "file": "146-restore-rotterdam"
+    },
+    {
+      "step": 147,
+      "interface": "DECODE",
+      "file": "147-query-baseline"
+    },
+    {
+      "step": 148,
+      "interface": "DECODE",
+      "file": "148-query-name-case-insensitive"
+    },
+    {
+      "step": 149,
+      "interface": "DECODE",
+      "file": "149-query-empty-value"
+    },
+    {
+      "step": 150,
+      "interface": "DECODE",
+      "file": "150-query-no-equals"
+    },
+    {
+      "step": 151,
+      "interface": "DECODE",
+      "file": "151-query-first-value-wins"
+    },
+    {
+      "step": 152,
+      "interface": "DECODE",
+      "file": "152-query-bad-percent"
+    },
+    {
+      "step": 153,
+      "interface": "DECODE",
+      "file": "153-query-semicolon-literal"
+    },
+    {
+      "step": 154,
+      "interface": "DECODE",
+      "file": "154-query-plus-is-space"
+    },
+    {
+      "step": 155,
+      "interface": "DECODE",
+      "file": "155-query-percent-encoded-value"
+    },
+    {
+      "step": 156,
+      "interface": "DECODE",
+      "file": "156-query-unknown-param-ignored"
+    },
+    {
+      "step": 157,
+      "interface": "DECODE",
+      "file": "157-path-overridden-by-query"
+    },
+    {
+      "step": 158,
+      "interface": "DECODE",
+      "file": "158-path-invalid-query-valid"
+    },
+    {
+      "step": 159,
+      "interface": "DECODE",
+      "file": "159-path-percent-encoded-uuid"
+    },
+    {
+      "step": 160,
+      "interface": "DECODE",
+      "file": "160-toint-plus-sign"
+    },
+    {
+      "step": 161,
+      "interface": "DECODE",
+      "file": "161-toint-not-a-number"
+    },
+    {
+      "step": 162,
+      "interface": "DECODE",
+      "file": "162-toint-space"
+    },
+    {
+      "step": 163,
+      "interface": "DECODE",
+      "file": "163-toint-month-13"
+    },
+    {
+      "step": 164,
+      "interface": "DECODE",
+      "file": "164-toint-first-value-wins"
+    },
+    {
+      "step": 165,
+      "interface": "DECODE",
+      "file": "165-query-bad-percent-on-route-without-params"
+    },
+    {
+      "step": 166,
+      "interface": "DECODE",
+      "file": "166-content-type-list-last-wins"
+    },
+    {
+      "step": 167,
+      "interface": "DECODE",
+      "file": "167-content-type-list-json-first"
+    },
+    {
+      "step": 168,
+      "interface": "DECODE",
+      "file": "168-content-type-quoted-charset"
+    }
+  ]
+}

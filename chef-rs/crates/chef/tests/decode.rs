@@ -6,15 +6,14 @@
 mod common;
 
 use axum::Router;
-use axum::extract::Path;
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
 use chef::AppState;
 use chef::http::auth::Principal;
 use chef::http::decode::{
-    LegacyParams, Params, decode_query, kotlin_to_int, local_date_parse, to_uuid_or_null,
-    uuid_from_string,
+    LegacyParams, Params, decode_query, kotlin_to_int, ktor_decode_url_part, local_date_parse,
+    to_uuid_or_null, uuid_from_string,
 };
 use common::*;
 use serde_json::{Value, json};
@@ -127,6 +126,21 @@ fn oracle_netty_raw_target() {
     assert_eq!(check_netty("netty_raw_target"), 9);
 }
 
+/// Ktor `decodeURLPart`. The fixture's inputs are what Netty saw (ISO-8859-1 characters); the
+/// new system gets the same bytes from hyper as UTF-8 text.
+#[test]
+fn oracle_ktor_decode_url_part() {
+    let n = check("ktor_decode_url_part", |s| {
+        let bytes: Vec<u8> = s
+            .chars()
+            .map(|c| u8::try_from(u32::from(c)).unwrap())
+            .collect();
+        let raw = String::from_utf8(bytes).unwrap();
+        ktor_decode_url_part(&raw).ok().map(|v| json!(v))
+    });
+    assert_eq!(n, 19);
+}
+
 #[test]
 fn to_uuid_or_null_mirrors_route_utils() {
     assert!(to_uuid_or_null(None).is_none());
@@ -195,7 +209,7 @@ async fn offices_create(_who: Principal) -> StatusCode {
 }
 
 /// A route with a path parameter that is not `uuid`, to show the path value is used only by name.
-async fn path_only(Path(_id): Path<String>, LegacyParams(params): LegacyParams) -> String {
+async fn path_only(LegacyParams(params): LegacyParams) -> String {
     format!("{:?}", params.get("id"))
 }
 
@@ -234,6 +248,12 @@ async fn raw_get(base: &str, path: &str) -> (u16, String) {
 }
 
 async fn raw(base: &str, method: &str, path: &str) -> (u16, String) {
+    let (status, _, body) = raw_full(base, method, path).await;
+    (status, body)
+}
+
+/// Status, lower-cased response headers, body.
+async fn raw_full(base: &str, method: &str, path: &str) -> (u16, Vec<(String, String)>, String) {
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
     let addr = base.trim_start_matches("http://");
     let mut stream = tokio::net::TcpStream::connect(addr).await.unwrap();
@@ -245,8 +265,14 @@ async fn raw(base: &str, method: &str, path: &str) -> (u16, String) {
     stream.read_to_end(&mut buf).await.unwrap();
     let text = String::from_utf8_lossy(&buf).to_string();
     let status = text.split_whitespace().nth(1).unwrap().parse().unwrap();
-    let body = text.split("\r\n\r\n").nth(1).unwrap_or("").to_string();
-    (status, body)
+    let (head, body) = text.split_once("\r\n\r\n").unwrap_or((&text, ""));
+    let headers = head
+        .lines()
+        .skip(1)
+        .filter_map(|l| l.split_once(':'))
+        .map(|(k, v)| (k.trim().to_ascii_lowercase(), v.trim().to_owned()))
+        .collect();
+    (status, headers, body.to_string())
 }
 
 fn step(n: &str) -> (Value, Value) {
@@ -398,4 +424,48 @@ async fn path_parameters_reach_legacy_params_by_name() {
     assert_eq!(body, "Some(\"q\")", "query first, names without case");
     let (_, body) = raw_get(&base, "/things/a%2Db").await;
     assert_eq!(body, "Some(\"a-b\")", "percent-decoded path value");
+}
+
+/// A bad `%` in the path (179-183), HEAD (184-191), and no `Allow` header (174, 179-192).
+#[tokio::test]
+async fn golden_routing_edge_179_to_192() {
+    let base = serve().await;
+    let steps = [
+        "174", "179", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "190",
+        "191", "192",
+    ];
+    for n in steps {
+        let (inp, exp) = step(n);
+        let method = inp["method"].as_str().unwrap();
+        let path = inp["path"].as_str().unwrap();
+        let (status, headers, body) = raw_full(&base, method, path).await;
+        assert_eq!(json!(status), exp["status"], "step {n}: {method} {path}");
+        assert_eq!(body, exp["body"].as_str().unwrap_or(""), "step {n}: body");
+        assert!(
+            !headers.iter().any(|(k, _)| k == "allow"),
+            "step {n}: the legacy sends no Allow header"
+        );
+    }
+}
+
+#[test]
+fn ktor_path_segments_are_split_before_decoding() {
+    // `%2F` inside a segment is no separator (Ktor `SegmentedPath`); `+` stays a `+`
+    assert_eq!(ktor_decode_url_part("a%2Fb").unwrap(), "a/b");
+    assert_eq!(ktor_decode_url_part("a+b").unwrap(), "a+b");
+}
+
+#[tokio::test]
+async fn path_parameters_are_ktor_decoded_segments() {
+    let base = serve().await;
+    let (_, body) = raw_get(&base, "/things/a%2Fb").await;
+    assert_eq!(
+        body, "Some(\"a/b\")",
+        "an encoded slash stays inside the segment"
+    );
+    let (_, body) = raw_get(&base, "/things/%FF+x").await;
+    assert_eq!(
+        body, "Some(\"\u{fffd}+x\")",
+        "invalid UTF-8 replaced, plus kept"
+    );
 }

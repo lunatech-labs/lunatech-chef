@@ -5,7 +5,7 @@
 
 use std::sync::Arc;
 
-use axum::extract::{FromRequestParts, RawPathParams, Request};
+use axum::extract::{FromRequestParts, MatchedPath, Request};
 use axum::http::StatusCode;
 use axum::http::request::Parts;
 use axum::middleware::Next;
@@ -359,15 +359,17 @@ fn hex_nibble(c: char) -> Option<u8> {
     c.to_digit(16).map(|d| d as u8)
 }
 
-/// Netty `decodeComponent(s, from, to, UTF-8, plusToSpace = true)`.
-fn decode_component(s: &[char]) -> Result<String, DecodeError> {
+/// Netty `decodeComponent(s, from, to, UTF-8, plusToSpace)`, and Ktor `decodeURLPart` (no `+`):
+/// both turn runs of `%XX` into bytes decoded as UTF-8 with replacement, and fail on a bad or
+/// unterminated escape (Ktor `Codecs.kt:255-266`).
+fn decode_component(s: &[char], plus_to_space: bool) -> Result<String, DecodeError> {
     let bad = || DecodeError("Unable to decode query parameters".into());
     let mut out = String::new();
     let mut i = 0;
     while i < s.len() {
         let c = s[i];
         if c != '%' {
-            out.push(if c == '+' { ' ' } else { c });
+            out.push(if c == '+' && plus_to_space { ' ' } else { c });
             i += 1;
             continue;
         }
@@ -386,6 +388,13 @@ fn decode_component(s: &[char]) -> Result<String, DecodeError> {
         out.push_str(&java_utf8_lossy(&buf));
     }
     Ok(out)
+}
+
+/// Ktor `String.decodeURLPart()` on a raw path or segment, whose non-ASCII bytes Netty read as
+/// ISO-8859-1. `+` stays a `+`.
+pub fn ktor_decode_url_part(raw: &str) -> Result<String, DecodeError> {
+    let s: Vec<char> = raw.bytes().map(char::from).collect();
+    decode_component(&s, false)
 }
 
 /// Netty's parameter map: names as written, values in order, insertion order kept.
@@ -413,9 +422,9 @@ pub fn decode_query(raw: &str) -> Result<QueryMap, DecodeError> {
             Some(v) if v > ns => v,
             _ => end + 1,
         };
-        let name = decode_component(&s[ns..vs - 1])?;
+        let name = decode_component(&s[ns..vs - 1], true)?;
         let value = if vs <= end {
-            decode_component(&s[vs..end])?
+            decode_component(&s[vs..end], true)?
         } else {
             String::new()
         };
@@ -506,14 +515,31 @@ pub async fn reject_bad_query(mut req: Request, next: Next) -> Response {
     }
 }
 
+/// The path parameters of a matched route as Ktor sees them: the raw path split on `/` (a `%2F`
+/// is no separator), each `{name}` segment decoded by [`ktor_decode_url_part`]. The routing edge
+/// already rejected a path that does not decode (`http::edge`), so a failure here is skipped.
+fn ktor_path_params(template: &str, raw_path: &str) -> Vec<(String, String)> {
+    template
+        .split('/')
+        .zip(raw_path.split('/'))
+        .filter_map(|(t, raw)| {
+            let name = t.strip_prefix('{')?.strip_suffix('}')?;
+            Some((name.to_owned(), ktor_decode_url_part(raw).ok()?))
+        })
+        .collect()
+}
+
 /// `call.parameters` for a handler: the query decoded by [`reject_bad_query`] plus the path
 /// parameters of the matched route.
+///
+/// Routes read path values through this extractor only, never through axum's `Path`, which
+/// percent-decodes differently (invalid UTF-8 is a rejection there, U+FFFD in Ktor).
 pub struct LegacyParams(pub Params);
 
 impl<S: Send + Sync> FromRequestParts<S> for LegacyParams {
     type Rejection = Response;
 
-    async fn from_request_parts(parts: &mut Parts, state: &S) -> Result<Self, Response> {
+    async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Response> {
         let query = match parts.extensions.get::<DecodedQuery>() {
             Some(q) => Arc::clone(&q.0),
             // a route outside the layer: decode here, with the same answer
@@ -522,14 +548,10 @@ impl<S: Send + Sync> FromRequestParts<S> for LegacyParams {
                     .map_err(|e| text(StatusCode::BAD_REQUEST, e.0))?,
             ),
         };
-        let path: Vec<(String, String)> = RawPathParams::from_request_parts(parts, state)
-            .await
-            .map(|p| {
-                p.iter()
-                    .map(|(k, v)| (k.to_owned(), v.to_owned()))
-                    .collect()
-            })
-            .unwrap_or_default();
+        let path = match parts.extensions.get::<MatchedPath>() {
+            Some(m) => ktor_path_params(m.as_str(), parts.uri.path()),
+            None => Vec::new(),
+        };
         Ok(LegacyParams(Params::new(&query, &path)))
     }
 }

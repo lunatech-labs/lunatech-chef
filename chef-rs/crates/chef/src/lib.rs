@@ -59,14 +59,15 @@ impl AppState {
     }
 }
 
-/// An SPA route: GET and HEAD reach `service` (a bad query on them is a 400); another method is
-/// an empty 404 with no `Allow` header (golden DECODE 171-173, 175; CORS 122).
+/// An SPA route: GET reaches `service` (a bad query on it is a 400); another method is an empty
+/// 404 (golden DECODE 171-173, 175, 184-187; CORS 122). HEAD arrives here renamed by
+/// `http::edge::before_routing`, so it is a 404 too.
 fn spa_route(route: MethodRouter<AppState>) -> MethodRouter<AppState> {
     route.layer(middleware::from_fn(spa_guard))
 }
 
 async fn spa_guard(req: axum::extract::Request, next: middleware::Next) -> Response {
-    if req.method() == Method::GET || req.method() == Method::HEAD {
+    if req.method() == Method::GET {
         http::decode::reject_bad_query(req, next).await
     } else {
         StatusCode::NOT_FOUND.into_response()
@@ -86,16 +87,24 @@ pub fn app_with_routes(state: AppState, extra: Router<AppState>) -> Router {
     // with 200 (Ktor `singlePageApplication { react(...) }`).
     let spa = ServeDir::new(&state.static_root).fallback(ServeFile::new(&index));
 
-    // The bad-query 400 runs only on calls that match a route (`http::decode::reject_bad_query`);
-    // the 405 of a known path with another method is set after it, so it escapes the check
-    // (DECODE 174).
-    Router::new()
+    // The bad-query 400 runs only on calls that match a route (`http::decode::reject_bad_query`).
+    // Rule for every unit: API routes are added before `route_layer`, or they skip the 400; the
+    // 405 of a known path with another method is set after it, so it escapes the check
+    // (DECODE 174, 192). The SPA routes check their own query (`spa_route`).
+    let routes = Router::new()
         .route("/health-check", get(http::health::health_check))
         .merge(extra)
         .route_layer(middleware::from_fn(http::decode::reject_bad_query))
         .method_not_allowed_fallback(|| async { StatusCode::METHOD_NOT_ALLOWED })
         .route("/", spa_route(any_service(ServeFile::new(&index))))
         .route("/{*path}", spa_route(any_service(spa)))
+        .with_state(state);
+
+    // Around routing, outermost last: the routing edge (path decoding, HEAD), CORS (Ktor's plugin
+    // runs before routing), then `Allow` removed from every response (`http::edge`).
+    Router::new()
+        .fallback_service(routes)
+        .layer(middleware::from_fn(http::edge::before_routing))
         .layer(middleware::from_fn(http::cors::cors))
-        .with_state(state)
+        .layer(middleware::from_fn(http::edge::strip_allow))
 }

@@ -111,6 +111,18 @@ String[] rawTargets = {
     "/p?a=\u00e9", "/p?uuid=\uff11-1-1-1-1", "/p?year=\uff12\uff10\uff12\uff13&month=1", "/p?a=%C3%A9\u00e9",
     "/p?\u00e9=1", "/p?a=\u20ac%zz", "/p?a=\ud83d\ude00", "/p?a=\u0131&\u0131=2", "/p?a=\u00e9%"
 };
+// Ktor decodeURLPart, as routing decodes the raw path and each path segment (U-00d1 second
+// review). Inputs are raw ASCII targets; raw non-ASCII bytes reach it as ISO-8859-1 characters.
+String[] urlParts = {
+    "/offices/a%2Db", "%FF", "%E2%82", "a+b", "%zz", "%2", "%", "a%", "%C3%A9", "a%2Fb", "%ED%A0%80",
+    "%F0%9F%98%80", "/nope/%zz", "/nope/%2", "%41%42c", "\u00c3\u00a9", "%%41", "%4g", "plain"
+};
+for (String u : urlParts) {
+    ObjectNode n = cases.addObject(); n.put("kind", "ktor_decode_url_part"); n.put("input", u);
+    try { String v = io.ktor.http.CodecsKt.decodeURLPart(u, 0, u.length(), java.nio.charset.StandardCharsets.UTF_8); n.put("ok", true); n.put("value", v); }
+    catch (Throwable t) { err(n, t); }
+}
+
 for (String t : rawTargets) {
     io.netty.channel.embedded.EmbeddedChannel ch = new io.netty.channel.embedded.EmbeddedChannel(new io.netty.handler.codec.http.HttpServerCodec());
     ch.writeInbound(io.netty.buffer.Unpooled.wrappedBuffer(("GET " + t + " HTTP/1.1\r\nHost: x\r\n\r\n").getBytes(java.nio.charset.StandardCharsets.UTF_8)));

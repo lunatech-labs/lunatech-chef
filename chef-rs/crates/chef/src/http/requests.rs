@@ -1,8 +1,12 @@
 //! Decoding of the request types (`domain::requests`) from a received body, field by field as
-//! Jackson and the Kotlin module do (`KotlinValueInstantiator`): each occurrence of a known key is
-//! read in turn (a wrong type in an earlier duplicate is already an error), the last value wins,
-//! the null and missing checks run at build time, and an unknown property is an error
-//! (`FAIL_ON_UNKNOWN_PROPERTIES`).
+//! Jackson and the Kotlin module do (`KotlinValueInstantiator`):
+//! - each occurrence of a known key is read in turn, so a wrong type in an earlier duplicate is
+//!   already an error;
+//! - Jackson builds the object as soon as every creator parameter has been seen once
+//!   (`PropertyValueBuffer`): the null check runs **then**, on the values seen so far;
+//! - a later duplicate overwrites; a late `null` into a non-null field is outside the signed
+//!   boundary (`parity.md`: the legacy keeps the `null`, here it is a 400);
+//! - an unknown property is an error (`FAIL_ON_UNKNOWN_PROPERTIES`).
 
 use super::body::BodyError;
 use super::json::Json;
@@ -33,11 +37,18 @@ fn required(value: Option<Option<String>>, name: &str) -> Result<String, BodyErr
 /// `{ city: String, country: String }`, the shape of both office types.
 fn office(root: &Json) -> Result<(String, String), BodyError> {
     let (mut city, mut country) = (None, None);
+    let mut built = false;
     for (name, value) in fields(root)? {
         match name.as_str() {
             "city" => city = Some(read_string(value)?),
             "country" => country = Some(read_string(value)?),
             other => return Err(unknown(other)),
+        }
+        if !built && city.is_some() && country.is_some() {
+            // every parameter seen once: Jackson builds the object and checks nulls now
+            required(city.clone(), "city")?;
+            required(country.clone(), "country")?;
+            built = true;
         }
     }
     Ok((required(city, "city")?, required(country, "country")?))

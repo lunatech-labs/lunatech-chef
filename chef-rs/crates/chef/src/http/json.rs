@@ -29,8 +29,11 @@ pub enum Source {
     Latin1,
 }
 
-/// `StreamReadConstraints` defaults: nesting depth and number length.
-const MAX_DEPTH: usize = 1000;
+/// Nesting depth. Jackson's limit is 1000 (`StreamReadConstraints`), but no request type accepts
+/// a document deeper than 2, so any deeper body is a 400 on both sides; 64 keeps the recursive
+/// parser far from the stack's end (about 1 KiB per level in debug builds).
+const MAX_DEPTH: usize = 64;
+/// Jackson's number length limit (`StreamReadConstraints`).
 const MAX_NUMBER_LEN: usize = 1000;
 
 /// Parses the root value of a request body.

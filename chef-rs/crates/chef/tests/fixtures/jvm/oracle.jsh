@@ -339,6 +339,13 @@ for (String o : objects) raw(UO, "bytes", u8(o));
 // added from the U-00d2a break-it check: near-literals in an otherwise valid object, floats over 1000 digits
 for (String c : new String[] { "trux", "nulx", "fals", "1." + "0".repeat(1000), "1" + "0".repeat(999) + ".0", "1." + "0".repeat(998) + "e1", "1." + "0".repeat(997) + "e1" })
     raw(UO, "bytes", u8("{\"country\":\"N\",\"city\":" + c + "}"));
+// added from the U-00d2a code review: the null check runs when every field has been seen once
+for (String o : new String[] {
+    "{\"country\":\"N\",\"city\":null,\"city\":\"R\"}", "{\"city\":null,\"country\":\"N\",\"city\":\"R\"}",
+    "{\"country\":null,\"city\":\"R\",\"country\":\"N\"}", "{\"city\":\"R\",\"country\":\"N\",\"city\":null}",
+    "{\"city\":\"R\",\"country\":\"N\",\"city\":\"S\"}", "{\"city\":\"R\",\"country\":\"N\",\"x\":1}",
+    "{\"city\":" + "[".repeat(100) + "]".repeat(100) + ",\"country\":\"N\"}", "{\"x\":" + "[".repeat(100) + "]".repeat(100) + "}" })
+    raw(UO, "bytes", u8(o));
 
 System.out.println(out.writerWithDefaultPrettyPrinter().writeValueAsString(cases));
 /exit

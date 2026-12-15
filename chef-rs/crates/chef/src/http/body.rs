@@ -6,7 +6,7 @@
 use super::json::{Json, JsonError, Source, parse_root};
 
 /// Why the gate refused a body. Each is a 400; the route chooses the shape (text, or JSON for
-/// `POST /offices`, `Offices.kt:44`).
+/// `POST /offices`, `Offices.kt:45` versus `:69`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum BodyError {
     /// The Content-Type header does not parse (`BadContentTypeFormatException`).
@@ -368,4 +368,12 @@ pub fn receive(content_type: Option<&[u8]>, body: &[u8]) -> Result<Json, BodyErr
         Json::Null => Err(BodyError::CannotTransform),
         root => Ok(root),
     }
+}
+
+/// [`receive`] on a request: the first `Content-Type` value, as Netty's `headers.get` gives it.
+pub fn receive_request(headers: &axum::http::HeaderMap, body: &[u8]) -> Result<Json, BodyError> {
+    let content_type = headers
+        .get(axum::http::header::CONTENT_TYPE)
+        .map(axum::http::HeaderValue::as_bytes);
+    receive(content_type, body)
 }

@@ -7,11 +7,11 @@ mod common;
 
 use axum::Router;
 use axum::body::Bytes;
-use axum::http::{HeaderMap, StatusCode, header};
+use axum::http::{HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::put;
 use chef::AppState;
-use chef::http::body::{Charset, parse_content_type, receive};
+use chef::http::body::{Charset, parse_content_type, receive, receive_request};
 use chef::http::decode::{LegacyParams, to_uuid_or_null};
 use chef::http::json::{Json, Source, parse_root};
 use chef::http::requests::{new_office, updated_office};
@@ -166,7 +166,7 @@ fn decode_office(class: &str, root: &Json) -> Option<Value> {
 #[test]
 fn oracle_jackson_raw_offices() {
     let cases = oracle("jackson_raw");
-    let mut wrong = Vec::new();
+    let (mut wrong, mut late_null) = (Vec::new(), 0);
     for c in &cases {
         let class = c["class"].as_str().unwrap();
         let path = c["path"].as_str().unwrap();
@@ -182,14 +182,27 @@ fn oracle_jackson_raw_offices() {
         let got = parse_root(&bytes, source)
             .ok()
             .and_then(|root| decode_office(class, &root));
-        let want = expected(c);
+        let mut want = expected(c);
+        // a late `null` after every field was seen: the legacy keeps a null in a non-null field;
+        // outside the signed boundary (`parity.md`), a 400 here
+        if want.as_ref().is_some_and(|w| {
+            w.as_object()
+                .is_some_and(|o| o.values().any(Value::is_null))
+        }) {
+            late_null += 1;
+            want = None;
+        }
         if got != want {
             let shown = String::from_utf8_lossy(&bytes);
             wrong.push(format!("{path} {shown:?}: got {got:?}, legacy {want:?}"));
         }
     }
     report("jackson_raw", cases.len(), &wrong);
-    assert_eq!(cases.len(), 165);
+    assert_eq!(cases.len(), 173);
+    assert_eq!(
+        late_null, 1,
+        "only the late-null duplicate is outside the boundary"
+    );
 }
 
 /// The existing `jackson` cases of the two office types (the other 13 types are U-00d2b's).
@@ -229,8 +242,7 @@ async fn put_office(
     if to_uuid_or_null(params.get("uuid")).is_none() {
         return (StatusCode::BAD_REQUEST, "Invalid UUID").into_response();
     }
-    let content_type = headers.get(header::CONTENT_TYPE).map(|v| v.as_bytes());
-    match receive(content_type, &body).and_then(|root| updated_office(&root)) {
+    match receive_request(&headers, &body).and_then(|root| updated_office(&root)) {
         Ok(office) => office.city.into_response(),
         Err(e) => (StatusCode::BAD_REQUEST, e.message()).into_response(),
     }

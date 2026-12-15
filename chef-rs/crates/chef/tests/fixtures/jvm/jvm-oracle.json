@@ -7984,4 +7984,66 @@
     "city" : "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e1",
     "country" : "N"
   }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b22636f756e747279223a224e222c2263697479223a6e756c6c2c2263697479223a2252227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a6e756c6c2c22636f756e747279223a224e222c2263697479223a2252227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b22636f756e747279223a6e756c6c2c2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e222c2263697479223a6e756c6c7d",
+  "ok" : true,
+  "value" : {
+    "city" : null,
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e222c2263697479223a2253227d",
+  "ok" : true,
+  "value" : {
+    "city" : "S",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e222c2278223a317d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2278223a5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d7d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
 } ]

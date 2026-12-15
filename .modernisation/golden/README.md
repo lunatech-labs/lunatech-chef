@@ -30,7 +30,7 @@ What the legacy actually does, recorded so that the new system can be compared t
 
 ## Coverage
 
-Captured: A-01 to A-18, B-01, E-01 (with B-02, F-01, E-03 and E-04), CORS (steps 122-129, added 2026-12-14) and DECODE (steps 130-195, captured 2026-12-15, see `DECODE/README.md`). 195 steps. Two complete captures on 2026-12-14, each on a fresh database, gave identical files (checked on the 109-step version of the scenario; the 121-step version was captured once).
+Captured: A-01 to A-18, B-01, E-01 (with B-02, F-01, E-03 and E-04), CORS (steps 122-129, added 2026-12-14) and DECODE (steps 130-201, captured 2026-12-15, see `DECODE/README.md`). 201 steps. Two complete captures on 2026-12-14, each on a fresh database, gave identical files (checked on the 109-step version of the scenario; the 121-step version was captured once).
 
 - Authorisation: anonymous (401) is captured on `/me`, `/offices`, `/schedulesWithMenusInfo`, `/users`, `/reports` and `PUT /attendances`. It is **not** captured on every endpoint (gap). The unverified-email user is captured on `/me` only.
 - `A-04/expected/015` contains a serialised Java stack trace that includes the JDK version (D-1-11). It changes with the JDK; the signed mask in `parity.md` covers it (status code and presence of a body only). Gaps: see the README in `S-screens/`, `A-19/`, `B-03/`, `B-04/`. All four were accepted in writing by the decider on 2026-12-14. No extra golden cases were asked for at this stage (Q-1-10).

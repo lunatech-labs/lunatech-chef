@@ -63,6 +63,7 @@ chef-rs/
 
 ## Request decoding and errors (parity, not taste)
 
+- **Request bodies are read by our own JSON tokenizer** in `http::decode` (lead, 2026-12-15), not by `serde_json::Value`. It keeps a number's text unchanged, skips a UTF-8 BOM, keeps keys in order (duplicates up to Jackson's early build), and stops after the root value as Jackson does. `serde_json` stays for responses and other uses.
 - **No axum `Json`, `Path<Uuid>` or typed `Query` extractors on parity routes.** They answer 415, 422 or their own 400 texts. Take the raw body (`Bytes`) and the raw parameters, and decode them through shared helpers that answer the way the legacy does:
   - 400 with the message;
   - `Invalid UUID` (the `toUUIDOrNull` routes);

@@ -1,0 +1,8 @@
+{
+  "step": 196,
+  "actor": "anonymous",
+  "method": "GET",
+  "path": "//health-check",
+  "headers": {},
+  "rawBodyLatin1": null
+}

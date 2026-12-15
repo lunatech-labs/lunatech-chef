@@ -1,0 +1,8 @@
+{
+  "step": 198,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/offices//{{office:Rotterdam}}",
+  "headers": {},
+  "rawBodyLatin1": null
+}

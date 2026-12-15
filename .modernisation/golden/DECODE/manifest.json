@@ -2,7 +2,7 @@
   "captured_on": "2026-12-15",
   "legacy_baseline": "aa5c15a",
   "jvm": "-Duser.timezone=Europe/Amsterdam -Duser.language=en -Duser.country=NL",
-  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023). Steps 165-168 were added later the same day, in a second capture run whose steps 130-164 came out identical (except the raw UUID in input 159, now recorded as a label). Steps 169-171 were added in a third run the same day (steps 130-168 identical). Steps 172-178 were added in a fourth run the same day (steps 130-171 identical). Steps 179-192 were added in a fifth run the same day (steps 130-178 identical); they also record the Allow response header (null = absent). Steps 193-195 were added in a sixth run the same day (steps 130-192 identical). Steps 196-201 were added in a seventh run the same day (steps 130-195 identical).",
+  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023). Steps 165-168 were added later the same day, in a second capture run whose steps 130-164 came out identical (except the raw UUID in input 159, now recorded as a label). Steps 169-171 were added in a third run the same day (steps 130-168 identical). Steps 172-178 were added in a fourth run the same day (steps 130-171 identical). Steps 179-192 were added in a fifth run the same day (steps 130-178 identical); they also record the Allow response header (null = absent). Steps 193-195 were added in a sixth run the same day (steps 130-192 identical). Steps 196-201 were added in a seventh run the same day (steps 130-195 identical). Step 202 was added in an eighth run the same day (steps 130-201 identical).",
   "steps": [
     {
       "step": 130,
@@ -363,6 +363,11 @@
       "step": 201,
       "interface": "DECODE",
       "file": "201-empty-segment-post-anonymous"
+    },
+    {
+      "step": 202,
+      "interface": "DECODE",
+      "file": "202-empty-segment-and-trailing-slash"
     }
   ]
 }

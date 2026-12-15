@@ -10,10 +10,10 @@ use axum::http::StatusCode;
 use axum::http::request::Parts;
 use axum::middleware::Next;
 use axum::response::Response;
-use chrono::NaiveDate;
 use uuid::Uuid;
 
 use super::errors::text;
+pub use crate::domain::dates::JavaLocalDate;
 
 /// Any input the legacy rejects at this level (a 400 in the routes).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -159,39 +159,6 @@ pub fn uuid_from_string(s: &str) -> Result<Uuid, DecodeError> {
 /// `String?.toUUIDOrNull()` (`RouteUtils.kt:8`).
 pub fn to_uuid_or_null(s: Option<&str>) -> Option<Uuid> {
     uuid_from_string(s?).ok()
-}
-
-/// A `java.time.LocalDate`: years ±999,999,999, beyond what chrono holds.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub struct JavaLocalDate {
-    pub year: i32,
-    pub month: u32,
-    pub day: u32,
-}
-
-impl JavaLocalDate {
-    pub fn to_naive(self) -> Option<NaiveDate> {
-        NaiveDate::from_ymd_opt(self.year, self.month, self.day)
-    }
-}
-
-impl std::fmt::Display for JavaLocalDate {
-    /// `LocalDate.toString`: 4-digit years padded; a `+` above 9999; a `-` below zero.
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let y = self.year;
-        if y.unsigned_abs() < 1000 {
-            if y < 0 {
-                write!(f, "-{:04}", y.unsigned_abs())?;
-            } else {
-                write!(f, "{y:04}")?;
-            }
-        } else if y > 9999 {
-            write!(f, "+{y}")?;
-        } else {
-            write!(f, "{y}")?;
-        }
-        write!(f, "-{:02}-{:02}", self.month, self.day)
-    }
 }
 
 fn is_leap(y: i64) -> bool {

@@ -234,6 +234,61 @@ for (String c : new String[] { "3", "\"3\"", "3.7", "3.0", "-1", "99999999999", 
 dto(EXT, "{}");
 for (String j : common) dto(EXT, j);
 
+// ---- U-00d2b: the readers of the other 13 types (from the U-00d2 brief review, 2026-12-15) ----
+String UATTN = R + "UpdatedAttendance", UUS = R + "UpdatedUser", EXTN = R + "UpdatedExternalAttendance", UMN = R + "UpdatedMenu",
+       USC = R + "UpdatedSchedule", ND = D + "NewDish", NATT = D + "NewAttendance";
+// Boolean: without a default (isAttending) and with one (optOutLunches)
+for (String b : new String[] { "\"null\"", "\"   \"", "\"\\u0001\"", "\"\\ttrue\\n\"", "\"\\u0000true\"", "\" true\"", "\"tRUE\"", "-0", "99999999999",
+        "1e0", "\"1\"", "\"0\"", "\"1.0\"", "false", "1.0", "\"FALSE\"", "\"False\"", "\"on\"", "\"t\"", "\"true \"", "123456789012345678901234567890", "-0.0" }) {
+    dto(UATTN, "{\"isAttending\":" + b + "}");
+    dto(UUS, "{\"optOutLunches\":" + b + "}");
+}
+// Int
+for (String i : new String[] { "\"null\"", "\"   \"", "\"+3\"", "\"\\u0663\"", "\"0003\"", "\"\\t3\\n\"", "\"-2147483648\"", "\"1e2\"", "-2147483648", "-2147483649",
+        "2147483647.5", "-2147483648.9", "0.9999999999999999999", "1E400", "-1E400", "-0", "-0.0", "\"-0\"", "\"0x10\"", "\"1.0\"", "1.5e1", "\"2147483648\"",
+        "\"\\u00003\"", "{}", "false", "1e-400", "2147483647.0000000001", "\"3 \"", "\"٣٣\"" })
+    dto(EXTN, "{\"attendancesCount\":" + i + "}");
+// UUID: nullable (officeUuid) and non-null (scheduleUuid)
+String B22 = "EjRWeJASNFZ4kBI0VniQEg";
+for (String u : new String[] { "\"" + B22 + "\"", "\"" + B22 + "==\"", "\"EjRWeJASNFZ4kBI0Vni-Eg==\"", "\"EjRWeJASNFZ4kBI0Vni_Eg==\"", "\"EjRWeJASNFZ4kBI0Vni+Eg\"",
+        "\"EjRWeJASNFZ4kBI0Vni/Eg\"", "\"EjRWeJASNFZ4kBI0VniQEh==\"", "\"AA==AAAAAAAAAAAAAAAAAAAA\"", "\"EjRW EjRWeJASNFZ4kBI0Vng=\"", "\"\\t" + U + "\\u0000\"",
+        "\" " + U + "\"", "\"null\"", "true", "[]", "{}", "1.5", "123", "\"\\u0661" + U.substring(1) + "\"", "\"" + U + "x\"", "\"" + U.substring(1) + "\"",
+        "\"{" + U.substring(1) + "\"", "\"!!!!!!!!!!!!!!!!!!!!!!!!\"", "\"****************!!!!!!\"", "\"123e4567-e89b-12d3-a456-42661417400G\"",
+        "\"123e4567+e89b-12d3-a456-426614174000\"", "\"EjRWeJASNFZ4kBI0VniQEg=\"", "\"EjRWeJASNFZ4kBI0VniQ\"", "\"====EjRWeJASNFZ4kBI0VniQ\"", "\"EjRWeJASNFZ4kBI0VniQE===\"" }) {
+    dto(UUS, "{\"officeUuid\":" + u + "}");
+    dto(NATT, "{\"scheduleUuid\":" + u + ",\"userUuid\":\"" + U + "\",\"isAttending\":true}");
+}
+// List<UUID>
+for (String l : new String[] { "[\" " + U + " \"]", "[\"   \"]", "[[]]", "\"\"", "{}", "[null,null]", "[\"" + B22 + "==\"]", "\"" + U + "\"", "\"   \"",
+        "[\" \"]", "[true]", "[{}]", "[\"" + U + "\",null,\"\"]", "[1.5]", "5", "true", "[[\"" + U + "\"]]" })
+    dto(UMN, "{\"name\":\"M\",\"dishesUuids\":" + l + "}");
+// LocalDate
+for (String d : new String[] { "\"+12026-12-15T10:00\"", "\"-2026-12-15T10:00\"", "\"2026-12-15T10:00:00.123456789\"", "\"2026-12-15T10:00:00.1234567890\"",
+        "\"2026-12-15t10:00\"", "\"2026-12-15T10:00z\"", "\"2026-12-15T10:00:00ZZ\"", "\"2026-12-15T10:00:00Z \"", "\"2026-12-15T10\"", "\"2026-12-15T23:59:60\"",
+        "\"2026-12-15T24:00\"", "\"   \"", "\"null\"", "\"\\u00002026-12-15\"", "\" 2026-12-15\"", "[]", "[2026,12,15.0]", "[2026,\"12\",15]", "[2026,12,null]",
+        "[-5,1,1]", "[999999999,12,31]", "[1000000000,1,1]", "100000000", "365241780471", "365241780472", "-365243219162", "-365243219163",
+        "9223372036854775808", "{\"a\":1}", "[\"2026-12-15\"]", "[[2026,12,15]]", "\"2026-12-15T10:00:00.5Z\"", "\"2026-02-29T10:00\"", "\"2026-12-15T10:00:00.\"",
+        "\"2026-12-15T1:00\"", "\"2026-12-15T10:00:61\"", "[2026,\"x\",15]", "[2026.5,12,15]", "[null,12,15]", "[\"2026\",12,15]", "\"20261215\"",
+        "\"2026-12-15T10:00:00.123+01:00\"", "\"2026-12-15 10:00\"", "\"2026-12-15T\\u0000\"", "0", "-0", "1.0", "[2026,12,15,]" })
+    dto(USC, "{\"menuUuid\":\"" + U + "\",\"date\":" + d + ",\"officeUuid\":\"" + U + "\"}");
+// Build time and duplicates, with and without defaults
+for (String[] c : new String[][] {
+        { ND, "{\"name\":\"S\",\"isVegetarian\":\"yes\",\"isVegetarian\":true}" }, { ND, "{\"name\":null,\"name\":\"S\"}" },
+        { ND, "{\"description\":null,\"name\":\"S\"}" }, { ND, "{\"name\":\"S\",\"description\":\"d\",\"description\":null}" },
+        { ND, "{\"name\":\"S\",\"description\":\"d\",\"isVegetarian\":true,\"isHalal\":true,\"hasNuts\":true,\"hasSeafood\":true,\"hasPork\":true,\"hasBeef\":true,\"isGlutenFree\":true,\"isLactoseFree\":true,\"name\":null}" },
+        { USC, "{\"menuUuid\":null,\"menuUuid\":\"" + U + "\",\"date\":\"2026-12-15\",\"officeUuid\":\"" + U + "\"}" },
+        { USC, "{\"date\":\"2026-12-15\",\"officeUuid\":\"" + U + "\",\"menuUuid\":null,\"menuUuid\":\"" + U + "\"}" },
+        { USC, "{\"menuUuid\":\"" + U + "\",\"date\":\"2026-12-15\",\"officeUuid\":\"" + U + "\",\"date\":null}" },
+        { NATT, "{\"scheduleUuid\":\"" + U + "\",\"userUuid\":\"" + U + "\",\"isAttending\":true,\"isAttending\":null}" },
+        { UUS, "{\"optOutLunches\":true,\"optOutLunches\":null}" }, { UUS, "{\"officeUuid\":\"" + U + "\",\"officeUuid\":null}" },
+        { UUS, "{\"officeUuid\":\"" + U + "\",\"optOutLunches\":true,\"officeUuid\":null}" },
+        { EXTN, "{\"attendancesCount\":3,\"attendancesCount\":null}" }, { EXTN, "{\"attendancesCount\":3,\"attendancesCount\":\"x\"}" },
+        { UMN, "{\"dishesUuids\":[],\"name\":\"M\",\"dishesUuids\":null}" }, { UMN, "{\"dishesUuids\":null,\"name\":\"M\",\"dishesUuids\":[]}" },
+        { D + "NewRecurrentSchedule", "{\"menuUuid\":\"" + U + "\",\"officeUuid\":\"" + U + "\",\"nextDate\":\"2026-12-22\",\"repetitionDays\":null}" },
+        { D + "NewUser", "{\"name\":\"N\",\"emailAddress\":\"e\",\"officeUuid\":null,\"optOutLunches\":null}" },
+        { D + "NewUser", "{\"name\":\"N\",\"emailAddress\":\"e\",\"x\":1}" } })
+    dto(c[0], c[1]);
+
 // ---- U-00d2a: the receive gate and the tokenizer (from the U-00d2 brief review, 2026-12-15) ----
 // Ktor RequestConverter: contentType() = ContentType.parse(header) (the last list item); the charset
 // is the first `charset` parameter through Charsets.forName, null when unknown (then UTF-8); the

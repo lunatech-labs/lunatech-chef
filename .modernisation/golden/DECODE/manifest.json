@@ -2,7 +2,7 @@
   "captured_on": "2026-12-15",
   "legacy_baseline": "aa5c15a",
   "jvm": "-Duser.timezone=Europe/Amsterdam -Duser.language=en -Duser.country=NL",
-  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023). Steps 165-168 were added later the same day, in a second capture run whose steps 130-164 came out identical (except the raw UUID in input 159, now recorded as a label). Steps 169-171 were added in a third run the same day (steps 130-168 identical).",
+  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023). Steps 165-168 were added later the same day, in a second capture run whose steps 130-164 came out identical (except the raw UUID in input 159, now recorded as a label). Steps 169-171 were added in a third run the same day (steps 130-168 identical). Steps 172-178 were added in a fourth run the same day (steps 130-171 identical).",
   "steps": [
     {
       "step": 130,
@@ -213,6 +213,41 @@
       "step": 171,
       "interface": "DECODE",
       "file": "171-query-bad-percent-spa-root"
+    },
+    {
+      "step": 172,
+      "interface": "DECODE",
+      "file": "172-query-bad-percent-post-unrouted"
+    },
+    {
+      "step": 173,
+      "interface": "DECODE",
+      "file": "173-query-bad-percent-get-unknown-path"
+    },
+    {
+      "step": 174,
+      "interface": "DECODE",
+      "file": "174-query-bad-percent-wrong-method"
+    },
+    {
+      "step": 175,
+      "interface": "DECODE",
+      "file": "175-query-bad-percent-delete-root"
+    },
+    {
+      "step": 176,
+      "interface": "DECODE",
+      "file": "176-query-bad-percent-post-guarded-anonymous"
+    },
+    {
+      "step": 177,
+      "interface": "DECODE",
+      "file": "177-query-name-dotless-i"
+    },
+    {
+      "step": 178,
+      "interface": "DECODE",
+      "file": "178-query-name-dotted-capital-i"
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "step": 175,
+  "actor": "anonymous",
+  "method": "DELETE",
+  "path": "/?a=%zz",
+  "headers": {},
+  "rawBodyLatin1": null
+}

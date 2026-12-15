@@ -10,3 +10,5 @@ What it means for the migration (see R-070, R-072, D-08, M-10):
 - one sheet per week (unchanged);
 - one block per office and day, sorted by city then date, each with internal attendees, external attendees and a total;
 - two lunches at the same office on the same day still share one block, with the first lunch's guests (D-08, kept). A golden case covers it (`rotterdam-prev-a2`).
+
+**2026-12-15:** Tanguy Serrand reported that Leonor no longer works at Lunatech and cannot be reached. The reply drafted on 2026-12-08 (two lunches at the same office on the same day still share one block, D-08) was not sent. The decision stands: D-08 is kept (ADR-001) and reviewed after go-live (IB-19).

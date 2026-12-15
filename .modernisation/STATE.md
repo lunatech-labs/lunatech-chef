@@ -42,6 +42,7 @@ The legacy keeps evolving in production while it is migrated. Rule (Tanguy Serra
 | Q-8 | How does the legacy's Flyway 13 (default configuration, `DBEvolution.kt:8`) react to an applied migration it does not know in `flyway_schema_history`? It must be checked before the point of no return rules can rely on it (ADR-004 rule 1) | Tech lead (local test) | 2 | |
 | Q-9 | Delivery lead: confirm the effort estimate in `backlog.md` (48-79 person-days, U-00..U-12) | Delivery lead | 2 | |
 | Q-10 | Before U-12: replay clock (I-1), replay authentication and Slack signatures (I-2), owners of production request capture, production access and staging (I-3) | Tanguy Serrand, operations | 2 (gate 2) | |
+| Q-11 | Leonor (client, built the legacy) has left Lunatech and cannot be reached (Tanguy Serrand, 2026-12-15). Who answers business questions about the legacy from now on (an office manager, finance for the report)? | Tanguy Serrand | 3 | |
 
 ## Log
 
@@ -76,3 +77,4 @@ The legacy keeps evolving in production while it is migrated. Rule (Tanguy Serra
 - 2026-12-04 step 2 set to waiting for gate: 4 ADRs accepted (Tanguy Serrand), both target agents specialised and confirmed, backlog U-00..U-12 with pilot U-01, context layer 2 written, spec uplift: not worth it (ADR-002), go/no-go owner Tanguy Serrand (ADR-004). Open: Q-6, Q-8, Q-9
 - 2026-12-04 gate 2 held: 6/6 criteria pass, 6 important findings. Decision by Tanguy Serrand (tech lead and app owner): **continue**, gate 2 signed. Point of no return reworded (later of 4 weeks and one B-02 run), sponsor names removed from ADR-004, RK-10..RK-14 added, I-5 accepted. Conditions before U-12 in Q-10
 - 2026-12-08 Leonor's report change (62686cc) and 7 other legacy commits merged from master (bd7eb2a); baseline moved to aa5c15a; legacy-change rule recorded; golden case for two lunches at the same office on the same day added; full recapture started
+- 2026-12-15 Tanguy Serrand: Leonor no longer works at Lunatech and cannot be reached. Her recorded answers (walkthrough 2026-11-27, report change 2026-12-08) stay valid as written; the drafted reply to her was not sent. RK-04 and RK-09 updated; Q-11 opened (replacement business contact)

@@ -215,7 +215,7 @@ class Recorder:
         self.pending.append((iface, stem, inp, expected))
         print("%-5s %3d %-6s %-55s %s" % (iface, self.step, method, path[:55], status))
 
-    def raw_case(self, iface, name, method, path, actor=None, headers=None, body=None):
+    def raw_case(self, iface, name, method, path, actor=None, headers=None, body=None, record_path=None, note=None):
         """Exact control over headers and body bytes (urllib would add a Content-Type)."""
         import http.client
         self.step += 1
@@ -240,8 +240,10 @@ class Recorder:
         if status == 200 and "spreadsheetml" in ctype:
             expected["body"] = {"base64_xlsx": True, "workbook": dump_xlsx(base64.b64decode(raw))}
         shown = {k: v for k, v in h.items() if k != "Authorization"}
-        inp = {"step": self.step, "actor": actor or "anonymous", "method": method, "path": path,
+        inp = {"step": self.step, "actor": actor or "anonymous", "method": method, "path": record_path or path,
                "headers": shown, "rawBodyLatin1": body.decode("latin-1") if body is not None else None}
+        if note:
+            inp["pathEncoding"] = note
         self.pending.append((iface, stem, inp, expected))
         print("%-6s %3d %-6s %-55s %s" % (iface, self.step, method, path[:55], status))
         return status, parse_body(ctype, raw)
@@ -596,13 +598,19 @@ def main():
     # Path versus query parameters (query first, path only if missing)
     R.raw_case("DECODE", "path-overridden-by-query", "GET", "/offices/" + rtm + "?uuid=" + ams, "admin")
     R.raw_case("DECODE", "path-invalid-query-valid", "GET", "/offices/not-a-uuid?uuid=" + rtm, "admin")
-    R.raw_case("DECODE", "path-percent-encoded-uuid", "GET", "/offices/" + rtm.replace("-", "%2D"), "admin")
+    R.raw_case("DECODE", "path-percent-encoded-uuid", "GET", "/offices/" + rtm.replace("-", "%2D"), "admin",
+               record_path="/offices/" + rtm, note="send the UUID with every '-' percent-encoded as %2D")
     # Kotlin String.toInt on query values (/reports)
     R.raw_case("DECODE", "toint-plus-sign", "GET", "/reports?year=%2B2023&month=1", "admin")
     R.raw_case("DECODE", "toint-not-a-number", "GET", "/reports?year=x&month=1", "admin")
     R.raw_case("DECODE", "toint-space", "GET", "/reports?year=2023&month=+1", "admin")
     R.raw_case("DECODE", "toint-month-13", "GET", "/reports?year=2023&month=13", "admin")
     R.raw_case("DECODE", "toint-first-value-wins", "GET", "/reports?year=2023&month=1&month=13", "admin")
+    # Added later the same day (2026-12-15): lazy query decoding and Content-Type parsing.
+    R.raw_case("DECODE", "query-bad-percent-on-route-without-params", "GET", "/offices?a=%zz", "admin")
+    R.raw_case("DECODE", "content-type-list-last-wins", "PUT", office, "admin", {"Content-Type": "text/plain, application/json"}, good)
+    R.raw_case("DECODE", "content-type-list-json-first", "PUT", office, "admin", {"Content-Type": "application/json, text/plain"}, good)
+    R.raw_case("DECODE", "content-type-quoted-charset", "PUT", office, "admin", {"Content-Type": 'application/json; charset="UTF-8"'}, good)
 
     R.flush()
     meta = {"captured_on": TODAY.isoformat(), "legacy_baseline": "aa5c15a",

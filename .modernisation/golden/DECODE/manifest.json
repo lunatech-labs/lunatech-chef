@@ -2,7 +2,7 @@
   "captured_on": "2026-12-15",
   "legacy_baseline": "aa5c15a",
   "jvm": "-Duser.timezone=Europe/Amsterdam -Duser.language=en -Duser.country=NL",
-  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023).",
+  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023). Steps 165-168 were added later the same day, in a second capture run whose steps 130-164 came out identical (except the raw UUID in input 159, now recorded as a label).",
   "steps": [
     {
       "step": 130,
@@ -178,6 +178,26 @@
       "step": 164,
       "interface": "DECODE",
       "file": "164-toint-first-value-wins"
+    },
+    {
+      "step": 165,
+      "interface": "DECODE",
+      "file": "165-query-bad-percent-on-route-without-params"
+    },
+    {
+      "step": 166,
+      "interface": "DECODE",
+      "file": "166-content-type-list-last-wins"
+    },
+    {
+      "step": 167,
+      "interface": "DECODE",
+      "file": "167-content-type-list-json-first"
+    },
+    {
+      "step": 168,
+      "interface": "DECODE",
+      "file": "168-content-type-quoted-charset"
     }
   ]
 }

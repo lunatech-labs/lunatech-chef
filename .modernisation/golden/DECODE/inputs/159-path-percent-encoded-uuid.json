@@ -2,7 +2,8 @@
   "step": 159,
   "actor": "admin",
   "method": "GET",
-  "path": "/offices/e77772cc%2D86c6%2D4ab8%2Da114%2D152dab6dfcb5",
+  "path": "/offices/{{office:Rotterdam}}",
   "headers": {},
-  "rawBodyLatin1": null
+  "rawBodyLatin1": null,
+  "pathEncoding": "send the UUID with every '-' percent-encoded as %2D"
 }

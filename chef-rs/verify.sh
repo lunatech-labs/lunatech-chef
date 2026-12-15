@@ -12,10 +12,11 @@ cargo test --workspace --locked
 # The shipped binary without dev-dependencies (their sqlx features must not leak into it).
 cargo build --locked -p chef --bin chef
 
-# One crypto provider (ADR-002 amendment 2): no native-tls, openssl or ring in what the service
+# One crypto provider (ADR-002 amendment 2): no native-tls, openssl, ring, nor jsonwebtoken's
+# rust_crypto backend (rsa, p256, p384, p521, ed25519-dalek) in what the service
 # builds for this host, normal and dev dependencies included. A failing `cargo tree` fails verify.
 tree="$(cargo tree -p chef -e normal,dev,build --locked --prefix none --no-dedupe)"
-if grep -E '^(native-tls|openssl|openssl-sys|ring) v' <<<"$tree"; then
+if grep -E '^(native-tls|openssl|openssl-sys|ring|rsa|p256|p384|p521|ed25519-dalek) v' <<<"$tree"; then
   echo "verify: a forbidden TLS/crypto crate is in the dependency tree" >&2
   exit 1
 fi

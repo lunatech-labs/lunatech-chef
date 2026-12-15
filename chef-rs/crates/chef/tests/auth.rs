@@ -753,3 +753,162 @@ async fn cors_step_127_complete(pool: PgPool) {
     );
     assert_eq!(json!(res.text().await.unwrap()), exp["body"]);
 }
+
+// ---- Second review: decode order, single-flight, JWKS shapes, headers
+
+/// Concurrent misses on a cold cache wait for one load: one fetch, one bucket token, all 200
+/// (Guava `cache.get(key, loader)`).
+#[sqlx::test(migrations = false)]
+async fn concurrent_cold_misses_share_one_load(pool: PgPool) {
+    let (base, fake) = setup(&pool).await;
+    let token = sign(&claims("burst@lunatech.nl"));
+    let mut tasks = Vec::new();
+    for _ in 0..15 {
+        let (b, t) = (base.clone(), token.clone());
+        tasks.push(tokio::spawn(async move { bearer(&b, &t).await.0 }));
+    }
+    for t in tasks {
+        assert_eq!(t.await.unwrap(), 200);
+    }
+    assert_eq!(fake.fetches.load(Ordering::SeqCst), 1);
+}
+
+/// Ktor decodes the whole token before the key lookup: a malformed payload is a 401 even when the
+/// bucket is empty, and it does not spend a token.
+#[sqlx::test(migrations = false)]
+async fn malformed_tokens_are_rejected_before_the_key_lookup(pool: PgPool) {
+    let (base, fake) = setup(&pool).await;
+    for i in 0..10 {
+        let t = sign_with(
+            Algorithm::RS256,
+            "rsa2048",
+            Some(&format!("drain-{i}")),
+            &claims("d@lunatech.nl"),
+        );
+        assert_eq!(bearer(&base, &t).await.0, 401);
+    }
+    let fetched = fake.fetches.load(Ordering::SeqCst);
+    let mut bad = claims("d@lunatech.nl");
+    bad["exp"] = json!("x");
+    let t = sign_with(
+        Algorithm::RS256,
+        "rsa2048",
+        Some("unknown-after-drain"),
+        &bad,
+    );
+    assert_eq!(
+        bearer(&base, &t).await,
+        (401, UNAUTH.1.into()),
+        "decode error, not 500"
+    );
+    let mut bad = claims("d@lunatech.nl");
+    bad["aud"] = json!([{"a": 1}]);
+    let t = sign_with(
+        Algorithm::RS256,
+        "rsa2048",
+        Some("unknown-after-drain"),
+        &bad,
+    );
+    assert_eq!(bearer(&base, &t).await.0, 401);
+    assert_eq!(
+        fake.fetches.load(Ordering::SeqCst),
+        fetched,
+        "no fetch for undecodable tokens"
+    );
+    let t = sign_with(
+        Algorithm::RS256,
+        "rsa2048",
+        Some("unknown-after-drain"),
+        &claims("d@lunatech.nl"),
+    );
+    assert_eq!(
+        bearer(&base, &t).await.0,
+        500,
+        "a decodable token on an unknown kid still needs the empty bucket"
+    );
+}
+
+#[sqlx::test(migrations = false)]
+async fn es256_header_on_an_rsa_key_is_rejected(pool: PgPool) {
+    let (base, _) = setup(&pool).await;
+    let t = sign_with(
+        Algorithm::ES256,
+        "ec256",
+        Some("rsa"),
+        &claims("m@lunatech.nl"),
+    );
+    assert_eq!(bearer(&base, &t).await.0, 401);
+}
+
+#[sqlx::test(migrations = false)]
+async fn jwks_member_types(pool: PgPool) {
+    apply_legacy_schema(&pool).await;
+    // A member of the wrong JSON type: Java ClassCastException, swallowed by Ktor: empty 401.
+    let (url, _) = spawn_jwks(Jwks::Keys(
+        json!({"keys": [{"kty": "RSA", "kid": 5, "n": "x", "e": "AQAB"}]}),
+    ))
+    .await;
+    let base = server(pool.clone(), &url).await;
+    let (s, ct, b) = call(
+        &base,
+        "GET",
+        "/t/any",
+        Some(&format!("Bearer {}", sign(&claims("j@lunatech.nl")))),
+    )
+    .await;
+    assert_eq!((s, ct.as_str(), b.as_str()), (401, "", ""));
+    // No `keys` at all: no key found, a rejection with the challenge text.
+    let (url, _) = spawn_jwks(Jwks::Keys(json!({}))).await;
+    let base = server(pool, &url).await;
+    assert_eq!(
+        bearer(&base, &sign(&claims("j@lunatech.nl"))).await,
+        (401, UNAUTH.1.into())
+    );
+}
+
+#[tokio::test]
+async fn database_failure_401_has_no_challenge_header() {
+    let (url, _) = spawn_jwks(standard_jwks()).await;
+    let dead = sqlx::postgres::PgPoolOptions::new()
+        .acquire_timeout(std::time::Duration::from_millis(200))
+        .connect_lazy_with(
+            sqlx::postgres::PgConnectOptions::new()
+                .host("127.0.0.1")
+                .port(1),
+        );
+    let base = server(dead, &url).await;
+    let res = reqwest::Client::new()
+        .get(format!("{base}/t/any"))
+        .header(
+            "Authorization",
+            format!("Bearer {}", sign(&claims("db@lunatech.nl"))),
+        )
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(res.status(), 401);
+    assert!(res.headers().get("www-authenticate").is_none());
+    assert!(res.headers().get("content-type").is_none());
+}
+
+/// CORS step 127, every CORS-related header compared with the golden file.
+#[sqlx::test(migrations = false)]
+async fn cors_step_127_all_headers(pool: PgPool) {
+    let (base, _) = setup(&pool).await;
+    let exp = golden("CORS/expected/127-get-offices-with-origin-no-token.json");
+    let res = reqwest::Client::new()
+        .get(format!("{base}/offices"))
+        .header("Origin", "http://localhost:3000")
+        .send()
+        .await
+        .unwrap();
+    let mut cors = serde_json::Map::new();
+    for (k, v) in res.headers() {
+        let k = k.as_str().to_ascii_lowercase();
+        if k.starts_with("access-control-") || k == "vary" || k == "allow" {
+            cors.insert(k, json!(v.to_str().unwrap()));
+        }
+    }
+    assert_eq!(Value::Object(cors), exp["corsHeaders"]);
+    assert_eq!(json!(res.status().as_u16()), exp["status"]);
+}

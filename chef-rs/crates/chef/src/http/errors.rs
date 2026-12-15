@@ -3,7 +3,7 @@
 //! The legacy's StatusPages handles only `IllegalArgumentException` and `DateTimeParseException`
 //! (`Application.kt:183-194`). Any other exception is rethrown and answered by the Ktor engine
 //! with its status and the exception message as a plain-text body (D-1-11, platform part):
-//! `unhandled` reproduces that shape for later units. The 401, 403, 400 and 404 helpers are U-00c.
+//! `unhandled` reproduces that shape for later units. The 401 and 403 helpers are in `http::auth`.
 
 use axum::http::{HeaderValue, StatusCode, header};
 use axum::response::{IntoResponse, Response};
@@ -30,4 +30,9 @@ pub fn unhandled(status: StatusCode, message: Option<&str>) -> Response {
 /// A status with no body and no content type (golden `A-01/expected/001`, `A-04/expected/019`).
 pub fn empty(status: StatusCode) -> Response {
     status.into_response()
+}
+
+/// `call.respond(NotFound)`: no body, no content type (golden `A-04/expected/019`).
+pub fn not_found() -> Response {
+    empty(StatusCode::NOT_FOUND)
 }

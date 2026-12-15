@@ -13,6 +13,7 @@ use axum::extract::FromRequestParts;
 use axum::http::request::Parts;
 use axum::http::{Method, StatusCode, header};
 use axum::response::Response;
+use tracing::warn;
 use uuid::Uuid;
 
 use super::errors::{empty, text};
@@ -36,11 +37,6 @@ pub fn unauthorized() -> Response {
 /// `respondForbidden()` (`AdminAuthorization.kt:27`).
 pub fn forbidden() -> Response {
     text(StatusCode::FORBIDDEN, "Administrator rights required")
-}
-
-/// `call.respond(NotFound)`: no body, no content type (golden `A-04/expected/019`).
-pub fn not_found() -> Response {
-    empty(StatusCode::NOT_FOUND)
 }
 
 /// `mayManageUser`: the caller's own user, or an admin. Fails closed without a user
@@ -84,6 +80,7 @@ impl FromRequestParts<AppState> for Principal {
         let claims = match state.verifier.verify(token, now).await {
             Ok(c) => c,
             Err(VerifyError::Rejected) => return Err(unauthorized()),
+            Err(VerifyError::Errored) => return Err(empty(StatusCode::UNAUTHORIZED)),
             Err(VerifyError::ProviderFailed) => {
                 return Err(text(
                     StatusCode::INTERNAL_SERVER_ERROR,
@@ -94,7 +91,11 @@ impl FromRequestParts<AppState> for Principal {
         let (email, is_admin) = identity(&claims).ok_or_else(unauthorized)?;
         let user = store::users::by_email(&state.pool, &email)
             .await
-            .map_err(|_| empty(StatusCode::UNAUTHORIZED))?;
+            .map_err(|e| {
+                // The response stays the legacy's empty 401; the cause is logged, without the email.
+                warn!("user lookup failed during authentication: {e}");
+                empty(StatusCode::UNAUTHORIZED)
+            })?;
         Ok(Principal {
             email,
             is_admin,

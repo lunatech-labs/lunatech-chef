@@ -12,7 +12,8 @@ pub const ADMIN_ROLE: &str = "admin";
 /// The text of the 401 challenge (`KeycloakAuth.kt:72-74`).
 pub const UNAUTHORIZED_TEXT: &str = "Token is not valid or has expired";
 
-/// The text the Ktor engine answers when the JWK provider fails (`JWTUtils.kt:91-94`).
+/// The text the Ktor engine answers when the JWK provider fails (`JWTAuth.kt:226`; the
+/// `JwkException` is rethrown at `JWTUtils.kt:91-94`).
 pub const PROVIDER_FAILED_TEXT: &str = "Failed to resolve a JWT signing key from the JWK provider";
 
 pub type Claims = Map<String, Value>;
@@ -24,6 +25,9 @@ pub enum VerifyError {
     Rejected,
     /// The JWKS could not be fetched, parsed, or the refetch budget is spent: 500.
     ProviderFailed,
+    /// An unexpected error inside verification (a JWKS member of the wrong JSON type: Java
+    /// `ClassCastException`). Ktor's `validate` swallows it: 401 with no body.
+    Errored,
 }
 
 /// Verifies a bearer token at `now` (Unix seconds from `Clock::now()`), returning its claims.
@@ -67,16 +71,22 @@ pub fn identity(claims: &Claims) -> Option<(String, bool)> {
 
 /// A numeric date claim, as java-jwt reads it: an integral JSON number, or a float truncated
 /// toward zero; anything else (string, bool, out of range) is invalid.
+/// The largest second `java.time.Instant` can hold (`Instant.MAX`); java-jwt fails beyond it.
+pub const INSTANT_MAX_SECOND: i64 = 31_556_889_864_403_199;
+pub const INSTANT_MIN_SECOND: i64 = -31_557_014_167_219_200;
+
 fn numeric_date(v: &Value) -> Result<Option<i64>, ()> {
+    let in_range = |t: i64| (INSTANT_MIN_SECOND..=INSTANT_MAX_SECOND).contains(&t);
     match v {
         Value::Null => Ok(None),
         Value::Number(n) => {
             if let Some(i) = n.as_i64() {
-                Ok(Some(i))
+                if in_range(i) { Ok(Some(i)) } else { Err(()) }
+            } else if n.is_u64() {
+                Err(())
             } else if let Some(f) = n.as_f64()
                 && f.is_finite()
-                && f.trunc() >= i64::MIN as f64
-                && f.trunc() <= i64::MAX as f64
+                && f.trunc().abs() <= INSTANT_MAX_SECOND as f64
             {
                 Ok(Some(f.trunc() as i64))
             } else {
@@ -97,6 +107,34 @@ fn audience_member(v: &Value) -> Option<String> {
     }
 }
 
+/// java-jwt `getStringOrArray`: scalars coerced to text, `null` elements skipped; an array or
+/// object element fails the whole claim.
+fn audience_members(items: &[Value]) -> Option<Vec<String>> {
+    let mut out = Vec::new();
+    for v in items {
+        match v {
+            Value::Null => {}
+            other => out.push(audience_member(other)?),
+        }
+    }
+    Some(out)
+}
+
+/// java-jwt `JWT.decode` decode-time checks (`PayloadDeserializer`): `exp`/`nbf`/`iat` must be
+/// numeric dates (or null), and `aud` a string, null, or an array of scalars. Anything else fails
+/// decoding before any key lookup.
+pub fn decodable_payload(claims: &Claims) -> bool {
+    let dates_ok = ["exp", "nbf", "iat"]
+        .iter()
+        .all(|n| claims.get(*n).map(numeric_date).unwrap_or(Ok(None)).is_ok());
+    let aud_ok = match claims.get("aud") {
+        None | Some(Value::Null) | Some(Value::String(_)) => true,
+        Some(Value::Array(items)) => audience_members(items).is_some(),
+        Some(_) => false,
+    };
+    dates_ok && aud_ok
+}
+
 /// The checks java-jwt's verifier makes after the signature (`JWTVerifier.java:339-364`), with the
 /// one accepted difference that `exp` is required (ADR-002 amendment 2):
 /// `iss` a string equal to `issuer`; `aud` (string, or array of scalars) containing `client_id`;
@@ -109,8 +147,7 @@ pub fn claims_valid(claims: &Claims, issuer: &str, client_id: &str, now: i64) ->
     let audience_ok = match claims.get("aud") {
         Some(Value::String(a)) => a == client_id,
         Some(Value::Array(items)) if !items.is_empty() => {
-            let members: Option<Vec<String>> = items.iter().map(audience_member).collect();
-            members.is_some_and(|m| m.iter().any(|a| a == client_id))
+            audience_members(items).is_some_and(|m| m.iter().any(|a| a == client_id))
         }
         _ => false,
     };
@@ -317,5 +354,49 @@ mod tests {
             "lunachef",
             NOW
         ));
+    }
+
+    #[test]
+    fn audience_nulls_and_instant_range() {
+        assert!(
+            claims_valid(
+                &with("aud", json!([null, "lunachef"])),
+                ISS,
+                "lunachef",
+                NOW
+            ),
+            "null elements skipped"
+        );
+        assert!(
+            !claims_valid(
+                &with("exp", json!(INSTANT_MAX_SECOND + 1)),
+                ISS,
+                "lunachef",
+                NOW
+            ),
+            "beyond Instant.MAX"
+        );
+        assert!(claims_valid(
+            &with("exp", json!(INSTANT_MAX_SECOND)),
+            ISS,
+            "lunachef",
+            NOW
+        ));
+        assert!(!claims_valid(
+            &with("exp", json!(u64::MAX)),
+            ISS,
+            "lunachef",
+            NOW
+        ));
+        assert!(!claims_valid(
+            &with("exp", json!(1e300)),
+            ISS,
+            "lunachef",
+            NOW
+        ));
+        assert!(decodable_payload(&c(good())));
+        assert!(!decodable_payload(&with("exp", json!("x"))));
+        assert!(!decodable_payload(&with("aud", json!([{"a": 1}]))));
+        assert!(decodable_payload(&with("aud", json!([null, "x"]))));
     }
 }

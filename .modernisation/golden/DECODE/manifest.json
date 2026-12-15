@@ -2,7 +2,7 @@
   "captured_on": "2026-12-15",
   "legacy_baseline": "aa5c15a",
   "jvm": "-Duser.timezone=Europe/Amsterdam -Duser.language=en -Duser.country=NL",
-  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023). Steps 165-168 were added later the same day, in a second capture run whose steps 130-164 came out identical (except the raw UUID in input 159, now recorded as a label).",
+  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023). Steps 165-168 were added later the same day, in a second capture run whose steps 130-164 came out identical (except the raw UUID in input 159, now recorded as a label). Steps 169-171 were added in a third run the same day (steps 130-168 identical).",
   "steps": [
     {
       "step": 130,
@@ -198,6 +198,21 @@
       "step": 168,
       "interface": "DECODE",
       "file": "168-content-type-quoted-charset"
+    },
+    {
+      "step": 169,
+      "interface": "DECODE",
+      "file": "169-query-bad-percent-anonymous"
+    },
+    {
+      "step": 170,
+      "interface": "DECODE",
+      "file": "170-query-bad-percent-health"
+    },
+    {
+      "step": 171,
+      "interface": "DECODE",
+      "file": "171-query-bad-percent-spa-root"
     }
   ]
 }

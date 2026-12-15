@@ -611,6 +611,9 @@ def main():
     R.raw_case("DECODE", "content-type-list-last-wins", "PUT", office, "admin", {"Content-Type": "text/plain, application/json"}, good)
     R.raw_case("DECODE", "content-type-list-json-first", "PUT", office, "admin", {"Content-Type": "application/json, text/plain"}, good)
     R.raw_case("DECODE", "content-type-quoted-charset", "PUT", office, "admin", {"Content-Type": 'application/json; charset="UTF-8"'}, good)
+    R.raw_case("DECODE", "query-bad-percent-anonymous", "GET", "/offices?a=%zz", None)
+    R.raw_case("DECODE", "query-bad-percent-health", "GET", "/health-check?a=%zz", None)
+    R.raw_case("DECODE", "query-bad-percent-spa-root", "GET", "/?a=%zz", None)
 
     R.flush()
     meta = {"captured_on": TODAY.isoformat(), "legacy_baseline": "aa5c15a",

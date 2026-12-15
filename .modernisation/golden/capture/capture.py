@@ -614,6 +614,15 @@ def main():
     R.raw_case("DECODE", "query-bad-percent-anonymous", "GET", "/offices?a=%zz", None)
     R.raw_case("DECODE", "query-bad-percent-health", "GET", "/health-check?a=%zz", None)
     R.raw_case("DECODE", "query-bad-percent-spa-root", "GET", "/?a=%zz", None)
+    # Reach of the bad-% 400: only routed calls read the query (review of U-00d1)
+    R.raw_case("DECODE", "query-bad-percent-post-unrouted", "POST", "/nope?a=%zz", None)
+    R.raw_case("DECODE", "query-bad-percent-get-unknown-path", "GET", "/nope/deep?a=%zz", None)
+    R.raw_case("DECODE", "query-bad-percent-wrong-method", "PATCH", "/offices?a=%zz", "admin")
+    R.raw_case("DECODE", "query-bad-percent-delete-root", "DELETE", "/?a=%zz", None)
+    R.raw_case("DECODE", "query-bad-percent-post-guarded-anonymous", "POST", "/offices?a=%zz", None)
+    # Parameter names compared by Ktor's case-insensitive map: dotless i, dotted capital I
+    R.raw_case("DECODE", "query-name-dotless-i", "GET", "/offices/" + rtm + "?uu%C4%B1d=" + ams, "admin")
+    R.raw_case("DECODE", "query-name-dotted-capital-i", "GET", "/offices/" + rtm + "?uu%C4%B0d=" + ams, "admin")
 
     R.flush()
     meta = {"captured_on": TODAY.isoformat(), "legacy_baseline": "aa5c15a",

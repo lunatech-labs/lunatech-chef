@@ -27,8 +27,10 @@ chrono.workspace = true
 chrono-tz.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
+reqwest.workspace = true
+jsonwebtoken.workspace = true
+uuid.workspace = true
 
 [dev-dependencies]
-reqwest.workspace = true
 # macros + migrate are needed only by #[sqlx::test(migrations = false)] in tests.
 sqlx = { workspace = true, features = ["macros", "migrate"] }

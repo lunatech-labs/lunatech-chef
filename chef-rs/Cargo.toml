@@ -29,3 +29,5 @@ chrono-tz = "=0.10.4"
 tracing = "=0.1.44"
 tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["fmt", "std", "ansi"] }
 reqwest = { version = "=0.13.5", default-features = false, features = ["rustls"] }
+jsonwebtoken = { version = "=12.0.0", default-features = false, features = ["aws_lc_rs"] }
+uuid = { version = "=1.29.3", features = ["serde"] }

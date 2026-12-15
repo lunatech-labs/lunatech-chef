@@ -68,3 +68,32 @@ pub fn golden(rel: &str) -> serde_json::Value {
     )
     .unwrap()
 }
+
+/// The legacy schema, as Flyway builds it: `src/main/resources/db/migration/V*.sql` applied in
+/// **numeric** version order (V1, V2, ..., V12; never lexically). Tests only (DDL).
+pub async fn apply_legacy_schema(pool: &sqlx::PgPool) {
+    let dir =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../src/main/resources/db/migration");
+    let mut files: Vec<(u64, PathBuf)> = std::fs::read_dir(&dir)
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .filter_map(|p| {
+            let name = p.file_name()?.to_str()?.to_string();
+            let v = name
+                .strip_prefix('V')?
+                .split("__")
+                .next()?
+                .parse::<u64>()
+                .ok()?;
+            Some((v, p))
+        })
+        .collect();
+    files.sort();
+    assert_eq!(files.len(), 12, "V1..V12");
+    for (_, f) in files {
+        sqlx::raw_sql(sqlx::AssertSqlSafe(std::fs::read_to_string(&f).unwrap()))
+            .execute(pool)
+            .await
+            .unwrap_or_else(|e| panic!("{}: {e}", f.display()));
+    }
+}

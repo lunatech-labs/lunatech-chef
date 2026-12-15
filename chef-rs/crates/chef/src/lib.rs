@@ -19,7 +19,9 @@ use sqlx::PgPool;
 use tower_http::services::{ServeDir, ServeFile};
 
 use crate::config::Config;
+use crate::domain::auth::TokenVerifier;
 use crate::domain::clock::Clock;
+use crate::integrations::keycloak::KeycloakVerifier;
 
 /// Everything a request handler may need. Cheap to clone. Later units add their trait objects
 /// (`Arc<dyn TokenVerifier>` in U-00c, `Mailer`, `SlackApi`) as named fields, set in `new` from
@@ -29,6 +31,8 @@ pub struct AppState {
     pub config: Arc<Config>,
     pub pool: PgPool,
     pub clock: Arc<dyn Clock>,
+    /// Keycloak token verification (U-00c). Tests replace it with a verifier on a fake JWKS.
+    pub verifier: Arc<dyn TokenVerifier>,
     /// Built frontend served as the single-page application. Default `frontend/build`, relative
     /// to the working directory, like the legacy (`Application.kt:226,256`). The production
     /// working directory is decided in step 4 (packaging and deploy).
@@ -37,10 +41,16 @@ pub struct AppState {
 
 impl AppState {
     pub fn new(config: Config, pool: PgPool, clock: Arc<dyn Clock>) -> AppState {
+        let verifier: Arc<dyn TokenVerifier> = Arc::new(KeycloakVerifier::new(
+            &config.jwt.jwk_provider,
+            &config.jwt.issuer,
+            &config.jwt.client_id,
+        ));
         AppState {
             config: Arc::new(config),
             pool,
             clock,
+            verifier,
             static_root: PathBuf::from("frontend/build"),
         }
     }

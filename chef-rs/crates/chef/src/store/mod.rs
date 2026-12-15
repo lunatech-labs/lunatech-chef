@@ -1,6 +1,8 @@
 //! Database access. One function per legacy service operation, with the legacy transaction
 //! boundaries. The service never migrates (ADR-002): the schema is the legacy Flyway V1..V12.
 
+pub mod users;
+
 use std::time::Duration;
 
 use sqlx::postgres::{PgConnectOptions, PgPool, PgPoolOptions, PgSslMode};

@@ -1,7 +1,9 @@
 //! Pure domain code: types and rules. No framework crate (checked by `tests/architecture.rs`).
 
+pub mod auth;
 pub mod clock;
 pub mod dates;
+pub mod user;
 
 use std::future::Future;
 use std::pin::Pin;

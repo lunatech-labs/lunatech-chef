@@ -215,7 +215,8 @@ class Recorder:
         self.pending.append((iface, stem, inp, expected))
         print("%-5s %3d %-6s %-55s %s" % (iface, self.step, method, path[:55], status))
 
-    def raw_case(self, iface, name, method, path, actor=None, headers=None, body=None, record_path=None, note=None):
+    def raw_case(self, iface, name, method, path, actor=None, headers=None, body=None, record_path=None, note=None,
+                 keep_headers=()):
         """Exact control over headers and body bytes (urllib would add a Content-Type)."""
         import http.client
         self.step += 1
@@ -233,12 +234,15 @@ class Recorder:
         r = conn.getresponse()
         raw = r.read()
         status, ctype = r.status, r.getheader("Content-Type", "")
+        kept = {k.lower(): r.getheader(k) for k in keep_headers}
         conn.close()
         stem = "%03d-%s" % (self.step, name)
         (self.raw / (stem + ".body")).write_bytes(raw)
         expected = {"status": status, "contentType": ctype, "body": parse_body(ctype, raw)}
         if status == 200 and "spreadsheetml" in ctype:
             expected["body"] = {"base64_xlsx": True, "workbook": dump_xlsx(base64.b64decode(raw))}
+        if keep_headers:
+            expected["headers"] = kept  # None: the header was absent
         shown = {k: v for k, v in h.items() if k != "Authorization"}
         inp = {"step": self.step, "actor": actor or "anonymous", "method": method, "path": record_path or path,
                "headers": shown, "rawBodyLatin1": body.decode("latin-1") if body is not None else None}
@@ -623,6 +627,22 @@ def main():
     # Parameter names compared by Ktor's case-insensitive map: dotless i, dotted capital I
     R.raw_case("DECODE", "query-name-dotless-i", "GET", "/offices/" + rtm + "?uu%C4%B1d=" + ams, "admin")
     R.raw_case("DECODE", "query-name-dotted-capital-i", "GET", "/offices/" + rtm + "?uu%C4%B0d=" + ams, "admin")
+    # A bad % in the path; HEAD; the 405's Allow header (second review of U-00d1)
+    K = ("Allow",)
+    R.raw_case("DECODE", "path-bad-percent-unknown-get", "GET", "/nope/%zz", None, keep_headers=K)
+    R.raw_case("DECODE", "path-bad-percent-unknown-post", "POST", "/nope/%zz", None, keep_headers=K)
+    R.raw_case("DECODE", "path-bad-percent-office", "GET", "/offices/%zz", "admin", keep_headers=K)
+    R.raw_case("DECODE", "path-truncated-percent", "GET", "/nope/%2", None, keep_headers=K)
+    R.raw_case("DECODE", "path-percent-invalid-utf8-office", "GET", "/offices/%FF", "admin", keep_headers=K)
+    R.raw_case("DECODE", "head-root", "HEAD", "/", None, keep_headers=K)
+    R.raw_case("DECODE", "head-root-bad-query", "HEAD", "/?a=%zz", None, keep_headers=K)
+    R.raw_case("DECODE", "head-spa-path", "HEAD", "/nope/deep", None, keep_headers=K)
+    R.raw_case("DECODE", "head-spa-path-bad-query", "HEAD", "/nope/deep?a=%zz", None, keep_headers=K)
+    R.raw_case("DECODE", "head-health", "HEAD", "/health-check", None, keep_headers=K)
+    R.raw_case("DECODE", "head-health-bad-query", "HEAD", "/health-check?a=%zz", None, keep_headers=K)
+    R.raw_case("DECODE", "head-api", "HEAD", "/offices", "admin", keep_headers=K)
+    R.raw_case("DECODE", "head-api-bad-query", "HEAD", "/offices?a=%zz", "admin", keep_headers=K)
+    R.raw_case("DECODE", "wrong-method-allow-header", "PATCH", "/offices", "admin", keep_headers=K)
 
     R.flush()
     meta = {"captured_on": TODAY.isoformat(), "legacy_baseline": "aa5c15a",

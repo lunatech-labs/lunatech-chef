@@ -1,0 +1,8 @@
+{
+  "step": 181,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/offices/%zz",
+  "headers": {},
+  "rawBodyLatin1": null
+}

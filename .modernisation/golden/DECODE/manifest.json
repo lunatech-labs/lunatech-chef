@@ -2,7 +2,7 @@
   "captured_on": "2026-12-15",
   "legacy_baseline": "aa5c15a",
   "jvm": "-Duser.timezone=Europe/Amsterdam -Duser.language=en -Duser.country=NL",
-  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023). Steps 165-168 were added later the same day, in a second capture run whose steps 130-164 came out identical (except the raw UUID in input 159, now recorded as a label). Steps 169-171 were added in a third run the same day (steps 130-168 identical). Steps 172-178 were added in a fourth run the same day (steps 130-171 identical).",
+  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023). Steps 165-168 were added later the same day, in a second capture run whose steps 130-164 came out identical (except the raw UUID in input 159, now recorded as a label). Steps 169-171 were added in a third run the same day (steps 130-168 identical). Steps 172-178 were added in a fourth run the same day (steps 130-171 identical). Steps 179-192 were added in a fifth run the same day (steps 130-178 identical); they also record the Allow response header (null = absent).",
   "steps": [
     {
       "step": 130,
@@ -248,6 +248,76 @@
       "step": 178,
       "interface": "DECODE",
       "file": "178-query-name-dotted-capital-i"
+    },
+    {
+      "step": 179,
+      "interface": "DECODE",
+      "file": "179-path-bad-percent-unknown-get"
+    },
+    {
+      "step": 180,
+      "interface": "DECODE",
+      "file": "180-path-bad-percent-unknown-post"
+    },
+    {
+      "step": 181,
+      "interface": "DECODE",
+      "file": "181-path-bad-percent-office"
+    },
+    {
+      "step": 182,
+      "interface": "DECODE",
+      "file": "182-path-truncated-percent"
+    },
+    {
+      "step": 183,
+      "interface": "DECODE",
+      "file": "183-path-percent-invalid-utf8-office"
+    },
+    {
+      "step": 184,
+      "interface": "DECODE",
+      "file": "184-head-root"
+    },
+    {
+      "step": 185,
+      "interface": "DECODE",
+      "file": "185-head-root-bad-query"
+    },
+    {
+      "step": 186,
+      "interface": "DECODE",
+      "file": "186-head-spa-path"
+    },
+    {
+      "step": 187,
+      "interface": "DECODE",
+      "file": "187-head-spa-path-bad-query"
+    },
+    {
+      "step": 188,
+      "interface": "DECODE",
+      "file": "188-head-health"
+    },
+    {
+      "step": 189,
+      "interface": "DECODE",
+      "file": "189-head-health-bad-query"
+    },
+    {
+      "step": 190,
+      "interface": "DECODE",
+      "file": "190-head-api"
+    },
+    {
+      "step": 191,
+      "interface": "DECODE",
+      "file": "191-head-api-bad-query"
+    },
+    {
+      "step": 192,
+      "interface": "DECODE",
+      "file": "192-wrong-method-allow-header"
     }
   ]
 }

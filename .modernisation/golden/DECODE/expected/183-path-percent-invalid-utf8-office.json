@@ -1,0 +1,8 @@
+{
+  "status": 400,
+  "contentType": "text/plain; charset=UTF-8",
+  "body": "Invalid UUID",
+  "headers": {
+    "allow": null
+  }
+}

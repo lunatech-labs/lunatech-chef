@@ -3,12 +3,12 @@
   "body": null,
   "headers": {
     "Content-Type": "application/x-www-form-urlencoded",
-    "X-Slack-Request-Timestamp": "1796287790",
-    "X-Slack-Signature": "v0=e9597bbc151d96ae1e48cdc14bab5e3848c118227f88030c880c7591d336ebd3"
+    "X-Slack-Request-Timestamp": "1796722412",
+    "X-Slack-Signature": "v0=66a7c10757973b6ba7b2385f9ffe3902bd9c6a543a8dfe8f4186552617339a46"
   },
   "method": "POST",
   "note": null,
   "path": "/slack",
   "query": null,
-  "rawBody": "payload=%7B%22callback_id%22%3A%22Rotterdam_Thursday%22%2C%22actions%22%3A%5B%7B%22name%22%3A%22decision%22%2C%22value%22%3A%22<uuid-35>_false%22%7D%5D%7D"
+  "rawBody": "payload=%7B%22callback_id%22%3A%22Rotterdam_Thursday%22%2C%22actions%22%3A%5B%7B%22name%22%3A%22decision%22%2C%22value%22%3A%22<uuid-38>_false%22%7D%5D%7D"
 }

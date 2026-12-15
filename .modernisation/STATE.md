@@ -4,7 +4,7 @@
 - **Legacy code path:** `.` (whole repository)
 - **Legacy stack:** Kotlin, Ktor/Gradle, PostgreSQL, Keycloak, React + Vite, Clever Cloud, Slack bot
 - **Can the legacy run locally:** yes (`gradle devRun`: Postgres + Keycloak in Docker)
-- **Baseline commit:** `098abd874ea3fe01eb3c20fd6625288f2f62bb29` (branch `modernisation-trial`)
+- **Baseline commit:** `aa5c15a4ce0e2c5269b303fa272d57405d1d04cd` (`origin/master` and `production`, merged into `modernisation-trial` as `bd7eb2a` on 2026-12-08). Previous baseline: `098abd874ea3fe01eb3c20fd6625288f2f62bb29` (2026-11-26 to 2026-12-08). See "Legacy changes during the migration".
 - **Working tree clean at baseline:** no. Only setup changes were present: `.gitignore` no longer ignores `/.claude` (plus a trailing newline), and `.claude/` (the modernise skills) was untracked. No legacy source file was modified.
 - **New code location:** `rust/` (Cargo workspace at the repository root; in `allowPaths` of `.modernisation/guard.json` since 2026-12-03, ADR-002)
 - **Target stack:** Rust (axum, sqlx with PostgreSQL, tokio), same shape, same database and schema (frozen at V12), React SPA unchanged (ADR-002); switch by double run (ADR-003); rollback by keeping the legacy warm, go/no-go owner Tanguy Serrand (ADR-004)
@@ -18,6 +18,15 @@
 | 4. Switch | not started | | |
 
 Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, `stopped`.
+
+## Legacy changes during the migration
+
+The legacy keeps evolving in production while it is migrated. Rule (Tanguy Serrand, 2026-12-08): every legacy change on `master` is merged into `modernisation-trial`, the baseline moves to it, the golden data are recaptured, and the units it affects are re-checked or re-briefed. Rules, modules and known defects are updated from the code, and the change is listed here.
+
+| Date | Legacy commit | Change | Effect |
+|---|---|---|---|
+| 2026-12-08 | `aa5c15a` (merge of `62686cc`, PR #980, Leonor) | Monthly report: one block per office **and day** instead of per office per week | R-070, R-072, D-08, M-10 updated; golden A-47, B-02 recaptured; new golden case `rotterdam-prev-a2` (two lunches, same office, same day); U-09 |
+| 2026-12-08 | same merge: `6506bd5`, `59be6e1`, `24d9632`, `5cc700e`, `3d2002e` (dependabot), `8f73015` (CI), `f0579b8` (docs) | Ktor 3.6.2, Jackson 2.23.0, Flyway 13.13.0, PostgreSQL driver 42.7.15, logback, simple-java-mail, Gradle 9.9.3; npm bumps; frontend tests in CI; README | Full recapture to catch changed framework texts. The README now says the recurring job runs every day; the code still runs it on Mondays (`application.conf:63`): the README is wrong |
 
 ## Open questions
 
@@ -66,3 +75,4 @@ Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, 
 - 2026-12-04 target agent profiles confirmed by Tanguy Serrand (tech lead), recorded as of 2026-12-03 as requested, with the three requested additions (jobs and integrations dependency rules, no clock calls outside clock.rs checked by grep, Q-6 items provisional). parity.md signed a fourth time by Tanguy Serrand after the A-23 change
 - 2026-12-04 step 2 set to waiting for gate: 4 ADRs accepted (Tanguy Serrand), both target agents specialised and confirmed, backlog U-00..U-12 with pilot U-01, context layer 2 written, spec uplift: not worth it (ADR-002), go/no-go owner Tanguy Serrand (ADR-004). Open: Q-6, Q-8, Q-9
 - 2026-12-04 gate 2 held: 6/6 criteria pass, 6 important findings. Decision by Tanguy Serrand (tech lead and app owner): **continue**, gate 2 signed. Point of no return reworded (later of 4 weeks and one B-02 run), sponsor names removed from ADR-004, RK-10..RK-14 added, I-5 accepted. Conditions before U-12 in Q-10
+- 2026-12-08 Leonor's report change (62686cc) and 7 other legacy commits merged from master (bd7eb2a); baseline moved to aa5c15a; legacy-change rule recorded; golden case for two lunches at the same office on the same day added; full recapture started

@@ -6,7 +6,7 @@
   "headers": null,
   "method": "PUT",
   "note": "D-04: any user may change guest counts",
-  "path": "/externalAttendances/<uuid-43>",
+  "path": "/externalAttendances/<uuid-47>",
   "query": null,
   "rawBody": null
 }

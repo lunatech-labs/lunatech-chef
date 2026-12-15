@@ -27,8 +27,8 @@
         "uuid": "<uuid-11>"
       },
       "office": "Tempville",
-      "scheduleUuid": "<uuid-21>",
-      "uuid": "<uuid-45>"
+      "scheduleUuid": "<uuid-22>",
+      "uuid": "<uuid-49>"
     },
     {
       "attendancesCount": 0,
@@ -71,8 +71,8 @@
         "uuid": "<uuid-12>"
       },
       "office": "Rotterdam",
-      "scheduleUuid": "<uuid-20>",
-      "uuid": "<uuid-44>"
+      "scheduleUuid": "<uuid-21>",
+      "uuid": "<uuid-48>"
     },
     {
       "attendancesCount": 0,
@@ -115,8 +115,8 @@
         "uuid": "<uuid-12>"
       },
       "office": "Paris",
-      "scheduleUuid": "<uuid-19>",
-      "uuid": "<uuid-43>"
+      "scheduleUuid": "<uuid-20>",
+      "uuid": "<uuid-47>"
     },
     {
       "attendancesCount": 0,
@@ -159,8 +159,8 @@
         "uuid": "<uuid-13>"
       },
       "office": "Rotterdam",
-      "scheduleUuid": "<uuid-18>",
-      "uuid": "<uuid-42>"
+      "scheduleUuid": "<uuid-19>",
+      "uuid": "<uuid-46>"
     }
   ],
   "headers": {

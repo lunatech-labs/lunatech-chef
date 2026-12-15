@@ -3,12 +3,12 @@
   "body": null,
   "headers": {
     "Content-Type": "application/x-www-form-urlencoded",
-    "X-Slack-Request-Timestamp": "1796287790",
-    "X-Slack-Signature": "v0=246935f466f99025a9a7ed553f2875f2c553bf61e82bfe7128f0766be9b1896d"
+    "X-Slack-Request-Timestamp": "1796722412",
+    "X-Slack-Signature": "v0=443c995a005f84f08881f7dd8cb6ee5389b79cb1389f42e87df6adeb5566e868"
   },
   "method": "POST",
   "note": "'+' for spaces outside JSON strings is not decoded by the legacy: error text, no update",
   "path": "/slack",
   "query": null,
-  "rawBody": "payload=%7B%22callback_id%22%3A+%22Rotterdam_Thursday%22%2C+%22actions%22%3A+%5B%7B%22name%22%3A+%22decision%22%2C+%22value%22%3A+%22<uuid-35>_true%22%7D%5D%7D"
+  "rawBody": "payload=%7B%22callback_id%22%3A+%22Rotterdam_Thursday%22%2C+%22actions%22%3A+%5B%7B%22name%22%3A+%22decision%22%2C+%22value%22%3A+%22<uuid-38>_true%22%7D%5D%7D"
 }

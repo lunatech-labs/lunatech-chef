@@ -18,7 +18,7 @@
       ],
       "menuName": "Hearty",
       "office": "Tempville",
-      "uuid": "<uuid-21>"
+      "uuid": "<uuid-22>"
     },
     {
       "attendants": [
@@ -38,7 +38,7 @@
       ],
       "menuName": "Indian",
       "office": "Rotterdam",
-      "uuid": "<uuid-20>"
+      "uuid": "<uuid-21>"
     },
     {
       "attendants": [],
@@ -48,7 +48,7 @@
       ],
       "menuName": "Indian",
       "office": "Paris",
-      "uuid": "<uuid-19>"
+      "uuid": "<uuid-20>"
     },
     {
       "attendants": [
@@ -77,7 +77,7 @@
       ],
       "menuName": "Italian",
       "office": "Rotterdam",
-      "uuid": "<uuid-18>"
+      "uuid": "<uuid-19>"
     }
   ],
   "headers": {

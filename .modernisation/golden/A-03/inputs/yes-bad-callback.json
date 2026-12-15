@@ -3,12 +3,12 @@
   "body": null,
   "headers": {
     "Content-Type": "application/x-www-form-urlencoded",
-    "X-Slack-Request-Timestamp": "1796287790",
-    "X-Slack-Signature": "v0=802cb6263b292ffe018890ef9977c69df47136ab3ef5119cd31f473cfd6686c9"
+    "X-Slack-Request-Timestamp": "1796722412",
+    "X-Slack-Signature": "v0=ba32b32ddeeec37ae06c499efe31932bd84335db9f0deb3134f058ce0917d711"
   },
   "method": "POST",
   "note": "D-17: answer stored but error text shown",
   "path": "/slack",
   "query": null,
-  "rawBody": "payload=%7B%22callback_id%22%3A%22nounderscore%22%2C%22actions%22%3A%5B%7B%22name%22%3A%22decision%22%2C%22value%22%3A%22<uuid-35>_true%22%7D%5D%7D"
+  "rawBody": "payload=%7B%22callback_id%22%3A%22nounderscore%22%2C%22actions%22%3A%5B%7B%22name%22%3A%22decision%22%2C%22value%22%3A%22<uuid-38>_true%22%7D%5D%7D"
 }

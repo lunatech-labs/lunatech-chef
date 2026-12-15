@@ -411,6 +411,8 @@ def phase_api():
         ("paris-d2", ids["paris"], ids["indian"], TODAY + dt.timedelta(days=2)),
         ("tempville-d4", ids["tempville"], ids["hearty"], TODAY + dt.timedelta(days=4)),
         ("rotterdam-prev-a", ids["rotterdam"], ids["italian"], prev + dt.timedelta(days=4)),
+        # second lunch at the same office on the same day (report groups by office and day, 62686cc)
+        ("rotterdam-prev-a2", ids["rotterdam"], ids["hearty"], prev + dt.timedelta(days=4)),
         ("rotterdam-prev-b", ids["rotterdam"], ids["indian"], prev + dt.timedelta(days=6)),
         ("paris-prev", ids["paris"], ids["italian"], prev + dt.timedelta(days=5)),
         ("rotterdam-prev-c", ids["rotterdam"], ids["hearty"], prev + dt.timedelta(days=14)),
@@ -487,7 +489,7 @@ def phase_api():
     by_sched_admin = {a["scheduleUuid"]: a["uuid"] for a in att_admin}
     STATE["att_normal"], STATE["att_admin"] = by_sched, by_sched_admin
     answers = [("rotterdam-d1", True), ("paris-d2", False), ("rotterdam-prev-a", True), ("rotterdam-prev-b", True),
-               ("paris-prev", True), ("rotterdam-prev-c", False)]
+               ("paris-prev", True), ("rotterdam-prev-c", False), ("rotterdam-prev-a2", True)]
     for name, yes in answers:
         case("A-19", f"normal-{name}-{'yes' if yes else 'no'}", "PUT", f"/attendances/{by_sched[sched[name]]}",
              who="normal", body={"isAttending": yes})
@@ -514,7 +516,7 @@ def phase_api():
          body={"attendancesCount": 3})
     case("A-20", "normal-sets-guests", "PUT", f"/externalAttendances/{ext_by_sched[sched['paris-d2']]}", who="normal",
          body={"attendancesCount": 1}, note="D-04: any user may change guest counts")
-    for name, n in (("rotterdam-prev-a", 2), ("rotterdam-prev-b", 5), ("paris-prev", 1)):
+    for name, n in (("rotterdam-prev-a", 2), ("rotterdam-prev-b", 5), ("paris-prev", 1), ("rotterdam-prev-a2", 3)):
         case("A-20", f"admin-sets-guests-{name}", "PUT", f"/externalAttendances/{ext_by_sched[sched[name]]}", who="admin",
              body={"attendancesCount": n})
     case("A-20", "negative", "PUT", f"/externalAttendances/{ext_by_sched[sched['rotterdam-d3']]}", who="admin",

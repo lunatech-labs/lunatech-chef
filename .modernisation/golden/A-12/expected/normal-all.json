@@ -27,9 +27,9 @@
         "uuid": "<uuid-11>"
       },
       "office": "Tempville",
-      "scheduleUuid": "<uuid-21>",
+      "scheduleUuid": "<uuid-22>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-37>"
+      "uuid": "<uuid-40>"
     },
     {
       "date": [
@@ -72,9 +72,9 @@
         "uuid": "<uuid-12>"
       },
       "office": "Rotterdam",
-      "scheduleUuid": "<uuid-20>",
+      "scheduleUuid": "<uuid-21>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-35>"
+      "uuid": "<uuid-38>"
     },
     {
       "date": [
@@ -117,9 +117,9 @@
         "uuid": "<uuid-12>"
       },
       "office": "Paris",
-      "scheduleUuid": "<uuid-19>",
+      "scheduleUuid": "<uuid-20>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-33>"
+      "uuid": "<uuid-36>"
     },
     {
       "date": [
@@ -162,14 +162,14 @@
         "uuid": "<uuid-13>"
       },
       "office": "Rotterdam",
-      "scheduleUuid": "<uuid-18>",
+      "scheduleUuid": "<uuid-19>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-31>"
+      "uuid": "<uuid-34>"
     },
     {
       "date": [
         "date-array",
-        "D-18"
+        "D-23"
       ],
       "isAttending": false,
       "menu": {
@@ -193,14 +193,14 @@
         "uuid": "<uuid-11>"
       },
       "office": "Rotterdam",
-      "scheduleUuid": "<uuid-17>",
+      "scheduleUuid": "<uuid-18>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-29>"
+      "uuid": "<uuid-32>"
     },
     {
       "date": [
         "date-array",
-        "D-26"
+        "D-31"
       ],
       "isAttending": false,
       "menu": {
@@ -238,14 +238,14 @@
         "uuid": "<uuid-12>"
       },
       "office": "Rotterdam",
-      "scheduleUuid": "<uuid-16>",
+      "scheduleUuid": "<uuid-17>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-27>"
+      "uuid": "<uuid-30>"
     },
     {
       "date": [
         "date-array",
-        "D-27"
+        "D-32"
       ],
       "isAttending": false,
       "menu": {
@@ -283,14 +283,45 @@
         "uuid": "<uuid-13>"
       },
       "office": "Paris",
-      "scheduleUuid": "<uuid-15>",
+      "scheduleUuid": "<uuid-16>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-25>"
+      "uuid": "<uuid-28>"
     },
     {
       "date": [
         "date-array",
-        "D-28"
+        "D-33"
+      ],
+      "isAttending": false,
+      "menu": {
+        "dishes": [
+          {
+            "description": "Slow cooked",
+            "hasBeef": true,
+            "hasNuts": false,
+            "hasPork": false,
+            "hasSeafood": false,
+            "isDeleted": false,
+            "isGlutenFree": true,
+            "isHalal": false,
+            "isLactoseFree": false,
+            "isVegetarian": false,
+            "name": "Beef stew",
+            "uuid": "<uuid-6>"
+          }
+        ],
+        "name": "Hearty",
+        "uuid": "<uuid-11>"
+      },
+      "office": "Rotterdam",
+      "scheduleUuid": "<uuid-14>",
+      "userUuid": "<uuid-1>",
+      "uuid": "<uuid-24>"
+    },
+    {
+      "date": [
+        "date-array",
+        "D-33"
       ],
       "isAttending": false,
       "menu": {
@@ -328,9 +359,9 @@
         "uuid": "<uuid-13>"
       },
       "office": "Rotterdam",
-      "scheduleUuid": "<uuid-14>",
+      "scheduleUuid": "<uuid-15>",
       "userUuid": "<uuid-1>",
-      "uuid": "<uuid-23>"
+      "uuid": "<uuid-26>"
     }
   ],
   "headers": {

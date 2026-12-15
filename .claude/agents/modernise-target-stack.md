@@ -104,6 +104,7 @@ Specialised by `/modernise-decide` on 2026-12-03 from ADR-002 and `.modernisatio
 15. **Report:**
     - xlsx compared cell by cell with bold headers;
     - sheet names "Week n" or "No attendants";
+    - since legacy `62686cc` (2026-12-07), one block per **office and day**, headed `City (yyyy-MM-dd): …` (`LocalDate.toString`, ISO). Blocks are sorted by city, then date, with Kotlin's `compareBy` on `String`, which compares UTF-16 code units, not the database collation (`ExcelService.kt:83-94`). The guests are the first row's value per block (D-08);
     - A-47 returns Base64 text (`Reports.kt:38-41`);
     - the email attachment is `report.xlsx`, MIME `application/vnd.ms-excel` (`MRJob.kt:59`).
 <!-- STACK-PROFILE:END -->

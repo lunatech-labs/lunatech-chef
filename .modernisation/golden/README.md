@@ -21,17 +21,17 @@ Normalisation (signed in `parity.md`): every UUID becomes a stable label `<uuid-
 
 | Interfaces | Dataset | Cases |
 |---|---|---|
-| A-01..A-47 (all APIs) | one folder each | 131 HTTP cases incl. 401/403/400/404 paths |
+| A-01..A-47 (all APIs) | one folder each | 134 HTTP cases incl. 401/403/400/404 paths |
 | A-03, E-03, I-03 Slack interaction | `A-03/` | yes, no, malformed, unknown, bad signature, stale timestamp, missing headers, D-17, D-27 |
 | I-01 Keycloak | `A-04/` + 401/403 cases everywhere | no token, bad token, unverified email, first and second login |
 | B-01 recurrent generation | `B-01/` before/after snapshots | rules at D-3, D, D+1, D+2 (every 3 days), D+7, D+8 |
-| B-02, E-01, F-01, I-04 monthly report | `B-02/monthly-email.json` (mail + workbook), `A-47/` (download, empty month) | previous month with 2 offices, 2 weeks, repeated attendee, guest counts |
+| B-02, E-01, F-01, I-04 monthly report | `B-02/monthly-email.json` (mail + workbook), `A-47/` (download, empty month) | previous month with 2 offices, 2 weeks, repeated attendee, guest counts; since 2026-12-08 one block per office and day (legacy `62686cc`), with two Rotterdam lunches on the same day (`rotterdam-prev-a2`, D-08) |
 | Side effects of deletes | `A-26`, `A-31`, `A-36`, `A-41`, `A-17` `.db.json` | office, dish, menu, schedule, user cascades |
 | Whole database at end of phase 1 | `ALL/end-of-phase-1.db.json` | |
 | B-03, E-02, I-02 Slack reminders | `B-03/` four runs against the test workspace `chef-golden-test`: DMs read back from Slack (`run*.json`) and `users`/`attendances` snapshots after each run | run 1 member inactive (no DM, sync reactivates, fixture users marked inactive), run 2 member active (DMs for D, D+1, D+4; none for D-1, D+2 answered, D+5), run 3 member opted out (no DM), run 4 member inactive again and the only one with open lunches (no DM, no sync, stays inactive: D-29). Member email masked as `slack-member@example.test`; Slack ids, timestamps and `language` dropped; weekday names inside D..D+4 become `<weekday D+n>` |
 | S-01, S-03..S-23 screens | `S-xx/expected/<case>.png` (full page, 1280x800 @1x, Chromium, en-GB, Europe/Amsterdam), `.txt` (visible text), `.calls.json` (API calls made); `inputs/<case>.json` (steps) | 36 cases: anonymous landing and deep link, every admin screen, edit screens reached by clicking Edit, required-field validation on the four "new" forms, normal user screens and admin-route redirects, unverified user, unknown route, `/loginUser`. See `SCREENS-MANIFEST.json` |
 
-**Coverage: 80 of 81 in-scope interfaces** (last capture 2026-12-03).
+**Coverage: 80 of 81 in-scope interfaces** (last capture 2026-12-08, legacy baseline `aa5c15a`).
 
 Screens are compared on functionality only (decision 2026-12-01, `parity.md`): the PNGs are reference, the `.txt` and `.calls.json` files are what the parity tests use. Screens are read-only captures: no Delete click, no valid form submitted. The legacy keeps "Add" buttons disabled while a form is untouched, so validation is shown by typing into and clearing the first field. Before each screenshot the page's visible dates (`26 Nov 2026`, `26-11-2026`) and weekday names are rewritten to `D±n` and `<weekday D±n>`; the monthly report screen's year and month selects are masked.
 

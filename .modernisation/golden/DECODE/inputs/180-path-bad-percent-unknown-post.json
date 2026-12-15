@@ -1,0 +1,8 @@
+{
+  "step": 180,
+  "actor": "anonymous",
+  "method": "POST",
+  "path": "/nope/%zz",
+  "headers": {},
+  "rawBodyLatin1": null
+}

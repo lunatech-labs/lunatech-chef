@@ -1,0 +1,5 @@
+{
+  "status": 400,
+  "contentType": "text/plain; charset=UTF-8",
+  "body": "Failed to convert request body to class com.lunatech.chef.api.routes.UpdatedOffice"
+}

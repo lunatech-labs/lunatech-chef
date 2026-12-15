@@ -1,0 +1,8 @@
+{
+  "step": 158,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/offices/not-a-uuid?uuid={{office:Rotterdam}}",
+  "headers": {},
+  "rawBodyLatin1": null
+}

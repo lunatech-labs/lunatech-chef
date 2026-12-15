@@ -1,0 +1,11 @@
+{
+  "step": 135,
+  "actor": "admin",
+  "method": "PUT",
+  "path": "/offices/{{office:Rotterdam}}",
+  "headers": {
+    "Content-Type": "application/vnd.api+json",
+    "Content-Length": "44"
+  },
+  "rawBodyLatin1": "{\"city\":\"Rotterdam\",\"country\":\"Netherlands\"}"
+}

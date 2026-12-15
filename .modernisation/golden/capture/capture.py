@@ -215,6 +215,37 @@ class Recorder:
         self.pending.append((iface, stem, inp, expected))
         print("%-5s %3d %-6s %-55s %s" % (iface, self.step, method, path[:55], status))
 
+    def raw_case(self, iface, name, method, path, actor=None, headers=None, body=None):
+        """Exact control over headers and body bytes (urllib would add a Content-Type)."""
+        import http.client
+        self.step += 1
+        u = urllib.parse.urlsplit(self.http.base)
+        conn = http.client.HTTPConnection(u.hostname, u.port, timeout=30)
+        h = dict(headers or {})
+        if actor:
+            h["Authorization"] = "Bearer " + self.http.tokens[actor]
+        if body is not None:
+            h["Content-Length"] = str(len(body))
+        conn.putrequest(method, path, skip_accept_encoding=True)
+        for k, v in h.items():
+            conn.putheader(k, v)
+        conn.endheaders(body)
+        r = conn.getresponse()
+        raw = r.read()
+        status, ctype = r.status, r.getheader("Content-Type", "")
+        conn.close()
+        stem = "%03d-%s" % (self.step, name)
+        (self.raw / (stem + ".body")).write_bytes(raw)
+        expected = {"status": status, "contentType": ctype, "body": parse_body(ctype, raw)}
+        if status == 200 and "spreadsheetml" in ctype:
+            expected["body"] = {"base64_xlsx": True, "workbook": dump_xlsx(base64.b64decode(raw))}
+        shown = {k: v for k, v in h.items() if k != "Authorization"}
+        inp = {"step": self.step, "actor": actor or "anonymous", "method": method, "path": path,
+               "headers": shown, "rawBodyLatin1": body.decode("latin-1") if body is not None else None}
+        self.pending.append((iface, stem, inp, expected))
+        print("%-6s %3d %-6s %-55s %s" % (iface, self.step, method, path[:55], status))
+        return status, parse_body(ctype, raw)
+
     def observe(self, iface, name, inp, expected):
         self.step += 1
         stem = "%03d-%s" % (self.step, name)
@@ -525,6 +556,53 @@ def main():
     R.cors_case("CORS", "get-offices-with-origin-no-token", "GET", "/offices", {"Origin": origin})
     R.cors_case("CORS", "patch-offices-with-origin", "PATCH", "/offices", {"Origin": origin})
     R.cors_case("CORS", "get-health-no-origin", "GET", "/health-check", {})
+
+    # ---- DECODE (added 2026-12-15 for U-00d): how the legacy reads request input end to end.
+    # Appended at the end so earlier step numbers do not move. Rotterdam is restored after the
+    # body cases. Expected texts of framework 400s are masked by parity.md; statuses are not.
+    J = {"Content-Type": "application/json"}
+    good = b'{"city":"Rotterdam","country":"Netherlands"}'
+    office = "/offices/" + rtm
+    R.raw_case("DECODE", "body-json", "PUT", office, "admin", J, good)
+    R.raw_case("DECODE", "body-no-content-type", "PUT", office, "admin", {}, good)
+    R.raw_case("DECODE", "body-text-plain", "PUT", office, "admin", {"Content-Type": "text/plain"}, good)
+    R.raw_case("DECODE", "body-json-utf8-charset", "PUT", office, "admin", {"Content-Type": "application/json; charset=UTF-8"}, good)
+    R.raw_case("DECODE", "body-json-upper-case-type", "PUT", office, "admin", {"Content-Type": "APPLICATION/JSON"}, good)
+    R.raw_case("DECODE", "body-vnd-json", "PUT", office, "admin", {"Content-Type": "application/vnd.api+json"}, good)
+    R.raw_case("DECODE", "body-malformed-content-type", "PUT", office, "admin", {"Content-Type": "application/"}, good)
+    R.raw_case("DECODE", "body-empty", "PUT", office, "admin", J, b"")
+    R.raw_case("DECODE", "body-null", "PUT", office, "admin", J, b"null")
+    R.raw_case("DECODE", "body-array", "PUT", office, "admin", J, b"[]")
+    R.raw_case("DECODE", "body-unknown-field", "PUT", office, "admin", J, b'{"city":"Rotterdam","country":"Netherlands","x":1}')
+    R.raw_case("DECODE", "body-trailing-token", "PUT", office, "admin", J, good + b" trailing")
+    R.raw_case("DECODE", "body-latin1-charset", "PUT", office, "admin", {"Content-Type": "application/json; charset=ISO-8859-1"}, '{"city":"Rötterdam","country":"Netherlands"}'.encode("latin-1"))
+    R.raw_case("DECODE", "read-back-latin1", "GET", office, "admin")
+    R.raw_case("DECODE", "body-utf8-bytes-latin1-charset", "PUT", office, "admin", {"Content-Type": "application/json; charset=ISO-8859-1"}, '{"city":"Rötterdam","country":"Netherlands"}'.encode("utf-8"))
+    R.raw_case("DECODE", "read-back-utf8-as-latin1", "GET", office, "admin")
+    R.raw_case("DECODE", "restore-rotterdam", "PUT", office, "admin", J, good)
+    # Query parameters (Netty QueryStringDecoder, Ktor call.parameters)
+    sw = "/schedulesWithMenusInfo"
+    today = TODAY.isoformat()
+    R.raw_case("DECODE", "query-baseline", "GET", sw + "?fromdate=" + today, "normal")
+    R.raw_case("DECODE", "query-name-case-insensitive", "GET", sw + "?FROMDATE=" + today, "normal")
+    R.raw_case("DECODE", "query-empty-value", "GET", sw + "?fromdate=", "normal")
+    R.raw_case("DECODE", "query-no-equals", "GET", sw + "?fromdate", "normal")
+    R.raw_case("DECODE", "query-first-value-wins", "GET", sw + "?fromdate=" + today + "&fromdate=2020-01-01", "normal")
+    R.raw_case("DECODE", "query-bad-percent", "GET", sw + "?fromdate=%zz", "normal")
+    R.raw_case("DECODE", "query-semicolon-literal", "GET", sw + "?office=" + rtm + ";x=1", "normal")
+    R.raw_case("DECODE", "query-plus-is-space", "GET", sw + "?office=+" + rtm, "normal")
+    R.raw_case("DECODE", "query-percent-encoded-value", "GET", sw + "?fromdate=" + today + "&office=" + urllib.parse.quote(rtm, safe=""), "normal")
+    R.raw_case("DECODE", "query-unknown-param-ignored", "GET", sw + "?fromdate=" + today + "&zzz=1", "normal")
+    # Path versus query parameters (query first, path only if missing)
+    R.raw_case("DECODE", "path-overridden-by-query", "GET", "/offices/" + rtm + "?uuid=" + ams, "admin")
+    R.raw_case("DECODE", "path-invalid-query-valid", "GET", "/offices/not-a-uuid?uuid=" + rtm, "admin")
+    R.raw_case("DECODE", "path-percent-encoded-uuid", "GET", "/offices/" + rtm.replace("-", "%2D"), "admin")
+    # Kotlin String.toInt on query values (/reports)
+    R.raw_case("DECODE", "toint-plus-sign", "GET", "/reports?year=%2B2023&month=1", "admin")
+    R.raw_case("DECODE", "toint-not-a-number", "GET", "/reports?year=x&month=1", "admin")
+    R.raw_case("DECODE", "toint-space", "GET", "/reports?year=2023&month=+1", "admin")
+    R.raw_case("DECODE", "toint-month-13", "GET", "/reports?year=2023&month=13", "admin")
+    R.raw_case("DECODE", "toint-first-value-wins", "GET", "/reports?year=2023&month=1&month=13", "admin")
 
     R.flush()
     meta = {"captured_on": TODAY.isoformat(), "legacy_baseline": "aa5c15a",

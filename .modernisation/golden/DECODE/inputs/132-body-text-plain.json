@@ -1,0 +1,11 @@
+{
+  "step": 132,
+  "actor": "admin",
+  "method": "PUT",
+  "path": "/offices/{{office:Rotterdam}}",
+  "headers": {
+    "Content-Type": "text/plain",
+    "Content-Length": "44"
+  },
+  "rawBodyLatin1": "{\"city\":\"Rotterdam\",\"country\":\"Netherlands\"}"
+}

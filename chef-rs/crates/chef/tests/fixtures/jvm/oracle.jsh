@@ -234,5 +234,106 @@ for (String c : new String[] { "3", "\"3\"", "3.7", "3.0", "-1", "99999999999", 
 dto(EXT, "{}");
 for (String j : common) dto(EXT, j);
 
+// ---- U-00d2a: the receive gate and the tokenizer (from the U-00d2 brief review, 2026-12-15) ----
+// Ktor RequestConverter: contentType() = ContentType.parse(header) (the last list item); the charset
+// is the first `charset` parameter through Charsets.forName, null when unknown (then UTF-8); the
+// JSON match ignores parameters. JacksonConverter: a Unicode charset or US-ASCII reads the bytes,
+// any other reads String(bytes, charset).
+java.util.Set<String> jacksonEncodings = new java.util.HashSet<>();
+for (com.fasterxml.jackson.core.JsonEncoding e : com.fasterxml.jackson.core.JsonEncoding.values()) jacksonEncodings.add(e.getJavaName());
+jacksonEncodings.add("US-ASCII");
+boolean isUnicode(java.nio.charset.Charset c) {
+    return jacksonEncodings.contains(c.name()) || c.equals(java.nio.charset.StandardCharsets.UTF_16) || c.equals(java.nio.charset.Charset.forName("UTF-32"));
+}
+String[] contentTypes = {
+    "application/json", "APPLICATION/JSON", "application/json; charset=UTF-8", "text/plain", "application/vnd.api+json", "application/",
+    "", "   ", "*", "*/*", "application / json", "application/json,", "application/json, ", ",", "application/json/x", "app lication/json",
+    "application/json;charset=ISO-8859-1;charset=UTF-8", "application/json; CHARSET=iso-8859-1", "application/json;charset=ISO-8859-1, application/json",
+    "application/json; charset=\"ISO-8859-1", "application/json; charset=\"IS\\O-8859-1\"", "application/json; charset=\"UTF-8\" x",
+    "application/json; charset=", "application/json;charset=bogus", "application/json\t", "text/plain, application/json", "application/json, text/plain",
+    "application/json; charset=\"UTF-8\"", "application/json;charset=latin1", "application/json;charset=US-ASCII", "application/json;charset=UTF-16",
+    "application/json;charset=windows-1252", "application/json ; charset = ISO-8859-1", "application/json;", "application/json;;", "application/json; x",
+    "application/json; =x", "application/json; charset=utf-8; charset=latin1", "Application/Json; Charset=Latin1", "application/json\u00a0", "\u00a0application/json",
+    "application/json\u0085", "application/*", "*/json", "application/json; charset=\"\"", "application/json; charset=\"a,b\"", "application/json; charset=ISO-8859-1,",
+    "application/json;q=0.5, text/plain", "/json", "application/json x"
+};
+for (String h : contentTypes) {
+    ObjectNode n = cases.addObject(); n.put("kind", "ktor_content_type"); n.put("input", h);
+    try {
+        io.ktor.http.ContentType ct = io.ktor.http.ContentType.Companion.parse(h);
+        ObjectNode v = n.putObject("value");
+        v.put("type", ct.getContentType()); v.put("subtype", ct.getContentSubtype());
+        v.put("json", ct.withoutParameters().match(io.ktor.http.ContentType.Application.INSTANCE.getJson()));
+        java.nio.charset.Charset cs = io.ktor.http.ContentTypesKt.charset(ct);
+        if (cs == null) v.putNull("charset"); else v.put("charset", cs.name());
+        java.nio.charset.Charset used = cs == null ? java.nio.charset.StandardCharsets.UTF_8 : cs;
+        v.put("path", isUnicode(used) ? "bytes" : "reader:" + used.name());
+        n.put("ok", true);
+        ObjectNode vv = (ObjectNode) n.remove("value"); n.set("value", vv);
+    } catch (Throwable t) { err(n, t); }
+}
+String[] charsetNames = {
+    "UTF-8", "utf8", "unicode-1-1-utf-8", "ISO-8859-1", "latin1", "l1", "ISO8859_1", "iso8859-1", "8859_1", "cp819", "IBM819", "csISOLatin1",
+    "iso-ir-100", "ISO_8859-1:1987", "819", "ISO_8859-1", "IBM-819", "ISO8859-1", "US-ASCII", "ascii", "us", "646", "default", "iso646-us",
+    "cp367", "ANSI_X3.4-1968", "ASCII", "iso-ir-6", "csASCII", "UTF-16", "UTF-16BE", "UTF-32", "windows-1252", "foo", "", " utf-8", "utf-8 ", "UTF_8"
+};
+for (String c : charsetNames) {
+    ObjectNode n = cases.addObject(); n.put("kind", "charset_for_name"); n.put("input", c);
+    try {
+        java.nio.charset.Charset cs = java.nio.charset.Charset.forName(c);
+        ObjectNode v = n.putObject("value"); v.put("name", cs.name()); v.put("bytesPath", isUnicode(cs));
+        n.put("ok", true); ObjectNode vv = (ObjectNode) n.remove("value"); n.set("value", vv);
+    } catch (Throwable t) { err(n, t); }
+}
+
+byte[] hx(String h) { h = h.replace(" ", ""); byte[] b = new byte[h.length() / 2]; for (int i = 0; i < b.length; i++) b[i] = (byte) Integer.parseInt(h.substring(2 * i, 2 * i + 2), 16); return b; }
+byte[] u8(String s) { return s.getBytes(java.nio.charset.StandardCharsets.UTF_8); }
+byte[] cat(byte[]... parts) { java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(); for (byte[] x : parts) o.writeBytes(x); return o.toByteArray(); }
+String hexOf(byte[] b) { StringBuilder sb = new StringBuilder(); for (byte x : b) sb.append(String.format("%02x", x & 0xff)); return sb.toString(); }
+// path: "bytes" = readValue(bytes); "latin1" = readValue(new String(bytes, ISO_8859_1))
+void raw(String cls, String path, byte[] body) {
+    ObjectNode n = cases.addObject(); n.put("kind", "jackson_raw"); n.put("class", cls); n.put("path", path); n.put("inputHex", hexOf(body));
+    try {
+        ObjectReader r = legacy.readerFor(legacy.constructType(Class.forName(cls)));
+        Object v = path.equals("bytes") ? r.readValue(body) : r.readValue(new String(body, java.nio.charset.StandardCharsets.ISO_8859_1));
+        n.put("ok", true);
+        if (v == null) n.putNull("value"); else n.set("value", legacy.readTree(legacy.writeValueAsString(v)));
+    } catch (Throwable t) { err(n, t); }
+}
+String UO = R + "UpdatedOffice", NO = D + "NewOffice";
+byte[] BOM = hx("efbbbf");
+byte[] OK = u8("{\"city\":\"R\",\"country\":\"N\"}");
+byte[] cityRaw(byte[] mid) { return cat(u8("{\"city\":\""), mid, u8("\",\"country\":\"N\"}")); }
+for (String path : new String[] { "bytes", "latin1" }) {
+    raw(UO, path, OK); raw(NO, path, OK);
+    raw(UO, path, cat(BOM, OK)); raw(UO, path, cat(BOM, BOM, OK)); raw(UO, path, cat(BOM, u8("{}"))); raw(UO, path, BOM);
+    raw(UO, path, cat(BOM, u8("5"))); raw(UO, path, cat(BOM, u8("{"))); raw(UO, path, new byte[0]); raw(UO, path, u8("null"));
+    for (String mid : new String[] { "c3a9", "f09f9880", "c0af", "e080af", "eda080", "f4908080", "f888808080", "c3", "ff", "e282", "09", "7f", "00", "1f", "0a", "c2a0", "85" })
+        raw(UO, path, cityRaw(hx(mid)));
+    raw(UO, path, cat(OK, hx("ff"))); raw(UO, path, cat(u8("{}"), hx("00"))); raw(UO, path, cat(OK, u8(" ] x")));
+    raw(UO, path, u8("{\"city\":\"R\",\u00a0\"country\":\"N\"}")); raw(UO, path, cat(u8("{\"city\":\"R\","), hx("85"), u8("\"country\":\"N\"}")));
+    raw(UO, path, cat(u8("{\"city\":\"R\","), hx("a0"), u8("\"country\":\"N\"}")));
+}
+// lexical and String-reader cases (bytes path)
+String[] cityValues = {
+    "01", "-01", "1.", ".5", "+1", "1e", "1e+", "-", "NaN", "Infinity", "-Infinity", "0x10", "1E400", "1e-400", "-0", "-0.0", "0.10", "1E+2", "3x",
+    "0", "12", "-7", "3.14", "2e3", "1.5E-3", "true", "false", "null", "[]", "{}", "[\"R\"]", "\"\"", "\" R \"", "'R'", "tru", "nul", "\"\\/\"", "\"\\'\"",
+    "\"\\x41\"", "\"\\U0041\"", "\"\\u00G0\"", "\"\\u0041\"", "\"\\n\\t\\b\\f\\r\\\"\\\\\"", "\"\\u00e9\"", "\"\\ud83d\\ude00\"", "\"\\u0000\"", "\"\\\"",
+    "1" + "0".repeat(999), "1" + "0".repeat(1000), "1." + "0".repeat(998), "1." + "0".repeat(999), "-" + "1".repeat(1000), "-" + "1".repeat(1001)
+};
+for (String c : cityValues) raw(UO, "bytes", u8("{\"city\":" + c + ",\"country\":\"N\"}"));
+String[] objects = {
+    "{\"city\":\"R\",\"country\":\"N\",}", "{\"city\":\"R\" \"country\":\"N\"}", "{\"city\":\"R\",,\"country\":\"N\"}", "{city:\"R\",\"country\":\"N\"}",
+    "/*c*/{\"city\":\"R\",\"country\":\"N\"}", "{\"city\":\"R\",\"country\":\"N\"]", "{\"city\":\"R\",\"country\":\"N\"", "{\"city\" \"R\",\"country\":\"N\"}",
+    "{\"city\":\"R\",\"country\":\"N\"}//c", "#{}", "{\"ci\\u0074y\":\"R\",\"country\":\"N\"}", "{\"city\":\"R\",\"country\":\"N\",\"x\":1}",
+    "{\"x\":1}", "{\"x\":1,\"city\":\"R\",\"country\":\"N\"}", "{\"city\":{},\"city\":\"S\",\"country\":\"N\"}", "{\"city\":null,\"city\":\"S\",\"country\":\"N\"}",
+    "{\"city\":\"R\",\"city\":\"S\",\"country\":\"N\"}", "{\"city\":\"S\",\"city\":null,\"country\":\"N\"}", "{\"city\":\"S\",\"city\":[],\"country\":\"N\"}",
+    "{\"city\":\"R\"}", "{\"country\":\"N\"}", "{\"city\":null,\"country\":\"N\"}", "{\"City\":\"R\",\"country\":\"N\"}",
+    "\f{\"city\":\"R\",\"country\":\"N\"}", "\u000b{\"city\":\"R\",\"country\":\"N\"}", "\t\r\n {\"city\":\"R\",\"country\":\"N\"} \n",
+    "]", "{} ]", "true", "\"3\"", "\"\"", "   ", "[{\"city\":\"R\",\"country\":\"N\"}]", "{\"city\":\"R\",\"country\":\"N\"}{", "{\"\":1,\"city\":\"R\",\"country\":\"N\"}",
+    "{\"city\":\"R\",\"country\":\"N\"} {\"city\":\"S\"}", "{\"city\":\"R\",\"country\":\"N\"}]", "{\"city\":1,\"country\":true}", "{\"city\":\"a\\u0000b\",\"country\":\"N\"}"
+};
+for (String o : objects) raw(UO, "bytes", u8(o));
+
 System.out.println(out.writerWithDefaultPrettyPrinter().writeValueAsString(cases));
 /exit

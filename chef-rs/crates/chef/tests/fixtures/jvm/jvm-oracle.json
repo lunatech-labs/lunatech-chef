@@ -5821,4 +5821,2090 @@
   "value" : {
     "attendancesCount" : 0
   }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "APPLICATION/JSON",
+  "ok" : true,
+  "value" : {
+    "type" : "APPLICATION",
+    "subtype" : "JSON",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; charset=UTF-8",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "UTF-8",
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "text/plain",
+  "ok" : true,
+  "value" : {
+    "type" : "text",
+    "subtype" : "plain",
+    "json" : false,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/vnd.api+json",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "vnd.api+json",
+    "json" : false,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/",
+  "ok" : false,
+  "error" : "io.ktor.http.BadContentTypeFormatException"
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "",
+  "ok" : true,
+  "value" : {
+    "type" : "*",
+    "subtype" : "*",
+    "json" : false,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "   ",
+  "ok" : true,
+  "value" : {
+    "type" : "*",
+    "subtype" : "*",
+    "json" : false,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "*",
+  "ok" : true,
+  "value" : {
+    "type" : "*",
+    "subtype" : "*",
+    "json" : false,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "*/*",
+  "ok" : true,
+  "value" : {
+    "type" : "*",
+    "subtype" : "*",
+    "json" : false,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application / json",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json,",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json, ",
+  "ok" : false,
+  "error" : "io.ktor.http.BadContentTypeFormatException"
+}, {
+  "kind" : "ktor_content_type",
+  "input" : ",",
+  "ok" : false,
+  "error" : "io.ktor.http.BadContentTypeFormatException"
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json/x",
+  "ok" : false,
+  "error" : "io.ktor.http.BadContentTypeFormatException"
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "app lication/json",
+  "ok" : false,
+  "error" : "io.ktor.http.BadContentTypeFormatException"
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json;charset=ISO-8859-1;charset=UTF-8",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "ISO-8859-1",
+    "path" : "reader:ISO-8859-1"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; CHARSET=iso-8859-1",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "ISO-8859-1",
+    "path" : "reader:ISO-8859-1"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json;charset=ISO-8859-1, application/json",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; charset=\"ISO-8859-1",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; charset=\"IS\\O-8859-1\"",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "ISO-8859-1",
+    "path" : "reader:ISO-8859-1"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; charset=\"UTF-8\" x",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; charset=",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json;charset=bogus",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json\t",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "text/plain, application/json",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json, text/plain",
+  "ok" : true,
+  "value" : {
+    "type" : "text",
+    "subtype" : "plain",
+    "json" : false,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; charset=\"UTF-8\"",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "UTF-8",
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json;charset=latin1",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "ISO-8859-1",
+    "path" : "reader:ISO-8859-1"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json;charset=US-ASCII",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "US-ASCII",
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json;charset=UTF-16",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "UTF-16",
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json;charset=windows-1252",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "windows-1252",
+    "path" : "reader:windows-1252"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json ; charset = ISO-8859-1",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "ISO-8859-1",
+    "path" : "reader:ISO-8859-1"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json;",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json;;",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; x",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; =x",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; charset=utf-8; charset=latin1",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "UTF-8",
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "Application/Json; Charset=Latin1",
+  "ok" : true,
+  "value" : {
+    "type" : "Application",
+    "subtype" : "Json",
+    "json" : true,
+    "charset" : "ISO-8859-1",
+    "path" : "reader:ISO-8859-1"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json ",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : " application/json",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : false,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/*",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "*",
+    "json" : false,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "*/json",
+  "ok" : true,
+  "value" : {
+    "type" : "*",
+    "subtype" : "json",
+    "json" : false,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; charset=\"\"",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; charset=\"a,b\"",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json; charset=ISO-8859-1,",
+  "ok" : true,
+  "value" : {
+    "type" : "application",
+    "subtype" : "json",
+    "json" : true,
+    "charset" : "ISO-8859-1",
+    "path" : "reader:ISO-8859-1"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json;q=0.5, text/plain",
+  "ok" : true,
+  "value" : {
+    "type" : "text",
+    "subtype" : "plain",
+    "json" : false,
+    "charset" : null,
+    "path" : "bytes"
+  }
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "/json",
+  "ok" : false,
+  "error" : "io.ktor.http.BadContentTypeFormatException"
+}, {
+  "kind" : "ktor_content_type",
+  "input" : "application/json x",
+  "ok" : false,
+  "error" : "io.ktor.http.BadContentTypeFormatException"
+}, {
+  "kind" : "charset_for_name",
+  "input" : "UTF-8",
+  "ok" : true,
+  "value" : {
+    "name" : "UTF-8",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "utf8",
+  "ok" : true,
+  "value" : {
+    "name" : "UTF-8",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "unicode-1-1-utf-8",
+  "ok" : true,
+  "value" : {
+    "name" : "UTF-8",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "ISO-8859-1",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "latin1",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "l1",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "ISO8859_1",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "iso8859-1",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "8859_1",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "cp819",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "IBM819",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "csISOLatin1",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "iso-ir-100",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "ISO_8859-1:1987",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "819",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "ISO_8859-1",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "IBM-819",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "ISO8859-1",
+  "ok" : true,
+  "value" : {
+    "name" : "ISO-8859-1",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "US-ASCII",
+  "ok" : true,
+  "value" : {
+    "name" : "US-ASCII",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "ascii",
+  "ok" : true,
+  "value" : {
+    "name" : "US-ASCII",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "us",
+  "ok" : true,
+  "value" : {
+    "name" : "US-ASCII",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "646",
+  "ok" : true,
+  "value" : {
+    "name" : "US-ASCII",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "default",
+  "ok" : false,
+  "error" : "java.nio.charset.UnsupportedCharsetException"
+}, {
+  "kind" : "charset_for_name",
+  "input" : "iso646-us",
+  "ok" : true,
+  "value" : {
+    "name" : "US-ASCII",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "cp367",
+  "ok" : true,
+  "value" : {
+    "name" : "US-ASCII",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "ANSI_X3.4-1968",
+  "ok" : true,
+  "value" : {
+    "name" : "US-ASCII",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "ASCII",
+  "ok" : true,
+  "value" : {
+    "name" : "US-ASCII",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "iso-ir-6",
+  "ok" : true,
+  "value" : {
+    "name" : "US-ASCII",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "csASCII",
+  "ok" : true,
+  "value" : {
+    "name" : "US-ASCII",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "UTF-16",
+  "ok" : true,
+  "value" : {
+    "name" : "UTF-16",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "UTF-16BE",
+  "ok" : true,
+  "value" : {
+    "name" : "UTF-16BE",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "UTF-32",
+  "ok" : true,
+  "value" : {
+    "name" : "UTF-32",
+    "bytesPath" : true
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "windows-1252",
+  "ok" : true,
+  "value" : {
+    "name" : "windows-1252",
+    "bytesPath" : false
+  }
+}, {
+  "kind" : "charset_for_name",
+  "input" : "foo",
+  "ok" : false,
+  "error" : "java.nio.charset.UnsupportedCharsetException"
+}, {
+  "kind" : "charset_for_name",
+  "input" : "",
+  "ok" : false,
+  "error" : "java.nio.charset.IllegalCharsetNameException"
+}, {
+  "kind" : "charset_for_name",
+  "input" : " utf-8",
+  "ok" : false,
+  "error" : "java.nio.charset.IllegalCharsetNameException"
+}, {
+  "kind" : "charset_for_name",
+  "input" : "utf-8 ",
+  "ok" : false,
+  "error" : "java.nio.charset.IllegalCharsetNameException"
+}, {
+  "kind" : "charset_for_name",
+  "input" : "UTF_8",
+  "ok" : false,
+  "error" : "java.nio.charset.UnsupportedCharsetException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "efbbbf7b2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "efbbbfefbbbf7b2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "efbbbf7b7d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "efbbbf",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "efbbbf35",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "efbbbf7b",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.io.JsonEOFException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "6e756c6c",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22c3a9222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "é",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22f09f9880222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "😀",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22c0af222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22e080af222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22eda080222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22f4908080222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22f888808080222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22c3222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22ff222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22e282222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2209222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a227f222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2200222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a221f222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a220a222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22c2a0222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : " ",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2285222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227dff",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b7d00",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227d205d2078",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222cc2a022636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c8522636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222ca022636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.domain.NewOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "efbbbf7b2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "efbbbfefbbbf7b2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "efbbbf7b7d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "efbbbf",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "efbbbf35",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "efbbbf7b",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "6e756c6c",
+  "ok" : true,
+  "value" : null
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a22c3a9222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "Ã©",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a22f09f9880222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "ð",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a22c0af222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "À¯",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a22e080af222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "à¯",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a22eda080222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "í ",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a22f4908080222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "ô",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a22f888808080222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "ø",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a22c3222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "Ã",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a22ff222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "ÿ",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a22e282222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "â",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a2209222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a227f222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a2200222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a221f222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a220a222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a22c2a0222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "Â ",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a2285222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227dff",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b7d00",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227d205d2078",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a2252222cc2a022636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a2252222c8522636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "latin1",
+  "inputHex" : "7b2263697479223a2252222ca022636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a30312c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2d30312c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a312e2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2e352c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2b312c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a31652c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a31652b2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2d2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a4e614e2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a496e66696e6974792c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2d496e66696e6974792c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a307831302c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a31453430302c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "1E400",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a31652d3430302c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "1e-400",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2d302c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "-0",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2d302e302c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "-0.0",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a302e31302c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "0.10",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a31452b322c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "1E+2",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a33782c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a302c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "0",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a31322c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "12",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2d372c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "-7",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a332e31342c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "3.14",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a3265332c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "2e3",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a312e35452d332c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "1.5E-3",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a747275652c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "true",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a66616c73652c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "false",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a6e756c6c2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a5b5d2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a7b7d2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a5b2252225d2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22205220222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : " R ",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2752272c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a7472752c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a6e756c2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a225c2f222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "/",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a225c27222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a225c783431222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a225c5530303431222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a225c7530304730222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.JsonMappingException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a225c7530303431222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "A",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a225c6e5c745c625c665c725c225c5c222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "\n\t\b\f\r\"\\",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a225c7530306539222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "é",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a225c75643833645c7564653030222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "😀",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a225c7530303030222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "\u0000",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a225c222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a313030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030302c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a31303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030302c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.exc.StreamConstraintsException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a312e30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030302c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "1.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a312e3030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030302c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2d313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131312c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "-1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2d31313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131312c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.exc.StreamConstraintsException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e222c7d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222022636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b636974793a2252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "2f2a632a2f7b2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e225d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e22",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.io.JsonEOFException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b226369747922202252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227d2f2f63",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "237b7d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263695c753030373479223a2252222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e222c2278223a317d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2278223a317d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2278223a312c2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a7b7d2c2263697479223a2253222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a6e756c6c2c2263697479223a2253222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "S",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c2263697479223a2253222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "S",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2253222c2263697479223a6e756c6c2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2253222c2263697479223a5b5d2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a6e756c6c2c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2243697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "0c7b2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "0b7b2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "090d0a207b2263697479223a2252222c22636f756e747279223a224e227d200a",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "5d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.core.JsonParseException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b7d205d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "74727565",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "223322",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "2222",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "202020",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "5b7b2263697479223a2252222c22636f756e747279223a224e227d5d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227d7b",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b22223a312c2263697479223a2252222c22636f756e747279223a224e227d",
+  "ok" : false,
+  "error" : "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException"
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227d207b2263697479223a2253227d",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a2252222c22636f756e747279223a224e227d5d",
+  "ok" : true,
+  "value" : {
+    "city" : "R",
+    "country" : "N"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a312c22636f756e747279223a747275657d",
+  "ok" : true,
+  "value" : {
+    "city" : "1",
+    "country" : "true"
+  }
+}, {
+  "kind" : "jackson_raw",
+  "class" : "com.lunatech.chef.api.routes.UpdatedOffice",
+  "path" : "bytes",
+  "inputHex" : "7b2263697479223a22615c753030303062222c22636f756e747279223a224e227d",
+  "ok" : true,
+  "value" : {
+    "city" : "a\u0000b",
+    "country" : "N"
+  }
 } ]

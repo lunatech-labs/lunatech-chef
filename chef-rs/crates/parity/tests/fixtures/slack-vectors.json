@@ -1,0 +1,63 @@
+{
+ "timestamp": "1797249600",
+ "secret": "golden-capture-signing-secret",
+ "wrong_secret": "wrong",
+ "steps": [
+  {
+   "step": 83,
+   "resolved": "payload={\"callback_id\": \"Amsterdam_Thursday\", \"actions\": [{\"name\": \"decision\", \"value\": \"11111111-1111-4111-8111-111111111111_true\"}]}",
+   "wire": "payload=%7B%22callback_id%22%3A%20%22Amsterdam_Thursday%22%2C%20%22actions%22%3A%20%5B%7B%22name%22%3A%20%22decision%22%2C%20%22value%22%3A%20%2211111111-1111-4111-8111-111111111111_true%22%7D%5D%7D",
+   "sig_valid": "v0=179bc5d8d45325c96969c4b31413962d57cbea406d2ab4136b360f25617b6fa8",
+   "sig_wrong": "v0=d59eb83792b751d2b57b5649fd77befc28f5e9b864f81aa51dc8b59194361b2e"
+  },
+  {
+   "step": 84,
+   "resolved": "payload={\"callback_id\": \"Rotterdam_Tuesday\", \"actions\": [{\"name\": \"decision\", \"value\": \"11111111-1111-4111-8111-111111111111_false\"}]}",
+   "wire": "payload=%7B%22callback_id%22%3A%20%22Rotterdam_Tuesday%22%2C%20%22actions%22%3A%20%5B%7B%22name%22%3A%20%22decision%22%2C%20%22value%22%3A%20%2211111111-1111-4111-8111-111111111111_false%22%7D%5D%7D",
+   "sig_valid": "v0=dcc3c5e3ecdba3a995a99b570b866ba2c31992fcaaa231e35c0490c27b0219db",
+   "sig_wrong": "v0=53bdb2a19fa161fe46ccac48859fd14e91f38d1328bd90662580d8f153be9aa7"
+  },
+  {
+   "step": 85,
+   "resolved": "payload={\"callback_id\": \"Rotterdam_Some_Office_Friday\", \"actions\": [{\"name\": \"decision\", \"value\": \"11111111-1111-4111-8111-111111111111_true\"}]}",
+   "wire": "payload=%7B%22callback_id%22%3A%20%22Rotterdam_Some_Office_Friday%22%2C%20%22actions%22%3A%20%5B%7B%22name%22%3A%20%22decision%22%2C%20%22value%22%3A%20%2211111111-1111-4111-8111-111111111111_true%22%7D%5D%7D",
+   "sig_valid": "v0=9005a42d5a2bac0ddc0ef9d0a81f2c05d010a9f2ec8b53a2c02f333c27b71602",
+   "sig_wrong": "v0=caac3a0c4a7b833cc06aceac61e6a6ab4727751cc25c79dbdc9c9c1c79bce1e7"
+  },
+  {
+   "step": 86,
+   "resolved": "payload={\"callback_id\": \"Rotterdam_Friday\", \"actions\": [{\"name\": \"decision\", \"value\": \"11111111-1111-4111-8111-111111111111_maybe\"}]}",
+   "wire": "payload=%7B%22callback_id%22%3A%20%22Rotterdam_Friday%22%2C%20%22actions%22%3A%20%5B%7B%22name%22%3A%20%22decision%22%2C%20%22value%22%3A%20%2211111111-1111-4111-8111-111111111111_maybe%22%7D%5D%7D",
+   "sig_valid": "v0=effa88b3bdd132b948b9c6e66bf7fe53bdba3d32c247b2fd01422ee5a68b7991",
+   "sig_wrong": "v0=7f1865629a66d6537ba917b195cd19b32c76d8e381a193aa4709f097dbe0142a"
+  },
+  {
+   "step": 87,
+   "resolved": "payload={\"callback_id\": \"Rotterdam_Friday\", \"actions\": [{\"name\": \"decision\", \"value\": \"11111111-1111-4111-8111-111111111111_true\"}]}",
+   "wire": "payload=%7B%22callback_id%22%3A%20%22Rotterdam_Friday%22%2C%20%22actions%22%3A%20%5B%7B%22name%22%3A%20%22decision%22%2C%20%22value%22%3A%20%2211111111-1111-4111-8111-111111111111_true%22%7D%5D%7D",
+   "sig_valid": "v0=3d96bdcc2edd9c1010044819a6b18cc797a0a15db4405c6f6696530c69416593",
+   "sig_wrong": "v0=c4668d5528d28e29dbf8f768a7aa97631e383dfceb0b5a88df885e97f956c530"
+  },
+  {
+   "step": 88,
+   "resolved": "payload={\"callback_id\": \"Rotterdam_Friday\", \"actions\": [{\"name\": \"decision\", \"value\": \"11111111-1111-4111-8111-111111111111_true\"}]}",
+   "wire": "payload=%7B%22callback_id%22%3A%20%22Rotterdam_Friday%22%2C%20%22actions%22%3A%20%5B%7B%22name%22%3A%20%22decision%22%2C%20%22value%22%3A%20%2211111111-1111-4111-8111-111111111111_true%22%7D%5D%7D",
+   "sig_valid": "v0=3d96bdcc2edd9c1010044819a6b18cc797a0a15db4405c6f6696530c69416593",
+   "sig_wrong": "v0=c4668d5528d28e29dbf8f768a7aa97631e383dfceb0b5a88df885e97f956c530"
+  },
+  {
+   "step": 89,
+   "resolved": "payload={\"callback_id\": \"Rotterdam_Friday\", \"actions\": [{\"name\": \"decision\", \"value\": \"11111111-1111-4111-8111-111111111111_true\"}]}",
+   "wire": "payload=%7B%22callback_id%22%3A%20%22Rotterdam_Friday%22%2C%20%22actions%22%3A%20%5B%7B%22name%22%3A%20%22decision%22%2C%20%22value%22%3A%20%2211111111-1111-4111-8111-111111111111_true%22%7D%5D%7D",
+   "sig_valid": "v0=3d96bdcc2edd9c1010044819a6b18cc797a0a15db4405c6f6696530c69416593",
+   "sig_wrong": "v0=c4668d5528d28e29dbf8f768a7aa97631e383dfceb0b5a88df885e97f956c530"
+  },
+  {
+   "step": 90,
+   "resolved": "foo=bar",
+   "wire": "foo=bar",
+   "sig_valid": "v0=7980be3dfef1db4a5a883592d6406b7a4f008a1542a8f736536765d65a719647",
+   "sig_wrong": "v0=a42ad71d2c371c9947bf6a432f79e64d11e13bf332eca7cbad28139c8ce94bca"
+  }
+ ]
+}

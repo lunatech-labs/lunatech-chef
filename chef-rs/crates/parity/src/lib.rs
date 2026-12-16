@@ -5,6 +5,7 @@
 
 pub mod client;
 pub mod compare;
+pub mod doubles;
 pub mod labels;
 pub mod manifest;
 pub mod outcome;

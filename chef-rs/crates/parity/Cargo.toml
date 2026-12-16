@@ -17,8 +17,10 @@ uuid.workspace = true
 regex.workspace = true
 hmac.workspace = true
 sha2.workspace = true
+zip.workspace = true
+quick-xml.workspace = true
 # The client needs the stream helpers and a timeout; only the harness asks for these features.
-tokio = { workspace = true, features = ["io-util", "time"] }
+tokio = { workspace = true, features = ["io-util", "time", "net"] }
 # The schema fixture (`parity::schema`, used by tests); the same features as the service.
 sqlx.workspace = true
 

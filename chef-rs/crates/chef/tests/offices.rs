@@ -632,16 +632,25 @@ async fn a_body_over_axums_default_limit_reaches_the_handler_as_in_ktor(pool: Pg
 
 #[sqlx::test(migrations = false)]
 async fn a_clock_far_ahead_leaves_every_seeded_lunch_alone(pool: PgPool) {
-    // with the service's today ten days on, no seeded lunch is after it (and the machine's own
-    // date, which is near the capture days, would still cancel D+3): the date is the clock's
-    let t = app(pool).await;
-    apply_seed(&t.pool).await;
-    t.clock.advance(10 * 86_400);
-    let admin = t.fake.token("admin").unwrap().unwrap();
+    // The service's today is 2099-01-11 and the lunches are around 2099-01-01. A delete that read
+    // the machine's own date (always before 2099) would cancel all of them, now and later: the
+    // date is the injected clock's.
+    let base = NaiveDate::from_ymd_opt(2099, 1, 1).unwrap();
+    let clock = SharedClock::at(chef::domain::clock::FixedClock::on(base).0);
+    let (addr, fake) = real_app(pool.clone(), &clock, "offices-far").await;
+    let (a, m, u) = (id(1), id(3), id(5));
+    seed_office(&pool, a, "A").await;
+    seed_menu(&pool, m).await;
+    seed_person(&pool, u).await;
+    for (n, d) in [(10u128, -1i64), (20, 0), (30, 1), (40, 3)] {
+        seed_lunch(&pool, id(n * 10), a, m, base + Duration::days(d), false, u).await;
+    }
+    clock.advance(10 * 86_400);
+    let admin = fake.token("admin").unwrap().unwrap();
     let r = http_call(
-        &t.addr,
+        &addr,
         "DELETE",
-        &format!("/offices/{}", id(1)),
+        &format!("/offices/{a}"),
         Some(&admin),
         None,
         b"",
@@ -650,7 +659,7 @@ async fn a_clock_far_ahead_leaves_every_seeded_lunch_alone(pool: PgPool) {
     assert_eq!(r.status, 200);
     for lunch in [100, 200, 300, 400] {
         assert_eq!(
-            lunch_flags(&t.pool, id(lunch)).await,
+            lunch_flags(&pool, id(lunch)).await,
             (false, false, false),
             "lunch {lunch}"
         );

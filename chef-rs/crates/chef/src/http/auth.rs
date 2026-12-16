@@ -91,9 +91,10 @@ impl FromRequestParts<AppState> for Principal {
         let (email, is_admin) = identity(&claims).ok_or_else(unauthorized)?;
         let user = store::users::by_email(&state.pool, &email)
             .await
-            .map_err(|e| {
-                // The response stays the legacy's empty 401; the cause is logged, without the email.
-                warn!("user lookup failed during authentication: {e}");
+            .map_err(|_| {
+                // The response stays the legacy's empty 401; a fixed label is logged: the database
+                // message could hold the email.
+                warn!("user lookup failed during authentication");
                 empty(StatusCode::UNAUTHORIZED)
             })?;
         Ok(Principal {

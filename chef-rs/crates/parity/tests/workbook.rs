@@ -124,3 +124,44 @@ fn what_is_not_a_report_is_an_error_not_a_panic() {
         assert!(decode_report_body(body).is_err(), "{body:?}");
     }
 }
+
+/// A one-sheet xlsx whose sheet part is `sheet_xml`.
+fn xlsx_with_sheet(sheet_xml: &str) -> Vec<u8> {
+    use std::io::Write;
+    let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    let opts = zip::write::SimpleFileOptions::default();
+    let mut put = |name: &str, body: &str| {
+        z.start_file(name, opts).unwrap();
+        z.write_all(body.as_bytes()).unwrap();
+    };
+    let main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    let rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    put(
+        "xl/workbook.xml",
+        &format!(
+            r#"<workbook xmlns="{main}" xmlns:r="{rel}"><sheets><sheet name="S" r:id="rId1"/></sheets></workbook>"#
+        ),
+    );
+    put(
+        "xl/_rels/workbook.xml.rels",
+        r#"<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>"#,
+    );
+    put("xl/worksheets/sheet1.xml", sheet_xml);
+    z.finish().unwrap().into_inner()
+}
+
+#[test]
+fn a_part_nested_absurdly_deep_is_an_error_not_a_stack_overflow() {
+    let main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    let deep = |n: usize| {
+        format!(
+            r#"<worksheet xmlns="{main}">{}<c r="A1"><v>1</v></c>{}</worksheet>"#,
+            "<a>".repeat(n),
+            "</a>".repeat(n)
+        )
+    };
+    let ok = dump_xlsx(&xlsx_with_sheet(&deep(200))).unwrap();
+    assert_eq!(ok[0]["cells"]["A1"], "1", "a deep but sane part is read");
+    let err = dump_xlsx(&xlsx_with_sheet(&deep(5000))).unwrap_err();
+    assert!(err.contains("nested deeper"), "{err}");
+}

@@ -354,6 +354,13 @@ fn bind_synthetic_does_not_overflow() {
     let mut l = labels();
     assert!(l.bind_synthetic("new-18446744073709551615").is_some());
     assert!(l.bind_synthetic("new-18446744073709551616").is_none());
+    // the number is kept whole: new-1001 is not new-1
+    let (one, big) = (
+        l.bind_synthetic("new-1").unwrap(),
+        l.bind_synthetic("new-1001").unwrap(),
+    );
+    assert_ne!(one, big);
+    assert_eq!(l.uuid_of("new-1001"), Some(big.to_string().as_str()));
     assert!(l.bind_synthetic("new-x").is_none());
 }
 

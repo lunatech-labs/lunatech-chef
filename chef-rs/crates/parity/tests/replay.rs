@@ -1231,3 +1231,118 @@ async fn the_workbook_hook_is_asked_only_for_a_spreadsheet_answer() {
     );
     assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 0);
 }
+
+#[tokio::test]
+async fn a_seeded_rows_label_keeps_its_rows_rule_from_running() {
+    let w = world(
+        "rows-seeded",
+        vec![
+            s(1, "U-A", "anonymous", "/a"),
+            s(2, "U-B", "anonymous", "/at/{{attendance:u:S1}}"),
+        ],
+        vec![
+            json!({"kind": "find", "after_step": 1, "actor": "admin", "path": "/schedules",
+                   "where": {"d": "x"}, "label": "schedule:S1"}),
+            json!({"kind": "rows", "after_step": 1, "actor": "admin", "path": "/att",
+                   "key_field": "scheduleUuid", "label": "attendance:u:{suffix}"}),
+        ],
+        vec![],
+    );
+    let (addr, log) = serve(events(), |seen| match seen.target.as_str() {
+        "/schedules" => json_reply(200, &json!([{"uuid": U2, "d": "x"}])),
+        "/att" => json_reply(200, &json!([{"uuid": U2, "scheduleUuid": U2}])),
+        _ => json_reply(200, &json!({"ok": true})),
+    })
+    .await;
+    let mut spy = Spy {
+        events: events(),
+        seed_before: BTreeMap::from([(1, (U1.to_owned(), "attendance:u:S1".to_owned()))]),
+        ..Spy::default()
+    };
+    let r = run(
+        &w,
+        &addr,
+        Selection::Unit("U-B".into()),
+        &tokens(),
+        &mut spy,
+    )
+    .await;
+    assert!(r.passes(), "{}", r.summary());
+    assert!(log.lock().unwrap().iter().all(|s| s.target != "/att"));
+    assert!(
+        log.lock()
+            .unwrap()
+            .iter()
+            .any(|s| s.target == format!("/at/{U1}"))
+    );
+    assert!(
+        r.rules
+            .iter()
+            .any(|x| x.label.starts_with("attendance:") && x.result == "seeded")
+    );
+}
+
+#[tokio::test]
+async fn a_rule_whose_answer_is_not_a_list_says_so_even_when_it_is_optional() {
+    let w = world(
+        "not-a-list",
+        vec![
+            s(1, "U-A", "anonymous", "/a"),
+            s(2, "U-B", "anonymous", "/b/{{office:R}}"),
+        ],
+        vec![
+            json!({"kind": "find", "after_step": 1, "actor": "admin", "path": "/offices",
+                    "where": {"city": "R"}, "label": "office:R", "optional": true}),
+        ],
+        vec![],
+    );
+    let (addr, _) = serve(events(), |_| {
+        json_reply(200, &json!({"uuid": U1, "city": "R"}))
+    })
+    .await;
+    let r = run(
+        &w,
+        &addr,
+        Selection::Unit("U-B".into()),
+        &tokens(),
+        &mut NoHooks,
+    )
+    .await;
+    assert!(
+        r.rules[0].result.contains("not a JSON list"),
+        "{:?}",
+        r.rules
+    );
+}
+
+#[test]
+fn a_template_binds_only_labels_with_a_suffix_and_a_selection_ignores_later_rules() {
+    let w = world(
+        "later-rule",
+        vec![
+            s(1, "U-A", "anonymous", "/x/{{office:R}}"),
+            s(2, "U-A", "anonymous", "/a"),
+        ],
+        vec![
+            json!({"kind": "find", "after_step": 2, "actor": "admin", "path": "/offices",
+                    "where": {"city": "R"}, "label": "office:R"}),
+            json!({"kind": "rows", "after_step": 2, "actor": "admin", "path": "/att",
+                    "key_field": "k", "label": "attendance:u:{suffix}"}),
+        ],
+        vec![],
+    );
+    assert!(parity::replay::binds_label(
+        &w.m.binds[1],
+        "attendance:u:S1"
+    ));
+    assert!(!parity::replay::binds_label(&w.m.binds[1], "attendance:u:"));
+    assert!(!parity::replay::binds_label(
+        &w.m.binds[1],
+        "attendance:x:S1"
+    ));
+    // step 1 uses a label whose rule is anchored at step 2, after it: not needed
+    let sel = std::collections::BTreeSet::from([1u32]);
+    assert!(parity::replay::needed_rules(&w.m, &w.sc, &sel).is_empty());
+    let sel = std::collections::BTreeSet::from([1u32, 2]);
+    assert_eq!(parity::replay::needed_rules(&w.m, &w.sc, &sel).len(), 1);
+}

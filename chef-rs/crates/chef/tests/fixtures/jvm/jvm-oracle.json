@@ -7740,6 +7740,278 @@
 }, {
   "kind" : "jackson",
   "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"S\",\"description\":\"isVegetarian\",\"isVegetarian\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "isVegetarian",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"S\",\"description\":\"isHalal\",\"isHalal\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "isHalal",
+    "isVegetarian" : false,
+    "isHalal" : true,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"S\",\"description\":\"hasNuts\",\"hasNuts\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "hasNuts",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : true,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"S\",\"description\":\"hasSeafood\",\"hasSeafood\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "hasSeafood",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : true,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"S\",\"description\":\"hasPork\",\"hasPork\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "hasPork",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : true,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"S\",\"description\":\"hasBeef\",\"hasBeef\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "hasBeef",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : true,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"S\",\"description\":\"isGlutenFree\",\"isGlutenFree\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "isGlutenFree",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : true,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
+  "input" : "{\"name\":\"S\",\"description\":\"isLactoseFree\",\"isLactoseFree\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "isLactoseFree",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"S\",\"description\":\"isVegetarian\",\"isVegetarian\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "isVegetarian",
+    "isVegetarian" : true,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"S\",\"description\":\"isHalal\",\"isHalal\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "isHalal",
+    "isVegetarian" : false,
+    "isHalal" : true,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"S\",\"description\":\"hasNuts\",\"hasNuts\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "hasNuts",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : true,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"S\",\"description\":\"hasSeafood\",\"hasSeafood\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "hasSeafood",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : true,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"S\",\"description\":\"hasPork\",\"hasPork\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "hasPork",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : true,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"S\",\"description\":\"hasBeef\",\"hasBeef\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "hasBeef",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : true,
+    "isGlutenFree" : false,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"S\",\"description\":\"isGlutenFree\",\"isGlutenFree\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "isGlutenFree",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : true,
+    "isLactoseFree" : false
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.routes.UpdatedDish",
+  "input" : "{\"name\":\"S\",\"description\":\"isLactoseFree\",\"isLactoseFree\":true}",
+  "ok" : true,
+  "value" : {
+    "name" : "S",
+    "description" : "isLactoseFree",
+    "isVegetarian" : false,
+    "isHalal" : false,
+    "hasNuts" : false,
+    "hasSeafood" : false,
+    "hasPork" : false,
+    "hasBeef" : false,
+    "isGlutenFree" : false,
+    "isLactoseFree" : true
+  }
+}, {
+  "kind" : "jackson",
+  "class" : "com.lunatech.chef.api.domain.NewDish",
   "input" : "{\"name\":\"S\",\"isVegetarian\":\"yes\",\"isVegetarian\":true}",
   "ok" : false,
   "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"

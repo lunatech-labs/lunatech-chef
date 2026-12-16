@@ -238,8 +238,10 @@ pub fn read_local_date(v: &Json) -> Result<Option<JavaLocalDate>, BodyError> {
             if t.is_empty() {
                 return Ok(None);
             }
-            let chars: Vec<char> = t.chars().collect();
-            let date = if chars.len() > 10 && chars[10] == 'T' {
+            // Java `length() > 10 && charAt(10) == 'T'`: UTF-16 units
+            let date = if t.encode_utf16().count() > 10
+                && t.encode_utf16().nth(10) == Some(u16::from(b'T'))
+            {
                 let t = t.strip_suffix('Z').unwrap_or(t);
                 local_date_time(t)
             } else {

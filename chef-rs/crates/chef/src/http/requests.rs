@@ -18,7 +18,8 @@ use super::readers::{
 use crate::domain::dates::JavaLocalDate;
 use crate::domain::requests::{
     NewAttendance, NewDish, NewMenuWithDishesUuid, NewOffice, NewRecurrentSchedule, NewSchedule,
-    NewUser, UpdatedAttendance, UpdatedExternalAttendance, UpdatedOffice, UpdatedUser,
+    NewUser, UpdatedAttendance, UpdatedDish, UpdatedExternalAttendance, UpdatedMenu, UpdatedOffice,
+    UpdatedRecurrentSchedule, UpdatedSchedule, UpdatedUser,
 };
 
 /// The fields of a root object; any other root (array, scalar) is an error.
@@ -144,7 +145,8 @@ fn read(kind: Kind, v: &Json) -> Result<Option<Val>, BodyError> {
 }
 
 /// The value of a parameter that never came: its default, `null` when nullable, the zero of a
-/// primitive; else the object cannot be built (`KotlinValueInstantiator.kt:60-103`).
+/// primitive; else the object cannot be built (`KotlinValueInstantiator.kt:60-103`). The defaults
+/// are why a partial update resets the fields it does not send (known defect D-1-12, kept).
 fn missing(param: &Param) -> Result<Option<Val>, BodyError> {
     match (param.kind, param.default) {
         (Kind::Str, true) => Ok(Some(Val::Str(String::new()))),
@@ -162,7 +164,7 @@ fn null_or_missing(name: &str) -> BodyError {
 /// The field loop of every request type (see the module doc): reads each known key in turn,
 /// checks nulls when every parameter has been seen once, then fills the parameters that never
 /// came. Returns one value per parameter, in the declared order.
-fn decode(root: &Json, params: &[Param]) -> Result<Vec<Option<Val>>, BodyError> {
+fn decode<const N: usize>(root: &Json, params: &[Param; N]) -> Result<[Option<Val>; N], BodyError> {
     let mut slots: Vec<Option<Option<Val>>> = params.iter().map(|_| None).collect();
     let mut built = false;
     for (name, value) in fields(root)? {
@@ -190,57 +192,56 @@ fn decode(root: &Json, params: &[Param]) -> Result<Vec<Option<Val>>, BodyError> 
             Some(None) => Err(null_or_missing(param.name)),
             Some(value) => Ok(value),
         })
-        .collect()
+        .collect::<Result<Vec<_>, _>>()?
+        .try_into()
+        .map_err(|_| BodyError::Convert("parameter count".into()))
 }
 
-// Accessors over the values `decode` returns; the kinds always match their `Param`.
+// Accessors over the values `decode` returns. Each decoder destructures `decode`'s array in the
+// order of its `Param` table, so a field can only meet its own kind.
 
-fn string(v: &mut Option<Val>) -> String {
-    match v.take() {
+fn string(v: Option<Val>) -> String {
+    match v {
         Some(Val::Str(s)) => s,
         _ => String::new(),
     }
 }
 
-fn boolean(v: &mut Option<Val>) -> bool {
-    matches!(v.take(), Some(Val::Bool(true)))
+fn boolean(v: Option<Val>) -> bool {
+    matches!(v, Some(Val::Bool(true)))
 }
 
-fn int(v: &mut Option<Val>) -> i32 {
-    match v.take() {
+fn int(v: Option<Val>) -> i32 {
+    match v {
         Some(Val::Int(i)) => i,
         _ => 0,
     }
 }
 
-fn uuid(v: &mut Option<Val>) -> Option<Uuid> {
-    match v.take() {
+fn uuid(v: Option<Val>) -> Option<Uuid> {
+    match v {
         Some(Val::Uuid(u)) => Some(u),
         _ => None,
     }
 }
 
-fn date(v: &mut Option<Val>) -> Option<JavaLocalDate> {
-    match v.take() {
-        Some(Val::Date(d)) => Some(d),
-        _ => None,
-    }
-}
-
-fn uuid_list(v: &mut Option<Val>) -> Vec<Option<Uuid>> {
-    match v.take() {
+fn uuid_list(v: Option<Val>) -> Vec<Option<Uuid>> {
+    match v {
         Some(Val::UuidList(l)) => l,
         _ => Vec::new(),
     }
 }
 
 /// Non-null fields: `decode` has already refused a `null` or a missing value.
-fn required_uuid(v: &mut Option<Val>, name: &str) -> Result<Uuid, BodyError> {
+fn required_uuid(v: Option<Val>, name: &str) -> Result<Uuid, BodyError> {
     uuid(v).ok_or_else(|| null_or_missing(name))
 }
 
-fn required_date(v: &mut Option<Val>, name: &str) -> Result<JavaLocalDate, BodyError> {
-    date(v).ok_or_else(|| null_or_missing(name))
+fn required_date(v: Option<Val>, name: &str) -> Result<JavaLocalDate, BodyError> {
+    match v {
+        Some(Val::Date(d)) => Ok(d),
+        _ => Err(null_or_missing(name)),
+    }
 }
 
 const DISH: [Param; 10] = [
@@ -256,32 +257,61 @@ const DISH: [Param; 10] = [
     with_default("isLactoseFree", Kind::Bool),
 ];
 
-/// `NewDish` and `UpdatedDish` (`domain/Dish.kt`, `routes/Dishes.kt:23`).
-pub fn dish(root: &Json) -> Result<NewDish, BodyError> {
-    let mut v = decode(root, &DISH)?;
+fn dish(root: &Json) -> Result<NewDish, BodyError> {
+    let [
+        name,
+        description,
+        veg,
+        halal,
+        nuts,
+        seafood,
+        pork,
+        beef,
+        gluten,
+        lactose,
+    ] = decode(root, &DISH)?;
     Ok(NewDish {
-        name: string(&mut v[0]),
-        description: string(&mut v[1]),
-        is_vegetarian: boolean(&mut v[2]),
-        is_halal: boolean(&mut v[3]),
-        has_nuts: boolean(&mut v[4]),
-        has_seafood: boolean(&mut v[5]),
-        has_pork: boolean(&mut v[6]),
-        has_beef: boolean(&mut v[7]),
-        is_gluten_free: boolean(&mut v[8]),
-        is_lactose_free: boolean(&mut v[9]),
+        name: string(name),
+        description: string(description),
+        is_vegetarian: boolean(veg),
+        is_halal: boolean(halal),
+        has_nuts: boolean(nuts),
+        has_seafood: boolean(seafood),
+        has_pork: boolean(pork),
+        has_beef: boolean(beef),
+        is_gluten_free: boolean(gluten),
+        is_lactose_free: boolean(lactose),
     })
+}
+
+/// `call.receive<NewDish>()` (`Dishes.kt:48`, `domain/Dish.kt`).
+pub fn new_dish(root: &Json) -> Result<NewDish, BodyError> {
+    dish(root)
+}
+
+/// `call.receive<UpdatedDish>()` (`Dishes.kt:72`, `routes/Dishes.kt:23`).
+pub fn updated_dish(root: &Json) -> Result<UpdatedDish, BodyError> {
+    dish(root)
 }
 
 const MENU: [Param; 2] = [p("name", Kind::Str), p("dishesUuids", Kind::UuidList)];
 
-/// `NewMenuWithDishesUuid` and `UpdatedMenu` (`domain/MenuWithDishesUuid.kt`, `routes/Menus.kt:24`).
-pub fn menu(root: &Json) -> Result<NewMenuWithDishesUuid, BodyError> {
-    let mut v = decode(root, &MENU)?;
+fn menu(root: &Json) -> Result<NewMenuWithDishesUuid, BodyError> {
+    let [name, dishes] = decode(root, &MENU)?;
     Ok(NewMenuWithDishesUuid {
-        name: string(&mut v[0]),
-        dishes_uuids: uuid_list(&mut v[1]),
+        name: string(name),
+        dishes_uuids: uuid_list(dishes),
     })
+}
+
+/// `call.receive<NewMenuWithDishesUuid>()` (`Menus.kt:41`).
+pub fn new_menu(root: &Json) -> Result<NewMenuWithDishesUuid, BodyError> {
+    menu(root)
+}
+
+/// `call.receive<UpdatedMenu>()` (`Menus.kt:71`, `routes/Menus.kt:24`).
+pub fn updated_menu(root: &Json) -> Result<UpdatedMenu, BodyError> {
+    menu(root)
 }
 
 const SCHEDULE: [Param; 3] = [
@@ -290,14 +320,23 @@ const SCHEDULE: [Param; 3] = [
     p("officeUuid", Kind::Uuid),
 ];
 
-/// `NewSchedule` and `UpdatedSchedule` (`domain/Schedule.kt`, `routes/Schedules.kt:29`).
-pub fn schedule(root: &Json) -> Result<NewSchedule, BodyError> {
-    let mut v = decode(root, &SCHEDULE)?;
+fn schedule(root: &Json) -> Result<NewSchedule, BodyError> {
+    let [menu, date, office] = decode(root, &SCHEDULE)?;
     Ok(NewSchedule {
-        menu_uuid: required_uuid(&mut v[0], "menuUuid")?,
-        date: required_date(&mut v[1], "date")?,
-        office_uuid: required_uuid(&mut v[2], "officeUuid")?,
+        menu_uuid: required_uuid(menu, "menuUuid")?,
+        date: required_date(date, "date")?,
+        office_uuid: required_uuid(office, "officeUuid")?,
     })
+}
+
+/// `call.receive<NewSchedule>()` (`Schedules.kt:51`).
+pub fn new_schedule(root: &Json) -> Result<NewSchedule, BodyError> {
+    schedule(root)
+}
+
+/// `call.receive<UpdatedSchedule>()` (`Schedules.kt:97`, `routes/Schedules.kt:29`).
+pub fn updated_schedule(root: &Json) -> Result<UpdatedSchedule, BodyError> {
+    schedule(root)
 }
 
 const RECURRENT_SCHEDULE: [Param; 4] = [
@@ -307,16 +346,24 @@ const RECURRENT_SCHEDULE: [Param; 4] = [
     p("nextDate", Kind::Date),
 ];
 
-/// `NewRecurrentSchedule` and `UpdatedRecurrentSchedule` (`domain/RecurrentSchedule.kt`,
-/// `routes/RecurrentSchedules.kt:25`).
-pub fn recurrent_schedule(root: &Json) -> Result<NewRecurrentSchedule, BodyError> {
-    let mut v = decode(root, &RECURRENT_SCHEDULE)?;
+fn recurrent_schedule(root: &Json) -> Result<NewRecurrentSchedule, BodyError> {
+    let [menu, office, days, next] = decode(root, &RECURRENT_SCHEDULE)?;
     Ok(NewRecurrentSchedule {
-        menu_uuid: required_uuid(&mut v[0], "menuUuid")?,
-        office_uuid: required_uuid(&mut v[1], "officeUuid")?,
-        repetition_days: int(&mut v[2]),
-        next_date: required_date(&mut v[3], "nextDate")?,
+        menu_uuid: required_uuid(menu, "menuUuid")?,
+        office_uuid: required_uuid(office, "officeUuid")?,
+        repetition_days: int(days),
+        next_date: required_date(next, "nextDate")?,
     })
+}
+
+/// `call.receive<NewRecurrentSchedule>()` (`RecurrentSchedules.kt:43`).
+pub fn new_recurrent_schedule(root: &Json) -> Result<NewRecurrentSchedule, BodyError> {
+    recurrent_schedule(root)
+}
+
+/// `call.receive<UpdatedRecurrentSchedule>()` (`RecurrentSchedules.kt:67`).
+pub fn updated_recurrent_schedule(root: &Json) -> Result<UpdatedRecurrentSchedule, BodyError> {
+    recurrent_schedule(root)
 }
 
 const NEW_USER: [Param; 4] = [
@@ -326,14 +373,14 @@ const NEW_USER: [Param; 4] = [
     with_default("optOutLunches", Kind::Bool),
 ];
 
-/// `NewUser` (`domain/User.kt`).
+/// `call.receive<NewUser>()` (`Users.kt:46`, `domain/User.kt`).
 pub fn new_user(root: &Json) -> Result<NewUser, BodyError> {
-    let mut v = decode(root, &NEW_USER)?;
+    let [name, email, office, opt_out] = decode(root, &NEW_USER)?;
     Ok(NewUser {
-        name: string(&mut v[0]),
-        email_address: string(&mut v[1]),
-        office_uuid: uuid(&mut v[2]),
-        opt_out_lunches: boolean(&mut v[3]),
+        name: string(name),
+        email_address: string(email),
+        office_uuid: uuid(office),
+        opt_out_lunches: boolean(opt_out),
     })
 }
 
@@ -342,12 +389,12 @@ const UPDATED_USER: [Param; 2] = [
     with_default("optOutLunches", Kind::Bool),
 ];
 
-/// `UpdatedUser` (`routes/Users.kt:27`).
+/// `call.receive<UpdatedUser>()` (`Users.kt:77`, `routes/Users.kt:27`).
 pub fn updated_user(root: &Json) -> Result<UpdatedUser, BodyError> {
-    let mut v = decode(root, &UPDATED_USER)?;
+    let [office, opt_out] = decode(root, &UPDATED_USER)?;
     Ok(UpdatedUser {
-        office_uuid: uuid(&mut v[0]),
-        opt_out_lunches: boolean(&mut v[1]),
+        office_uuid: uuid(office),
+        opt_out_lunches: boolean(opt_out),
     })
 }
 
@@ -357,32 +404,32 @@ const NEW_ATTENDANCE: [Param; 3] = [
     p("isAttending", Kind::Bool),
 ];
 
-/// `NewAttendance` (`domain/Attendance.kt`).
+/// `call.receive<NewAttendance>()` (`Attendances.kt:34`, `domain/Attendance.kt`).
 pub fn new_attendance(root: &Json) -> Result<NewAttendance, BodyError> {
-    let mut v = decode(root, &NEW_ATTENDANCE)?;
+    let [schedule, user, attending] = decode(root, &NEW_ATTENDANCE)?;
     Ok(NewAttendance {
-        schedule_uuid: required_uuid(&mut v[0], "scheduleUuid")?,
-        user_uuid: required_uuid(&mut v[1], "userUuid")?,
-        is_attending: boolean(&mut v[2]),
+        schedule_uuid: required_uuid(schedule, "scheduleUuid")?,
+        user_uuid: required_uuid(user, "userUuid")?,
+        is_attending: boolean(attending),
     })
 }
 
 const UPDATED_ATTENDANCE: [Param; 1] = [p("isAttending", Kind::Bool)];
 
-/// `UpdatedAttendance` (`routes/Attendances.kt:23`).
+/// `call.receive<UpdatedAttendance>()` (`Attendances.kt:50`, `routes/Attendances.kt:23`).
 pub fn updated_attendance(root: &Json) -> Result<UpdatedAttendance, BodyError> {
-    let mut v = decode(root, &UPDATED_ATTENDANCE)?;
+    let [attending] = decode(root, &UPDATED_ATTENDANCE)?;
     Ok(UpdatedAttendance {
-        is_attending: boolean(&mut v[0]),
+        is_attending: boolean(attending),
     })
 }
 
 const UPDATED_EXTERNAL_ATTENDANCE: [Param; 1] = [p("attendancesCount", Kind::Int)];
 
-/// `UpdatedExternalAttendance` (`routes/ExternalAttendances.kt:16`).
+/// `call.receive<UpdatedExternalAttendance>()` (`ExternalAttendances.kt:33`).
 pub fn updated_external_attendance(root: &Json) -> Result<UpdatedExternalAttendance, BodyError> {
-    let mut v = decode(root, &UPDATED_EXTERNAL_ATTENDANCE)?;
+    let [count] = decode(root, &UPDATED_EXTERNAL_ATTENDANCE)?;
     Ok(UpdatedExternalAttendance {
-        attendances_count: int(&mut v[0]),
+        attendances_count: int(count),
     })
 }

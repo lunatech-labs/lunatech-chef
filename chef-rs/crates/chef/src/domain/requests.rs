@@ -1,7 +1,9 @@
 //! The request types the legacy routes receive (`call.receive<T>()`), as plain data. Decoding them
 //! from a body is `http::requests`' job; `store` takes them as the legacy services take
 //! `routes.Updated*` (lead, 2026-12-15). Fields, names and nullability are the legacy data
-//! classes'.
+//! classes'. Where an `Updated*` class has exactly the fields of its `New*` class, it is a type
+//! alias (`UpdatedDish`, `UpdatedMenu`, `UpdatedSchedule`, `UpdatedRecurrentSchedule`); each has its
+//! own decoder in `http::requests`.
 
 use uuid::Uuid;
 

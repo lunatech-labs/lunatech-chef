@@ -6,8 +6,9 @@
 use chef::domain::dates::JavaLocalDate;
 use chef::http::json::{Json, Source, parse_root};
 use chef::http::requests::{
-    dish, menu, new_attendance, new_user, recurrent_schedule, schedule, updated_attendance,
-    updated_external_attendance, updated_user,
+    new_attendance, new_dish, new_menu, new_recurrent_schedule, new_schedule, new_user,
+    updated_attendance, updated_dish, updated_external_attendance, updated_menu,
+    updated_recurrent_schedule, updated_schedule, updated_user,
 };
 use serde_json::{Value, json};
 use uuid::Uuid;
@@ -38,19 +39,19 @@ fn uo(uuid: Option<Uuid>) -> Value {
 fn decode_as(class: &str, root: &Json) -> Option<Option<Value>> {
     let short = class.rsplit('.').next().unwrap();
     let v = match short {
-        "NewDish" | "UpdatedDish" => dish(root).ok().map(|x| {
+        "NewDish" | "UpdatedDish" => if short == "NewDish" { new_dish(root) } else { updated_dish(root) }.ok().map(|x| {
             json!({"name": x.name, "description": x.description, "isVegetarian": x.is_vegetarian,
                    "isHalal": x.is_halal, "hasNuts": x.has_nuts, "hasSeafood": x.has_seafood,
                    "hasPork": x.has_pork, "hasBeef": x.has_beef, "isGlutenFree": x.is_gluten_free,
                    "isLactoseFree": x.is_lactose_free})
         }),
-        "NewMenuWithDishesUuid" | "UpdatedMenu" => menu(root).ok().map(|x| {
+        "NewMenuWithDishesUuid" | "UpdatedMenu" => if short == "UpdatedMenu" { updated_menu(root) } else { new_menu(root) }.ok().map(|x| {
             json!({"name": x.name, "dishesUuids": x.dishes_uuids.into_iter().map(uo).collect::<Vec<_>>()})
         }),
-        "NewSchedule" | "UpdatedSchedule" => schedule(root).ok().map(|x| {
+        "NewSchedule" | "UpdatedSchedule" => if short == "NewSchedule" { new_schedule(root) } else { updated_schedule(root) }.ok().map(|x| {
             json!({"menuUuid": u(x.menu_uuid), "date": d(x.date), "officeUuid": u(x.office_uuid)})
         }),
-        "NewRecurrentSchedule" | "UpdatedRecurrentSchedule" => recurrent_schedule(root).ok().map(|x| {
+        "NewRecurrentSchedule" | "UpdatedRecurrentSchedule" => if short == "NewRecurrentSchedule" { new_recurrent_schedule(root) } else { updated_recurrent_schedule(root) }.ok().map(|x| {
             json!({"menuUuid": u(x.menu_uuid), "officeUuid": u(x.office_uuid),
                    "repetitionDays": x.repetition_days, "nextDate": d(x.next_date)})
         }),
@@ -119,7 +120,7 @@ fn oracle_jackson_thirteen_types() {
         wrong.len(),
         wrong.join("\n")
     );
-    assert_eq!(checked, 580, "every jackson case of the 13 types");
+    assert_eq!(checked, 596, "every jackson case of the 13 types");
     assert_eq!(
         late, 6,
         "only late values that decode to null in a non-null field are outside the boundary"

@@ -13,7 +13,7 @@ use axum::response::Response;
 use uuid::Uuid;
 
 use super::errors::text;
-pub use crate::domain::dates::JavaLocalDate;
+use crate::domain::dates::JavaLocalDate;
 
 /// Any input the legacy rejects at this level (a 400 in the routes).
 #[derive(Debug, Clone, PartialEq, Eq)]

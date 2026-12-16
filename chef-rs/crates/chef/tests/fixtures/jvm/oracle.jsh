@@ -306,6 +306,10 @@ for (String[] c : new String[][] {
         { EXTN, "{\"attendancesCount\":3,\"attendancesCount\":\" \"}" },
         { NATT, "{\"scheduleUuid\":\"" + U + "\",\"userUuid\":\"" + U + "\",\"isAttending\":true,\"isAttending\":\"yes\"}" } })
     dto(c[0], c[1]);
+// added from the U-00d2b break-it check: each dish flag alone, so the fields cannot be swapped
+for (String c : new String[] { ND, R + "UpdatedDish" })
+    for (String f : new String[] { "isVegetarian", "isHalal", "hasNuts", "hasSeafood", "hasPork", "hasBeef", "isGlutenFree", "isLactoseFree" })
+        dto(c, "{\"name\":\"S\",\"description\":\"" + f + "\",\"" + f + "\":true}");
 // Build time and duplicates, with and without defaults
 for (String[] c : new String[][] {
         { ND, "{\"name\":\"S\",\"isVegetarian\":\"yes\",\"isVegetarian\":true}" }, { ND, "{\"name\":null,\"name\":\"S\"}" },

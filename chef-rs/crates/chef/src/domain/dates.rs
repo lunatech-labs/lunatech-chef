@@ -24,32 +24,6 @@ pub fn ymd_opt<S: Serializer>(date: &Option<NaiveDate>, s: S) -> Result<S::Ok, S
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use serde::Serialize;
-
-    #[derive(Serialize)]
-    struct Row {
-        #[serde(serialize_with = "ymd")]
-        date: NaiveDate,
-        #[serde(serialize_with = "ymd_opt")]
-        next: Option<NaiveDate>,
-    }
-
-    #[test]
-    fn dates_are_year_month_day_arrays() {
-        let row = Row {
-            date: NaiveDate::from_ymd_opt(2026, 1, 5).unwrap(),
-            next: None,
-        };
-        assert_eq!(
-            serde_json::to_string(&row).unwrap(),
-            r#"{"date":[2026,1,5],"next":null}"#
-        );
-    }
-}
-
 /// A `java.time.LocalDate`: years ±999,999,999, beyond what chrono holds.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct JavaLocalDate {
@@ -86,7 +60,7 @@ impl std::fmt::Display for JavaLocalDate {
 impl JavaLocalDate {
     /// `LocalDate.of(year, month, day)`: years ±999,999,999, a real (proleptic Gregorian) date.
     pub fn of(year: i64, month: i64, day: i64) -> Option<JavaLocalDate> {
-        if year.abs() > 999_999_999 || !(1..=12).contains(&month) || day < 1 {
+        if !(-999_999_999..=999_999_999).contains(&year) || !(1..=12).contains(&month) || day < 1 {
             return None;
         }
         let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
@@ -119,5 +93,31 @@ impl JavaLocalDate {
         let month = if mp < 10 { mp + 3 } else { mp - 9 };
         let year = yoe + era * 400 + i64::from(month <= 2);
         JavaLocalDate::of(year, month, day)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde::Serialize;
+
+    #[derive(Serialize)]
+    struct Row {
+        #[serde(serialize_with = "ymd")]
+        date: NaiveDate,
+        #[serde(serialize_with = "ymd_opt")]
+        next: Option<NaiveDate>,
+    }
+
+    #[test]
+    fn dates_are_year_month_day_arrays() {
+        let row = Row {
+            date: NaiveDate::from_ymd_opt(2026, 1, 5).unwrap(),
+            next: None,
+        };
+        assert_eq!(
+            serde_json::to_string(&row).unwrap(),
+            r#"{"date":[2026,1,5],"next":null}"#
+        );
     }
 }

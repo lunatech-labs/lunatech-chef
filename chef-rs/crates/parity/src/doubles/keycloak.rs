@@ -57,7 +57,9 @@ fn jwks() -> Result<Value, String> {
         .get("rsa2048")
         .cloned()
         .ok_or("jwk-public.json has no rsa2048")?;
-    key["kid"] = json!(KEY_ID);
+    key.as_object_mut()
+        .ok_or("the rsa2048 entry of jwk-public.json is not an object")?
+        .insert("kid".to_owned(), json!(KEY_ID));
     Ok(json!({"keys": [key]}))
 }
 
@@ -116,7 +118,7 @@ impl FakeKeycloak {
         let (_, email, verified, roles) = USERS.iter().find(|u| u.0 == actor)?;
         let now = self.clock.now();
         Some(json!({
-            "iss": self.issuer, "aud": self.client_id, "iat": now, "exp": now + LIFETIME,
+            "iss": self.issuer, "aud": self.client_id, "iat": now, "exp": now.saturating_add(LIFETIME),
             "email": email, "email_verified": verified, "roles": roles,
         }))
     }

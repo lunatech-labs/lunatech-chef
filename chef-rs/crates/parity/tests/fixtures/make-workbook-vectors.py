@@ -1,7 +1,7 @@
 """Builds workbook-vectors.json: crafted .xlsx files, the dump the capture's own `dump_xlsx`
 (`.modernisation/golden/capture/capture.py:139-167`) gives for each, and `base64.b64decode`
 results. Run: python3 make-workbook-vectors.py (writes next to this file). Test data only."""
-import base64, binascii, io, json, re, sys, zipfile
+import base64, binascii, io, json, random, re, sys, zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -94,7 +94,11 @@ add("duplicate reference keeps the last, nested cells and rows", xlsx([("D", "xl
 add("no shared strings part, empty sheet", xlsx([("Empty", "xl/worksheets/sheet1.xml", "", "rId1")], rels={"rId1": "worksheets/sheet1.xml"}))
 add("a sheet without a name", xlsx([("", "xl/worksheets/sheet1.xml", rows('<c r="A1"><v>1</v></c>'), "rId1")], rels={"rId1": "worksheets/sheet1.xml"},
     workbook='<workbook xmlns="%s" xmlns:r="%s"><sheets><sheet sheetId="1" r:id="rId1"/></sheets></workbook>' % (MAIN, REL)))
+add("cells at any depth", xlsx([("N", "xl/worksheets/sheet1.xml", '<foo><bar><c r="A1" t="inlineStr"><is><t>deep</t></is></c></bar></foo>', "rId1")],
+    rels={"rId1": "worksheets/sheet1.xml"}))
 # failures
+add("a sheet with an unprefixed id only", xlsx([("S", "xl/worksheets/sheet1.xml", "", "rId1")], rels={"rId1": "worksheets/sheet1.xml"},
+    workbook='<workbook xmlns="%s" xmlns:r="%s"><sheets><sheet name="S" sheetId="1" id="rId1"/></sheets></workbook>' % (MAIN, REL)), error=True)
 add("shared string index out of range", xlsx([("S", "xl/worksheets/sheet1.xml", rows('<c r="A1" t="s"><v>7</v></c>'), "rId1")],
     shared=sst("<si><t>x</t></si>"), rels={"rId1": "worksheets/sheet1.xml"}), error=True)
 add("shared string cell without an index", xlsx([("S", "xl/worksheets/sheet1.xml", rows('<c r="A1" t="s"><v/></c>'), "rId1")],
@@ -109,11 +113,19 @@ with zipfile.ZipFile(buf, "w") as f:
 add("zip without a workbook", buf.getvalue(), error=True)
 
 b64 = []
-for raw in [b"QQ==", b"QUI=", b"QUJD", b"QUJD\nREVG\n", b"QU JD", b"QQ", b"QQ=", b"Q", b"QUJDRA", b"QUJDRA=", b"QUJDRA==", b"QQ==QUJD", b"QQ==junk", b"=", b"", b"****", b"QUJD!REVG", b"QUJD-REVG", b"QUJD\r\nREVG==", b"QQ===", b"Q=Q=", b"UEsDBBQ="]:
+for raw in [b"QQ==", b"QUI=", b"QUJD", b"QUJD\nREVG\n", b"QU JD", b"QQ", b"QQ=", b"Q", b"QUJDRA", b"QUJDRA=", b"QUJDRA==", b"QQ==QUJD", b"QQ==junk", b"=", b"", b"****", b"QUJD!REVG", b"QUJD-REVG", b"QUJD\r\nREVG==", b"QQ===", b"Q=Q=", b"UEsDBBQ=", b"AAAA=BBBB", b"=AAAA", b"A=AAA", b"AAAA====AAAA", b"QQ==\nQUJD", b"QUJDRA==\n"]:
     try:
         b64.append({"input": raw.decode("latin1"), "bytes_hex": base64.b64decode(raw).hex()})
     except (binascii.Error, ValueError):
         b64.append({"input": raw.decode("latin1"), "error": True})
 
-(here / "workbook-vectors.json").write_text(json.dumps({"workbooks": cases, "base64": b64}, indent=1, sort_keys=True))
+rng = random.Random(7)
+for _ in range(400):
+    raw = "".join(rng.choice("AQJD=\n! +/") for _ in range(rng.randint(0, 12))).encode()
+    try:
+        b64.append({"input": raw.decode("latin1"), "bytes_hex": base64.b64decode(raw).hex()})
+    except (binascii.Error, ValueError):
+        b64.append({"input": raw.decode("latin1"), "error": True})
+
+(here / "workbook-vectors.json").write_text(json.dumps({"python": sys.version, "workbooks": cases, "base64": b64}, indent=1, sort_keys=True))
 print(len(cases), "workbooks,", len(b64), "base64 vectors")

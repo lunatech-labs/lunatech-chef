@@ -10,6 +10,10 @@ use quick_xml::name::ResolveResult;
 use quick_xml::reader::NsReader;
 use serde_json::{Value, json};
 
+/// The largest part and the deepest nesting the dump reads: a report is far smaller.
+const MAX_PART: usize = 64 * 1024 * 1024;
+const MAX_DEPTH: usize = 256;
+
 const MAIN_NS: &str = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
 const REL_NS: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 
@@ -103,6 +107,9 @@ fn parse(xml: &[u8], part: &str) -> Result<El, String> {
         let empty = matches!(&event, Event::Empty(_));
         match event {
             Event::Start(e) | Event::Empty(e) => {
+                if stack.len() >= MAX_DEPTH {
+                    return Err(format!("{part}: nested deeper than {MAX_DEPTH}"));
+                }
                 let mut el = El {
                     ns,
                     name: e.local_name().as_ref().to_owned(),
@@ -159,10 +166,14 @@ fn close(stack: &mut Vec<El>, root: &mut Option<El>) {
 }
 
 fn part(zip: &mut zip::ZipArchive<Cursor<&[u8]>>, name: &str) -> Result<Vec<u8>, String> {
-    let mut f = zip.by_name(name).map_err(|e| format!("{name}: {e}"))?;
+    let f = zip.by_name(name).map_err(|e| format!("{name}: {e}"))?;
     let mut out = Vec::new();
-    f.read_to_end(&mut out)
+    f.take(MAX_PART as u64 + 1)
+        .read_to_end(&mut out)
         .map_err(|e| format!("{name}: {e}"))?;
+    if out.len() > MAX_PART {
+        return Err(format!("{name}: larger than {MAX_PART} bytes"));
+    }
     Ok(out)
 }
 
@@ -254,11 +265,13 @@ pub fn dump_xlsx(blob: &[u8]) -> Result<Value, String> {
     Ok(Value::Array(out))
 }
 
-/// `base64.b64decode(data)` (not strict): characters outside the alphabet, newlines included,
-/// are discarded; a wrong length, missing padding or data after the padding is an error.
+/// `base64.b64decode(data)` (not strict) as CPython 3.15 answers it (the vectors say so, 400 random
+/// strings included): characters outside the alphabet, newlines included, are discarded; a `=`
+/// anywhere is ignored, except that the data characters must make whole groups: a remainder of
+/// 2 or 3 needs that many `=` after the last data character, a remainder of 1 is an error.
 pub fn b64decode(data: &[u8]) -> Result<Vec<u8>, String> {
     let mut sextets: Vec<u8> = Vec::with_capacity(data.len());
-    let mut pads = 0usize;
+    let mut trailing_pads = 0usize;
     for &b in data {
         let v = match b {
             b'A'..=b'Z' => b - b'A',
@@ -267,31 +280,22 @@ pub fn b64decode(data: &[u8]) -> Result<Vec<u8>, String> {
             b'+' => 62,
             b'/' => 63,
             b'=' => {
-                pads += 1;
+                trailing_pads += 1;
                 continue;
             }
             _ => continue,
         };
-        if pads > 0 {
-            // newer Pythons (3.13+) refuse data after padding; the vectors come from the one
-            // that built them
-            return Err("excess data after padding".into());
-        }
+        trailing_pads = 0;
         sextets.push(v);
     }
-    let missing = match sextets.len() % 4 {
-        0 => 0,
-        1 => return Err("incorrect padding".into()),
-        r => 4 - r,
-    };
-    if pads < missing {
+    let rest = sextets.len() % 4;
+    if rest == 1 || (rest > 1 && trailing_pads < 4 - rest) {
         return Err("incorrect padding".into());
     }
     let mut out = Vec::with_capacity(sextets.len() * 3 / 4);
     for q in sextets.chunks(4) {
         let n = q.iter().fold(0u32, |a, &s| (a << 6) | u32::from(s)) << (6 * (4 - q.len()));
-        let bytes = [(n >> 16) as u8, (n >> 8) as u8, n as u8];
-        out.extend_from_slice(&bytes[..q.len() - 1]);
+        out.extend_from_slice(&[(n >> 16) as u8, (n >> 8) as u8, n as u8][..q.len() - 1]);
     }
     Ok(out)
 }

@@ -55,6 +55,30 @@ impl Client {
         self.read().await
     }
 
+    /// Like `send`, with the message as bytes (an 8-bit body, a headerless part).
+    async fn send_bytes(&mut self, from: &str, to: &[&str], message: &[u8]) {
+        assert!(
+            self.cmd(&format!("MAIL FROM:<{from}>"))
+                .await
+                .starts_with("250")
+        );
+        for t in to {
+            assert!(self.cmd(&format!("RCPT TO:<{t}>")).await.starts_with("250"));
+        }
+        assert!(self.cmd("DATA").await.starts_with("354"));
+        for line in message.split(|b| *b == b'\n') {
+            let mut l = if line.starts_with(b".") {
+                vec![b'.']
+            } else {
+                vec![]
+            };
+            l.extend_from_slice(line);
+            l.extend_from_slice(b"\r\n");
+            self.w.write_all(&l).await.unwrap();
+        }
+        assert!(self.cmd(".").await.starts_with("250"));
+    }
+
     /// A whole transaction: `MAIL`, `RCPT`s, `DATA` with the bytes of `message` dot-stuffed.
     async fn send(&mut self, from: &str, to: &[&str], message: &str) {
         assert!(
@@ -396,4 +420,265 @@ async fn the_plain_text_is_the_text_whatever_the_order_of_the_alternatives() {
     let msg = "From: a@x.y\nTo: b@x.y\nSubject: s\nContent-Type: multipart/alternative; boundary=\"alt\"\n\n--alt\nContent-Type: text/html\n\n<p>html</p>\n--alt\nContent-Type: text/plain\n\nplain\n--alt--\n";
     c.send("a@x.y", &["b@x.y"], msg).await;
     assert_eq!(observed_of(&sink)["text"], "plain");
+}
+
+#[tokio::test]
+async fn an_8bit_body_arrives_as_it_was_sent() {
+    let sink = SmtpSink::start().await.unwrap();
+    let mut c = Client::connect(&sink).await;
+    let mut msg = b"From: a@x.y\nTo: b@x.y\nSubject: s\nContent-Type: text/plain; charset=ISO-8859-1\nContent-Transfer-Encoding: 8bit\n\ncaf".to_vec();
+    msg.push(0xE9);
+    msg.extend_from_slice(b"\n");
+    c.send_bytes("a@x.y", &["b@x.y"], &msg).await;
+    assert_eq!(observed_of(&sink)["text"], "café");
+    assert!(
+        sink.messages()[0]
+            .raw
+            .windows(4)
+            .any(|w| w == [b'c', b'a', b'f', 0xE9]),
+        "the raw bytes are kept"
+    );
+    // a raw 8-bit attachment too
+    let mut att = b"From: a@x.y\nTo: b@x.y\nSubject: s\nContent-Type: multipart/mixed; boundary=\"q\"\n\n--q\nContent-Type: application/octet-stream\nContent-Disposition: attachment; filename=\"b.bin\"\nContent-Transfer-Encoding: 8bit\n\n".to_vec();
+    att.extend_from_slice(&[0xFF, 0xFE, 0x80]);
+    att.extend_from_slice(b"\n--q--\n");
+    c.send_bytes("a@x.y", &["b@x.y"], &att).await;
+    assert_eq!(
+        sink.messages()[1].parsed.as_ref().unwrap().attachments[0].bytes,
+        vec![0xFF, 0xFE, 0x80]
+    );
+}
+
+#[tokio::test]
+async fn parts_without_headers_and_closing_delimiters_with_blanks_or_missing() {
+    let sink = SmtpSink::start().await.unwrap();
+    let mut c = Client::connect(&sink).await;
+    // a headerless part: the first paragraph is body, not a header
+    let msg = "From: a@x.y\nTo: b@x.y\nSubject: s\nContent-Type: multipart/mixed; boundary=\"q\"\n\n--q\n\nHello\n\nWorld\n--q--  \n";
+    c.send("a@x.y", &["b@x.y"], msg).await;
+    assert_eq!(
+        observed_of(&sink)["text"],
+        "Hello\n\nWorld",
+        "a closing delimiter may carry trailing blanks"
+    );
+    // no closing delimiter at all: the open part still counts
+    let open = "From: a@x.y\nTo: b@x.y\nSubject: s\nContent-Type: multipart/mixed; boundary=\"q\"\n\n--q\nContent-Type: text/plain\n\nunclosed\n";
+    c.send("a@x.y", &["b@x.y"], open).await;
+    assert!(
+        sink.messages()[1]
+            .parsed
+            .as_ref()
+            .unwrap()
+            .text
+            .starts_with("unclosed")
+    );
+}
+
+#[tokio::test]
+async fn file_names_in_quotes_with_semicolons_continuations_and_windows_1252() {
+    let sink = SmtpSink::start().await.unwrap();
+    let mut c = Client::connect(&sink).await;
+    let part = |disp: &str| {
+        format!(
+            "From: a@x.y\nTo: b@x.y\nSubject: s\nContent-Type: multipart/mixed; boundary=\"q\"\n\n--q\nContent-Type: application/octet-stream\nContent-Disposition: {disp}\n\nx\n--q--\n"
+        )
+    };
+    for (disp, want) in [
+        ("attachment; filename=\"a;b.xlsx\"", "a;b.xlsx"),
+        (
+            "attachment; filename*0*=utf-8''r%C3%A9; filename*1*=sum%C3%A9.xlsx",
+            "résumé.xlsx",
+        ),
+        (
+            "attachment; filename*0=\"plain-\"; filename*1=\"parts.bin\"",
+            "plain-parts.bin",
+        ),
+        ("attachment; filename*=utf-8''%+1.bin", "%+1.bin"),
+        (
+            "attachment; filename*=windows-1252''price%80.txt",
+            "price€.txt",
+        ),
+    ] {
+        c.send("a@x.y", &["b@x.y"], &part(disp)).await;
+        let got = sink
+            .messages()
+            .last()
+            .unwrap()
+            .parsed
+            .clone()
+            .unwrap()
+            .attachments[0]
+            .file_name
+            .clone();
+        assert_eq!(got, want, "{disp}");
+    }
+}
+
+#[tokio::test]
+async fn a_client_that_overruns_a_limit_is_cut_off_and_the_sink_goes_on() {
+    let sink = SmtpSink::start().await.unwrap();
+    let mut c = Client::connect(&sink).await;
+    c.w.write_all(&vec![b'a'; 70 * 1024]).await.unwrap();
+    c.w.write_all(b"\r\n").await.unwrap();
+    let mut rest = String::new();
+    assert_eq!(
+        c.r.read_line(&mut rest).await.unwrap_or(0),
+        0,
+        "the connection is closed"
+    );
+    let mut c = Client::connect(&sink).await;
+    c.send(
+        "a@x.y",
+        &["b@x.y"],
+        "From: a@x.y\nTo: b@x.y\nSubject: ok\n\nstill works\n",
+    )
+    .await;
+    assert_eq!(sink.messages().len(), 1);
+}
+
+#[tokio::test]
+async fn what_counts_as_an_attachment_and_which_text_wins() {
+    let sink = SmtpSink::start().await.unwrap();
+    let mut c = Client::connect(&sink).await;
+    let msg = "From: a@x.y\nTo: b@x.y\nSubject: s\nContent-Type: multipart/mixed; boundary=\"q\"\n\n\
+--q\nContent-Type: text/plain\n\nfirst\n\
+--q\nContent-Type: text/plain\n\nsecond\n\
+--q\nContent-Type: text/plain\nContent-Disposition: attachment\n\nattached text\n\
+--q\nContent-Type: image/png\n\nPNG\n--q--\n";
+    c.send("a@x.y", &["b@x.y"], msg).await;
+    let p = sink.messages()[0].parsed.clone().unwrap();
+    assert_eq!(p.text, "first", "the first plain text is the text");
+    let kinds: Vec<_> = p
+        .attachments
+        .iter()
+        .map(|a| (a.content_type.as_str(), a.file_name.as_str()))
+        .collect();
+    assert_eq!(
+        kinds,
+        vec![("text/plain", ""), ("image/png", "")],
+        "a disposition, or a non-text type, makes an attachment"
+    );
+}
+
+#[tokio::test]
+async fn the_first_message_is_the_one_observed_and_the_dialogue_state_is_reset() {
+    let sink = SmtpSink::start().await.unwrap();
+    let mut c = Client::connect(&sink).await;
+    let ehlo = c.cmd("EHLO c").await;
+    assert!(
+        !ehlo.contains("STARTTLS") && !ehlo.contains("SIZE") && !ehlo.contains("PIPELINING"),
+        "{ehlo}"
+    );
+    assert!(ehlo.contains("8BITMIME"));
+    for n in 1..=2 {
+        c.send(
+            "a@x.y",
+            &["b@x.y"],
+            &format!("From: a@x.y\nTo: b@x.y\nSubject: mail {n}\n\nbody\n"),
+        )
+        .await;
+    }
+    assert_eq!(observed_of(&sink)["subject"], "mail 1");
+    assert_eq!(
+        sink.wait_for_message(Duration::from_millis(50))
+            .await
+            .unwrap()
+            .parsed
+            .unwrap()
+            .subject,
+        "mail 1"
+    );
+    // after a message the envelope is empty again; RSET and a new MAIL clear the recipients
+    assert!(c.cmd("DATA").await.starts_with("503"));
+    c.cmd("MAIL FROM:<a@x.y>").await;
+    c.cmd("RCPT TO:<first@x.y>").await;
+    c.cmd("RSET").await;
+    assert!(
+        c.cmd("DATA").await.starts_with("503"),
+        "RSET forgets the envelope"
+    );
+    c.cmd("MAIL FROM:<a@x.y>").await;
+    c.cmd("RCPT TO:<first@x.y>").await;
+    c.cmd("MAIL FROM:<a@x.y>").await;
+    assert!(
+        c.cmd("DATA").await.starts_with("503"),
+        "MAIL starts a new envelope"
+    );
+    c.cmd("RCPT TO:<second@x.y>").await;
+    assert!(c.cmd("DATA").await.starts_with("354"));
+    c.w.write_all(b"From: a@x.y\r\nTo: b@x.y\r\n\r\nx\r\n.\r\n")
+        .await
+        .unwrap();
+    c.read().await;
+    assert_eq!(
+        sink.messages().last().unwrap().rcpt_to,
+        vec!["second@x.y".to_owned()]
+    );
+}
+
+#[tokio::test]
+async fn clear_forgets_the_mails_and_keeps_the_credentials_reset_forgets_both() {
+    let sink = SmtpSink::start().await.unwrap();
+    let mut c = Client::connect(&sink).await;
+    c.cmd(&format!(
+        "AUTH PLAIN {}",
+        base64::engine::general_purpose::STANDARD.encode("\0u\0p")
+    ))
+    .await;
+    c.send("a@x.y", &["b@x.y"], "From: a@x.y\nTo: b@x.y\n\nx\n")
+        .await;
+    sink.clear();
+    assert!(sink.messages().is_empty());
+    assert_eq!(sink.credentials().len(), 1);
+    sink.reset();
+    assert!(sink.credentials().is_empty());
+}
+
+struct Pinned {
+    log: Vec<String>,
+}
+
+impl Hooks for Pinned {
+    fn before<'a>(
+        &'a mut self,
+        step: u32,
+        _l: &'a mut parity::labels::Labels,
+    ) -> parity::replay::BoxFuture<'a, Result<(), String>> {
+        Box::pin(async move {
+            self.log.push(format!("before {step}"));
+            Ok(())
+        })
+    }
+    fn after<'a>(
+        &'a mut self,
+        step: u32,
+        _l: &'a mut parity::labels::Labels,
+    ) -> parity::replay::BoxFuture<'a, Result<(), String>> {
+        Box::pin(async move {
+            self.log.push(format!("after {step}"));
+            Ok(())
+        })
+    }
+    fn now(&self) -> i64 {
+        123
+    }
+}
+
+#[tokio::test]
+async fn before_after_and_now_go_to_the_wrapped_hooks() {
+    let mut inner = Pinned { log: vec![] };
+    let mut labels =
+        parity::labels::Labels::new(chrono::NaiveDate::from_ymd_opt(2026, 12, 14).unwrap(), 0);
+    {
+        let mut hooks = WithDoubles::new(&mut inner, None);
+        hooks.before(3, &mut labels).await.unwrap();
+        hooks.after(3, &mut labels).await.unwrap();
+        assert_eq!(hooks.now(), 123);
+        assert_eq!(
+            hooks.observe(105).await,
+            None,
+            "no sink: left to the wrapped hooks"
+        );
+    }
+    assert_eq!(inner.log, vec!["before 3", "after 3"]);
 }

@@ -8,7 +8,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use serde_json::{Value, json};
-use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
+use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::task::JoinHandle;
 
@@ -106,17 +106,28 @@ impl SmtpSink {
         lock(&self.state).credentials.clone()
     }
 
+    /// Forgets the messages (the monthly trigger does this); the credentials stay, so that a
+    /// later unit can prove what the mailer sent.
     pub fn clear(&self) {
+        lock(&self.state).mails.clear();
+    }
+
+    /// Forgets the messages and the credentials.
+    pub fn reset(&self) {
         let mut s = lock(&self.state);
         s.mails.clear();
         s.credentials.clear();
+    }
+
+    fn first_message(&self) -> Option<Mail> {
+        lock(&self.state).mails.first().cloned()
     }
 
     /// Waits until a message has arrived, up to `deadline`.
     pub async fn wait_for_message(&self, deadline: Duration) -> Option<Mail> {
         let start = tokio::time::Instant::now();
         loop {
-            if let Some(m) = self.messages().into_iter().next() {
+            if let Some(m) = self.first_message() {
                 return Some(m);
             }
             if start.elapsed() >= deadline {
@@ -129,7 +140,7 @@ impl SmtpSink {
     /// The first message in the shape of `golden/E-01` (`capture.py:520-529`): `from`, `to`,
     /// `subject`, `text` (trimmed, line ends as LF) and the attachments with the dump of their workbook.
     pub fn observed(&self) -> Option<Value> {
-        self.messages().first().map(observe)
+        self.first_message().as_ref().map(observe)
     }
 }
 
@@ -165,17 +176,41 @@ fn envelope_address(arg: &str) -> String {
     }
 }
 
-async fn read_line(
-    r: &mut BufReader<tokio::net::tcp::OwnedReadHalf>,
-) -> std::io::Result<Option<String>> {
+/// The longest line, the largest message and the longest silence the sink puts up with: a
+/// harness double never meets more, and a client that does not stop must not grow its memory.
+const MAX_LINE: usize = 64 * 1024;
+const MAX_MESSAGE: usize = 10 * 1024 * 1024;
+const READ_TIMEOUT: Duration = Duration::from_secs(30);
+
+type Reader = BufReader<tokio::net::tcp::OwnedReadHalf>;
+
+fn too_big(what: &str) -> std::io::Error {
+    std::io::Error::new(std::io::ErrorKind::InvalidData, what.to_owned())
+}
+
+/// One line as bytes, the line end removed; `None` at the end of the stream.
+async fn read_bytes_line(r: &mut Reader) -> std::io::Result<Option<Vec<u8>>> {
     let mut buf = Vec::new();
-    if r.read_until(b'\n', &mut buf).await? == 0 {
+    let mut limited = (&mut *r).take(MAX_LINE as u64 + 1);
+    let n = tokio::time::timeout(READ_TIMEOUT, limited.read_until(b'\n', &mut buf))
+        .await
+        .map_err(|_| too_big("read timeout"))??;
+    if n == 0 {
         return Ok(None);
+    }
+    if buf.len() > MAX_LINE {
+        return Err(too_big("line too long"));
     }
     while matches!(buf.last(), Some(b'\n' | b'\r')) {
         buf.pop();
     }
-    Ok(Some(String::from_utf8_lossy(&buf).into_owned()))
+    Ok(Some(buf))
+}
+
+async fn read_line(r: &mut Reader) -> std::io::Result<Option<String>> {
+    Ok(read_bytes_line(r)
+        .await?
+        .map(|b| String::from_utf8_lossy(&b).into_owned()))
 }
 
 fn plain_credentials(b64: &str) -> Option<(String, String)> {
@@ -269,18 +304,24 @@ async fn converse(socket: TcpStream, state: Arc<Mutex<State>>) -> std::io::Resul
                 reply(&mut w, "354 End data with <CR><LF>.<CR><LF>").await?;
                 let mut raw: Vec<u8> = Vec::new();
                 loop {
-                    let Some(l) = read_line(&mut r).await? else {
+                    let Some(l) = read_bytes_line(&mut r).await? else {
                         return Ok(()); // the client went away in the middle of a message
                     };
-                    if l == "." {
+                    if l == b"." {
                         break;
                     }
-                    let l = l
-                        .strip_prefix('.')
-                        .filter(|_| l.starts_with(".."))
-                        .unwrap_or(&l);
-                    raw.extend_from_slice(l.as_bytes());
+                    // dot-unstuffing, on the bytes: an 8-bit body must arrive as it was sent
+                    let l = if l.starts_with(b"..") {
+                        &l[1..]
+                    } else {
+                        &l[..]
+                    };
+                    raw.extend_from_slice(l);
                     raw.extend_from_slice(b"\r\n");
+                    if raw.len() > MAX_MESSAGE {
+                        reply(&mut w, "552 5.3.4 Message too big").await?;
+                        return Ok(());
+                    }
                 }
                 let parsed = parse_message(&raw);
                 lock(&state).mails.push(Mail {
@@ -325,6 +366,13 @@ impl Headers {
 /// Splits a message or part into headers (unfolded, names lower-cased) and body, at the first
 /// blank line (CRLF or LF).
 fn split_part(raw: &[u8]) -> (Headers, &[u8]) {
+    // a part that starts with a line break has no headers at all
+    if let Some(rest) = raw
+        .strip_prefix(b"\r\n")
+        .or_else(|| raw.strip_prefix(b"\n"))
+    {
+        return (Headers::default(), rest);
+    }
     let text_end = raw
         .windows(4)
         .position(|w| w == b"\r\n\r\n")
@@ -360,9 +408,25 @@ fn split_part(raw: &[u8]) -> (Headers, &[u8]) {
     (Headers(headers), &raw[body_start..])
 }
 
+/// windows-1252: Latin-1 except 0x80-0x9F.
+fn windows_1252(b: u8) -> char {
+    const HIGH: [char; 32] = [
+        '\u{20AC}', '\u{81}', '\u{201A}', '\u{0192}', '\u{201E}', '\u{2026}', '\u{2020}',
+        '\u{2021}', '\u{02C6}', '\u{2030}', '\u{0160}', '\u{2039}', '\u{0152}', '\u{8D}',
+        '\u{017D}', '\u{8F}', '\u{90}', '\u{2018}', '\u{2019}', '\u{201C}', '\u{201D}', '\u{2022}',
+        '\u{2013}', '\u{2014}', '\u{02DC}', '\u{2122}', '\u{0161}', '\u{203A}', '\u{0153}',
+        '\u{9D}', '\u{017E}', '\u{0178}',
+    ];
+    match b {
+        0x80..=0x9F => HIGH[usize::from(b - 0x80)],
+        _ => char::from(b),
+    }
+}
+
 fn charset_decode(bytes: &[u8], charset: &str) -> String {
     match charset.to_ascii_lowercase().as_str() {
-        "iso-8859-1" | "latin1" | "windows-1252" => bytes.iter().map(|b| char::from(*b)).collect(),
+        "iso-8859-1" | "latin1" => bytes.iter().map(|b| char::from(*b)).collect(),
+        "windows-1252" | "cp1252" => bytes.iter().map(|b| windows_1252(*b)).collect(),
         _ => String::from_utf8_lossy(bytes).into_owned(),
     }
 }
@@ -484,8 +548,24 @@ fn addresses(value: &str) -> Vec<String> {
 }
 
 /// `type/subtype; k=v; k="v"` into the lower-cased type and its parameters.
+/// Splits on `sep` outside double quotes.
+fn split_unquoted(value: &str, sep: char) -> Vec<&str> {
+    let mut out = Vec::new();
+    let (mut start, mut quoted) = (0, false);
+    for (i, c) in value.char_indices() {
+        if c == '"' {
+            quoted = !quoted;
+        } else if c == sep && !quoted {
+            out.push(&value[start..i]);
+            start = i + c.len_utf8();
+        }
+    }
+    out.push(&value[start..]);
+    out
+}
+
 fn media_type(value: &str) -> (String, Vec<(String, String)>) {
-    let mut parts = value.split(';');
+    let mut parts = split_unquoted(value, ';').into_iter();
     let kind = parts.next().unwrap_or("").trim().to_ascii_lowercase();
     let params = parts
         .filter_map(|p| {
@@ -514,6 +594,7 @@ fn percent_decode(s: &str) -> Vec<u8> {
         if b[i] == b'%'
             && let Some(h) = s
                 .get(i + 1..i + 3)
+                .filter(|h| h.bytes().all(|d| d.is_ascii_hexdigit()))
                 .and_then(|h| u8::from_str_radix(h, 16).ok())
         {
             out.push(h);
@@ -526,17 +607,52 @@ fn percent_decode(s: &str) -> Vec<u8> {
     out
 }
 
+/// RFC 2231: `name*=charset'lang'%xx` or the continuations `name*0*=...; name*1*=...`.
+fn extended_name(params: &[(String, String)], name: &str) -> Option<String> {
+    let mut pieces: Vec<(usize, bool, &str)> = Vec::new();
+    for (k, v) in params {
+        if k == &format!("{name}*") {
+            pieces.push((0, true, v));
+        } else if let Some(rest) = k.strip_prefix(&format!("{name}*")) {
+            let (n, ext) = match rest.strip_suffix('*') {
+                Some(n) => (n, true),
+                None => (rest, false),
+            };
+            pieces.push((n.parse().ok()?, ext, v));
+        }
+    }
+    if pieces.is_empty() {
+        return None;
+    }
+    pieces.sort_by_key(|(n, _, _)| *n);
+    let mut charset = String::from("utf-8");
+    let mut bytes: Vec<u8> = Vec::new();
+    for (i, (_, ext, v)) in pieces.iter().enumerate() {
+        let mut v: &str = v;
+        if i == 0 && *ext {
+            let mut it = v.splitn(3, '\'');
+            if let (Some(c), Some(_lang), Some(rest)) = (it.next(), it.next(), it.next()) {
+                charset = c.to_owned();
+                v = rest;
+            }
+        }
+        if *ext {
+            bytes.extend(percent_decode(v));
+        } else {
+            bytes.extend_from_slice(v.as_bytes());
+        }
+    }
+    Some(charset_decode(&bytes, &charset))
+}
+
 /// The file name of a part: `filename*=` (RFC 2231), `filename=` of the disposition, else the
 /// `name=` of the content type.
 fn file_name(
     disposition: &[(String, String)],
     content_type: &[(String, String)],
 ) -> Option<String> {
-    if let Some(ext) = param(disposition, "filename*") {
-        let mut it = ext.splitn(3, '\'');
-        if let (Some(charset), Some(_lang), Some(text)) = (it.next(), it.next(), it.next()) {
-            return Some(charset_decode(&percent_decode(text), charset));
-        }
+    if let Some(name) = extended_name(disposition, "filename") {
+        return Some(name);
     }
     param(disposition, "filename")
         .or_else(|| param(content_type, "name"))
@@ -580,7 +696,7 @@ fn walk(raw: &[u8], out: &mut Collected, depth: usize) -> Result<(), String> {
                 .position(|b| *b == b'\n')
                 .map_or(text.len(), |i| pos + i + 1);
             let line = String::from_utf8_lossy(&text[pos..end]);
-            let line = line.trim_end_matches(['\r', '\n']);
+            let line = line.trim_end_matches(['\r', '\n', ' ', '\t']);
             if line == delim || line == format!("{delim}--") {
                 if let Some(s) = start {
                     // the line break before the delimiter belongs to the delimiter
@@ -596,6 +712,9 @@ fn walk(raw: &[u8], out: &mut Collected, depth: usize) -> Result<(), String> {
                 start = if line == delim { Some(end) } else { None };
             }
             pos = end;
+        }
+        if let Some(s) = start {
+            parts.push(&text[s..]); // a missing closing delimiter: the open part ends with the data
         }
         for p in parts {
             walk(p, out, depth + 1)?;

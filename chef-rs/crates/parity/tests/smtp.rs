@@ -693,3 +693,27 @@ fn a_headerless_part_with_bare_line_feeds_parses_too() {
     let p = parity::doubles::smtp::parse_message(raw).unwrap();
     assert_eq!(p.text.trim(), "Hello\n\nWorld");
 }
+
+#[test]
+fn quoted_printable_edge_cases_and_the_end_of_a_part() {
+    let qp = |body: &str| {
+        let raw = format!(
+            "From: a@x.y\nTo: b@x.y\nContent-Type: text/plain; charset=utf-8\nContent-Transfer-Encoding: quoted-printable\n\n{body}"
+        );
+        parity::doubles::smtp::parse_message(raw.as_bytes())
+            .unwrap()
+            .text
+    };
+    assert_eq!(qp("a=\nb"), "ab", "a soft break with a bare line feed");
+    assert_eq!(qp("a=\r\nb"), "ab", "and with CRLF");
+    assert_eq!(qp("x=ZZy"), "x=ZZy", "an `=` that is not an escape stays");
+    assert_eq!(qp("caf=c3=a9"), "café", "lower-case hex digits");
+    // the line break before a boundary is the boundary's, CRLF included
+    let raw = "From: a@x.y\r\nTo: b@x.y\r\nContent-Type: multipart/mixed; boundary=\"q\"\r\n\r\n--q\r\nContent-Type: text/plain\r\n\r\nexact\r\n--q--\r\n";
+    assert_eq!(
+        parity::doubles::smtp::parse_message(raw.as_bytes())
+            .unwrap()
+            .text,
+        "exact"
+    );
+}

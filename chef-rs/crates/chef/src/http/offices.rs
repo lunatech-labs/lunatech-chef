@@ -54,7 +54,7 @@ fn json_of<T: Serialize>(status: StatusCode, value: &T) -> Response {
 }
 
 /// An exception no route handler caught: the engine's 500 with the message as text (D-1-11).
-fn failed(e: &sqlx::Error) -> Response {
+fn failed(e: &store::StoreError) -> Response {
     tracing::error!("offices: {e}");
     unhandled(StatusCode::INTERNAL_SERVER_ERROR, Some(&e.to_string()))
 }

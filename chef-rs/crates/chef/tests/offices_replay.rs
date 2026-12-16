@@ -7,14 +7,10 @@
 
 mod common;
 
-use std::sync::Arc;
-
 use chef::domain::clock::FixedClock;
-use chef::integrations::keycloak::KeycloakVerifier;
 use common::*;
 use parity::client::ClientConfig;
 use parity::doubles::clock::SharedClock;
-use parity::doubles::keycloak::{CLIENT_ID, FakeKeycloak, ISSUER};
 use parity::labels::Labels;
 use parity::manifest::Manifest;
 use parity::outcome::{Outcome, Report};
@@ -42,23 +38,11 @@ impl Hooks for FollowsTheCaptureDay {
 
 const BUILT: [&str; 6] = ["U-00a", "U-00c", "U-00d1", "U-00d2a", "U-00d2b", "U-01"];
 
-/// The real app on a port of its own, over a fresh legacy schema.
-async fn world(pool: PgPool, clock: &SharedClock) -> (String, FakeKeycloak) {
-    apply_legacy_schema(&pool).await;
-    let fake = FakeKeycloak::start(clock.clone()).await.unwrap();
-    let mut s = state(&spa_root("offices-replay"));
-    s.pool = pool;
-    s.clock = Arc::new(Following(clock.clone()));
-    s.verifier = Arc::new(KeycloakVerifier::new(&fake.jwks_url, ISSUER, CLIENT_ID));
-    let base = spawn(s).await;
-    (base.strip_prefix("http://").unwrap().to_owned(), fake)
-}
-
 async fn replay(pool: PgPool, selection: Selection) -> Report {
     let sc = Scenario::load(&golden_dir()).unwrap();
     let m = Manifest::load(&manifest_path()).unwrap();
     let clock = SharedClock::at(FixedClock::on(capture_day()).0);
-    let (addr, fake) = world(pool, &clock).await;
+    let (addr, fake) = real_app(pool, &clock, "offices-replay").await;
     let mut hooks = FollowsTheCaptureDay(clock);
     Replay::new(&sc, &m, addr, ClientConfig::default(), BUILT)
         .run(&selection, &fake, &mut hooks)

@@ -106,9 +106,6 @@ async fn cors_matches_golden() {
             got["corsHeaders"], exp["corsHeaders"],
             "{step}: CORS headers"
         );
-        if step.starts_with("127") {
-            continue; // status and body come with U-00c (401 on /offices)
-        }
         assert_eq!(got["status"], exp["status"], "{step}: status");
         assert_eq!(
             got["contentType"].as_str().unwrap(),

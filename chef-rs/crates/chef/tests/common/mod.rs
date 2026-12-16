@@ -11,6 +11,7 @@ use chef::config::Config;
 use chef::domain::clock::Clock;
 use chef::domain::clock::FixedClock;
 use chef::http::auth::{AdminOnly, AdminOnlyWrites, Principal};
+use chef::integrations::keycloak::KeycloakVerifier;
 use chef::{AppState, app, app_with_routes};
 use chrono::NaiveDate;
 use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
@@ -144,4 +145,22 @@ impl Clock for Following {
     fn now(&self) -> chrono::DateTime<chrono::Utc> {
         self.0.instant().unwrap_or_default()
     }
+}
+
+/// The real application (`chef::app`) over a fresh legacy schema in `pool`, with the fake Keycloak
+/// as its token issuer and the service on the harness's shared clock. Returns `host:port`.
+pub async fn real_app(
+    pool: sqlx::PgPool,
+    clock: &parity::doubles::clock::SharedClock,
+    tag: &str,
+) -> (String, parity::doubles::keycloak::FakeKeycloak) {
+    use parity::doubles::keycloak::{CLIENT_ID, FakeKeycloak, ISSUER};
+    apply_legacy_schema(&pool).await;
+    let fake = FakeKeycloak::start(clock.clone()).await.unwrap();
+    let mut s = state(&spa_root(tag));
+    s.pool = pool;
+    s.clock = Arc::new(Following(clock.clone()));
+    s.verifier = Arc::new(KeycloakVerifier::new(&fake.jwks_url, ISSUER, CLIENT_ID));
+    let base = spawn(s).await;
+    (base.strip_prefix("http://").unwrap().to_owned(), fake)
 }

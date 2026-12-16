@@ -422,6 +422,27 @@ fn time_only_from_the_clock() {
     );
 }
 
+/// Random UUIDs are made at the edge (a route, as the legacy's `Office.fromNewOffice`): `domain`
+/// stays pure and `store` takes the uuid it is given.
+#[test]
+fn random_uuids_only_in_http() {
+    let mut found = Vec::new();
+    for f in rust_files(&src()) {
+        if f.starts_with(src().join("http")) {
+            continue;
+        }
+        let (code, _) = lex(&fs::read_to_string(&f).unwrap());
+        if identifiers(&code).iter().any(|i| i == "new_v4") {
+            found.push(f.display().to_string());
+        }
+    }
+    assert!(
+        found.is_empty(),
+        "`new_v4` outside `http`:\n{}",
+        found.join("\n")
+    );
+}
+
 /// The scanner itself must catch the bypasses a substring match missed.
 #[test]
 fn scanner_catches_known_bypasses() {

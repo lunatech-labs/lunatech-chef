@@ -11,6 +11,23 @@ use sqlx::postgres::{PgConnectOptions, PgPool, PgPoolOptions, PgSslMode};
 
 use crate::config::DatabaseConfig;
 
+/// A failed database operation, as `http` sees it: the message only (the legacy turns every
+/// exception into a status and its message; `http` never names `sqlx`, see `tests/architecture.rs`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StoreError(pub String);
+
+impl std::fmt::Display for StoreError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+impl From<sqlx::Error> for StoreError {
+    fn from(e: sqlx::Error) -> Self {
+        StoreError(e.to_string())
+    }
+}
+
 /// Hikari settings of `persistence/Database.kt`: pool size from config, 5-minute max lifetime.
 pub fn pool_options(max_pool_size: u32) -> PgPoolOptions {
     PgPoolOptions::new()

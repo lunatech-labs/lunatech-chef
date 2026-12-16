@@ -124,6 +124,7 @@ struct Spy {
     fail_trigger: BTreeMap<String, String>,
     observed: Option<Value>,
     dump: Option<Value>,
+    dump_calls: Arc<std::sync::atomic::AtomicUsize>,
     now: i64,
 }
 
@@ -177,7 +178,11 @@ impl Hooks for Spy {
     }
 
     fn workbook<'a>(&'a mut self, _body: &'a [u8]) -> BoxFuture<'a, Option<Value>> {
-        Box::pin(async move { self.dump.clone() })
+        Box::pin(async move {
+            self.dump_calls
+                .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            self.dump.clone()
+        })
     }
 
     fn now(&self) -> i64 {
@@ -1119,4 +1124,110 @@ async fn a_real_difference_is_a_difference_and_names_its_field() {
     assert_eq!(d[0].field, "body");
     assert!(r.summary().contains("step 3"));
     assert!(!r.passes());
+}
+
+#[tokio::test]
+async fn a_label_of_the_expected_answer_that_no_rule_bound_blocks_the_step() {
+    // the label is in the expected body, not in the request
+    let w = world(
+        "expected-label",
+        vec![
+            s(1, "U-A", "anonymous", "/a"),
+            s(2, "U-B", "anonymous", "/b").expect(json!({"office": "{{office:R}}"})),
+        ],
+        vec![office_rule()],
+        vec![],
+    );
+    let (addr, log) = serve(events(), |seen| match seen.target.as_str() {
+        "/offices" => json_reply(500, &json!({"error": "x"})),
+        _ => json_reply(200, &json!({"office": U1})),
+    })
+    .await;
+    let r = run(
+        &w,
+        &addr,
+        Selection::Unit("U-B".into()),
+        &tokens(),
+        &mut NoHooks,
+    )
+    .await;
+    let Outcome::Blocked(why) = outcome(&r, 2) else {
+        panic!("{}", r.summary())
+    };
+    assert!(why.contains("label {{office:R}} is not bound"), "{why}");
+    assert!(
+        log.lock().unwrap().iter().all(|s| s.target != "/b"),
+        "nothing was sent"
+    );
+}
+
+#[tokio::test]
+async fn a_response_rule_that_fails_blocks_its_own_step_after_it_was_sent() {
+    let w = world(
+        "own-rule",
+        vec![s(1, "U-A", "admin", "/me").expect(json!({"uuid": "{{user:n}}"}))],
+        vec![json!({"kind": "response", "step": 1, "field": "uuid", "label": "user:n"})],
+        vec![],
+    );
+    // the answer has no `uuid`: the rule at the step's own anchor cannot bind
+    let (addr, log) = serve(events(), |_| json_reply(200, &json!({"name": "n"}))).await;
+    let r = run(&w, &addr, Selection::All, &tokens(), &mut NoHooks).await;
+    let Outcome::Blocked(why) = outcome(&r, 1) else {
+        panic!("{}", r.summary())
+    };
+    assert!(why.contains("label {{user:n}} is not bound"), "{why}");
+    assert_eq!(
+        log.lock().unwrap().len(),
+        1,
+        "the step was sent: its own rule needs the answer"
+    );
+}
+
+#[tokio::test]
+async fn a_response_rule_at_a_step_that_was_not_run_says_so() {
+    let w = world(
+        "unrun-response",
+        vec![
+            s(1, "U-A", "admin", "/me").expect(json!({"uuid": "{{user:n}}"})),
+            s(2, "U-B", "anonymous", "/b/{{user:n}}"),
+        ],
+        vec![json!({"kind": "response", "step": 1, "field": "uuid", "label": "user:n"})],
+        vec![],
+    );
+    let (addr, _) = serve(events(), answer_two).await;
+    let r = run(
+        &w,
+        &addr,
+        Selection::Unit("U-B".into()),
+        &tokens(),
+        &mut NoHooks,
+    )
+    .await;
+    assert_eq!(
+        *outcome(&r, 2),
+        Outcome::Blocked("label {{user:n}} is not bound: step 1 was not run".into())
+    );
+}
+
+#[tokio::test]
+async fn the_workbook_hook_is_asked_only_for_a_spreadsheet_answer() {
+    let mut wb = s(1, "U-A", "anonymous", "/w");
+    wb.expected = json!({"status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "body": {"base64_xlsx": "AAAA", "workbook": {"Sheet": [["a"]]}}});
+    let w = world("workbook-ct", vec![wb], vec![], vec![]);
+    let (addr, _) = serve(events(), |_| json_reply(200, &json!({"not": "a workbook"}))).await;
+    let mut spy = Spy {
+        events: events(),
+        dump: Some(json!({})),
+        ..Spy::default()
+    };
+    let calls = spy.dump_calls.clone();
+    let r = run(&w, &addr, Selection::All, &tokens(), &mut spy).await;
+    assert!(
+        matches!(outcome(&r, 1), Outcome::Differs(_)),
+        "{}",
+        r.summary()
+    );
+    assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 0);
 }

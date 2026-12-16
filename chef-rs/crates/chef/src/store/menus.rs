@@ -33,7 +33,7 @@ async fn dishes_of(pool: &PgPool, menu: Uuid) -> Result<Vec<Uuid>, StoreError> {
     Ok(rows.into_iter().map(|(d,)| d).collect())
 }
 
-/// `getAll` (`MenusService.kt:27-44`): not deleted, `ORDER BY name ASC`, each with its dishes.
+/// `getAll` (`MenusService.kt:31-48`): not deleted, `ORDER BY name ASC`, each with its dishes.
 pub async fn get_all(pool: &PgPool) -> Result<Vec<MenuWithDishesUuid>, StoreError> {
     let menus: Vec<MenuRow> = sqlx::query_as(
         "SELECT uuid, name, is_deleted FROM menus WHERE is_deleted = false ORDER BY name ASC",
@@ -52,7 +52,7 @@ pub async fn get_all(pool: &PgPool) -> Result<Vec<MenuWithDishesUuid>, StoreErro
     Ok(out)
 }
 
-/// `getByUuid` (`MenusService.kt:46-63`): **no `is_deleted` filter** (R-1-15).
+/// `getByUuid` (`MenusService.kt:50-70`): **no `is_deleted` filter** (R-1-15).
 pub async fn get_by_uuid(
     pool: &PgPool,
     uuid: Uuid,
@@ -73,7 +73,7 @@ pub async fn get_by_uuid(
     }
 }
 
-/// `insert` (`MenusService.kt:65-83`): the menu row first, then one row per dish **in order**, no
+/// `insert` (`MenusService.kt:72-89`): the menu row first, then one row per dish **in order**, no
 /// transaction: a dish that does not exist (foreign key) or a `null` element stops the loop with
 /// the menu and the dishes before it already written. The number of dishes inserted.
 pub async fn insert(
@@ -102,7 +102,7 @@ pub async fn insert(
     Ok(inserted)
 }
 
-/// `update` (`MenusService.kt:85-105`): set the name (no `is_deleted` filter); **only when that
+/// `update` (`MenusService.kt:91-115`): set the name (no `is_deleted` filter); **only when that
 /// updated one row**, remove every association and insert the new ones one by one, no
 /// transaction. A `null` element is not a Kotlin check here: `NULL` is sent and the database's
 /// NOT NULL violation comes back, the name already set and the old dishes already gone. Returns
@@ -130,7 +130,7 @@ pub async fn update(pool: &PgPool, uuid: Uuid, menu: &UpdatedMenu) -> Result<u64
     Ok(updated)
 }
 
-/// `delete` (`MenusService.kt:107-163`): one transaction, the shared cascade first and the menu
+/// `delete` (`MenusService.kt:117-163`): one transaction, the shared cascade first and the menu
 /// row after it (the legacy order); the **menu** rows updated (0 or 1).
 pub async fn delete(pool: &PgPool, uuid: Uuid, today: NaiveDate) -> Result<u64, StoreError> {
     let mut tx = pool.begin().await?;

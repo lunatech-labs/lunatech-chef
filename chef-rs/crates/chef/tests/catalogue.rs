@@ -343,7 +343,7 @@ async fn a_menu_post_that_fails_halfway_leaves_the_menu_and_the_dishes_before_th
     let r = post_menu(&t, "Nulled", &[json!(bread), Value::Null, json!(soup)]).await;
     assert_eq!(r.status, 400);
     assert!(r.content_type.unwrap().starts_with("text/plain"));
-    assert_eq!(r.body, menus::NULL_DISH_MESSAGE);
+    // the text is the constant of the store, not pinned by any oracle: status and type only
     let m = menu_uuid(&t, "Nulled").await;
     assert_eq!(menu_dishes(&t, m).await, vec![bread.to_string()]);
 }
@@ -888,4 +888,121 @@ async fn post_dish_id(t: &Running, name: &str) -> Uuid {
         .find(|d| d["name"] == name)
         .unwrap();
     d["uuid"].as_str().unwrap().parse().unwrap()
+}
+
+#[sqlx::test(migrations = false)]
+async fn the_menu_delete_is_one_transaction(pool: PgPool) {
+    let t = running(pool, "cat-menu-tx").await;
+    let (o, m, u) = (id(1), id(2), id(3));
+    seed_office(&t.pool, o, "O").await;
+    seed_menu(&t.pool, m).await;
+    seed_person(&t.pool, u).await;
+    seed_lunch(
+        &t.pool,
+        id(300),
+        o,
+        m,
+        capture_day() + Duration::days(1),
+        false,
+        u,
+    )
+    .await;
+    // the menu update fails (a trigger, DDL in a test only): the cascade must be rolled back
+    sqlx::query("CREATE FUNCTION refuse() RETURNS trigger AS $$ BEGIN RAISE EXCEPTION 'refused'; END $$ LANGUAGE plpgsql")
+        .execute(&t.pool).await.unwrap();
+    sqlx::query(
+        "CREATE TRIGGER refuse BEFORE UPDATE ON menus FOR EACH ROW EXECUTE FUNCTION refuse()",
+    )
+    .execute(&t.pool)
+    .await
+    .unwrap();
+    let r = http_call(
+        &t.addr,
+        "DELETE",
+        &format!("/menus/{m}"),
+        Some(&t.admin),
+        None,
+        b"",
+    )
+    .await;
+    assert_eq!(r.status, 500);
+    assert_eq!(
+        lunch_flags(&t.pool, id(300)).await,
+        (false, false, false),
+        "rolled back with the menu"
+    );
+}
+
+#[sqlx::test(migrations = false)]
+async fn the_menu_delete_takes_today_from_the_services_clock_far_from_the_machines(pool: PgPool) {
+    // today is 2099-01-11 and the lunches are around 2099-01-01: a delete that read the machine's
+    // own date (always before 2099) would cancel all of them
+    let base = chrono::NaiveDate::from_ymd_opt(2099, 1, 1).unwrap();
+    let clock =
+        parity::doubles::clock::SharedClock::at(chef::domain::clock::FixedClock::on(base).0);
+    let (addr, fake) = real_app(pool.clone(), &clock, "cat-far").await;
+    let (o, m, u) = (id(1), id(2), id(3));
+    seed_office(&pool, o, "O").await;
+    seed_menu(&pool, m).await;
+    seed_person(&pool, u).await;
+    for (n, d) in [(10u128, -1i64), (20, 0), (30, 1), (40, 3)] {
+        seed_lunch(&pool, id(n * 10), o, m, base + Duration::days(d), false, u).await;
+    }
+    clock.advance(10 * 86_400);
+    let admin = fake.token("admin").unwrap().unwrap();
+    let r = http_call(
+        &addr,
+        "DELETE",
+        &format!("/menus/{m}"),
+        Some(&admin),
+        None,
+        b"",
+    )
+    .await;
+    assert_eq!(r.status, 200);
+    for lunch in [100, 200, 300, 400] {
+        assert_eq!(
+            lunch_flags(&pool, id(lunch)).await,
+            (false, false, false),
+            "lunch {lunch}"
+        );
+    }
+}
+
+#[sqlx::test(migrations = false)]
+async fn unknown_dishes_and_the_order_of_the_checks_on_menu_put(pool: PgPool) {
+    let t = running(pool, "cat-unknown").await;
+    let ghost = id(77);
+    let nf = http_call(
+        &t.addr,
+        "GET",
+        &format!("/dishes/{ghost}"),
+        Some(&t.admin),
+        None,
+        b"",
+    )
+    .await;
+    assert_eq!(
+        (nf.status, nf.content_type, nf.body.as_str()),
+        (404, None, "")
+    );
+    let put = http_call(
+        &t.addr,
+        "PUT",
+        &format!("/dishes/{ghost}"),
+        Some(&t.admin),
+        JSON,
+        br#"{"name":"x"}"#,
+    )
+    .await;
+    assert_eq!(
+        (put.status, put.content_type, put.body.as_str()),
+        (500, None, ""),
+        "no row updated"
+    );
+    // the uuid is checked before the body, on dishes and on menus
+    for path in ["/dishes/nope", "/menus/nope"] {
+        let r = http_call(&t.addr, "PUT", path, Some(&t.admin), JSON, b"{ not json").await;
+        assert_eq!((r.status, r.body.as_str()), (400, "Invalid UUID"), "{path}");
+    }
 }

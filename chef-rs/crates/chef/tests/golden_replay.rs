@@ -53,13 +53,19 @@ async fn app_addr(w: &World, tag: &str) -> String {
     spawn_with_routes(state(&root), guarded_routes()).await
 }
 
-const BUILT: [&str; 5] = ["U-00a", "U-00c", "U-00d1", "U-00d2a", "U-00d2b"];
+const BUILT: &[&str] = &["U-00a", "U-00c", "U-00d1", "U-00d2a", "U-00d2b"];
 
 async fn replay(w: &World, addr: &str, sel: Selection, hooks: &mut dyn Hooks) -> Report {
-    Replay::new(&w.sc, &w.m, addr, ClientConfig::default(), BUILT)
-        .run(&sel, &NoTokens, hooks)
-        .await
-        .unwrap()
+    Replay::new(
+        &w.sc,
+        &w.m,
+        addr,
+        ClientConfig::default(),
+        BUILT.iter().copied(),
+    )
+    .run(&sel, &NoTokens, hooks)
+    .await
+    .unwrap()
 }
 
 /// Seeds the office label before step 1, the way a caller with its own state would.

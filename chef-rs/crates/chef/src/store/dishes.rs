@@ -43,7 +43,7 @@ impl From<DishRow> for Dish {
     }
 }
 
-/// `getAll` (`DishesService.kt:25-31`): not deleted, `ORDER BY name ASC` (the database's collation).
+/// `getAll` (`DishesService.kt:23-30`): not deleted, `ORDER BY name ASC` (the database's collation).
 pub async fn get_all(pool: &PgPool) -> Result<Vec<Dish>, StoreError> {
     let rows: Vec<DishRow> = sqlx::query_as(
         "SELECT uuid, name, description, is_vegetarian, is_halal, has_nuts, has_seafood, has_pork, has_beef, is_gluten_free, is_lactose_free, is_deleted FROM dishes WHERE is_deleted = false ORDER BY name ASC",
@@ -53,7 +53,7 @@ pub async fn get_all(pool: &PgPool) -> Result<Vec<Dish>, StoreError> {
     Ok(rows.into_iter().map(Dish::from).collect())
 }
 
-/// `getByUuid` (`DishesService.kt:33-38`): **no `is_deleted` filter** (R-1-15).
+/// `getByUuid` (`DishesService.kt:31-37`): **no `is_deleted` filter** (R-1-15).
 pub async fn get_by_uuid(pool: &PgPool, uuid: Uuid) -> Result<Option<Dish>, StoreError> {
     let row: Option<DishRow> = sqlx::query_as(
         "SELECT uuid, name, description, is_vegetarian, is_halal, has_nuts, has_seafood, has_pork, has_beef, is_gluten_free, is_lactose_free, is_deleted FROM dishes WHERE uuid = $1",
@@ -64,7 +64,7 @@ pub async fn get_by_uuid(pool: &PgPool, uuid: Uuid) -> Result<Option<Dish>, Stor
     Ok(row.map(Dish::from))
 }
 
-/// `insert` (`DishesService.kt:40-56`): the rows inserted (1, or an exception).
+/// `insert` (`DishesService.kt:38-53`): the rows inserted (1, or an exception).
 pub async fn insert(pool: &PgPool, d: &Dish) -> Result<u64, StoreError> {
     let done = sqlx::query(
         "INSERT INTO dishes (uuid, name, description, is_vegetarian, is_halal, has_nuts, has_seafood, has_pork, has_beef, is_gluten_free, is_lactose_free, is_deleted) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
@@ -86,7 +86,7 @@ pub async fn insert(pool: &PgPool, d: &Dish) -> Result<u64, StoreError> {
     Ok(done.rows_affected())
 }
 
-/// `update` (`DishesService.kt:58-77`): all ten columns set (a field the request left out is its
+/// `update` (`DishesService.kt:54-72`): all ten columns set (a field the request left out is its
 /// Kotlin default, D-1-12), no `is_deleted` filter; the rows updated.
 pub async fn update(pool: &PgPool, uuid: Uuid, d: &UpdatedDish) -> Result<u64, StoreError> {
     let done = sqlx::query(
@@ -108,7 +108,7 @@ pub async fn update(pool: &PgPool, uuid: Uuid, d: &UpdatedDish) -> Result<u64, S
     Ok(done.rows_affected())
 }
 
-/// `delete` (`DishesService.kt:79-83`): **two statements, no transaction, in this order** (Ktorm
+/// `delete` (`DishesService.kt:74-83`): **two statements, no transaction, in this order** (Ktorm
 /// runs the `update` lambda first): the dish leaves every menu (R-1-14), then it is flagged. The
 /// return value is the **dish** rows updated (0 or 1).
 pub async fn delete(pool: &PgPool, uuid: Uuid) -> Result<u64, StoreError> {

@@ -495,6 +495,56 @@ fn store_sql_is_static() {
     );
 }
 
+/// A transaction is the legacy's choice, not a safety net: where the legacy has none, a copy must
+/// not add one (a rollback is a change of behaviour). Only the store modules on this list have a
+/// transaction; a unit adds its file here, by name, in the same commit as its transaction, so the
+/// addition is visible in review.
+const STORE_MODULES_WITH_A_TRANSACTION: [&str; 2] = ["menus.rs", "offices.rs"];
+
+#[test]
+fn only_listed_store_modules_open_a_transaction() {
+    let mut found = Vec::new();
+    for f in rust_files(&src().join("store")) {
+        let name = f
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("")
+            .to_owned();
+        if name == "mod.rs" || STORE_MODULES_WITH_A_TRANSACTION.contains(&name.as_str()) {
+            continue;
+        }
+        let (code, _) = lex(&fs::read_to_string(&f).unwrap());
+        if identifiers(&code)
+            .iter()
+            .any(|i| i == "begin" || i == "transaction")
+        {
+            found.push(f.display().to_string());
+        }
+    }
+    assert!(
+        found.is_empty(),
+        "a transaction where the legacy has none:\n{}",
+        found.join("\n")
+    );
+}
+
+/// `http` reaches the database through `store` functions only: no pool method of its own.
+#[test]
+fn http_calls_no_pool_method() {
+    assert_clean(
+        "http",
+        &[
+            "begin",
+            "acquire",
+            "execute",
+            "fetch_all",
+            "fetch_one",
+            "fetch_optional",
+        ],
+        "http must call store functions, not the pool",
+    );
+}
+
 /// The scanner itself must catch the bypasses a substring match missed.
 #[test]
 fn scanner_catches_known_bypasses() {

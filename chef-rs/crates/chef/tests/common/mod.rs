@@ -329,8 +329,10 @@ impl Hooks for FollowsTheCaptureDay {
 }
 
 /// Every unit built so far (the loop blocks a step that `requires` another).
-pub const BUILT: [&str; 7] = [
-    "U-00a", "U-00c", "U-00d1", "U-00d2a", "U-00d2b", "U-01", "U-02",
+pub const BUILT: &[&str] = &[
+    "U-00a", "U-00c", "U-00d1", "U-00d2a",
+    "U-00d2b", // one unit per line from here: add yours
+    "U-01", "U-02",
 ];
 
 /// Replays `selection` of the golden scenario through `chef::app` over a fresh schema, with the
@@ -354,7 +356,7 @@ pub async fn replay_through_app(
         &m,
         addr,
         parity::client::ClientConfig::default(),
-        BUILT,
+        BUILT.iter().copied(),
     )
     .run(&selection, &fake, &mut hooks)
     .await

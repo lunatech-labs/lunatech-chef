@@ -188,22 +188,27 @@ async fn an_unknown_office_is_zero_rows_and_changes_nothing_a_deleted_one_cascad
 }
 
 #[sqlx::test(migrations = false)]
-async fn the_helper_serves_menus_too(pool: PgPool) {
+async fn the_helper_serves_menus_too_strictly_after_the_date(pool: PgPool) {
     let (_, _) = seeded(&pool).await;
     let mut tx = pool.begin().await.unwrap();
-    cancel_lunches_after(&mut tx, Owner::Menu, id(4), today())
+    cancel_lunches_after(&mut tx, Owner::Menu, id(3), today())
         .await
         .unwrap();
     tx.commit().await.unwrap();
+    // menu M1: D-1 and D0 stay, D+1 and D+3 go, in every office
+    assert_eq!(flags(&pool, id(100)).await, (false, false, false));
+    assert_eq!(flags(&pool, id(200)).await, (false, false, false));
+    for lunch in [300, 400, 500] {
+        assert_eq!(
+            flags(&pool, id(lunch)).await,
+            (true, true, true),
+            "lunch {lunch}"
+        );
+    }
     assert_eq!(
         flags(&pool, id(600)).await,
-        (true, true, true),
-        "the menu M2's lunch"
-    );
-    assert_eq!(
-        flags(&pool, id(300)).await,
         (false, false, false),
-        "M1's lunches stay"
+        "M2's lunch stays"
     );
 }
 

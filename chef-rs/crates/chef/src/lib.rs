@@ -76,7 +76,7 @@ async fn spa_guard(req: axum::extract::Request, next: middleware::Next) -> Respo
 
 /// The whole HTTP application.
 pub fn app(state: AppState) -> Router {
-    app_with_routes(state, Router::new())
+    app_with_routes(state, http::routes())
 }
 
 /// The application plus `extra` routes, registered before the SPA fallback and under the same

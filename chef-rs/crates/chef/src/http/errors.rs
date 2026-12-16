@@ -36,3 +36,14 @@ pub fn empty(status: StatusCode) -> Response {
 pub fn not_found() -> Response {
     empty(StatusCode::NOT_FOUND)
 }
+
+/// A JSON answer: `application/json` as the golden records it (no charset), the body as the
+/// caller serialised it (whitespace is not compared, `parity.md`).
+pub fn json(status: StatusCode, body: Vec<u8>) -> Response {
+    let mut res = (status, body).into_response();
+    res.headers_mut().insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static("application/json"),
+    );
+    res
+}

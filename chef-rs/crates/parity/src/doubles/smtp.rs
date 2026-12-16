@@ -127,7 +127,7 @@ impl SmtpSink {
     }
 
     /// The first message in the shape of `golden/E-01` (`capture.py:520-529`): `from`, `to`,
-    /// `subject`, `text` (trimmed) and the attachments with the dump of their workbook.
+    /// `subject`, `text` (trimmed, line ends as LF) and the attachments with the dump of their workbook.
     pub fn observed(&self) -> Option<Value> {
         self.messages().first().map(observe)
     }
@@ -141,7 +141,7 @@ pub fn observe(mail: &Mail) -> Value {
             "from": p.from,
             "to": p.to,
             "subject": p.subject,
-            "text": p.text.trim(),
+            "text": p.text.replace("\r\n", "\n").trim(),
             "attachments": p.attachments.iter().map(|a| json!({
                 "fileName": a.file_name,
                 "contentType": a.content_type,

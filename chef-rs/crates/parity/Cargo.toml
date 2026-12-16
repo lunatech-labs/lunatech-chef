@@ -28,3 +28,5 @@ sqlx.workspace = true
 [dev-dependencies]
 # macros + migrate are needed only by #[sqlx::test(migrations = false)] in tests.
 sqlx = { workspace = true, features = ["macros", "migrate"] }
+# The SMTP tests write base64 attachments the way mailers do.
+base64.workspace = true

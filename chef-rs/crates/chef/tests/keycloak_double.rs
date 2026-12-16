@@ -8,9 +8,7 @@ mod common;
 
 use std::sync::Arc;
 
-use chef::domain::clock::Clock;
 use chef::integrations::keycloak::KeycloakVerifier;
-use chrono::{DateTime, Utc};
 use common::*;
 use parity::client::{ClientConfig, HttpRequest, send};
 use parity::doubles::clock::SharedClock;
@@ -22,15 +20,6 @@ use parity::scenario::Scenario;
 use parity::{golden_dir, manifest_path};
 use sqlx::PgPool;
 
-/// The service's clock, following the harness's shared clock.
-struct Following(SharedClock);
-
-impl Clock for Following {
-    fn now(&self) -> DateTime<Utc> {
-        self.0.instant().unwrap()
-    }
-}
-
 /// 2026-12-14, noon in Amsterdam.
 fn day_one() -> SharedClock {
     SharedClock::at(chef::domain::clock::FixedClock::on(capture_day()).0)
@@ -41,7 +30,7 @@ async fn world(pool: PgPool, clock: &SharedClock) -> (String, FakeKeycloak) {
     let fake = FakeKeycloak::start(clock.clone()).await.unwrap();
     let mut s = state(&std::env::temp_dir());
     s.pool = pool;
-    s.clock = Arc::new(Following(clock.clone()));
+    s.clock = Arc::new(common::Following(clock.clone()));
     s.verifier = Arc::new(KeycloakVerifier::new(&fake.jwks_url, ISSUER, CLIENT_ID));
     (spawn_with_routes(s, guarded_routes()).await, fake)
 }

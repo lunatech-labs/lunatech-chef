@@ -8,6 +8,7 @@ use axum::Router;
 use axum::extract::State;
 use axum::routing::{get, put};
 use chef::config::Config;
+use chef::domain::clock::Clock;
 use chef::domain::clock::FixedClock;
 use chef::http::auth::{AdminOnly, AdminOnlyWrites, Principal};
 use chef::{AppState, app, app_with_routes};
@@ -133,4 +134,14 @@ pub async fn spawn_with_routes(state: AppState, extra: Router<AppState>) -> Stri
         axum::serve(listener, app).await.unwrap();
     });
     addr.to_string()
+}
+
+/// The service's clock following the harness's shared clock (the one the fake Keycloak mints
+/// tokens from), so that one clock moves for the capture's two days.
+pub struct Following(pub parity::doubles::clock::SharedClock);
+
+impl Clock for Following {
+    fn now(&self) -> chrono::DateTime<chrono::Utc> {
+        self.0.instant().unwrap_or_default()
+    }
 }

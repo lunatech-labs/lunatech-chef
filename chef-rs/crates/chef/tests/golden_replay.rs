@@ -114,7 +114,7 @@ async fn the_replay_of_u_00a_matches_except_the_steps_that_need_a_token() {
         r.summary()
     );
     assert_eq!(r.steps.len(), 16);
-    assert_eq!(c.matched + c.matched_masked, 14, "{}", r.summary());
+    assert_eq!((c.matched, c.matched_masked), (14, 0), "{}", r.summary());
     for n in [199, 202] {
         assert_eq!(
             *outcome(&r, n),
@@ -149,7 +149,7 @@ async fn the_replay_of_u_00d1_matches_except_the_steps_that_need_a_token() {
         r.summary()
     );
     assert_eq!(r.steps.len(), 18);
-    assert_eq!(c.matched + c.matched_masked, 12, "{}", r.summary());
+    assert_eq!((c.matched, c.matched_masked), (12, 0), "{}", r.summary());
     let blocked: BTreeSet<u32> = r
         .steps
         .iter()

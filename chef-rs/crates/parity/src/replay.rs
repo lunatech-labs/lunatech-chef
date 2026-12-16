@@ -341,7 +341,7 @@ impl<'a> Replay<'a> {
                 if (t.before_step == Some(n) || t.at_step == Some(n))
                     && let Err(e) = hooks.trigger(&t.name).await
                 {
-                    pending.get_or_insert(format!("trigger {}: {e}", t.name));
+                    pending.get_or_insert(format!("trigger {} (step {n}): {e}", t.name));
                 }
             }
 
@@ -375,7 +375,10 @@ impl<'a> Replay<'a> {
             if let Err(e) = hooks.after(n, &mut labels).await {
                 let msg = format!("hook after step {n}: {e}");
                 if is_selected {
-                    outcome = Some(Outcome::Failed(msg));
+                    // a real difference or a block stays; only a pass becomes a failure
+                    if outcome.as_ref().is_none_or(Outcome::passes) {
+                        outcome = Some(Outcome::Failed(msg));
+                    }
                 } else {
                     pending.get_or_insert(msg);
                 }
@@ -535,9 +538,9 @@ impl<'a> Replay<'a> {
         states: &HashMap<usize, RuleState>,
     ) -> RuleState {
         let seeded = match rule {
-            Bind::Rows { label, .. } => {
-                labels.has_prefix(label.split("{suffix}").next().unwrap_or(label))
-            }
+            Bind::Rows { label, .. } => label
+                .split_once("{suffix}")
+                .is_some_and(|(prefix, _)| labels.has_prefix(prefix)),
             _ => labels.uuid_of(rule_label(rule)).is_some(),
         };
         if seeded {
@@ -557,7 +560,7 @@ impl<'a> Replay<'a> {
                 };
                 match rule.from_response(&body, labels) {
                     Ok(k) => RuleState::Bound(k),
-                    Err(e) => RuleState::Failed(format!("{e:?}")),
+                    Err(e) => RuleState::Failed(e.to_string()),
                 }
             }
             Bind::Find { actor, path, .. } | Bind::Rows { actor, path, .. } => {
@@ -600,7 +603,7 @@ impl<'a> Replay<'a> {
                 };
                 match rule.learn(&rows, labels) {
                     Ok(k) => RuleState::Bound(k),
-                    Err(e) => RuleState::Failed(format!("{e:?}")),
+                    Err(e) => RuleState::Failed(e.to_string()),
                 }
             }
         }

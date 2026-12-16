@@ -919,7 +919,10 @@ async fn triggers_fire_at_their_step_whatever_the_selection() {
         ..Spy::default()
     };
     let r = run(&w, &addr, Selection::Steps(vec![3]), &tokens(), &mut spy).await;
-    assert_eq!(*outcome(&r, 3), Outcome::Failed("trigger job: boom".into()));
+    assert_eq!(
+        *outcome(&r, 3),
+        Outcome::Failed("trigger job (step 2): boom".into())
+    );
 }
 
 #[tokio::test]
@@ -1345,4 +1348,149 @@ fn a_template_binds_only_labels_with_a_suffix_and_a_selection_ignores_later_rule
     assert!(parity::replay::needed_rules(&w.m, &w.sc, &sel).is_empty());
     let sel = std::collections::BTreeSet::from([1u32, 2]);
     assert_eq!(parity::replay::needed_rules(&w.m, &w.sc, &sel).len(), 1);
+}
+
+#[tokio::test]
+async fn a_differing_observed_mail_does_not_advance_the_labels() {
+    let mut obs = s(2, "U-A", "anonymous", "");
+    obs.expected = json!({"observe": {"from": "chef@x"}});
+    let w = world(
+        "observe-leak",
+        vec![s(1, "U-A", "anonymous", "/a"), obs],
+        vec![],
+        vec![],
+    );
+    let (addr, _) = serve(events(), answer_two).await;
+    let mut spy = Spy {
+        events: events(),
+        observed: Some(json!({"from": "chef@x", "id": U1})),
+        ..Spy::default()
+    };
+    let labels = Labels::new(w.m.pinned_day, 1);
+    let (r, labels) = replay(&w, &addr, &[])
+        .run_with(labels, &Selection::All, &tokens(), &mut spy)
+        .await
+        .unwrap();
+    assert!(
+        matches!(outcome(&r, 2), Outcome::Differs(_)),
+        "{}",
+        r.summary()
+    );
+    assert!(
+        labels.label_of(U1).is_none(),
+        "an unknown uuid of a differing mail got a number"
+    );
+}
+
+#[tokio::test]
+async fn a_failed_after_hook_keeps_a_real_difference() {
+    let w = two_units();
+    let (addr, _) = serve(events(), |_| json_reply(200, &json!({"ok": false}))).await;
+    let mut spy = Spy {
+        events: events(),
+        fail_after: BTreeMap::from([(3, "late".to_owned())]),
+        ..Spy::default()
+    };
+    let r = run(&w, &addr, Selection::Steps(vec![3]), &tokens(), &mut spy).await;
+    assert!(
+        matches!(outcome(&r, 3), Outcome::Differs(_)),
+        "{}",
+        r.summary()
+    );
+}
+
+#[tokio::test]
+async fn a_rule_that_uses_a_label_of_another_rule_needs_it_and_runs_after_it() {
+    let w = world(
+        "transitive",
+        vec![
+            s(1, "U-A", "anonymous", "/a"),
+            s(2, "U-B", "anonymous", "/b/{{room:X}}"),
+        ],
+        vec![
+            office_rule(),
+            json!({"kind": "find", "after_step": 1, "actor": "admin",
+                   "path": "/rooms/{{office:R}}", "where": {"name": "X"}, "label": "room:X"}),
+        ],
+        vec![],
+    );
+    let (addr, log) = serve(events(), |seen| match seen.target.as_str() {
+        "/offices" => json_reply(200, &offices()),
+        t if t == format!("/rooms/{U1}") => json_reply(200, &json!([{"uuid": U2, "name": "X"}])),
+        _ => json_reply(200, &json!({"ok": true})),
+    })
+    .await;
+    let r = run(
+        &w,
+        &addr,
+        Selection::Unit("U-B".into()),
+        &tokens(),
+        &mut NoHooks,
+    )
+    .await;
+    assert!(r.passes(), "{}", r.summary());
+    assert_eq!(r.rules.len(), 2);
+    let seen = log.lock().unwrap();
+    assert_eq!(seen[0].target, "/offices");
+    assert!(
+        seen[0]
+            .headers
+            .iter()
+            .any(|(k, v)| k == "accept-encoding" && v == "identity"),
+        "a rule's own request is built like the capture's"
+    );
+}
+
+struct BrokenTokens;
+
+impl Tokens for BrokenTokens {
+    fn token<'a>(&'a self, _actor: &'a str) -> BoxFuture<'a, Result<Option<String>, String>> {
+        Box::pin(async { Err("keycloak is down".to_owned()) })
+    }
+}
+
+#[tokio::test]
+async fn a_token_error_blocks_the_step_and_says_why() {
+    let w = two_units();
+    let (addr, _) = serve(events(), answer_two).await;
+    let r = run(
+        &w,
+        &addr,
+        Selection::Steps(vec![2]),
+        &BrokenTokens,
+        &mut NoHooks,
+    )
+    .await;
+    let Outcome::Blocked(why) = outcome(&r, 2) else {
+        panic!("{}", r.summary())
+    };
+    assert!(why.contains("keycloak is down"), "{why}");
+}
+
+#[tokio::test]
+async fn the_workbook_hook_is_not_asked_for_an_answer_that_is_not_a_200() {
+    let mut wb = s(1, "U-A", "anonymous", "/w");
+    wb.expected = json!({"status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "body": {"base64_xlsx": "AAAA", "workbook": {"Sheet": [["a"]]}}});
+    let w = world("workbook-404", vec![wb], vec![], vec![]);
+    let (addr, _) = serve(events(), |_| Reply {
+        status: 404,
+        content_type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        body: b"PK".to_vec(),
+    })
+    .await;
+    let mut spy = Spy {
+        events: events(),
+        dump: Some(json!({})),
+        ..Spy::default()
+    };
+    let calls = spy.dump_calls.clone();
+    let r = run(&w, &addr, Selection::All, &tokens(), &mut spy).await;
+    assert!(
+        matches!(outcome(&r, 1), Outcome::Differs(_)),
+        "{}",
+        r.summary()
+    );
+    assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 0);
 }

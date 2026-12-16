@@ -181,6 +181,16 @@ pub enum BindError {
     NoUuid(String),
 }
 
+impl std::fmt::Display for BindError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            BindError::Unbound(u) => u.fmt(f),
+            BindError::NoRow(label) => write!(f, "no row for {{{{{label}}}}}"),
+            BindError::NoUuid(label) => write!(f, "the row for {{{{{label}}}}} has no uuid"),
+        }
+    }
+}
+
 impl From<Unbound> for BindError {
     fn from(u: Unbound) -> Self {
         BindError::Unbound(u)

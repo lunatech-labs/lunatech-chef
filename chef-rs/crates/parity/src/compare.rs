@@ -364,8 +364,11 @@ fn judge_inner(
 /// An observe step (105: a mail a job sends): what the caller observed, normalised, against
 /// what the golden recorded.
 pub fn compare_observed(step: &Step, labels: &mut Labels, observed: &Value) -> Outcome {
-    let got = labels.norm(observed);
+    // like `compare`: on a copy, kept only when the answer matched
+    let mut scratch = labels.clone();
+    let got = scratch.norm(observed);
     if got == step.expected_raw {
+        *labels = scratch;
         Outcome::Matched
     } else {
         Outcome::Differs(vec![Diff::new("observed", step.expected_raw.clone(), got)])

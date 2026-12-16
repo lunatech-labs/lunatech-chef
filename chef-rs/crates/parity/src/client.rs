@@ -166,7 +166,7 @@ async fn read_head<R: AsyncBufReadExt + Unpin>(
         return Err(ClientError::Reset("closed before a response".into()));
     };
     let line = String::from_utf8_lossy(&line).into_owned();
-    let mut parts = line.splitn(3, ' ');
+    let mut parts = line.split([' ', '\t']).filter(|p| !p.is_empty());
     let (Some(version), Some(code)) = (parts.next(), parts.next()) else {
         return Err(malformed("no status line"));
     };
@@ -175,7 +175,9 @@ async fn read_head<R: AsyncBufReadExt + Unpin>(
     }
     let status: u16 = code
         .parse()
-        .map_err(|_| malformed("the status is not a number"))?;
+        .ok()
+        .filter(|s| (100..=999).contains(s))
+        .ok_or_else(|| malformed("the status is not a three-digit number"))?;
     let mut headers = Vec::new();
     let mut used = line.len();
     loop {
@@ -192,7 +194,8 @@ async fn read_head<R: AsyncBufReadExt + Unpin>(
         if line[0] == b' ' || line[0] == b'\t' {
             return Err(malformed("a folded header line"));
         }
-        let text = String::from_utf8_lossy(&line).into_owned();
+        // ISO-8859-1, as Python's `http.client` reads header bytes: one character per byte
+        let text: String = line.iter().map(|&b| char::from(b)).collect();
         let Some((name, value)) = text.split_once(':') else {
             return Err(malformed("a header line without a colon"));
         };
@@ -228,15 +231,21 @@ async fn read_chunked<R: AsyncBufReadExt + Unpin>(
         let size = u64::from_str_radix(size_text, 16)
             .map_err(|_| ClientError::Malformed("a chunk size is not hex".into()))?;
         if size == 0 {
-            // trailers, up to the empty line
+            // trailers, up to the empty line, counted like headers
+            let mut trailers = 0;
             loop {
                 match read_line(rd, cfg.max_head).await? {
-                    Some(t) if !t.is_empty() => {}
+                    Some(t) if !t.is_empty() => {
+                        trailers += 1;
+                        if trailers > cfg.max_headers {
+                            return Err(ClientError::Malformed("too many trailers".into()));
+                        }
+                    }
                     _ => return Ok(body),
                 }
             }
         }
-        if body.len() as u64 + size > cfg.max_body as u64 {
+        if size > (cfg.max_body - body.len()) as u64 {
             return Err(ClientError::Malformed("the body is over the limit".into()));
         }
         let start = body.len();
@@ -261,6 +270,7 @@ async fn read_response<R: AsyncBufReadExt + Unpin>(
     method: &str,
     cfg: &ClientConfig,
 ) -> Result<HttpResponse, ClientError> {
+    // every 1xx but 101 is interim and skipped (Python's client skips only 100)
     let (status, headers) = loop {
         let (status, headers) = read_head(rd, cfg).await?;
         if !(100..200).contains(&status) || status == 101 {
@@ -359,4 +369,11 @@ pub async fn send(
     tokio::time::timeout(cfg.timeout, exchange(addr, &bytes, &req.method, cfg))
         .await
         .map_err(|_| ClientError::Timeout)?
+}
+
+impl From<ClientError> for crate::outcome::Outcome {
+    /// A transport failure is a failed step, never a difference and never a deferral.
+    fn from(e: ClientError) -> Self {
+        crate::outcome::Outcome::Failed(e.to_string())
+    }
 }

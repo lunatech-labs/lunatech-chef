@@ -313,3 +313,59 @@ async fn an_unsendable_request_is_refused_before_it_is_sent() {
         Err(ClientError::BadRequest(_))
     ));
 }
+
+#[tokio::test]
+async fn a_later_chunk_that_overflows_the_body_is_an_error_not_a_panic() {
+    for size in ["ffffffffffffffff", "fffffffffffffffe", "8000000000000000"] {
+        let reply =
+            format!("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n2\r\nhi\r\n{size}\r\nhi");
+        let e = answer(reply.as_bytes()).await.unwrap_err();
+        assert!(matches!(e, ClientError::Malformed(_)), "{size}: {e:?}");
+    }
+}
+
+#[tokio::test]
+async fn the_status_is_three_digits_and_may_be_separated_by_a_tab() {
+    for status in ["20", "2000", "000", "099", "1000"] {
+        let reply = format!("HTTP/1.1 {status} X\r\nContent-Length: 0\r\n\r\n");
+        let e = answer(reply.as_bytes()).await.unwrap_err();
+        assert!(matches!(e, ClientError::Malformed(_)), "{status}");
+    }
+    let r = answer(b"HTTP/1.1\t200\tOK\r\nContent-Length: 0\r\n\r\n")
+        .await
+        .unwrap();
+    assert_eq!(r.status, 200);
+    let r = answer(b"HTTP/1.1 200\r\nContent-Length: 0\r\n\r\n")
+        .await
+        .unwrap();
+    assert_eq!(r.status, 200, "no reason phrase");
+}
+
+#[tokio::test]
+async fn header_values_are_read_as_iso_8859_1_and_trailers_are_counted() {
+    let r = answer(b"HTTP/1.1 200 OK\r\nX-Latin: \xff\xfe\r\nContent-Length: 0\r\n\r\n")
+        .await
+        .unwrap();
+    assert_eq!(
+        r.first("x-latin"),
+        Some("\u{ff}\u{fe}"),
+        "one character per byte, as Python"
+    );
+    let mut trailers = b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n0\r\n".to_vec();
+    for i in 0..200 {
+        trailers.extend_from_slice(format!("T-{i}: v\r\n").as_bytes());
+    }
+    trailers.extend_from_slice(b"\r\n");
+    assert!(
+        matches!(answer(&trailers).await, Err(ClientError::Malformed(_))),
+        "too many trailers"
+    );
+}
+
+#[test]
+fn a_transport_failure_is_a_failed_step() {
+    use parity::outcome::Outcome;
+    let o: Outcome = ClientError::Timeout.into();
+    assert_eq!(o, Outcome::Failed("timeout".into()));
+    assert!(!o.passes());
+}

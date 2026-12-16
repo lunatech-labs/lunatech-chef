@@ -231,7 +231,36 @@ fn cors_headers(actual: &Actual) -> BTreeMap<String, String> {
 
 /// Compares `actual` with the golden of `step`. Status and content type are always compared; the
 /// body is compared exactly unless a mask of the manifest says otherwise.
+///
+/// `labels` is only advanced when the step passes and its body was really compared: the `new-N`
+/// numbers a different or masked answer would take (a UUID inside an error text) are not
+/// handed out, so one odd step cannot shift the numbering of the steps after it.
 pub fn compare(step: &Step, meta: &StepMeta, labels: &mut Labels, actual: &Actual) -> Outcome {
+    let mut scratch = labels.clone();
+    let (outcome, text_masked) = judge(step, meta, &mut scratch, actual);
+    if matches!(outcome, Outcome::Matched | Outcome::MatchedMasked { .. }) && !text_masked {
+        *labels = scratch;
+    }
+    outcome
+}
+
+/// The masks that let the body text through unread.
+const TEXT_MASKS: [&str; 3] = ["error-text", "jvm-parse-text", "post-offices-error-body"];
+
+/// The comparison itself, on a label map it may advance. The flag says a text mask was used.
+fn judge(step: &Step, meta: &StepMeta, labels: &mut Labels, actual: &Actual) -> (Outcome, bool) {
+    let mut text_masked = false;
+    let outcome = judge_inner(step, meta, labels, actual, &mut text_masked);
+    (outcome, text_masked)
+}
+
+fn judge_inner(
+    step: &Step,
+    meta: &StepMeta,
+    labels: &mut Labels,
+    actual: &Actual,
+    text_masked: &mut bool,
+) -> Outcome {
     if step.request.is_none() {
         return Outcome::Deferred("an observe step is compared by `compare_observed`".into());
     }
@@ -256,9 +285,12 @@ pub fn compare(step: &Step, meta: &StepMeta, labels: &mut Labels, actual: &Actua
     // the body
     let workbook_answer =
         exp.is_workbook() && actual.status == 200 && actual_ct.contains("spreadsheetml");
+    // a workbook answer with no dump is judged on everything else first: a difference found
+    // there is reported, and only a clean rest is deferred
+    let mut missing_dump = false;
     if workbook_answer {
         match &actual.workbook {
-            None => return Outcome::Deferred("the workbook dump is U-00b2's".into()),
+            None => missing_dump = true,
             Some(dump) => {
                 let want = exp.body.get("workbook").cloned().unwrap_or(Value::Null);
                 let got = labels.norm(dump);
@@ -284,7 +316,10 @@ pub fn compare(step: &Step, meta: &StepMeta, labels: &mut Labels, actual: &Actua
         let got = labels.norm(&parsed);
         match body_verdict(&meta.masks, &exp.body, &got) {
             Verdict::Equal => {}
-            Verdict::Masked { mask, not_compared } => masked.push((mask, not_compared)),
+            Verdict::Masked { mask, not_compared } => {
+                *text_masked |= TEXT_MASKS.contains(&mask.as_str());
+                masked.push((mask, not_compared));
+            }
             Verdict::Different => diffs.push(Diff::new("body", exp.body.clone(), got)),
         }
     }
@@ -312,6 +347,9 @@ pub fn compare(step: &Step, meta: &StepMeta, labels: &mut Labels, actual: &Actua
         } else {
             Outcome::Differs(diffs)
         };
+    }
+    if missing_dump {
+        return Outcome::Deferred("the workbook dump is U-00b2's".into());
     }
     if masked.is_empty() {
         Outcome::Matched

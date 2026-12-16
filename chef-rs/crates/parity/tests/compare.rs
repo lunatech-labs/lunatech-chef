@@ -269,10 +269,13 @@ fn a_mutation_of_each_field_is_a_difference_that_names_the_field() {
         }
         other => panic!("{other:?}"),
     }
-    // null and an empty text are different bodies
+    // an empty body is the golden's `null`
     let mut a = base(122);
     a.body = Vec::new();
     assert_eq!(run(&w, 122, &a), Outcome::Matched, "an empty body is null");
+    // and a body where the golden has none is a difference
+    a.body = b"x".to_vec();
+    expect_diff(&run(&w, 122, &a), "body");
 }
 
 #[test]
@@ -465,11 +468,26 @@ fn masked_400s_skip_the_text_and_nothing_else() {
     object
         .headers
         .push(("content-type".into(), "text/plain; charset=UTF-8".into()));
-    // an object body is text to the content-type, but not the text the mask lets through
+    // a JSON-looking text under text/plain is still text: masked
     assert!(matches!(
         run(&w, 131, &object),
         Outcome::MatchedMasked { .. }
     ));
+    // an empty body is not text, and a JSON object under application/json is not the answer
+    // the mask lets through: both are differences
+    let mut empty = status.clone();
+    empty.status = 400;
+    empty.body = Vec::new();
+    expect_diff(&run(&w, 131, &empty), "body");
+    let json_object = with_header(
+        &Actual {
+            body: br#"{"error":"x"}"#.to_vec(),
+            ..empty.clone()
+        },
+        "content-type",
+        "application/json",
+    );
+    expect_diff(&run(&w, 131, &json_object), "contentType");
     // a step off an A-* route is not masked (170: the health check): the text is compared
     let health = answer(w.sc.step(170).unwrap(), &labels);
     let mut changed = health;
@@ -565,4 +583,245 @@ fn the_content_type_is_compared_by_main_type() {
         .headers
         .push(("content-type".into(), "text/html".into()));
     expect_diff(&run(&w, 2, &other), "contentType");
+}
+
+fn with_header(a: &Actual, name: &str, value: &str) -> Actual {
+    let mut a = a.clone();
+    a.headers.retain(|(n, _)| n != name);
+    a.headers.push((name.into(), value.into()));
+    a
+}
+
+#[test]
+fn jvm_parse_text_skips_the_text_and_nothing_else() {
+    let w = world();
+    let labels = bound(&w);
+    for n in [35, 49, 149, 153, 161, 163] {
+        let base = answer(w.sc.step(n).unwrap(), &labels);
+        let mut other = base.clone();
+        other.body = b"another JVM text".to_vec();
+        match run(&w, n, &other) {
+            Outcome::MatchedMasked { masks, .. } => {
+                assert_eq!(masks, ["jvm-parse-text"], "step {n}");
+            }
+            o => panic!("step {n}: {o:?}"),
+        }
+        let mut status = other.clone();
+        status.status = 200;
+        expect_diff(&run(&w, n, &status), "status");
+        expect_diff(
+            &run(
+                &w,
+                n,
+                &with_header(&other, "content-type", "application/json"),
+            ),
+            "contentType",
+        );
+        let mut empty = base;
+        empty.body = Vec::new();
+        expect_diff(&run(&w, n, &empty), "body");
+    }
+}
+
+#[test]
+fn post_offices_error_body_keeps_status_and_content_type() {
+    let w = world();
+    let labels = bound(&w);
+    let base = answer(w.sc.step(15).unwrap(), &labels);
+    let mut status = base.clone();
+    status.status = 500;
+    expect_diff(&run(&w, 15, &status), "status");
+    expect_diff(
+        &run(&w, 15, &with_header(&base, "content-type", "text/plain")),
+        "contentType",
+    );
+}
+
+#[test]
+fn a_single_menu_object_has_its_dishes_sorted_too() {
+    let w = world();
+    let labels = bound(&w);
+    let mut objects = 0;
+    for n in [32, 34, 107] {
+        let base = answer(w.sc.step(n).unwrap(), &labels);
+        let mut body: Value = serde_json::from_slice(&base.body).unwrap();
+        let Value::Object(map) = &mut body else {
+            continue;
+        };
+        objects += 1;
+        let key = if map.contains_key("dishes") {
+            "dishes"
+        } else {
+            "dishesUuids"
+        };
+        let list = map.get_mut(key).unwrap().as_array_mut().unwrap();
+        if list.len() < 2 {
+            continue;
+        }
+        list.reverse();
+        let reversed = Actual {
+            body: serde_json::to_vec(&body).unwrap(),
+            ..base.clone()
+        };
+        assert!(
+            matches!(run(&w, n, &reversed), Outcome::MatchedMasked { .. }),
+            "step {n}"
+        );
+        let mut dropped: Value = serde_json::from_slice(&base.body).unwrap();
+        dropped[key].as_array_mut().unwrap().pop();
+        let dropped = Actual {
+            body: serde_json::to_vec(&dropped).unwrap(),
+            ..base
+        };
+        expect_diff(&run(&w, n, &dropped), "body");
+    }
+    assert!(objects >= 1, "at least one golden menu body is an object");
+}
+
+#[test]
+fn a_text_date_under_next_date_is_caught_too() {
+    let w = world();
+    let labels = bound(&w);
+    let step =
+        w.sc.steps
+            .iter()
+            .find(|s| {
+                s.request.is_some()
+                    && s.expected.status == Some(200)
+                    && s.expected.body.to_string().contains("nextDate")
+            })
+            .expect("a golden step with a nextDate");
+    let mut a = answer(step, &labels);
+    let text = String::from_utf8(a.body).unwrap();
+    let re = Regex::new(r#""nextDate":\[(\d{4}),(\d{1,2}),(\d{1,2})\]"#).unwrap();
+    let iso = re.replace_all(&text, |c: &regex::Captures<'_>| {
+        format!(
+            r#""nextDate":"{}-{:02}-{:02}""#,
+            &c[1],
+            c[2].parse::<u32>().unwrap(),
+            c[3].parse::<u32>().unwrap()
+        )
+    });
+    assert_ne!(iso, text);
+    a.body = iso.into_owned().into_bytes();
+    match run(&w, step.n, &a) {
+        Outcome::Differs(d) => {
+            assert!(d.iter().any(|x| x.field.ends_with(".nextDate")), "{d:?}");
+        }
+        o => panic!("{o:?}"),
+    }
+}
+
+#[test]
+fn an_accepted_difference_in_the_status_is_reported_as_one() {
+    let w = world();
+    let labels = bound(&w);
+    let mut a = answer(w.sc.step(178).unwrap(), &labels);
+    a.status = 404;
+    match run(&w, 178, &a) {
+        Outcome::AcceptedDifference(d) => assert!(d.iter().any(|x| x.field == "status")),
+        o => panic!("{o:?}"),
+    }
+}
+
+#[test]
+fn recorded_response_headers_are_compared_both_ways() {
+    let w = world();
+    let labels = bound(&w);
+    // step 193 records `access-control-allow-origin: *` among its headers
+    let recorded = w.sc.step(193).unwrap().expected.headers.as_ref().unwrap();
+    assert!(recorded.contains_key("access-control-allow-origin"));
+    let base = answer(w.sc.step(193).unwrap(), &labels);
+    let mut missing = base.clone();
+    missing
+        .headers
+        .retain(|(n, _)| n != "access-control-allow-origin");
+    expect_diff(
+        &run(&w, 193, &missing),
+        "header access-control-allow-origin",
+    );
+    expect_diff(
+        &run(
+            &w,
+            193,
+            &with_header(
+                &base,
+                "access-control-allow-origin",
+                "http://localhost:3000",
+            ),
+        ),
+        "header access-control-allow-origin",
+    );
+}
+
+#[test]
+fn a_workbook_with_no_dump_still_reports_what_differs() {
+    let w = world();
+    let labels = bound(&w);
+    let mut a = answer(w.sc.step(79).unwrap(), &labels);
+    a.workbook = None;
+    assert!(
+        matches!(run(&w, 79, &a), Outcome::Deferred(_)),
+        "a clean rest is deferred"
+    );
+    // a workbook content type that is not the golden's main type: reported, not deferred
+    let odd = with_header(&a, "content-type", "application/x.spreadsheetml");
+    expect_diff(&run(&w, 79, &odd), "contentType");
+}
+
+/// A different or masked answer must not take `new-N` numbers: one odd step cannot shift the
+/// numbering of the steps after it.
+#[test]
+fn a_masked_text_or_a_difference_does_not_advance_the_labels() {
+    let w = world();
+    let stray = "deadbeef-dead-4eef-8eef-deadbeefdead";
+    let other = "cafebabe-cafe-4abe-8abe-cafebabecafe";
+    let labels = bound(&w);
+    // a masked text holding a UUID
+    let mut l = labels.clone();
+    let mut a = answer(w.sc.step(35).unwrap(), &l);
+    a.body = format!("Key (id)=({stray}) not found").into_bytes();
+    assert!(matches!(
+        compare(w.sc.step(35).unwrap(), w.m.step(35).unwrap(), &mut l, &a),
+        Outcome::MatchedMasked { .. }
+    ));
+    assert_eq!(l.text(other), "{{new-5}}", "the masked text took no number");
+    // a difference holding a UUID
+    let mut l = labels.clone();
+    let mut a = answer(w.sc.step(16).unwrap(), &l);
+    a.body = format!(r#"[{{"uuid":"{stray}","city":"x"}}]"#).into_bytes();
+    assert!(matches!(
+        compare(w.sc.step(16).unwrap(), w.m.step(16).unwrap(), &mut l, &a),
+        Outcome::Differs(_)
+    ));
+    assert_eq!(l.text(other), "{{new-5}}", "a difference took no number");
+}
+
+/// A step that matches does advance them: step 120's `new-5..7` are numbered by first appearance.
+#[test]
+fn a_match_numbers_the_unknown_uuids_it_shows() {
+    let w = world();
+    let full = bound(&w);
+    let mut partial = Labels::new(w.m.pinned_day, 4);
+    let mut all = BTreeSet::new();
+    for s in &w.sc.steps {
+        all.extend(labels_in(&s.input_raw));
+        all.extend(labels_in(&s.expected_raw));
+    }
+    for label in all.iter().filter(|l| !w.m.discovered.contains(l)) {
+        if label.starts_with("new-") {
+            partial.bind_synthetic(label).unwrap();
+        } else {
+            partial.bind(full.uuid_of(label).unwrap(), label);
+        }
+    }
+    // the answer holds the full map's UUIDs for new-5..7: unknown to `partial`, so numbered 5, 6, 7
+    let a = answer(w.sc.step(120).unwrap(), &full);
+    let mut l = partial.clone();
+    let outcome = compare(w.sc.step(120).unwrap(), w.m.step(120).unwrap(), &mut l, &a);
+    assert!(
+        matches!(outcome, Outcome::Matched | Outcome::MatchedMasked { .. }),
+        "{outcome:?}"
+    );
+    assert_eq!(l.text("cafebabe-cafe-4abe-8abe-cafebabecafe"), "{{new-8}}");
 }

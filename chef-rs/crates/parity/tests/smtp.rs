@@ -388,3 +388,12 @@ async fn observe_105_waits_for_the_mail_and_reports_a_missing_one_as_the_capture
     // a report body that is not base64 of a workbook is an error object, not a panic
     assert!(hooks.workbook(b"garbage!!").await.unwrap()["error"].is_string());
 }
+
+#[tokio::test]
+async fn the_plain_text_is_the_text_whatever_the_order_of_the_alternatives() {
+    let sink = SmtpSink::start().await.unwrap();
+    let mut c = Client::connect(&sink).await;
+    let msg = "From: a@x.y\nTo: b@x.y\nSubject: s\nContent-Type: multipart/alternative; boundary=\"alt\"\n\n--alt\nContent-Type: text/html\n\n<p>html</p>\n--alt\nContent-Type: text/plain\n\nplain\n--alt--\n";
+    c.send("a@x.y", &["b@x.y"], msg).await;
+    assert_eq!(observed_of(&sink)["text"], "plain");
+}

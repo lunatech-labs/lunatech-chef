@@ -60,6 +60,8 @@ s1 = ("Sheet1", "xl/worksheets/sheet1.xml")
 
 add("plain shared strings", xlsx([("Week 46", "xl/worksheets/sheet1.xml", rows('<c r="A1" t="s"><v>0</v></c>', '<c r="B1" t="s"><v>1</v></c>'), "rId1")],
     shared=sst("<si><t>Week number:</t></si>", "<si><t>46</t></si>"), rels={"rId1": "worksheets/sheet1.xml"}))
+add("non-si children of the shared strings part are not strings", xlsx([("S", "xl/worksheets/sheet1.xml", rows('<c r="A1" t="s"><v>0</v></c>', '<c r="B1" t="s"><v>1</v></c>'), "rId1")],
+    shared=sst("<si><t>a</t></si>", "<foo><t>junk</t></foo>", "<si><t>b</t></si>"), rels={"rId1": "worksheets/sheet1.xml"}))
 add("rich text and phonetic text", xlsx([("S", "xl/worksheets/sheet1.xml", rows('<c r="A1" t="s"><v>0</v></c>', '<c r="A2" t="s"><v>1</v></c>'), "rId1")],
     shared=sst('<si><r><t>Hel</t></r><r><t xml:space="preserve">lo </t></r><r><t>world</t></r></si>', '<si><t>base</t><rPh sb="0" eb="1"><t>ruby</t></rPh></si>'),
     rels={"rId1": "worksheets/sheet1.xml"}))

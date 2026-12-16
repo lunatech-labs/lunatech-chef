@@ -4,9 +4,13 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use axum::Router;
+use axum::extract::State;
+use axum::routing::{get, put};
 use chef::config::Config;
 use chef::domain::clock::FixedClock;
-use chef::{AppState, app};
+use chef::http::auth::{AdminOnly, AdminOnlyWrites, Principal};
+use chef::{AppState, app, app_with_routes};
 use chrono::NaiveDate;
 use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
 
@@ -51,9 +55,14 @@ pub async fn spawn(state: AppState) -> String {
 
 /// A fresh directory with an `index.html` and one asset, unique per test.
 pub fn spa_root(tag: &str) -> PathBuf {
+    spa_root_with(tag, "<html>index</html>")
+}
+
+/// [`spa_root`] with the text of `index.html` given.
+pub fn spa_root_with(tag: &str, index: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("chef-spa-{}-{}", tag, std::process::id()));
     std::fs::create_dir_all(dir.join("assets")).unwrap();
-    std::fs::write(dir.join("index.html"), "<html>index</html>").unwrap();
+    std::fs::write(dir.join("index.html"), index).unwrap();
     std::fs::write(dir.join("assets/app.js"), "console.log(1)").unwrap();
     dir
 }
@@ -69,31 +78,59 @@ pub fn golden(rel: &str) -> serde_json::Value {
     .unwrap()
 }
 
-/// The legacy schema, as Flyway builds it: `src/main/resources/db/migration/V*.sql` applied in
-/// **numeric** version order (V1, V2, ..., V12; never lexically). Tests only (DDL).
+/// The legacy schema, as Flyway builds it (`parity::schema`): V1..V12 in numeric order. Tests only
+/// (DDL). A failure is a panic here, an error in the fixture.
 pub async fn apply_legacy_schema(pool: &sqlx::PgPool) {
-    let dir =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../src/main/resources/db/migration");
-    let mut files: Vec<(u64, PathBuf)> = std::fs::read_dir(&dir)
-        .unwrap()
-        .map(|e| e.unwrap().path())
-        .filter_map(|p| {
-            let name = p.file_name()?.to_str()?.to_string();
-            let v = name
-                .strip_prefix('V')?
-                .split("__")
-                .next()?
-                .parse::<u64>()
-                .ok()?;
-            Some((v, p))
-        })
-        .collect();
-    files.sort();
-    assert_eq!(files.len(), 12, "V1..V12");
-    for (_, f) in files {
-        sqlx::raw_sql(sqlx::AssertSqlSafe(std::fs::read_to_string(&f).unwrap()))
-            .execute(pool)
-            .await
-            .unwrap_or_else(|e| panic!("{}: {e}", f.display()));
-    }
+    parity::schema::apply_legacy_schema(pool, &parity::schema::legacy_migrations_dir())
+        .await
+        .unwrap_or_else(|e| panic!("{e}"));
+}
+
+async fn who(State(_): State<AppState>, p: Principal) -> String {
+    format!(
+        "{}|{}|{}",
+        p.email,
+        p.is_admin,
+        p.user
+            .map(|u| format!("{}:{}:{:?}", u.name, u.is_deleted, u.office_uuid))
+            .unwrap_or_else(|| "none".into())
+    )
+}
+
+async fn writes(_: AdminOnlyWrites) -> &'static str {
+    "write-ok"
+}
+
+async fn admin(_: AdminOnly) -> &'static str {
+    "admin-ok"
+}
+
+/// Test-only routes at the golden paths, so golden shapes replay as they were captured (U-00c's
+/// guards, until the real routes of U-01 onwards replace them).
+pub fn guarded_routes() -> Router<AppState> {
+    Router::new()
+        .route("/t/any", get(who))
+        .route("/t/admin", get(admin))
+        .route(
+            "/offices",
+            get(writes).post(writes).put(writes).delete(writes),
+        )
+        .route("/me", get(who))
+        .route("/schedulesWithMenusInfo", get(who))
+        .route("/users", get(who))
+        .route("/reports", get(admin))
+        .route("/attendances/{uuid}", put(who))
+}
+
+/// Like [`spawn`], with extra routes (`app_with_routes`); returns `host:port`.
+pub async fn spawn_with_routes(state: AppState, extra: Router<AppState>) -> String {
+    let listener = tokio::net::TcpListener::bind(("127.0.0.1", 0))
+        .await
+        .unwrap();
+    let addr = listener.local_addr().unwrap();
+    let app = app_with_routes(state, extra);
+    tokio::spawn(async move {
+        axum::serve(listener, app).await.unwrap();
+    });
+    addr.to_string()
 }

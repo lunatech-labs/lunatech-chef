@@ -10,12 +10,10 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use axum::Router;
-use axum::extract::State;
 use axum::routing::get;
+use chef::app_with_routes;
 use chef::domain::clock::FixedClock;
-use chef::http::auth::{AdminOnly, AdminOnlyWrites, Principal};
 use chef::integrations::keycloak::KeycloakVerifier;
-use chef::{AppState, app_with_routes};
 use chrono::{DateTime, Utc};
 use common::*;
 use jsonwebtoken::{Algorithm, EncodingKey, Header, encode};
@@ -133,41 +131,6 @@ fn sign(c: &Value) -> String {
     sign_with(Algorithm::RS256, "rsa2048", Some("rsa"), c)
 }
 
-async fn who(State(_): State<AppState>, p: Principal) -> String {
-    format!(
-        "{}|{}|{}",
-        p.email,
-        p.is_admin,
-        p.user
-            .map(|u| format!("{}:{}:{:?}", u.name, u.is_deleted, u.office_uuid))
-            .unwrap_or_else(|| "none".into())
-    )
-}
-
-async fn writes(_: AdminOnlyWrites) -> &'static str {
-    "write-ok"
-}
-
-async fn admin(_: AdminOnly) -> &'static str {
-    "admin-ok"
-}
-
-/// Test-only routes at the golden paths, so golden shapes replay as they were captured.
-fn routes() -> Router<AppState> {
-    Router::new()
-        .route("/t/any", get(who))
-        .route("/t/admin", get(admin))
-        .route(
-            "/offices",
-            get(writes).post(writes).put(writes).delete(writes),
-        )
-        .route("/me", get(who))
-        .route("/schedulesWithMenusInfo", get(who))
-        .route("/users", get(who))
-        .route("/reports", get(admin))
-        .route("/attendances/{uuid}", axum::routing::put(who))
-}
-
 async fn server(pool: PgPool, jwks_url: &str) -> String {
     let mut s = state(&std::env::temp_dir());
     s.pool = pool;
@@ -177,7 +140,7 @@ async fn server(pool: PgPool, jwks_url: &str) -> String {
         .await
         .unwrap();
     let addr = listener.local_addr().unwrap();
-    let app = app_with_routes(s, routes());
+    let app = app_with_routes(s, guarded_routes());
     tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
     format!("http://{addr}")
 }

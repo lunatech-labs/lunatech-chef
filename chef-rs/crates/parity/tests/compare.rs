@@ -534,6 +534,7 @@ fn a_report_passes_only_on_real_matches() {
             .enumerate()
             .map(|(i, o)| (i as u32, o))
             .collect(),
+        ..Report::default()
     };
     let ok = steps(vec![
         Outcome::Matched,

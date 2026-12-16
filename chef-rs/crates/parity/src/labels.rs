@@ -68,6 +68,16 @@ impl Labels {
         self.today
     }
 
+    /// A replay moves the pinned day to the capture day of each step (`manifest.ranges`).
+    pub fn set_today(&mut self, today: NaiveDate) {
+        self.today = today;
+    }
+
+    /// Whether any label that starts with `prefix` is bound (a caller's seed of a `Rows` rule).
+    pub fn has_prefix(&self, prefix: &str) -> bool {
+        self.by_label.keys().any(|l| l.starts_with(prefix))
+    }
+
     /// `L.add(uuid, label)`: an empty UUID is ignored; the UUID is lower-cased.
     pub fn bind(&mut self, uuid: &str, label: &str) {
         if uuid.is_empty() {

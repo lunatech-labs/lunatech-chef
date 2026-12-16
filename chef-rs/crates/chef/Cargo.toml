@@ -35,3 +35,5 @@ base64.workspace = true
 [dev-dependencies]
 # macros + migrate are needed only by #[sqlx::test(migrations = false)] in tests.
 sqlx = { workspace = true, features = ["macros", "migrate"] }
+# The golden replay (U-00b1c): the harness replays the golden scenario against `chef::app`.
+parity = { path = "../parity" }

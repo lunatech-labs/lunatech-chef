@@ -52,9 +52,24 @@ impl Outcome {
     }
 }
 
+/// What a bind rule did during a run.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RuleRun {
+    pub label: String,
+    /// The step after whose response the rule runs.
+    pub anchor: u32,
+    /// `bound 1`, `seeded` (the caller had bound it), `optional: no row found`, or the reason it
+    /// failed.
+    pub result: String,
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct Report {
     pub steps: Vec<(u32, Outcome)>,
+    /// Steps that were not run, with the reason; never a failure.
+    pub skipped: Vec<(u32, String)>,
+    /// The bind rules that were needed, in the order they ran.
+    pub rules: Vec<RuleRun>,
 }
 
 /// How many steps came to each outcome.
@@ -90,5 +105,26 @@ impl Report {
     /// `Blocked` and `Deferred` never count as a pass.
     pub fn passes(&self) -> bool {
         !self.steps.is_empty() && self.steps.iter().all(|(_, o)| o.passes())
+    }
+
+    /// Counts, then every step that is not a pass with its reason or diffs.
+    pub fn summary(&self) -> String {
+        let c = self.counts();
+        let mut out = format!(
+            "{} run: {} matched, {} masked, {} accepted difference, {} differ, {} failed, {} deferred, {} blocked; {} skipped\n",
+            self.steps.len(),
+            c.matched,
+            c.matched_masked,
+            c.accepted_difference,
+            c.differs,
+            c.failed,
+            c.deferred,
+            c.blocked,
+            self.skipped.len()
+        );
+        for (n, o) in self.steps.iter().filter(|(_, o)| !o.passes()) {
+            out.push_str(&format!("  step {n}: {o:?}\n"));
+        }
+        out
     }
 }

@@ -19,3 +19,9 @@ hmac.workspace = true
 sha2.workspace = true
 # The client needs the stream helpers and a timeout; only the harness asks for these features.
 tokio = { workspace = true, features = ["io-util", "time"] }
+# The schema fixture (tests only); the same features as the service.
+sqlx.workspace = true
+
+[dev-dependencies]
+# macros + migrate are needed only by #[sqlx::test(migrations = false)] in tests.
+sqlx = { workspace = true, features = ["macros", "migrate"] }

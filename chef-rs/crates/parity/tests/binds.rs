@@ -56,10 +56,11 @@ fn find_by_labelled_fields_and_a_date_array() {
     assert_eq!(rule("schedule:S1").learn(&rows, &mut l), Ok(1));
     assert_eq!(l.uuid_of("schedule:S1"), Some(U4));
     // and the date can be an ISO text too
+    let mixed = "AbCdEf01-2345-4678-8abc-DEF012345678";
     let mut l2 = labels();
-    l2.bind(U1, "office:Rotterdam");
+    l2.bind(mixed, "office:Rotterdam");
     l2.bind(U2, "menu:Menu A");
-    let rows = json!([{"uuid": U3, "officeUuid": U1.to_uppercase(), "menuUuid": U2, "date": "2026-12-15"}]);
+    let rows = json!([{"uuid": U3, "officeUuid": mixed, "menuUuid": U2, "date": "2026-12-15"}]);
     assert_eq!(
         rule("schedule:S1").learn(&rows, &mut l2),
         Ok(1),
@@ -204,4 +205,27 @@ fn every_rule_has_the_shape_the_capture_used() {
     };
     assert_eq!(after("/menus"), [29, 95]);
     assert_eq!(after("/schedules"), [41, 98]);
+}
+
+#[test]
+fn a_matching_row_without_a_uuid_is_an_error_not_an_empty_binding() {
+    let mut l = labels();
+    for rows in [
+        json!([{"city": "Rotterdam"}]),
+        json!([{"uuid": 5, "city": "Rotterdam"}]),
+    ] {
+        assert_eq!(
+            rule("office:Rotterdam").learn(&rows, &mut l),
+            Err(BindError::NoUuid("office:Rotterdam".into()))
+        );
+    }
+    assert_eq!(l.uuid_of("office:Rotterdam"), None);
+}
+
+#[test]
+fn an_empty_uuid_is_never_bound() {
+    let mut l = labels();
+    l.bind("", "office:Nowhere");
+    assert_eq!(l.uuid_of("office:Nowhere"), None);
+    assert_eq!(l.label_of(""), None);
 }

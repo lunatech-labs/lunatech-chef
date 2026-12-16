@@ -296,3 +296,69 @@ pub async fn http_call(
         body: String::from_utf8_lossy(&r.body).into_owned(),
     }
 }
+
+// ---- the replay of a unit's golden steps through the real app
+
+use parity::labels::Labels;
+use parity::outcome::Report;
+use parity::replay::{BoxFuture, Hooks, Replay, Selection};
+
+/// Moves the shared clock to noon in Amsterdam on the capture day of the step about to run (the
+/// loop has already set the labels' day from the manifest's ranges), and records the day it set.
+pub struct FollowsTheCaptureDay(
+    pub parity::doubles::clock::SharedClock,
+    pub std::sync::Arc<std::sync::Mutex<Vec<(u32, NaiveDate)>>>,
+);
+
+impl Hooks for FollowsTheCaptureDay {
+    fn before<'a>(
+        &'a mut self,
+        step: u32,
+        labels: &'a mut Labels,
+    ) -> BoxFuture<'a, Result<(), String>> {
+        Box::pin(async move {
+            self.0
+                .set_instant(chef::domain::clock::FixedClock::on(labels.today()).0);
+            let seen = self.0.instant().map(|t| t.date_naive());
+            if let (Ok(mut days), Some(d)) = (self.1.lock(), seen) {
+                days.push((step, d));
+            }
+            Ok(())
+        })
+    }
+}
+
+/// Every unit built so far (the loop blocks a step that `requires` another).
+pub const BUILT: [&str; 7] = [
+    "U-00a", "U-00c", "U-00d1", "U-00d2a", "U-00d2b", "U-01", "U-02",
+];
+
+/// Replays `selection` of the golden scenario through `chef::app` over a fresh schema, with the
+/// fake Keycloak, and the service clock following the capture day of each step. Returns the report
+/// and the `(step, day)` pairs the hook set.
+pub async fn replay_through_app(
+    pool: sqlx::PgPool,
+    selection: Selection,
+    tag: &str,
+) -> (Report, Vec<(u32, NaiveDate)>) {
+    let sc = parity::scenario::Scenario::load(&parity::golden_dir()).unwrap();
+    let m = parity::manifest::Manifest::load(&parity::manifest_path()).unwrap();
+    let clock = parity::doubles::clock::SharedClock::at(
+        chef::domain::clock::FixedClock::on(capture_day()).0,
+    );
+    let (addr, fake) = real_app(pool, &clock, tag).await;
+    let days = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let mut hooks = FollowsTheCaptureDay(clock, days.clone());
+    let report = Replay::new(
+        &sc,
+        &m,
+        addr,
+        parity::client::ClientConfig::default(),
+        BUILT,
+    )
+    .run(&selection, &fake, &mut hooks)
+    .await
+    .unwrap();
+    let days = days.lock().unwrap().clone();
+    (report, days)
+}

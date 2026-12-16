@@ -1,6 +1,6 @@
 //! Lunatech Chef service (Rust target, ADR-002). `app(state)` builds the router; `main.rs` wires
-//! it to the environment. The lead owns this file: a unit registers its routes here and changes
-//! nothing else.
+//! it to the environment. The lead owns this file; a unit registers its routes in
+//! `http::routes()`, not here.
 
 pub mod config;
 pub mod domain;

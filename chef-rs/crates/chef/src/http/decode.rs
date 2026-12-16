@@ -496,6 +496,11 @@ fn ktor_path_params(template: &str, raw_path: &str) -> Vec<(String, String)> {
         .collect()
 }
 
+/// `call.parameters["uuid"].toUUIDOrNull()`: the query parameter wins over the path value.
+pub fn uuid_param(p: &Params) -> Option<Uuid> {
+    to_uuid_or_null(p.get("uuid"))
+}
+
 /// `call.parameters` for a handler: the query decoded by [`reject_bad_query`] plus the path
 /// parameters of the matched route.
 ///

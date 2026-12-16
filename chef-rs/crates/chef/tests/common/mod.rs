@@ -62,7 +62,9 @@ pub fn spa_root(tag: &str) -> PathBuf {
 
 /// [`spa_root`] with the text of `index.html` given.
 pub fn spa_root_with(tag: &str, index: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("chef-spa-{}-{}", tag, std::process::id()));
+    static COUNTER: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    let dir = std::env::temp_dir().join(format!("chef-spa-{}-{}-{n}", tag, std::process::id()));
     std::fs::create_dir_all(dir.join("assets")).unwrap();
     std::fs::write(dir.join("index.html"), index).unwrap();
     std::fs::write(dir.join("assets/app.js"), "console.log(1)").unwrap();
@@ -107,8 +109,9 @@ async fn admin(_: AdminOnly) -> &'static str {
     "admin-ok"
 }
 
-/// Test-only routes at the golden paths, so golden shapes replay as they were captured (U-00c's
-/// guards, until the real routes of U-01 onwards replace them).
+/// Test-only routes at the golden paths, for the tests that put their own routes in through
+/// `app_with_routes` (U-00c's guards). The real routes are in `chef::http::routes()`; `/offices`
+/// here is obsolete since U-01 and kept only for `auth.rs`.
 pub fn guarded_routes() -> Router<AppState> {
     Router::new()
         .route("/t/any", get(who))
@@ -143,7 +146,9 @@ pub struct Following(pub parity::doubles::clock::SharedClock);
 
 impl Clock for Following {
     fn now(&self) -> chrono::DateTime<chrono::Utc> {
-        self.0.instant().unwrap_or_default()
+        self.0
+            .instant()
+            .expect("the shared clock holds a valid instant")
     }
 }
 
@@ -163,4 +168,131 @@ pub async fn real_app(
     s.verifier = Arc::new(KeycloakVerifier::new(&fake.jwks_url, ISSUER, CLIENT_ID));
     let base = spawn(s).await;
     (base.strip_prefix("http://").unwrap().to_owned(), fake)
+}
+
+// ---- seeding and raw calls, for the units that need lunches, offices and a real app
+
+use uuid::Uuid;
+
+pub async fn seed_office(pool: &sqlx::PgPool, uuid: Uuid, city: &str) {
+    sqlx::query(
+        "INSERT INTO offices (uuid, city, country, is_deleted) VALUES ($1, $2, 'NL', false)",
+    )
+    .bind(uuid)
+    .bind(city)
+    .execute(pool)
+    .await
+    .unwrap();
+}
+
+pub async fn seed_menu(pool: &sqlx::PgPool, uuid: Uuid) {
+    sqlx::query("INSERT INTO menus (uuid, name, is_deleted) VALUES ($1, 'm', false)")
+        .bind(uuid)
+        .execute(pool)
+        .await
+        .unwrap();
+}
+
+pub async fn seed_person(pool: &sqlx::PgPool, uuid: Uuid) {
+    sqlx::query(
+        "INSERT INTO users (uuid, name, email_address, is_deleted) VALUES ($1, 'p', $2, false)",
+    )
+    .bind(uuid)
+    .bind(format!("{uuid}@x.y"))
+    .execute(pool)
+    .await
+    .unwrap();
+}
+
+/// A lunch with one attendance (uuid + 1) and one guest count (uuid + 2).
+pub async fn seed_lunch(
+    pool: &sqlx::PgPool,
+    uuid: Uuid,
+    office: Uuid,
+    menu: Uuid,
+    date: NaiveDate,
+    deleted: bool,
+    user: Uuid,
+) {
+    sqlx::query(
+        "INSERT INTO schedules (uuid, menu_uuid, date, office_uuid, is_deleted) VALUES ($1, $2, $3, $4, $5)",
+    )
+    .bind(uuid)
+    .bind(menu)
+    .bind(date)
+    .bind(office)
+    .bind(deleted)
+    .execute(pool)
+    .await
+    .unwrap();
+    let next = |n: u128| Uuid::from_u128(uuid.as_u128() + n);
+    sqlx::query("INSERT INTO attendances (uuid, schedule_uuid, user_uuid, is_attending, is_deleted) VALUES ($1, $2, $3, true, false)")
+        .bind(next(1)).bind(uuid).bind(user).execute(pool).await.unwrap();
+    sqlx::query("INSERT INTO external_attendances (uuid, schedule_uuid, attendances_count, is_deleted) VALUES ($1, $2, 2, false)")
+        .bind(next(2)).bind(uuid).execute(pool).await.unwrap();
+}
+
+/// `(lunch, its attendance, its guest count)` deleted flags.
+pub async fn lunch_flags(pool: &sqlx::PgPool, lunch: Uuid) -> (bool, bool, bool) {
+    let l: bool = sqlx::query_scalar("SELECT is_deleted FROM schedules WHERE uuid = $1")
+        .bind(lunch)
+        .fetch_one(pool)
+        .await
+        .unwrap();
+    let a: bool = sqlx::query_scalar("SELECT is_deleted FROM attendances WHERE schedule_uuid = $1")
+        .bind(lunch)
+        .fetch_one(pool)
+        .await
+        .unwrap();
+    let e: bool =
+        sqlx::query_scalar("SELECT is_deleted FROM external_attendances WHERE schedule_uuid = $1")
+            .bind(lunch)
+            .fetch_one(pool)
+            .await
+            .unwrap();
+    (l, a, e)
+}
+
+pub struct HttpAnswer {
+    pub status: u16,
+    pub content_type: Option<String>,
+    pub body: String,
+}
+
+/// One raw request to `addr` (`host:port`) with an optional bearer token, content type and body.
+pub async fn http_call(
+    addr: &str,
+    method: &str,
+    path: &str,
+    token: Option<&str>,
+    ct: Option<&str>,
+    body: &[u8],
+) -> HttpAnswer {
+    use parity::client::{ClientConfig, HttpRequest, send};
+    let mut headers = vec![
+        ("Host".to_owned(), addr.to_owned()),
+        ("Connection".to_owned(), "close".to_owned()),
+    ];
+    if let Some(t) = token {
+        headers.push(("Authorization".into(), format!("Bearer {t}")));
+    }
+    if let Some(c) = ct {
+        headers.push(("Content-Type".into(), c.into()));
+    }
+    let send_body = !(body.is_empty() && method != "POST" && method != "PUT");
+    if send_body {
+        headers.push(("Content-Length".into(), body.len().to_string()));
+    }
+    let req = HttpRequest {
+        method: method.into(),
+        target: path.into(),
+        headers,
+        body: send_body.then(|| body.to_vec()),
+    };
+    let r = send(addr, &req, &ClientConfig::default()).await.unwrap();
+    HttpAnswer {
+        status: r.status,
+        content_type: r.first("content-type").map(str::to_owned),
+        body: String::from_utf8_lossy(&r.body).into_owned(),
+    }
 }

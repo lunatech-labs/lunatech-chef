@@ -1,4 +1,6 @@
-//! HTTP layer: handlers and middleware. The router itself is assembled in `lib.rs` (lead-owned).
+//! HTTP layer: handlers and middleware. `routes()` below lists the production routes and `lib.rs`
+//! (lead-owned) puts them in the application. This file, `store/mod.rs` and `domain/mod.rs` are
+//! lead-owned: a unit adds its own lines only, one per line, in alphabetical order.
 
 pub mod auth;
 pub mod body;
@@ -13,11 +15,15 @@ pub mod readers;
 pub mod requests;
 
 use axum::Router;
+use axum::extract::DefaultBodyLimit;
 
 use crate::AppState;
 
 /// The production routes of every unit built so far (`app` registers them; `app_with_routes`
-/// takes only the extra routes of a test). A unit adds one `merge` line here.
+/// takes only the extra routes of a test). A unit adds one `merge` line, in alphabetical order.
 pub fn routes() -> Router<AppState> {
-    Router::new().merge(offices::routes())
+    Router::new()
+        .merge(offices::routes())
+        // Ktor reads a body of any size; axum's `Bytes` stops at 2 MiB with its own 413
+        .layer(DefaultBodyLimit::disable())
 }

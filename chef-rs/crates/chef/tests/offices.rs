@@ -12,7 +12,6 @@ use chef::store::cascade::{Owner, cancel_lunches_after};
 use chef::store::offices;
 use chrono::{Duration, NaiveDate};
 use common::*;
-use parity::client::{ClientConfig, HttpRequest, send};
 use parity::doubles::clock::SharedClock;
 use sqlx::PgPool;
 use uuid::Uuid;
@@ -29,85 +28,6 @@ fn day(offset: i64) -> NaiveDate {
     today() + Duration::days(offset)
 }
 
-async fn office(pool: &PgPool, uuid: Uuid, city: &str) {
-    sqlx::query(
-        "INSERT INTO offices (uuid, city, country, is_deleted) VALUES ($1, $2, 'NL', false)",
-    )
-    .bind(uuid)
-    .bind(city)
-    .execute(pool)
-    .await
-    .unwrap();
-}
-
-async fn menu(pool: &PgPool, uuid: Uuid) {
-    sqlx::query("INSERT INTO menus (uuid, name, is_deleted) VALUES ($1, 'm', false)")
-        .bind(uuid)
-        .execute(pool)
-        .await
-        .unwrap();
-}
-
-async fn person(pool: &PgPool, uuid: Uuid) {
-    sqlx::query(
-        "INSERT INTO users (uuid, name, email_address, is_deleted) VALUES ($1, 'p', $2, false)",
-    )
-    .bind(uuid)
-    .bind(format!("{uuid}@x.y"))
-    .execute(pool)
-    .await
-    .unwrap();
-}
-
-/// A lunch with one attendance (id + 1) and one guest count (id + 2).
-async fn lunch(
-    pool: &PgPool,
-    uuid: Uuid,
-    office: Uuid,
-    menu: Uuid,
-    date: NaiveDate,
-    deleted: bool,
-    user: Uuid,
-) {
-    sqlx::query(
-        "INSERT INTO schedules (uuid, menu_uuid, date, office_uuid, is_deleted) VALUES ($1, $2, $3, $4, $5)",
-    )
-    .bind(uuid)
-    .bind(menu)
-    .bind(date)
-    .bind(office)
-    .bind(deleted)
-    .execute(pool)
-    .await
-    .unwrap();
-    let next = |n: u128| Uuid::from_u128(uuid.as_u128() + n);
-    sqlx::query("INSERT INTO attendances (uuid, schedule_uuid, user_uuid, is_attending, is_deleted) VALUES ($1, $2, $3, true, false)")
-        .bind(next(1)).bind(uuid).bind(user).execute(pool).await.unwrap();
-    sqlx::query("INSERT INTO external_attendances (uuid, schedule_uuid, attendances_count, is_deleted) VALUES ($1, $2, 2, false)")
-        .bind(next(2)).bind(uuid).execute(pool).await.unwrap();
-}
-
-/// `(lunch, its attendance, its guest count)` deleted flags.
-async fn flags(pool: &PgPool, lunch: Uuid) -> (bool, bool, bool) {
-    let l: bool = sqlx::query_scalar("SELECT is_deleted FROM schedules WHERE uuid = $1")
-        .bind(lunch)
-        .fetch_one(pool)
-        .await
-        .unwrap();
-    let a: bool = sqlx::query_scalar("SELECT is_deleted FROM attendances WHERE schedule_uuid = $1")
-        .bind(lunch)
-        .fetch_one(pool)
-        .await
-        .unwrap();
-    let e: bool =
-        sqlx::query_scalar("SELECT is_deleted FROM external_attendances WHERE schedule_uuid = $1")
-            .bind(lunch)
-            .fetch_one(pool)
-            .await
-            .unwrap();
-    (l, a, e)
-}
-
 async fn office_deleted(pool: &PgPool, uuid: Uuid) -> bool {
     sqlx::query_scalar("SELECT is_deleted FROM offices WHERE uuid = $1")
         .bind(uuid)
@@ -121,16 +41,16 @@ async fn office_deleted(pool: &PgPool, uuid: Uuid) -> bool {
 async fn seeded(pool: &PgPool) -> (Uuid, Uuid) {
     apply_legacy_schema(pool).await;
     let (a, b, m1, m2, u) = (id(1), id(2), id(3), id(4), id(5));
-    office(pool, a, "A").await;
-    office(pool, b, "B").await;
-    menu(pool, m1).await;
-    menu(pool, m2).await;
-    person(pool, u).await;
+    seed_office(pool, a, "A").await;
+    seed_office(pool, b, "B").await;
+    seed_menu(pool, m1).await;
+    seed_menu(pool, m2).await;
+    seed_person(pool, u).await;
     for (n, d) in [(10u128, -1i64), (20, 0), (30, 1), (40, 3)] {
-        lunch(pool, id(n * 10), a, m1, day(d), false, u).await;
+        seed_lunch(pool, id(n * 10), a, m1, day(d), false, u).await;
     }
-    lunch(pool, id(500), b, m1, day(1), false, u).await;
-    lunch(pool, id(600), a, m2, day(1), false, u).await;
+    seed_lunch(pool, id(500), b, m1, day(1), false, u).await;
+    seed_lunch(pool, id(600), a, m2, day(1), false, u).await;
     (a, b)
 }
 
@@ -141,24 +61,24 @@ async fn the_delete_cancels_the_lunches_strictly_after_today_with_their_attendan
     assert!(office_deleted(&pool, a).await);
     assert!(!office_deleted(&pool, b).await);
     // D-1 and D0 stay (R-1-13: "lunches today or earlier stay")
-    assert_eq!(flags(&pool, id(100)).await, (false, false, false));
-    assert_eq!(flags(&pool, id(200)).await, (false, false, false));
+    assert_eq!(lunch_flags(&pool, id(100)).await, (false, false, false));
+    assert_eq!(lunch_flags(&pool, id(200)).await, (false, false, false));
     // D+1 and D+3 are cancelled with their attendances and guest counts
-    assert_eq!(flags(&pool, id(300)).await, (true, true, true));
-    assert_eq!(flags(&pool, id(400)).await, (true, true, true));
+    assert_eq!(lunch_flags(&pool, id(300)).await, (true, true, true));
+    assert_eq!(lunch_flags(&pool, id(400)).await, (true, true, true));
     // the other menu's lunch of the same office goes too; another office's lunch stays
-    assert_eq!(flags(&pool, id(600)).await, (true, true, true));
-    assert_eq!(flags(&pool, id(500)).await, (false, false, false));
+    assert_eq!(lunch_flags(&pool, id(600)).await, (true, true, true));
+    assert_eq!(lunch_flags(&pool, id(500)).await, (false, false, false));
 }
 
 #[sqlx::test(migrations = false)]
 async fn the_cascade_never_filters_on_is_deleted(pool: PgPool) {
     let (a, _) = seeded(&pool).await;
     // a lunch already deleted after today, with an attendance that is still live
-    lunch(&pool, id(700), a, id(3), day(2), true, id(5)).await;
-    assert_eq!(flags(&pool, id(700)).await, (true, false, false));
+    seed_lunch(&pool, id(700), a, id(3), day(2), true, id(5)).await;
+    assert_eq!(lunch_flags(&pool, id(700)).await, (true, false, false));
     offices::delete(&pool, a, today()).await.unwrap();
-    assert_eq!(flags(&pool, id(700)).await, (true, true, true));
+    assert_eq!(lunch_flags(&pool, id(700)).await, (true, true, true));
 }
 
 #[sqlx::test(migrations = false)]
@@ -168,20 +88,20 @@ async fn an_unknown_office_is_zero_rows_and_changes_nothing_a_deleted_one_cascad
     let (a, _) = seeded(&pool).await;
     assert_eq!(offices::delete(&pool, id(99), today()).await.unwrap(), 0);
     assert_eq!(
-        flags(&pool, id(300)).await,
+        lunch_flags(&pool, id(300)).await,
         (false, false, false),
         "nothing was touched"
     );
     assert_eq!(offices::delete(&pool, a, today()).await.unwrap(), 1);
     // a lunch created for the deleted office afterwards (D-1-19: its recurring rule goes on)
-    lunch(&pool, id(800), a, id(3), day(2), false, id(5)).await;
+    seed_lunch(&pool, id(800), a, id(3), day(2), false, id(5)).await;
     assert_eq!(
         offices::delete(&pool, a, today()).await.unwrap(),
         1,
         "a deleted office is still found"
     );
     assert_eq!(
-        flags(&pool, id(800)).await,
+        lunch_flags(&pool, id(800)).await,
         (true, true, true),
         "the second delete cascades again"
     );
@@ -196,17 +116,17 @@ async fn the_helper_serves_menus_too_strictly_after_the_date(pool: PgPool) {
         .unwrap();
     tx.commit().await.unwrap();
     // menu M1: D-1 and D0 stay, D+1 and D+3 go, in every office
-    assert_eq!(flags(&pool, id(100)).await, (false, false, false));
-    assert_eq!(flags(&pool, id(200)).await, (false, false, false));
+    assert_eq!(lunch_flags(&pool, id(100)).await, (false, false, false));
+    assert_eq!(lunch_flags(&pool, id(200)).await, (false, false, false));
     for lunch in [300, 400, 500] {
         assert_eq!(
-            flags(&pool, id(lunch)).await,
+            lunch_flags(&pool, id(lunch)).await,
             (true, true, true),
             "lunch {lunch}"
         );
     }
     assert_eq!(
-        flags(&pool, id(600)).await,
+        lunch_flags(&pool, id(600)).await,
         (false, false, false),
         "M2's lunch stays"
     );
@@ -265,63 +185,38 @@ async fn lists_hide_deleted_offices_a_direct_id_finds_them_and_updates_ignore_th
 
 // ---- the routes
 
-struct Answer {
-    status: u16,
-    content_type: Option<String>,
-    body: String,
-}
-
-async fn call(
-    addr: &str,
-    method: &str,
-    path: &str,
-    token: Option<&str>,
-    ct: Option<&str>,
-    body: &[u8],
-) -> Answer {
-    let mut headers = vec![
-        ("Host".to_owned(), addr.to_owned()),
-        ("Connection".to_owned(), "close".to_owned()),
-    ];
-    if let Some(t) = token {
-        headers.push(("Authorization".into(), format!("Bearer {t}")));
-    }
-    if let Some(c) = ct {
-        headers.push(("Content-Type".into(), c.into()));
-    }
-    let send_body = !(body.is_empty() && method != "POST" && method != "PUT");
-    if send_body {
-        headers.push(("Content-Length".into(), body.len().to_string()));
-    }
-    let req = HttpRequest {
-        method: method.into(),
-        target: path.into(),
-        headers,
-        body: send_body.then(|| body.to_vec()),
-    };
-    let r = send(addr, &req, &ClientConfig::default()).await.unwrap();
-    Answer {
-        status: r.status,
-        content_type: r.first("content-type").map(str::to_owned),
-        body: String::from_utf8_lossy(&r.body).into_owned(),
-    }
-}
-
 const JSON: Option<&str> = Some("application/json");
 
-async fn app(pool: PgPool) -> (String, String, String, PgPool) {
+/// The real app with its fake Keycloak and clock, which live as long as this value.
+struct Running {
+    addr: String,
+    admin: String,
+    normal: String,
+    pool: PgPool,
+    fake: parity::doubles::keycloak::FakeKeycloak,
+    clock: SharedClock,
+}
+
+async fn app(pool: PgPool) -> Running {
     let clock = SharedClock::at(chef::domain::clock::FixedClock::on(today()).0);
     let (addr, fake) = real_app(pool.clone(), &clock, "offices-routes").await;
     let admin = fake.token("admin").unwrap().unwrap();
     let normal = fake.token("normal").unwrap().unwrap();
-    std::mem::forget(fake); // the JWKS server lives as long as the test
-    (addr, admin, normal, pool)
+    Running {
+        addr,
+        admin,
+        normal,
+        pool,
+        fake,
+        clock,
+    }
 }
 
 #[sqlx::test(migrations = false)]
 async fn the_wire_shape_and_the_empty_answers(pool: PgPool) {
-    let (addr, admin, normal, _) = app(pool).await;
-    let created = call(
+    let t = app(pool).await;
+    let (addr, admin, normal) = (t.addr.clone(), t.admin.clone(), t.normal.clone());
+    let created = http_call(
         &addr,
         "POST",
         "/offices",
@@ -334,7 +229,7 @@ async fn the_wire_shape_and_the_empty_answers(pool: PgPool) {
         (created.status, created.content_type, created.body.as_str()),
         (201, None, "")
     );
-    let list = call(&addr, "GET", "/offices", Some(&normal), None, b"").await;
+    let list = http_call(&addr, "GET", "/offices", Some(&normal), None, b"").await;
     assert_eq!(list.status, 200);
     assert_eq!(list.content_type.as_deref(), Some("application/json"));
     let v: serde_json::Value = serde_json::from_str(&list.body).unwrap();
@@ -346,7 +241,7 @@ async fn the_wire_shape_and_the_empty_answers(pool: PgPool) {
         ),
         "keys in the order uuid, city, country, isDeleted"
     );
-    let put = call(
+    let put = http_call(
         &addr,
         "PUT",
         &format!("/offices/{uuid}"),
@@ -359,7 +254,7 @@ async fn the_wire_shape_and_the_empty_answers(pool: PgPool) {
         (put.status, put.content_type, put.body.as_str()),
         (200, None, "")
     );
-    let del = call(
+    let del = http_call(
         &addr,
         "DELETE",
         &format!("/offices/{uuid}"),
@@ -376,13 +271,14 @@ async fn the_wire_shape_and_the_empty_answers(pool: PgPool) {
 
 #[sqlx::test(migrations = false)]
 async fn authorisation_comes_before_everything(pool: PgPool) {
-    let (addr, admin, normal, _) = app(pool).await;
-    let a = call(&addr, "POST", "/offices", None, JSON, b"{}").await;
+    let t = app(pool).await;
+    let (addr, admin, normal) = (t.addr.clone(), t.admin.clone(), t.normal.clone());
+    let a = http_call(&addr, "POST", "/offices", None, JSON, b"{}").await;
     assert_eq!(
         (a.status, a.body.as_str()),
         (401, "Token is not valid or has expired")
     );
-    let n = call(
+    let n = http_call(
         &addr,
         "POST",
         "/offices",
@@ -396,7 +292,7 @@ async fn authorisation_comes_before_everything(pool: PgPool) {
         (403, "Administrator rights required"),
         "403 before the body is read"
     );
-    let d = call(
+    let d = http_call(
         &addr,
         "DELETE",
         "/offices/not-a-uuid",
@@ -406,15 +302,16 @@ async fn authorisation_comes_before_everything(pool: PgPool) {
     )
     .await;
     assert_eq!(d.status, 403, "403 before the uuid is checked");
-    let ok = call(&addr, "GET", "/offices", Some(&admin), None, b"").await;
+    let ok = http_call(&addr, "GET", "/offices", Some(&admin), None, b"").await;
     assert_eq!(ok.status, 200);
 }
 
 #[sqlx::test(migrations = false)]
 async fn unknown_offices_wrong_bodies_the_query_uuid_and_wrong_methods(pool: PgPool) {
-    let (addr, admin, _, pool) = app(pool).await;
+    let t = app(pool).await;
+    let (addr, admin, pool) = (t.addr.clone(), t.admin.clone(), t.pool.clone());
     let ghost = id(99);
-    let nf = call(
+    let nf = http_call(
         &addr,
         "GET",
         &format!("/offices/{ghost}"),
@@ -431,7 +328,7 @@ async fn unknown_offices_wrong_bodies_the_query_uuid_and_wrong_methods(pool: PgP
         ("PUT", &br#"{"city":"x","country":"y"}"#[..]),
         ("DELETE", b""),
     ] {
-        let r = call(
+        let r = http_call(
             &addr,
             m,
             &format!("/offices/{ghost}"),
@@ -453,15 +350,15 @@ async fn unknown_offices_wrong_bodies_the_query_uuid_and_wrong_methods(pool: PgP
         (JSON, b"{"),
         (JSON, br#"{"city":"x"}"#),
     ] {
-        let r = call(&addr, "POST", "/offices", Some(&admin), ct, body).await;
+        let r = http_call(&addr, "POST", "/offices", Some(&admin), ct, body).await;
         assert_eq!(r.status, 400, "{ct:?} {body:?}");
         assert_eq!(r.content_type.as_deref(), Some("application/json"));
         assert!(!r.body.is_empty());
     }
     // PUT: the uuid first (text), then the body (text, the message)
-    let r = call(&addr, "PUT", "/offices/nope", Some(&admin), JSON, b"{").await;
+    let r = http_call(&addr, "PUT", "/offices/nope", Some(&admin), JSON, b"{").await;
     assert_eq!((r.status, r.body.as_str()), (400, "Invalid UUID"));
-    let r = call(
+    let r = http_call(
         &addr,
         "PUT",
         &format!("/offices/{ghost}"),
@@ -474,9 +371,9 @@ async fn unknown_offices_wrong_bodies_the_query_uuid_and_wrong_methods(pool: PgP
     assert!(r.content_type.unwrap().starts_with("text/plain"));
     // the query `uuid` wins over the path on PUT and DELETE, as on GET
     let (a, b) = (id(1), id(2));
-    office(&pool, a, "A").await;
-    office(&pool, b, "B").await;
-    let r = call(
+    seed_office(&pool, a, "A").await;
+    seed_office(&pool, b, "B").await;
+    let r = http_call(
         &addr,
         "PUT",
         &format!("/offices/{a}?uuid={b}"),
@@ -494,7 +391,7 @@ async fn unknown_offices_wrong_bodies_the_query_uuid_and_wrong_methods(pool: PgP
         offices::get_by_uuid(&pool, a).await.unwrap().unwrap().city,
         "A"
     );
-    let r = call(
+    let r = http_call(
         &addr,
         "DELETE",
         &format!("/offices/{a}?uuid={b}"),
@@ -507,7 +404,7 @@ async fn unknown_offices_wrong_bodies_the_query_uuid_and_wrong_methods(pool: PgP
     assert!(office_deleted(&pool, b).await && !office_deleted(&pool, a).await);
     // wrong methods
     assert_eq!(
-        call(
+        http_call(
             &addr,
             "POST",
             &format!("/offices/{a}"),
@@ -520,7 +417,7 @@ async fn unknown_offices_wrong_bodies_the_query_uuid_and_wrong_methods(pool: PgP
         405
     );
     assert_eq!(
-        call(&addr, "PATCH", "/offices", Some(&admin), JSON, b"{}")
+        http_call(&addr, "PATCH", "/offices", Some(&admin), JSON, b"{}")
             .await
             .status,
         405
@@ -529,20 +426,21 @@ async fn unknown_offices_wrong_bodies_the_query_uuid_and_wrong_methods(pool: PgP
 
 #[sqlx::test(migrations = false)]
 async fn a_database_failure_on_each_route(pool: PgPool) {
-    let (addr, admin, _, pool) = app(pool).await;
+    let t = app(pool).await;
+    let (addr, admin, pool) = (t.addr.clone(), t.admin.clone(), t.pool.clone());
     let a = id(1);
-    office(&pool, a, "A").await;
+    seed_office(&pool, a, "A").await;
     // authentication keeps working (it reads `users`); the offices table is what breaks
     sqlx::query("ALTER TABLE offices RENAME TO offices_x")
         .execute(&pool)
         .await
         .unwrap();
-    let list = call(&addr, "GET", "/offices", Some(&admin), None, b"").await;
+    let list = http_call(&addr, "GET", "/offices", Some(&admin), None, b"").await;
     assert_eq!(list.status, 500);
     assert!(list.content_type.unwrap().starts_with("text/plain"));
     assert!(!list.body.is_empty(), "the exception message as text");
     assert_eq!(
-        call(
+        http_call(
             &addr,
             "GET",
             &format!("/offices/{a}"),
@@ -555,7 +453,7 @@ async fn a_database_failure_on_each_route(pool: PgPool) {
         500
     );
     assert_eq!(
-        call(
+        http_call(
             &addr,
             "DELETE",
             &format!("/offices/{a}"),
@@ -567,7 +465,7 @@ async fn a_database_failure_on_each_route(pool: PgPool) {
         .status,
         500
     );
-    let post = call(
+    let post = http_call(
         &addr,
         "POST",
         "/offices",
@@ -578,7 +476,7 @@ async fn a_database_failure_on_each_route(pool: PgPool) {
     .await;
     assert_eq!(post.status, 400);
     assert_eq!(post.content_type.as_deref(), Some("application/json"));
-    let put = call(
+    let put = http_call(
         &addr,
         "PUT",
         &format!("/offices/{a}"),
@@ -593,10 +491,11 @@ async fn a_database_failure_on_each_route(pool: PgPool) {
 
 #[sqlx::test(migrations = false)]
 async fn a_city_longer_than_the_column_is_a_database_error_as_in_the_legacy(pool: PgPool) {
-    let (addr, admin, _, pool) = app(pool).await;
+    let t = app(pool).await;
+    let (addr, admin, pool) = (t.addr.clone(), t.admin.clone(), t.pool.clone());
     let long = "x".repeat(51);
     let body = format!(r#"{{"city":"{long}","country":"NL"}}"#);
-    let post = call(
+    let post = http_call(
         &addr,
         "POST",
         "/offices",
@@ -608,8 +507,8 @@ async fn a_city_longer_than_the_column_is_a_database_error_as_in_the_legacy(pool
     assert_eq!(post.status, 400);
     assert_eq!(post.content_type.as_deref(), Some("application/json"));
     let a = id(1);
-    office(&pool, a, "A").await;
-    let put = call(
+    seed_office(&pool, a, "A").await;
+    let put = http_call(
         &addr,
         "PUT",
         &format!("/offices/{a}"),
@@ -625,4 +524,135 @@ async fn a_city_longer_than_the_column_is_a_database_error_as_in_the_legacy(pool
         1,
         "nothing was written"
     );
+}
+
+#[sqlx::test(migrations = false)]
+async fn the_delete_takes_today_from_the_services_clock(pool: PgPool) {
+    let t = app(pool).await;
+    apply_seed(&t.pool).await;
+    // the clock moves to D+1: the lunch of D+1 is now "today" and stays, D+3 goes
+    t.clock.advance(86_400);
+    let admin = t.fake.token("admin").unwrap().unwrap();
+    let r = http_call(
+        &t.addr,
+        "DELETE",
+        &format!("/offices/{}", id(1)),
+        Some(&admin),
+        None,
+        b"",
+    )
+    .await;
+    assert_eq!(r.status, 200);
+    assert_eq!(
+        lunch_flags(&t.pool, id(300)).await,
+        (false, false, false),
+        "D+1 is today now"
+    );
+    assert_eq!(
+        lunch_flags(&t.pool, id(400)).await,
+        (true, true, true),
+        "D+3 is after today"
+    );
+}
+
+async fn apply_seed(pool: &PgPool) {
+    let (a, m, u) = (id(1), id(3), id(5));
+    seed_office(pool, a, "A").await;
+    seed_menu(pool, m).await;
+    seed_person(pool, u).await;
+    for (n, d) in [(10u128, -1i64), (20, 0), (30, 1), (40, 3)] {
+        seed_lunch(pool, id(n * 10), a, m, day(d), false, u).await;
+    }
+}
+
+#[sqlx::test(migrations = false)]
+async fn the_cascade_and_the_office_update_are_one_transaction(pool: PgPool) {
+    let t = app(pool).await;
+    apply_seed(&t.pool).await;
+    // the office update fails (a trigger, DDL in a test only): the lunches must stay live
+    sqlx::query("CREATE FUNCTION refuse() RETURNS trigger AS $$ BEGIN RAISE EXCEPTION 'refused'; END $$ LANGUAGE plpgsql")
+        .execute(&t.pool).await.unwrap();
+    sqlx::query(
+        "CREATE TRIGGER refuse BEFORE UPDATE ON offices FOR EACH ROW EXECUTE FUNCTION refuse()",
+    )
+    .execute(&t.pool)
+    .await
+    .unwrap();
+    let r = http_call(
+        &t.addr,
+        "DELETE",
+        &format!("/offices/{}", id(1)),
+        Some(&t.admin),
+        None,
+        b"",
+    )
+    .await;
+    assert_eq!(r.status, 500);
+    assert_eq!(
+        lunch_flags(&t.pool, id(300)).await,
+        (false, false, false),
+        "rolled back with the office"
+    );
+    assert_eq!(lunch_flags(&t.pool, id(400)).await, (false, false, false));
+}
+
+#[sqlx::test(migrations = false)]
+async fn a_body_over_axums_default_limit_reaches_the_handler_as_in_ktor(pool: PgPool) {
+    let t = app(pool).await;
+    let big = format!(
+        r#"{{"city":"{}","country":"NL"}}"#,
+        "x".repeat(3 * 1024 * 1024)
+    );
+    let post = http_call(
+        &t.addr,
+        "POST",
+        "/offices",
+        Some(&t.admin),
+        JSON,
+        big.as_bytes(),
+    )
+    .await;
+    assert_eq!(
+        post.status, 400,
+        "the database refuses the city, not axum's 413"
+    );
+    assert_eq!(post.content_type.as_deref(), Some("application/json"));
+    // the uuid is still checked before the body is read
+    let put = http_call(
+        &t.addr,
+        "PUT",
+        "/offices/not-a-uuid",
+        Some(&t.admin),
+        JSON,
+        big.as_bytes(),
+    )
+    .await;
+    assert_eq!((put.status, put.body.as_str()), (400, "Invalid UUID"));
+}
+
+#[sqlx::test(migrations = false)]
+async fn a_clock_far_ahead_leaves_every_seeded_lunch_alone(pool: PgPool) {
+    // with the service's today ten days on, no seeded lunch is after it (and the machine's own
+    // date, which is near the capture days, would still cancel D+3): the date is the clock's
+    let t = app(pool).await;
+    apply_seed(&t.pool).await;
+    t.clock.advance(10 * 86_400);
+    let admin = t.fake.token("admin").unwrap().unwrap();
+    let r = http_call(
+        &t.addr,
+        "DELETE",
+        &format!("/offices/{}", id(1)),
+        Some(&admin),
+        None,
+        b"",
+    )
+    .await;
+    assert_eq!(r.status, 200);
+    for lunch in [100, 200, 300, 400] {
+        assert_eq!(
+            lunch_flags(&t.pool, id(lunch)).await,
+            (false, false, false),
+            "lunch {lunch}"
+        );
+    }
 }

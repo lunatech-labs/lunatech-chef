@@ -16,8 +16,8 @@ use uuid::Uuid;
 
 use super::auth::AdminOnlyWrites;
 use super::body::receive_request;
-use super::decode::{LegacyParams, to_uuid_or_null};
-use super::errors::{empty, json, not_found, text, unhandled};
+use super::decode::{LegacyParams, uuid_param};
+use super::errors::{empty, invalid_uuid, json_of, not_found, store_failed, text};
 use super::requests::{new_office, updated_office};
 use crate::AppState;
 use crate::domain::office::Office;
@@ -27,7 +27,7 @@ use crate::store;
 /// insertion order, so a derived struct is what fixes it).
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-struct OfficeJson<'a> {
+pub(crate) struct OfficeJson<'a> {
     uuid: Uuid,
     city: &'a str,
     country: &'a str,
@@ -45,29 +45,6 @@ impl<'a> From<&'a Office> for OfficeJson<'a> {
     }
 }
 
-/// A body that cannot be serialised is a bug of this crate, answered like an unhandled exception.
-fn json_of<T: Serialize>(status: StatusCode, value: &T) -> Response {
-    match serde_json::to_vec(value) {
-        Ok(bytes) => json(status, bytes),
-        Err(e) => unhandled(StatusCode::INTERNAL_SERVER_ERROR, Some(&e.to_string())),
-    }
-}
-
-/// An exception no route handler caught: the engine's 500 with the message as text (D-1-11).
-fn failed(e: &store::StoreError) -> Response {
-    tracing::error!("offices: {e}");
-    unhandled(StatusCode::INTERNAL_SERVER_ERROR, Some(&e.to_string()))
-}
-
-/// `UUID_PARAM.toUUIDOrNull()` of `call.parameters`: the query parameter wins over the path.
-fn uuid_param(p: &super::decode::Params) -> Option<Uuid> {
-    to_uuid_or_null(p.get("uuid"))
-}
-
-fn invalid_uuid() -> Response {
-    text(StatusCode::BAD_REQUEST, "Invalid UUID")
-}
-
 /// `get { call.respond(OK, officesService.getAll()) }`
 async fn list(State(state): State<AppState>, _: AdminOnlyWrites) -> Response {
     match store::offices::get_all(&state.pool).await {
@@ -75,7 +52,7 @@ async fn list(State(state): State<AppState>, _: AdminOnlyWrites) -> Response {
             let wire: Vec<OfficeJson<'_>> = offices.iter().map(OfficeJson::from).collect();
             json_of(StatusCode::OK, &wire)
         }
-        Err(e) => failed(&e),
+        Err(e) => store_failed("offices", &e),
     }
 }
 
@@ -89,7 +66,7 @@ async fn create(
     body: Bytes,
 ) -> Response {
     let rejected = |message: String| {
-        tracing::error!("Error creating a new Office: {message}");
+        tracing::error!("Error creating a new Office");
         json_of(
             StatusCode::BAD_REQUEST,
             &serde_json::json!({ "message": message }),
@@ -107,6 +84,7 @@ async fn create(
     };
     match store::offices::insert(&state.pool, &office).await {
         Ok(1) => empty(StatusCode::CREATED),
+        // the count check of the legacy (`if (inserted == 1) Created else InternalServerError`)
         Ok(_) => empty(StatusCode::INTERNAL_SERVER_ERROR),
         Err(e) => rejected(e.to_string()),
     }
@@ -124,7 +102,7 @@ async fn get_one(
     match store::offices::get_by_uuid(&state.pool, uuid).await {
         Ok(Some(office)) => json_of(StatusCode::OK, &OfficeJson::from(&office)),
         Ok(None) => not_found(),
-        Err(e) => failed(&e),
+        Err(e) => store_failed("offices", &e),
     }
 }
 
@@ -138,7 +116,7 @@ async fn update(
     body: Bytes,
 ) -> Response {
     let rejected = |message: String| {
-        tracing::error!("Error updating an office: {message}");
+        tracing::error!("Error updating an office");
         text(StatusCode::BAD_REQUEST, message)
     };
     let Some(uuid) = uuid_param(&params) else {
@@ -167,7 +145,7 @@ async fn remove(
     match store::offices::delete(&state.pool, uuid, state.clock.today()).await {
         Ok(1) => empty(StatusCode::OK),
         Ok(_) => empty(StatusCode::INTERNAL_SERVER_ERROR),
-        Err(e) => failed(&e),
+        Err(e) => store_failed("offices", &e),
     }
 }
 

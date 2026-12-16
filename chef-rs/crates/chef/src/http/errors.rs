@@ -37,6 +37,28 @@ pub fn not_found() -> Response {
     empty(StatusCode::NOT_FOUND)
 }
 
+/// A value serialised as JSON. A struct of plain fields cannot fail to serialise; should it ever
+/// (a bug of this crate), the answer is the engine's 500 with the message, like any exception.
+pub fn json_of<T: serde::Serialize>(status: StatusCode, value: &T) -> Response {
+    match serde_json::to_vec(value) {
+        Ok(bytes) => json(status, bytes),
+        Err(e) => unhandled(StatusCode::INTERNAL_SERVER_ERROR, Some(&e.to_string())),
+    }
+}
+
+/// `call.respond(BadRequest, "Invalid UUID")`: the 400 of every `toUUIDOrNull` route.
+pub fn invalid_uuid() -> Response {
+    text(StatusCode::BAD_REQUEST, "Invalid UUID")
+}
+
+/// An exception no route handler caught (a database failure on a route with no `try`): the
+/// engine's 500 with the message as text. The log carries `label` and no message: a database
+/// message can hold the values written (an email, for users), and the legacy never logged one.
+pub fn store_failed(label: &str, e: &crate::store::StoreError) -> Response {
+    tracing::error!("{label}: database error");
+    unhandled(StatusCode::INTERNAL_SERVER_ERROR, Some(&e.to_string()))
+}
+
 /// A JSON answer: `application/json` as the golden records it (no charset), the body as the
 /// caller serialised it (whitespace is not compared, `parity.md`).
 pub fn json(status: StatusCode, body: Vec<u8>) -> Response {

@@ -422,13 +422,17 @@ fn time_only_from_the_clock() {
     );
 }
 
-/// Random UUIDs are made at the edge (a route, as the legacy's `Office.fromNewOffice`): `domain`
-/// stays pure and `store` takes the uuid it is given.
+/// Random UUIDs are made where the legacy makes them: in a route (`Office.fromNewOffice`), in a
+/// service (`AttendancesService`, `UsersService.insertWithEnrolment`) or in a job (`RSJob`). So
+/// `http`, `store` and `jobs` may call `new_v4`; `domain` stays pure, and nothing else needs one.
 #[test]
-fn random_uuids_only_in_http() {
+fn random_uuids_never_in_domain_integrations_or_config() {
     let mut found = Vec::new();
     for f in rust_files(&src()) {
-        if f.starts_with(src().join("http")) {
+        if ["http", "store", "jobs"]
+            .iter()
+            .any(|l| f.starts_with(src().join(l)))
+        {
             continue;
         }
         let (code, _) = lex(&fs::read_to_string(&f).unwrap());
@@ -438,7 +442,55 @@ fn random_uuids_only_in_http() {
     }
     assert!(
         found.is_empty(),
-        "`new_v4` outside `http`:\n{}",
+        "`new_v4` outside http, store and jobs:\n{}",
+        found.join("\n")
+    );
+}
+
+/// `http` and `jobs` see the database through `store` only, and never a `sqlx` error type: every
+/// public store function answers `StoreError`. `mod.rs` (the pool and the schema check) and
+/// `cascade.rs` (helpers that run inside a store function's transaction) are the two exceptions.
+#[test]
+fn store_functions_answer_store_error_not_sqlx_error() {
+    let mut found = Vec::new();
+    for f in rust_files(&src().join("store")) {
+        let name = f.file_name().and_then(|n| n.to_str()).unwrap_or("");
+        if name == "mod.rs" || name == "cascade.rs" {
+            continue;
+        }
+        let (code, _) = lex(&fs::read_to_string(&f).unwrap());
+        if identifiers(&code)
+            .windows(2)
+            .any(|w| w[0] == "sqlx" && w[1] == "Error")
+        {
+            found.push(f.display().to_string());
+        }
+    }
+    assert!(
+        found.is_empty(),
+        "`sqlx::Error` in a store module:\n{}",
+        found.join("\n")
+    );
+}
+
+/// SQL is a static string: no `format!` or `concat!` in the store modules (a built query is an injection
+/// surface and an unreviewable one).
+#[test]
+fn store_sql_is_static() {
+    let mut found = Vec::new();
+    for f in rust_files(&src().join("store")) {
+        if f.file_name().and_then(|n| n.to_str()) == Some("mod.rs") {
+            continue; // the pool settings and the schema-version message, no query
+        }
+        let (code, _) = lex(&fs::read_to_string(&f).unwrap());
+        let ids = identifiers(&code);
+        if ids.iter().any(|i| i == "format" || i == "concat") {
+            found.push(f.display().to_string());
+        }
+    }
+    assert!(
+        found.is_empty(),
+        "`format!`/`concat!` in store:\n{}",
         found.join("\n")
     );
 }

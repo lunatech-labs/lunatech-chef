@@ -41,12 +41,21 @@ pub async fn cancel_lunches_after(
         .fetch_all(&mut *conn)
         .await?;
     let ids: Vec<Uuid> = lunches.into_iter().map(|(id,)| id).collect();
+    cancel_attendances_of(conn, &ids).await
+}
+
+/// The attendances and guest counts of these lunches, cancelled (the second half of the cascade,
+/// also what `SchedulesService.delete` does for one lunch, `SchedulesService.kt:69-94`).
+pub async fn cancel_attendances_of(
+    conn: &mut PgConnection,
+    lunches: &[Uuid],
+) -> Result<(), sqlx::Error> {
     sqlx::query("UPDATE attendances SET is_deleted = true WHERE schedule_uuid = ANY($1)")
-        .bind(&ids)
+        .bind(lunches)
         .execute(&mut *conn)
         .await?;
     sqlx::query("UPDATE external_attendances SET is_deleted = true WHERE schedule_uuid = ANY($1)")
-        .bind(&ids)
+        .bind(lunches)
         .execute(&mut *conn)
         .await?;
     Ok(())

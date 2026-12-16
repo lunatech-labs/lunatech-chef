@@ -34,11 +34,9 @@ async fn the_20_steps_of_the_catalogue_unit_match_the_golden(pool: PgPool) {
             outcome(&r, n)
         );
     }
-    assert!(
-        matches!(outcome(&r, 35), Outcome::MatchedMasked { .. }),
-        "{:?}",
-        outcome(&r, 35)
-    );
+    // step 35's text is the JVM's, and `decode::uuid_from_string` reproduces it exactly: a plain
+    // match (the mask would let a different wording through, and none is needed)
+    assert_eq!(*outcome(&r, 35), Outcome::Matched);
     // the rules the loop ran to name the dishes and the menus
     for label in [
         "dish:Tomato soup",

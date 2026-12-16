@@ -3,6 +3,8 @@
 pub mod auth;
 pub mod clock;
 pub mod dates;
+pub mod dish;
+pub mod menu;
 pub mod office;
 pub mod requests;
 pub mod user;

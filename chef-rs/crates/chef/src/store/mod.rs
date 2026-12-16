@@ -2,6 +2,9 @@
 //! boundaries. The service never migrates (ADR-002): the schema is the legacy Flyway V1..V12.
 
 pub mod cascade;
+pub mod dishes;
+pub mod menus;
+pub mod menus_with_dishes;
 pub mod offices;
 pub mod users;
 

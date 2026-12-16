@@ -6,10 +6,13 @@ pub mod auth;
 pub mod body;
 pub mod cors;
 pub mod decode;
+pub mod dishes;
 pub mod edge;
 pub mod errors;
 pub mod health;
 pub mod json;
+pub mod menus;
+pub mod menus_with_dishes_info;
 pub mod offices;
 pub mod readers;
 pub mod requests;
@@ -23,6 +26,9 @@ use crate::AppState;
 /// takes only the extra routes of a test). A unit adds one `merge` line, in alphabetical order.
 pub fn routes() -> Router<AppState> {
     Router::new()
+        .merge(dishes::routes())
+        .merge(menus::routes())
+        .merge(menus_with_dishes_info::routes())
         .merge(offices::routes())
         // Ktor reads a body of any size; axum's `Bytes` stops at 2 MiB with its own 413
         .layer(DefaultBodyLimit::disable())

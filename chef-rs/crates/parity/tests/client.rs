@@ -266,9 +266,14 @@ async fn a_server_that_does_not_answer_times_out_and_one_that_is_gone_is_refused
         timeout: Duration::from_millis(150),
         ..ClientConfig::default()
     };
+    let started = std::time::Instant::now();
     assert_eq!(
         send(&addr, &get("/"), &cfg).await,
         Err(ClientError::Timeout)
+    );
+    assert!(
+        started.elapsed() < Duration::from_secs(2),
+        "the configured timeout, not another"
     );
     // a port nothing listens on
     let listener = TcpListener::bind(("127.0.0.1", 0)).await.unwrap();

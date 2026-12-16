@@ -540,3 +540,29 @@ fn a_report_passes_only_on_real_matches() {
     );
     assert_eq!(ok.counts().matched_masked, 1);
 }
+
+/// The golden spells `text/plain; charset=UTF-8` (with a space) and `text/plain;charset=UTF-8`
+/// (without); a server may say `Text/Plain; charset=utf-8`. The main type is what is compared.
+#[test]
+fn the_content_type_is_compared_by_main_type() {
+    let w = world();
+    let labels = bound(&w);
+    let base = answer(w.sc.step(2).unwrap(), &labels); // 401, text/plain; charset=UTF-8
+    for spelling in [
+        "text/plain;charset=UTF-8",
+        "Text/Plain; charset=utf-8",
+        "text/plain",
+        " text/plain ;x=1",
+    ] {
+        let mut a = base.clone();
+        a.headers.retain(|(n, _)| n != "content-type");
+        a.headers.push(("content-type".into(), spelling.into()));
+        assert_eq!(run(&w, 2, &a), Outcome::Matched, "{spelling:?}");
+    }
+    let mut other = base;
+    other.headers.retain(|(n, _)| n != "content-type");
+    other
+        .headers
+        .push(("content-type".into(), "text/html".into()));
+    expect_diff(&run(&w, 2, &other), "contentType");
+}

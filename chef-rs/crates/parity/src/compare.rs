@@ -333,3 +333,37 @@ pub fn compare_observed(step: &Step, labels: &mut Labels, observed: &Value) -> O
         Outcome::Differs(vec![Diff::new("observed", step.expected_raw.clone(), got)])
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use serde_json::{Value, json};
+
+    use super::{Verdict, body_verdict};
+
+    fn dish(uuid: &str, name: &str) -> Value {
+        json!({"uuid": uuid, "name": name})
+    }
+
+    fn menu(dishes: Vec<Value>) -> Value {
+        json!({"uuid": "{{menu:A}}", "name": "A", "dishes": dishes})
+    }
+
+    /// Two dishes may carry the same uuid label with different contents. The sort breaks the tie on
+    /// the whole row, so their order is free; a different row is still a difference.
+    #[test]
+    fn dishes_with_the_same_uuid_are_ordered_by_their_whole_row() {
+        let masks = vec!["order-free-dishes".to_owned()];
+        let (a, b, c) = (dish("{{d}}", "a"), dish("{{d}}", "b"), dish("{{e}}", "c"));
+        let one = menu(vec![a.clone(), b.clone(), c.clone()]);
+        let other = menu(vec![b.clone(), c.clone(), a.clone()]);
+        assert!(matches!(
+            body_verdict(&masks, &one, &other),
+            Verdict::Masked { .. }
+        ));
+        let another = menu(vec![a, dish("{{d}}", "changed"), c]);
+        assert!(matches!(
+            body_verdict(&masks, &one, &another),
+            Verdict::Different
+        ));
+    }
+}

@@ -327,6 +327,13 @@ fn recomputed_lengths_equal_the_recorded_ones_on_every_step() {
             );
             checked += 1;
         }
+        // never two: the recorded one is dropped, the computed one sent
+        let lengths = built
+            .headers
+            .iter()
+            .filter(|(n, _)| n.eq_ignore_ascii_case("content-length"))
+            .count();
+        assert!(lengths <= 1, "step {}: two Content-Length headers", s.n);
         if let Body::Bytes(b) = &request.body {
             let text: String = b.iter().map(|&c| char::from(c)).collect();
             assert!(

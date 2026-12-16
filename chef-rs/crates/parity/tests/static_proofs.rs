@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use parity::manifest::Manifest;
+use parity::manifest::{BodyEncoding, Manifest, PathTransform, SlackVariant};
 use parity::scenario::{Body, Scenario};
 use parity::scope::{in_scope, route_owner};
 use parity::{golden_dir, manifest_path};
@@ -249,6 +249,20 @@ fn mask_annotations_equal_the_scope_of_each_signed_mask() {
     println!("mask annotations: {counts:?}");
     assert_eq!(counts["accepted-difference"], 2);
     assert_eq!(counts["post-offices-error-body"], 1);
+    // the masks are narrower than the golden folders: error-text only on A-* routes, the menus'
+    // dish UUIDs separate from the lists whose own order is free
+    assert_eq!(counts["error-text"], 14);
+    assert_eq!(counts["order-free"], 4);
+    assert_eq!(counts["order-free-dishes"], 5);
+    for off_route in [170, 171, 173, 179, 180, 181, 182, 193] {
+        assert!(
+            !m.step(off_route)
+                .unwrap()
+                .masks
+                .contains(&"error-text".to_owned()),
+            "step {off_route} is off an A-* route: its text is compared exactly"
+        );
+    }
 }
 
 #[test]
@@ -268,26 +282,157 @@ fn triggers_slack_variants_and_transforms_match_the_capture() {
     );
     for s in &sc.steps {
         let meta = m.step(s.n).unwrap();
-        let slack = s.interface == "A-02";
         assert_eq!(
             meta.body_encoding.is_some(),
-            slack && s.n <= 89 || (83..=90).contains(&s.n)
+            (83..=90).contains(&s.n),
+            "step {}: the Slack body encoding",
+            s.n
         );
         let expected = match s.n {
-            88 => Some("wrong-secret"),
-            89 => Some("stale-timestamp"),
-            83..=87 | 90 => Some("valid"),
+            88 => Some(SlackVariant::WrongSecret),
+            89 => Some(SlackVariant::StaleTimestamp),
+            83..=87 | 90 => Some(SlackVariant::Valid),
             _ => None,
         };
-        assert_eq!(meta.slack.as_deref(), expected, "step {}", s.n);
+        assert_eq!(meta.slack, expected, "step {}", s.n);
     }
     assert_eq!(
-        m.step(159).unwrap().path_transform.as_deref(),
-        Some("encode-dash-in-uuid")
+        m.step(159).unwrap().path_transform,
+        Some(PathTransform::EncodeDashInUuid)
     );
     assert_eq!(
-        m.step(83).unwrap().body_encoding.as_deref(),
-        Some("slack-payload")
+        m.step(83).unwrap().body_encoding,
+        Some(BodyEncoding::SlackPayload)
+    );
+    // step 90 is `foo=bar`: it has no payload= part and is sent as it is
+    let body90 = &sc.step(90).unwrap().request.as_ref().unwrap().body;
+    assert_eq!(*body90, Body::Text("foo=bar".into()));
+    assert!(
+        m.step(90)
+            .unwrap()
+            .note
+            .as_deref()
+            .unwrap()
+            .contains("no payload=")
+    );
+    // the facts the engine needs and the golden does not hold
+    assert_eq!(m.slack.secret, "golden-capture-signing-secret");
+    assert_eq!(m.slack.wrong_secret, "wrong");
+    assert_eq!(m.slack.stale_seconds, 600);
+    assert!(m.slack.timestamp.contains("real clock"));
+    assert_eq!(
+        (
+            m.capture.recurrent_job_second,
+            m.capture.monthly_report_second
+        ),
+        (30, 45)
+    );
+    assert_eq!(
+        m.capture.actors,
+        ["anonymous", "admin", "normal", "unverified"]
+    );
+    let actors: BTreeSet<&str> = sc
+        .steps
+        .iter()
+        .filter_map(|s| s.request.as_ref())
+        .map(|r| r.actor.as_str())
+        .collect();
+    assert!(
+        actors
+            .iter()
+            .all(|a| m.capture.actors.iter().any(|x| x == a)),
+        "{actors:?}"
+    );
+}
+
+/// The owners are tied to something the route rule does not use: what the legacy answered.
+#[test]
+fn owners_agree_with_the_golden_responses() {
+    let (sc, m) = load();
+    for s in &sc.steps {
+        let owner = m.step(s.n).unwrap().owner.as_str();
+        let html = s
+            .expected
+            .content_type
+            .as_deref()
+            .is_some_and(|c| c.starts_with("text/html"));
+        // the single-page app answers with its index: U-00a
+        if html {
+            assert_eq!(owner, "U-00a", "step {}", s.n);
+        }
+        // a 405 means no route took the method
+        if s.expected.status == Some(405) {
+            assert_eq!(owner, "U-00d1", "step {}: 405", s.n);
+        }
+        // in DECODE, an empty 404 means no route at all (U-00d1); HEAD is never routed. (On an
+        // A-* route an empty 404 is an unknown entity, which that route's owner answers.)
+        if s.interface == "DECODE" && s.expected.status == Some(404) && s.expected.body.is_null() {
+            assert_eq!(owner, "U-00d1", "step {}: empty 404", s.n);
+        }
+        // an A-* interface's own steps are never U-00a's or U-00d1's
+        if s.n < 130 && s.interface.starts_with("A-0") && s.interface != "A-01" {
+            assert!(!matches!(owner, "U-00a" | "U-00d1"), "step {}", s.n);
+        }
+    }
+}
+
+/// The manifest rejects what it does not know: a typo in a key or a value is an error, never a
+/// silently missing annotation.
+#[test]
+fn the_manifest_rejects_unknown_fields_and_values() {
+    let text = std::fs::read_to_string(manifest_path()).unwrap();
+    let good: serde_json::Value = serde_json::from_str(&text).unwrap();
+    assert!(serde_json::from_value::<Manifest>(good.clone()).is_ok());
+    let broken = |edit: &dyn Fn(&mut serde_json::Value)| {
+        let mut v = good.clone();
+        edit(&mut v);
+        serde_json::from_value::<Manifest>(v).is_err()
+    };
+    assert!(
+        broken(&|v| v["extra"] = serde_json::json!(1)),
+        "a top-level key"
+    );
+    assert!(
+        broken(&|v| v["steps"][0]["mask"] = serde_json::json!([])),
+        "a step key"
+    );
+    assert!(
+        broken(&|v| v["steps"][0]["requries"] = serde_json::json!([])),
+        "requries"
+    );
+    assert!(
+        broken(&|v| v["steps"][82]["slack"] = serde_json::json!("valid ")),
+        "a slack value"
+    );
+    assert!(
+        broken(&|v| v["steps"][82]["body_encoding"] = serde_json::json!("slack")),
+        "an encoding"
+    );
+    assert!(
+        broken(&|v| v["steps"][158]["path_transform"] = serde_json::json!("x")),
+        "a transform"
+    );
+    assert!(
+        broken(&|v| v["binds"][2]["optionl"] = serde_json::json!(true)),
+        "a bind key"
+    );
+    assert!(
+        broken(&|v| v["binds"][2]["kind"] = serde_json::json!("fnid")),
+        "a bind kind"
+    );
+    assert!(
+        broken(&|v| v["triggers"][0]["name2"] = serde_json::json!("x")),
+        "a trigger key"
+    );
+    assert!(
+        broken(&|v| v["slack"]["secrett"] = serde_json::json!("x")),
+        "a slack key"
+    );
+    assert!(
+        broken(&|v| {
+            v["steps"][0].as_object_mut().unwrap().remove("owner");
+        }),
+        "a missing owner"
     );
 }
 

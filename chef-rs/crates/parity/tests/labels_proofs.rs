@@ -115,6 +115,11 @@ fn every_label_is_bound_before_it_is_used() {
         [11, 19, 61, 87],
         "the steps that send a random UUID"
     );
+    let recorded: Vec<u32> = m.synthetic.iter().map(|l| m.synthetic_steps[l]).collect();
+    assert_eq!(
+        recorded, sent_at,
+        "the manifest records which step sends each"
+    );
     let found_at: Vec<u32> = m.discovered.iter().map(|l| first_expected[l]).collect();
     assert_eq!(
         found_at,
@@ -169,6 +174,15 @@ fn round_trip_over_all_202_steps() {
             let back = labels.norm(&real);
             assert_eq!(&back, v, "step {} ({}) {what}", s.n, s.file);
         }
+    }
+    // the workbook cells carry dates as free text ("Rotterdam (D-34): ..."), not whole values
+    let free_text = Regex::new(r"[A-Za-z(] ?D[+-][0-9]+\b").unwrap();
+    for n in [79, 80, 118, 121] {
+        let cells = sc.step(n).unwrap().expected_raw.to_string();
+        assert!(
+            free_text.is_match(&cells),
+            "step {n}: no free-text D±n in the workbook cells"
+        );
     }
     // DECODE was captured a day after the pinned day. Step 151's second `fromdate` is `D-2540`:
     // it is 2019-12-31 under the pin (2020-01-01 on the capture day), and the legacy ignores it
@@ -310,4 +324,68 @@ fn synthetic_labels_get_fixed_uuids() {
     assert_eq!(l.uuid_of("new-1"), Some(a.to_string().as_str()));
     assert_eq!(l.norm(&json!(a.to_string())), json!("{{new-1}}"));
     assert_eq!(l.bind_synthetic("office:X"), None);
+}
+
+#[test]
+fn a_huge_relative_date_is_kept_as_text_not_a_panic() {
+    let l = labels();
+    for t in [
+        "D+999999999999",
+        "D+106751991167300",
+        "D-106751991167301",
+        "D+99999999999999999999",
+        "D+3000000",
+        "D-800000",
+    ] {
+        assert_eq!(l.resolve_text(t).unwrap(), t, "{t}");
+    }
+    // a UUID right after a short D+n is read as part of the number: that is text, not a date
+    let uuid = "123e4567-e89b-12d3-a456-426614174000";
+    let mut l2 = labels();
+    l2.bind(uuid, "office:X");
+    let r = l2.resolve_text("D+1{{office:X}}").unwrap();
+    assert!(r.starts_with("D+1123e4567"), "{r}");
+    // within the supported years it is a date
+    assert_eq!(l.resolve_text("D+365").unwrap(), "2027-12-14");
+}
+
+#[test]
+fn bind_synthetic_does_not_overflow() {
+    let mut l = labels();
+    assert!(l.bind_synthetic("new-18446744073709551615").is_some());
+    assert!(l.bind_synthetic("new-18446744073709551616").is_none());
+    assert!(l.bind_synthetic("new-x").is_none());
+}
+
+/// `norm` walks a JSON object in key order; the capture numbered unknown UUIDs in the order they
+/// appear in the text. `register_in_order` takes the text first.
+#[test]
+fn unknown_uuids_are_numbered_in_document_order() {
+    let (b, a) = (
+        "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    );
+    let raw = format!(r#"{{"b": "{b}", "a": "{a}"}}"#);
+    let v: Value = serde_json::from_str(&raw).unwrap();
+    let mut by_value = labels();
+    assert_eq!(
+        by_value.norm(&v),
+        json!({"a": "{{new-5}}", "b": "{{new-6}}"}),
+        "key order"
+    );
+    let mut by_text = labels();
+    by_text.register_in_order(&raw);
+    assert_eq!(
+        by_text.norm(&v),
+        json!({"a": "{{new-6}}", "b": "{{new-5}}"}),
+        "document order"
+    );
+    // already-bound UUIDs keep their label
+    let mut bound = labels();
+    bound.bind(a, "office:A");
+    bound.register_in_order(&raw);
+    assert_eq!(
+        bound.norm(&v),
+        json!({"a": "{{office:A}}", "b": "{{new-5}}"})
+    );
 }

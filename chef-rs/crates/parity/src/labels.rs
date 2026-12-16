@@ -9,7 +9,7 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-use chrono::{Duration, NaiveDate};
+use chrono::{Datelike, Duration, NaiveDate};
 use regex::{Captures, Regex};
 use serde_json::Value;
 use uuid::Uuid;
@@ -80,8 +80,8 @@ impl Labels {
 
     /// Binds `new-N` (a UUID the scenario sends) to a fixed, recognisable UUID.
     pub fn bind_synthetic(&mut self, label: &str) -> Option<Uuid> {
-        let n: u128 = label.strip_prefix("new-")?.parse().ok()?;
-        let uuid = Uuid::from_u128(0x6e65_7700_0000_4000_8000_0000_0000_0000 + n);
+        let n: u64 = label.strip_prefix("new-")?.parse().ok()?;
+        let uuid = Uuid::from_u128(0x6e65_7700_0000_4000_8000_0000_0000_0000 + u128::from(n));
         self.bind(&uuid.to_string(), label);
         Some(uuid)
     }
@@ -105,6 +105,17 @@ impl Labels {
         self.by_uuid.insert(uuid.clone(), label.clone());
         self.by_label.insert(label.clone(), uuid);
         label
+    }
+
+    /// Numbers the UUIDs of `raw` that no label is bound to, in the order they appear in the text.
+    ///
+    /// `serde_json` keeps object keys sorted, so [`Labels::norm`] visits `{"b": U1, "a": U2}` as
+    /// a, b; the capture numbered them in document order (Python dicts keep insertion order).
+    /// A caller that has the raw response text calls this first, then [`Labels::norm`].
+    pub fn register_in_order(&mut self, raw: &str) {
+        for m in UUID_RE.find_iter(raw) {
+            self.label_for(m.as_str());
+        }
     }
 
     /// `_date`: `D+n` / `D-n` / `D+0`; `None` for an impossible date.
@@ -173,10 +184,13 @@ impl Labels {
         out.push_str(&s[last..]);
         Ok(REL_RE
             .replace_all(&out, |c: &Captures<'_>| {
+                // a huge offset, or a date beyond year 9999, stays as the text it was
                 c[0][1..]
                     .parse::<i64>()
                     .ok()
-                    .and_then(|n| self.today.checked_add_signed(Duration::days(n)))
+                    .and_then(Duration::try_days)
+                    .and_then(|d| self.today.checked_add_signed(d))
+                    .filter(|d| (0..=9999).contains(&d.year()))
                     .map_or_else(|| c[0].to_owned(), |d| d.format("%Y-%m-%d").to_string())
             })
             .into_owned())

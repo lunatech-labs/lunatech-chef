@@ -12,6 +12,7 @@ use crate::labels::{Labels, Unbound};
 use crate::scenario::LoadError;
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Manifest {
     pub version: u32,
     /// The day the replay's clock is pinned to (Europe/Amsterdam).
@@ -25,6 +26,12 @@ pub struct Manifest {
     pub comparison: Value,
     /// The random UUIDs the scenario sends (`new-1..4`).
     pub synthetic: Vec<String>,
+    /// The step that sends each of them first.
+    pub synthetic_steps: BTreeMap<String, u32>,
+    /// How a Slack request is signed (`capture.py:280-290`).
+    pub slack: SlackSigning,
+    /// What the capture started from and ran, which the golden files do not say.
+    pub capture: CaptureFacts,
     /// UUIDs found only in a response (`new-5..7`, step 120).
     pub discovered: Vec<String>,
     pub triggers: Vec<Trigger>,
@@ -33,6 +40,29 @@ pub struct Manifest {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SlackSigning {
+    pub secret: String,
+    pub wrong_secret: String,
+    pub stale_seconds: u32,
+    pub timestamp: String,
+    pub signed: String,
+    pub wire_body: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CaptureFacts {
+    pub start_state: String,
+    pub recurrent_job_second: u32,
+    pub monthly_report_second: u32,
+    pub report_month: String,
+    pub actors: Vec<String>,
+    pub see: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Range {
     pub from: u32,
     pub to: u32,
@@ -40,13 +70,36 @@ pub struct Range {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Trigger {
     pub before_step: Option<u32>,
     pub at_step: Option<u32>,
     pub name: String,
 }
 
+/// The Slack request variants of the capture (`capture.py:464-477`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum SlackVariant {
+    Valid,
+    WrongSecret,
+    StaleTimestamp,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum BodyEncoding {
+    SlackPayload,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum PathTransform {
+    EncodeDashInUuid,
+}
+
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct StepMeta {
     pub step: u32,
     /// Exactly one unit: the one that owns the route the step resolves to.
@@ -56,16 +109,15 @@ pub struct StepMeta {
     pub requires: Vec<String>,
     #[serde(default)]
     pub masks: Vec<String>,
-    pub path_transform: Option<String>,
-    pub body_encoding: Option<String>,
-    /// `valid`, `wrong-secret` or `stale-timestamp`.
-    pub slack: Option<String>,
+    pub path_transform: Option<PathTransform>,
+    pub body_encoding: Option<BodyEncoding>,
+    pub slack: Option<SlackVariant>,
     pub note: Option<String>,
 }
 
 /// One way the capture learned a UUID (`L.add`).
 #[derive(Debug, Clone, Deserialize)]
-#[serde(tag = "kind", rename_all = "lowercase")]
+#[serde(tag = "kind", rename_all = "lowercase", deny_unknown_fields)]
 pub enum Bind {
     /// The UUID is a field of the response of the step itself (`/me`).
     Response {
@@ -146,11 +198,22 @@ fn iso_of_array(items: &[Value]) -> Option<String> {
     ))
 }
 
-/// A row field against a wanted (already resolved) text: a string case-insensitively (UUIDs), a
-/// date array as ISO text, anything else by its JSON text.
+/// `8-4-4-4-12` hex digits: what a resolved label looks like.
+fn looks_like_uuid(s: &str) -> bool {
+    s.len() == 36
+        && s.char_indices().all(|(i, c)| match i {
+            8 | 13 | 18 | 23 => c == '-',
+            _ => c.is_ascii_hexdigit(),
+        })
+}
+
+/// A row field against a wanted (already resolved) text: a UUID without case, any other string
+/// exactly (the capture compared with `==`), a date array as ISO text, anything else by its JSON
+/// text.
 fn field_matches(field: &Value, want: &str) -> bool {
     match field {
-        Value::String(s) => s.eq_ignore_ascii_case(want),
+        Value::String(s) if looks_like_uuid(want) => s.eq_ignore_ascii_case(want),
+        Value::String(s) => s == want,
         Value::Array(items) => iso_of_array(items).is_some_and(|iso| iso == want),
         other => other.to_string().eq(want),
     }

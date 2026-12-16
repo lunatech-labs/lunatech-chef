@@ -6,7 +6,8 @@
 use chrono::NaiveDate;
 use parity::labels::{Labels, Unbound};
 use parity::manifest::{Bind, BindError, Manifest};
-use parity::manifest_path;
+use parity::scenario::Scenario;
+use parity::{golden_dir, manifest_path};
 use serde_json::json;
 
 const U1: &str = "11111111-1111-4111-8111-111111111111";
@@ -228,4 +229,367 @@ fn an_empty_uuid_is_never_bound() {
     l.bind("", "office:Nowhere");
     assert_eq!(l.uuid_of("office:Nowhere"), None);
     assert_eq!(l.label_of(""), None);
+}
+
+#[test]
+fn a_find_compares_plain_text_exactly() {
+    let mut l = labels();
+    // "bread" is not "Bread": the capture compared with ==
+    let rows = json!([{"uuid": U1, "name": "bread"}, {"uuid": U2, "name": "Bread "}]);
+    assert_eq!(
+        rule("dish:Bread").learn(&rows, &mut l),
+        Err(BindError::NoRow("dish:Bread".into()))
+    );
+}
+
+/// One row of the table of what the capture asked, and the recorded case it follows.
+struct Pin {
+    kind: &'static str,
+    label: &'static str,
+    path: &'static str,
+    conds: &'static [(&'static str, &'static str)],
+    after_step: u32,
+    after_case: &'static str,
+    optional: bool,
+}
+
+const fn pin(
+    kind: &'static str,
+    label: &'static str,
+    path: &'static str,
+    conds: &'static [(&'static str, &'static str)],
+    after_step: u32,
+    after_case: &'static str,
+    optional: bool,
+) -> Pin {
+    Pin {
+        kind,
+        label,
+        path,
+        conds,
+        after_step,
+        after_case,
+        optional,
+    }
+}
+
+const RTM: &str = "{{office:Rotterdam}}";
+const AMS: &str = "{{office:Amsterdam}}";
+
+/// The 25 `L.add` points of `capture.py:300-505`, written out one by one, with the recorded case
+/// each follows: `after_step` is the step of that case (`capture.py:344,359,371,388,409,431,485,489,501`).
+const PINNED: [Pin; 25] = [
+    pin(
+        "response",
+        "user:normal",
+        "",
+        &[],
+        3,
+        "me-normal-first-login",
+        false,
+    ),
+    pin(
+        "response",
+        "user:admin",
+        "",
+        &[],
+        4,
+        "me-admin-first-login",
+        false,
+    ),
+    pin(
+        "find",
+        "office:Rotterdam",
+        "/offices",
+        &[("city", "Rotterdam")],
+        15,
+        "post-office-invalid-body",
+        false,
+    ),
+    pin(
+        "find",
+        "office:Amsterdam",
+        "/offices",
+        &[("city", "Amsterdam")],
+        15,
+        "post-office-invalid-body",
+        false,
+    ),
+    pin(
+        "find",
+        "dish:Tomato soup",
+        "/dishes",
+        &[("name", "Tomato soup")],
+        23,
+        "post-dish-fish",
+        false,
+    ),
+    pin(
+        "find",
+        "dish:Bread",
+        "/dishes",
+        &[("name", "Bread")],
+        23,
+        "post-dish-fish",
+        false,
+    ),
+    pin(
+        "find",
+        "dish:Fish",
+        "/dishes",
+        &[("name", "Fish")],
+        23,
+        "post-dish-fish",
+        false,
+    ),
+    pin(
+        "find",
+        "menu:Menu A",
+        "/menus",
+        &[("name", "Menu A")],
+        29,
+        "post-menu-empty",
+        false,
+    ),
+    pin(
+        "find",
+        "menu:Menu B",
+        "/menus",
+        &[("name", "Menu B")],
+        29,
+        "post-menu-empty",
+        false,
+    ),
+    pin(
+        "find",
+        "menu:Menu Empty",
+        "/menus",
+        &[("name", "Menu Empty")],
+        29,
+        "post-menu-empty",
+        false,
+    ),
+    pin(
+        "find",
+        "schedule:S1",
+        "/schedules",
+        &[
+            ("officeUuid", RTM),
+            ("menuUuid", "{{menu:Menu A}}"),
+            ("date", "D+1"),
+        ],
+        41,
+        "post-schedule-S5",
+        false,
+    ),
+    pin(
+        "find",
+        "schedule:S2",
+        "/schedules",
+        &[
+            ("officeUuid", RTM),
+            ("menuUuid", "{{menu:Menu B}}"),
+            ("date", "D+1"),
+        ],
+        41,
+        "post-schedule-S5",
+        false,
+    ),
+    pin(
+        "find",
+        "schedule:S3",
+        "/schedules",
+        &[
+            ("officeUuid", AMS),
+            ("menuUuid", "{{menu:Menu A}}"),
+            ("date", "D+2"),
+        ],
+        41,
+        "post-schedule-S5",
+        false,
+    ),
+    pin(
+        "find",
+        "schedule:S4",
+        "/schedules",
+        &[
+            ("officeUuid", RTM),
+            ("menuUuid", "{{menu:Menu A}}"),
+            ("date", "D-34"),
+        ],
+        41,
+        "post-schedule-S5",
+        false,
+    ),
+    pin(
+        "find",
+        "schedule:S5",
+        "/schedules",
+        &[
+            ("officeUuid", RTM),
+            ("menuUuid", "{{menu:Menu B}}"),
+            ("date", "D+9"),
+        ],
+        41,
+        "post-schedule-S5",
+        false,
+    ),
+    pin(
+        "rows",
+        "attendance:normal:{suffix}",
+        "/attendancesWithScheduleInfo/{{user:normal}}",
+        &[],
+        49,
+        "bad-fromdate",
+        false,
+    ),
+    pin(
+        "rows",
+        "attendance:admin:{suffix}",
+        "/attendancesWithScheduleInfo/{{user:admin}}",
+        &[],
+        49,
+        "bad-fromdate",
+        false,
+    ),
+    pin(
+        "rows",
+        "external:{suffix}",
+        "/externalAttendancesWithScheduleInfo",
+        &[],
+        62,
+        "post-attendance-for-other-forbidden",
+        false,
+    ),
+    pin(
+        "find",
+        "menu:Menu C",
+        "/menus",
+        &[("name", "Menu C")],
+        95,
+        "post-menu-c",
+        false,
+    ),
+    pin(
+        "find",
+        "recurrent:R1",
+        "/recurrentschedules",
+        &[("nextDate", "D+4")],
+        97,
+        "delete-menu-c-before-job",
+        true,
+    ),
+    pin(
+        "find",
+        "recurrent:R2",
+        "/recurrentschedules",
+        &[("nextDate", "D+0")],
+        97,
+        "delete-menu-c-before-job",
+        true,
+    ),
+    pin(
+        "find",
+        "recurrent:R3",
+        "/recurrentschedules",
+        &[("nextDate", "D+20")],
+        97,
+        "delete-menu-c-before-job",
+        true,
+    ),
+    pin(
+        "find",
+        "recurrent:R4",
+        "/recurrentschedules",
+        &[("nextDate", "D+5")],
+        97,
+        "delete-menu-c-before-job",
+        true,
+    ),
+    pin(
+        "find",
+        "schedule:from-R1",
+        "/schedules",
+        &[("date", "D+4"), ("menuUuid", "{{menu:Menu A}}")],
+        98,
+        "schedules-after-job",
+        false,
+    ),
+    pin(
+        "find",
+        "schedule:from-R4",
+        "/schedules",
+        &[("date", "D+5"), ("menuUuid", "{{menu:Menu C}}")],
+        98,
+        "schedules-after-job",
+        false,
+    ),
+];
+
+/// Every rule of the manifest equals the table, field by field, and sits after the very case the
+/// capture recorded before it (`after_case` is the file name of that step).
+#[test]
+fn the_25_bind_rules_are_pinned_to_the_capture() {
+    let m = Manifest::load(&manifest_path()).unwrap();
+    let sc = Scenario::load(&golden_dir()).unwrap();
+    assert_eq!(m.binds.len(), PINNED.len());
+    for (b, p) in m.binds.iter().zip(PINNED.iter()) {
+        assert_eq!(
+            b.step(),
+            p.after_step,
+            "{}: the step it runs after",
+            p.label
+        );
+        let file = &sc.step(p.after_step).unwrap().file;
+        assert!(
+            file.ends_with(p.after_case),
+            "{}: step {} is {file}, not {}",
+            p.label,
+            p.after_step,
+            p.after_case
+        );
+        match b {
+            Bind::Response { label, field, .. } => {
+                assert_eq!(
+                    (p.kind, p.label, field.as_str()),
+                    ("response", label.as_str(), "uuid")
+                );
+            }
+            Bind::Find {
+                label,
+                actor,
+                path,
+                conds,
+                optional,
+                ..
+            } => {
+                assert_eq!(p.kind, "find", "{label}");
+                assert_eq!(
+                    (label.as_str(), actor.as_str(), path.as_str()),
+                    (p.label, "admin", p.path)
+                );
+                let want: std::collections::BTreeMap<String, String> = p
+                    .conds
+                    .iter()
+                    .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+                    .collect();
+                assert_eq!(*conds, want, "{label}: the row it picks");
+                assert_eq!(*optional, p.optional, "{label}: optional");
+            }
+            Bind::Rows {
+                label,
+                actor,
+                path,
+                key_field,
+                ..
+            } => {
+                assert_eq!(p.kind, "rows", "{label}");
+                assert_eq!(
+                    (label.as_str(), actor.as_str(), path.as_str()),
+                    (p.label, "admin", p.path)
+                );
+                assert_eq!(key_field, "scheduleUuid");
+            }
+        }
+    }
 }

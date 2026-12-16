@@ -117,7 +117,14 @@ fn parse_request(input: &Value, n: u32) -> Result<Option<Request>, LoadError> {
         input.get("method").and_then(Value::as_str),
         input.get("path").and_then(Value::as_str),
     ) else {
-        return Ok(None); // an observe step
+        // an observe step has neither; one without the other is a broken file
+        return if input.get("method").is_none() && input.get("path").is_none() {
+            Ok(None)
+        } else {
+            fail(format!(
+                "step {n}: a method without a path, or a path without a method"
+            ))
+        };
     };
     let body = match (
         input.get("body"),
@@ -164,10 +171,13 @@ fn parse_expected(expected: &Value, n: u32) -> Result<Expected, LoadError> {
         Some(v) => Some(string_map(v, &format!("step {n} corsHeaders"))?),
     };
     Ok(Expected {
-        status: expected
-            .get("status")
-            .and_then(Value::as_u64)
-            .and_then(|s| u16::try_from(s).ok()),
+        status: match expected.get("status") {
+            None => None, // an observe step
+            Some(v) => match v.as_u64().and_then(|s| u16::try_from(s).ok()) {
+                Some(s) => Some(s),
+                None => return fail(format!("step {n}: bad status {v}")),
+            },
+        },
         content_type: expected
             .get("contentType")
             .and_then(Value::as_str)
@@ -187,7 +197,7 @@ fn day(v: &Value, what: &str) -> Result<NaiveDate, LoadError> {
 impl Scenario {
     /// Loads steps 1-129 from `capture/last-capture.json` and 130-202 from `DECODE/manifest.json`.
     pub fn load(golden: &Path) -> Result<Scenario, LoadError> {
-        let mut steps = Vec::new();
+        let mut steps: Vec<Step> = Vec::new();
         for manifest in ["capture/last-capture.json", "DECODE/manifest.json"] {
             let m = read_json(&golden.join(manifest))?;
             let captured_on = day(&m["captured_on"], manifest)?;
@@ -214,6 +224,11 @@ impl Scenario {
                         .join("expected")
                         .join(format!("{file}.json")),
                 )?;
+                if let Some(last) = steps.last()
+                    && n != last.n + 1
+                {
+                    return fail(format!("{manifest}: step {n} follows step {}", last.n));
+                }
                 steps.push(Step {
                     n,
                     interface: interface.to_owned(),
@@ -231,5 +246,24 @@ impl Scenario {
 
     pub fn step(&self, n: u32) -> Option<&Step> {
         self.steps.iter().find(|s| s.n == n)
+    }
+}
+
+/// `parse_body` (`capture.py:125-136`), for a live response: an empty body is `null`; JSON when
+/// the content type contains `json` (case-sensitive) and the body parses, else the text; a body
+/// that is not UTF-8 is `{"binary_bytes": n}`. A workbook is not handled here (`dump_xlsx`,
+/// U-00b2).
+pub fn parse_body(content_type: &str, raw: &[u8]) -> Value {
+    if raw.is_empty() {
+        return Value::Null;
+    }
+    if content_type.contains("json")
+        && let Ok(v) = serde_json::from_slice::<Value>(raw)
+    {
+        return v;
+    }
+    match std::str::from_utf8(raw) {
+        Ok(text) => Value::String(text.to_owned()),
+        Err(_) => serde_json::json!({ "binary_bytes": raw.len() }),
     }
 }

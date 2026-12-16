@@ -33,10 +33,11 @@
   "U-09"
  ],
  "masks": {
-  "error-text": "parity.md, project mask \"A-* error bodies\": Jackson/Ktor/Netty wording on a 400 (status only)",
+  "error-text": "parity.md, project mask \"A-* error bodies\": Jackson or Ktor wording on a 400 of an A-* route (status only); the steps off those routes (health check, SPA, a path that reaches no route) are compared exactly",
   "jvm-parse-text": "parity.md, project mask \"JVM parse failure bodies\": UUID, date, number and month texts (status only)",
   "post-offices-error-body": "parity.md, project mask \"A-04 POST /offices error body\": serialised exception (status and a body present)",
-  "order-free": "parity.md, project mask \"lists with no ORDER BY\" (offices, recurrent schedules, dish uuids inside a menu): compared as sets",
+  "order-free": "parity.md, project mask \"lists with no ORDER BY\": GET /offices, /recurrentschedules, /recurrentSchedulesWithMenusInfo, compared as sets",
+  "order-free-dishes": "parity.md, project mask \"lists with no ORDER BY\": only the dish UUIDs inside a menu (MenusService.kt:41-45, MenusWithDishesNamesService.kt:28-37); the order of the menus themselves is compared",
   "date-order-set": "parity.md, project mask \"lists ordered by date only\": compared in date order, equal dates as a set",
   "accepted-difference": "parity.md, accepted difference \"request input beyond what clients send\" (non-ASCII parameter names), DECODE 177-178"
  },
@@ -49,11 +50,38 @@
   "new-3",
   "new-4"
  ],
+ "synthetic_steps": {
+  "new-1": 11,
+  "new-2": 19,
+  "new-3": 61,
+  "new-4": 87
+ },
  "discovered": [
   "new-5",
   "new-6",
   "new-7"
  ],
+ "slack": {
+  "secret": "golden-capture-signing-secret",
+  "wrong_secret": "wrong",
+  "stale_seconds": 600,
+  "timestamp": "real clock, not the pinned day (capture.py:281, 476)",
+  "signed": "v0:{timestamp}:{wire body}; header value v0= plus the lower-case hex HMAC-SHA256",
+  "wire_body": "payload= followed by the JSON text percent-encoded as Python urllib.parse.quote does (unreserved A-Za-z0-9_.-~ and /; space is %20, + is %2B); a body without payload= (step 90) is sent unchanged"
+ },
+ "capture": {
+  "start_state": "an empty database at V1..V12; /me at steps 3-4 provisions the users",
+  "recurrent_job_second": 30,
+  "monthly_report_second": 45,
+  "report_month": "the month before the capture day",
+  "actors": [
+   "anonymous",
+   "admin",
+   "normal",
+   "unverified"
+  ],
+  "see": "capture/last-capture.json (legacy baseline, JVM) and capture.conf"
+ },
  "triggers": [
   {
    "before_step": 98,
@@ -191,7 +219,7 @@
    "step": 30,
    "owner": "U-02",
    "masks": [
-    "order-free"
+    "order-free-dishes"
    ]
   },
   {
@@ -202,21 +230,21 @@
    "step": 32,
    "owner": "U-02",
    "masks": [
-    "order-free"
+    "order-free-dishes"
    ]
   },
   {
    "step": 33,
    "owner": "U-02",
    "masks": [
-    "order-free"
+    "order-free-dishes"
    ]
   },
   {
    "step": 34,
    "owner": "U-02",
    "masks": [
-    "order-free"
+    "order-free-dishes"
    ]
   },
   {
@@ -499,7 +527,8 @@
    "step": 90,
    "owner": "U-09",
    "body_encoding": "slack-payload",
-   "slack": "valid"
+   "slack": "valid",
+   "note": "no payload= part: the body is sent unchanged, the signature covers it as is"
   },
   {
    "step": 91,
@@ -599,7 +628,7 @@
    "step": 107,
    "owner": "U-02",
    "masks": [
-    "order-free"
+    "order-free-dishes"
    ]
   },
   {
@@ -944,17 +973,11 @@
   },
   {
    "step": 170,
-   "owner": "U-00a",
-   "masks": [
-    "error-text"
-   ]
+   "owner": "U-00a"
   },
   {
    "step": 171,
-   "owner": "U-00a",
-   "masks": [
-    "error-text"
-   ]
+   "owner": "U-00a"
   },
   {
    "step": 172,
@@ -962,10 +985,7 @@
   },
   {
    "step": 173,
-   "owner": "U-00a",
-   "masks": [
-    "error-text"
-   ]
+   "owner": "U-00a"
   },
   {
    "step": 174,
@@ -998,31 +1018,19 @@
   },
   {
    "step": 179,
-   "owner": "U-00d1",
-   "masks": [
-    "error-text"
-   ]
+   "owner": "U-00d1"
   },
   {
    "step": 180,
-   "owner": "U-00d1",
-   "masks": [
-    "error-text"
-   ]
+   "owner": "U-00d1"
   },
   {
    "step": 181,
-   "owner": "U-00d1",
-   "masks": [
-    "error-text"
-   ]
+   "owner": "U-00d1"
   },
   {
    "step": 182,
-   "owner": "U-00d1",
-   "masks": [
-    "error-text"
-   ]
+   "owner": "U-00d1"
   },
   {
    "step": 183,
@@ -1066,10 +1074,7 @@
   },
   {
    "step": 193,
-   "owner": "U-00d1",
-   "masks": [
-    "error-text"
-   ]
+   "owner": "U-00d1"
   },
   {
    "step": 194,

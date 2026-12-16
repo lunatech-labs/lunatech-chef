@@ -106,7 +106,16 @@ pub fn in_scope(kind: &str, step: &Step) -> bool {
     let path = plain_path(&request.path);
     let text = body.as_str().unwrap_or("");
     match kind {
-        "error-text" => status == Some(400) && ERROR_TEXT.iter().any(|p| text.starts_with(p)),
+        // an A-* route only: not the health check or the SPA (U-00a), not a request that reaches
+        // no route (U-00d1); those are compared exactly
+        "error-text" => {
+            status == Some(400)
+                && ERROR_TEXT.iter().any(|p| text.starts_with(p))
+                && !matches!(
+                    route_owner(&request.method, &request.path),
+                    "U-00a" | "U-00d1"
+                )
+        }
         "jvm-parse-text" => {
             status == Some(400) && JVM_PARSE_TEXT.iter().any(|p| text.starts_with(p))
         }
@@ -119,8 +128,11 @@ pub fn in_scope(kind: &str, step: &Step) -> bool {
         "order-free" => {
             request.method == "GET"
                 && status == Some(200)
-                && ((body.is_array() && ORDER_FREE.contains(&path.as_str()))
-                    || (!body.is_null() && is_menu_path(&path)))
+                && body.is_array()
+                && ORDER_FREE.contains(&path.as_str())
+        }
+        "order-free-dishes" => {
+            request.method == "GET" && status == Some(200) && !body.is_null() && is_menu_path(&path)
         }
         "date-order-set" => {
             request.method == "GET"

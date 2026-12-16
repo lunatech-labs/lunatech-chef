@@ -493,6 +493,10 @@ async fn file_names_in_quotes_with_semicolons_continuations_and_windows_1252() {
             "attachment; filename*0=\"plain-\"; filename*1=\"parts.bin\"",
             "plain-parts.bin",
         ),
+        (
+            "attachment; filename*1*=sum%C3%A9.xlsx; filename*0*=utf-8''r%C3%A9",
+            "résumé.xlsx",
+        ),
         ("attachment; filename*=utf-8''%+1.bin", "%+1.bin"),
         (
             "attachment; filename*=windows-1252''price%80.txt",
@@ -681,4 +685,11 @@ async fn before_after_and_now_go_to_the_wrapped_hooks() {
         );
     }
     assert_eq!(inner.log, vec!["before 3", "after 3"]);
+}
+
+#[test]
+fn a_headerless_part_with_bare_line_feeds_parses_too() {
+    let raw = b"From: a@x.y\nTo: b@x.y\nContent-Type: multipart/mixed; boundary=\"q\"\n\n--q\n\nHello\n\nWorld\n--q--\n";
+    let p = parity::doubles::smtp::parse_message(raw).unwrap();
+    assert_eq!(p.text.trim(), "Hello\n\nWorld");
 }

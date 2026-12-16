@@ -594,6 +594,10 @@ async fn the_first_message_is_the_one_observed_and_the_dialogue_state_is_reset()
     );
     // after a message the envelope is empty again; RSET and a new MAIL clear the recipients
     assert!(c.cmd("DATA").await.starts_with("503"));
+    assert!(
+        c.cmd("RCPT TO:<late@x.y>").await.starts_with("503"),
+        "the envelope is closed after DATA"
+    );
     c.cmd("MAIL FROM:<a@x.y>").await;
     c.cmd("RCPT TO:<first@x.y>").await;
     c.cmd("RSET").await;

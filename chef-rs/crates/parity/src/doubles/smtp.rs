@@ -547,7 +547,6 @@ fn addresses(value: &str) -> Vec<String> {
         .collect()
 }
 
-/// `type/subtype; k=v; k="v"` into the lower-cased type and its parameters.
 /// Splits on `sep` outside double quotes.
 fn split_unquoted(value: &str, sep: char) -> Vec<&str> {
     let mut out = Vec::new();
@@ -564,6 +563,7 @@ fn split_unquoted(value: &str, sep: char) -> Vec<&str> {
     out
 }
 
+/// `type/subtype; k=v; k="v"` into the lower-cased type and its parameters.
 fn media_type(value: &str) -> (String, Vec<(String, String)>) {
     let mut parts = split_unquoted(value, ';').into_iter();
     let kind = parts.next().unwrap_or("").trim().to_ascii_lowercase();

@@ -187,29 +187,8 @@ async fn lists_hide_deleted_offices_a_direct_id_finds_them_and_updates_ignore_th
 
 const JSON: Option<&str> = Some("application/json");
 
-/// The real app with its fake Keycloak and clock, which live as long as this value.
-struct Running {
-    addr: String,
-    admin: String,
-    normal: String,
-    pool: PgPool,
-    fake: parity::doubles::keycloak::FakeKeycloak,
-    clock: SharedClock,
-}
-
 async fn app(pool: PgPool) -> Running {
-    let clock = SharedClock::at(chef::domain::clock::FixedClock::on(today()).0);
-    let (addr, fake) = real_app(pool.clone(), &clock, "offices-routes").await;
-    let admin = fake.token("admin").unwrap().unwrap();
-    let normal = fake.token("normal").unwrap().unwrap();
-    Running {
-        addr,
-        admin,
-        normal,
-        pool,
-        fake,
-        clock,
-    }
+    running(pool, "offices-routes").await
 }
 
 #[sqlx::test(migrations = false)]

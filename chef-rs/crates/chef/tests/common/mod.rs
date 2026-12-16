@@ -362,3 +362,31 @@ pub async fn replay_through_app(
     let days = days.lock().unwrap().clone();
     (report, days)
 }
+
+/// The real app with its fake Keycloak and shared clock (at the capture day), an admin and a
+/// normal token; they live as long as this value.
+pub struct Running {
+    pub addr: String,
+    pub admin: String,
+    pub normal: String,
+    pub pool: sqlx::PgPool,
+    pub fake: parity::doubles::keycloak::FakeKeycloak,
+    pub clock: parity::doubles::clock::SharedClock,
+}
+
+pub async fn running(pool: sqlx::PgPool, tag: &str) -> Running {
+    let clock = parity::doubles::clock::SharedClock::at(
+        chef::domain::clock::FixedClock::on(capture_day()).0,
+    );
+    let (addr, fake) = real_app(pool.clone(), &clock, tag).await;
+    let admin = fake.token("admin").unwrap().unwrap();
+    let normal = fake.token("normal").unwrap().unwrap();
+    Running {
+        addr,
+        admin,
+        normal,
+        pool,
+        fake,
+        clock,
+    }
+}

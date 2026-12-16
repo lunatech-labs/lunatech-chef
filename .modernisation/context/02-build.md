@@ -43,7 +43,7 @@ chef-rs/
 .github/workflows/chef-rs.yml   CI for chef-rs (the lead's file)
 ```
 
-**Files every unit touches, owned by the lead.** A unit changes them as little as it can, and says so in its report:
+**Files every unit touches, owned by the lead.** A unit changes them as little as it can, and says so in its report. `http/mod.rs`, `store/mod.rs` and `domain/mod.rs` are in this list: a unit adds **its own lines only**, one `pub mod` per line and one `.merge(...)` in `http::routes()`, each in alphabetical order, so that two units conflict only trivially:
 - `chef-rs/Cargo.toml`, `crates/chef/Cargo.toml`;
 - `crates/chef/src/lib.rs` (the router and state assembly), `config.rs`, `main.rs`;
 - `.github/workflows/chef-rs.yml`.
@@ -52,7 +52,9 @@ chef-rs/
 
 - **Crates:** only ADR-002 and its amendments 1 and 2, at the versions pinned in U-00a. TLS is rustls with the single aws-lc-rs crypto provider. Anything else needs the lead's approval and another ADR-002 amendment.
 - **Formatting and lints:** `rustfmt` defaults. `clippy` with warnings as errors, plus `unwrap_used` and `expect_used` denied outside tests (set in `[workspace.lints]`). No `unsafe`.
-- **SQL:** runtime `sqlx::query` and `query_as` with `FromRow` only. **No compile-time macros** (`query!`, `query_as!`), so that clippy and CI need neither a live schema nor `sqlx-cli`. Every `ORDER BY` is copied from the legacy exactly.
+- **SQL:** runtime `sqlx::query` and `query_as`. **No compile-time macros** (`query!`, `query_as!`), so that clippy and CI need neither a live schema nor `sqlx-cli`. The SQL text is static (no `format!` or `concat!` in a store module, enforced by `architecture.rs`). Every `ORDER BY` is copied from the legacy exactly.
+- **Rows and errors in `store` (lead, 2026-12-16, U-01):** each store module maps rows through a **private** `#[derive(sqlx::FromRow)]` struct with named fields and a `From<Row> for Domain` (a tuple of look-alike columns is a trap; `FromRow` cannot go on `domain` types, which may not name `sqlx`). Every store function that `http` or `jobs` call answers `Result<_, StoreError>` (the message only), never a `sqlx` type; helpers that run inside a store function's transaction (`cascade.rs`) and `store/mod.rs` are the exceptions (`architecture.rs`).
+- **Random ids (lead, 2026-12-16, U-01):** `Uuid::new_v4()` may be called in `http`, `store` and `jobs`, where the legacy generates them (routes, services, the recurring job); never in `domain` or `integrations` (`architecture.rs`).
 - **Names:** JSON field names, routes, query parameters and environment variables are exactly the legacy ones (ADR-002 amendment 1 lists the variables).
 - **Time:**
   - "today" comes from the injected `Clock`, which defaults to the Europe/Amsterdam wall clock. SQL never uses `CURRENT_DATE` or `now()`. Jobs take "today" as an argument.
@@ -104,7 +106,7 @@ chef-rs/
      - the owner unit of every step (exactly one per step; for example B-01's steps 098-100 belong to U-05).
   3. **The clock is pinned to 2026-12-14** (Europe/Amsterdam). Jobs are called directly through their functions; nothing waits for a cron.
   4. **Per-unit acceptance.** A unit is accepted on **its own steps**, whose prerequisite state is either already built or seeded by SQL the brief names. Steps that need a later unit are **deferred** and listed in the brief.
-  5. **Full replay.** All 121 steps run at the end of every wave and at gate 3.
+  5. **Full replay.** All 202 steps run at the end of every wave and at gate 3.
 - **Extra tests the golden data does not cover:**
   - cron next-fire tables in Europe/Amsterdam, including a DST week, for the default and capture expressions (Quartz numbers days 1 = SUN and allows `?`);
   - JWT edge cases: expired by 1 s, unverified email, `roles` not an array;
@@ -127,4 +129,19 @@ U-00 must deliver three things before anyone builds a second unit:
 
 ## Gold example
 
-(Filled in after the pilot U-01: the offices unit, as the pattern every unit copies. It includes the shared soft-delete cascade helper that U-02 reuses for menus.)
+**U-01, offices** (accepted 2026-12-16; the brief, the report and the reviews are `.modernisation/briefs/U-01.md`). Copy these files: `chef-rs/crates/chef/src/{domain/office.rs, store/offices.rs, http/offices.rs}` and the tests `tests/offices.rs` and `tests/offices_replay.rs`. `store/cascade.rs` is the shared soft-delete cascade: U-02 reuses it for menus, and `cancel_attendances_of` in it is for the single-lunch delete of U-04.
+
+Why it is a good example: it is small but has every ingredient of the others: auth, request bodies through the legacy gate, a parameter that can come from the query, soft delete, a transaction with a cross-table cascade, kept bugs, masks, a database failure, and a replay of its golden steps through the real app.
+
+The rules, in the order the unit was built:
+1. **The replay of your golden steps first, and see it fail** for the right reason (here: no routes, so every step differs or blocks). `Unit(U-xx)` through `chef::app` with `common::real_app` (fake Keycloak, schema fixture, shared clock) and a `before` hook that sets the clock to the capture day of the step.
+2. **`domain`:** plain data, no serde, no framework. Request structs are in `domain::requests`. The JSON wire struct is in `http` (a derived struct fixes the key order) and is `pub(crate)` when another route nests it.
+3. **`store`:** one function per legacy service method, named like it; takes `&PgPool` and plain values, and "today" as an argument; answers `StoreError`; static SQL with the legacy `ORDER BY`; a private `FromRow` row struct; a transaction only where the legacy has one.
+4. **`http`:** the handler takes `State`, the guard, `LegacyParams`, `HeaderMap`, and the raw `Bytes` **last** (401 and 403 before any body is read, then the uuid 400, then the body gate); uses the shared helpers (`errors::{json_of, text, empty, not_found, invalid_uuid, store_failed}`, `decode::uuid_param`, `body::receive_request`, `requests::*`); does what the legacy route does and nothing else; one `routes()` with the full paths. Register it with your own lines in `http/mod.rs`.
+5. **Kept bugs and quirks** (no `is_deleted` filter, a 500 on a count, the serialised exception) each have a test that names them. Logs carry a fixed label and no database message or personal data.
+6. **Tests of your own** beyond the golden, in a database of their own (`#[sqlx::test]`), through the real app for the routes: the seeded cases the golden misses (the cascade at D-1, D0, D+1, D+3), a database failure per route (break the table **after** authenticating: `Principal` reads `users` first), the clock as the source of "today" (tested far from the machine's own date), the transaction (a trigger that refuses the last statement), the body size.
+7. **Break-it:** one change per rule path, see a test fail, undo it; count them in the report.
+
+Do not copy: the `Running` struct and the `apply_seed` helper of `tests/offices.rs` (they are specific); the `/offices` stub in `common::guarded_routes()` (obsolete).
+
+Not enforced by a test and so a review rule: that a handler calls only the store functions the legacy route calls (`begin` and `acquire` are not banned in `http`).

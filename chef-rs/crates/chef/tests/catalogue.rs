@@ -414,10 +414,14 @@ async fn other_menu_untouched(t: &Running, soup: Uuid) {
         &format!("/menus/{}", id(5)),
         Some(&t.admin),
         JSON,
-        br#"{"name":"x","dishesUuids":[]}"#,
+        format!(r#"{{"name":"x","dishesUuids":["{soup}"]}}"#).as_bytes(),
     )
     .await;
-    assert_eq!((r.status, r.content_type, r.body.as_str()), (500, None, ""));
+    assert_eq!(
+        (r.status, r.content_type, r.body.as_str()),
+        (500, None, ""),
+        "no association is inserted for a menu that does not exist (it would be a foreign key error: 400)"
+    );
     assert_eq!(menu_dishes(t, other).await, vec![soup.to_string()]);
 }
 
@@ -687,4 +691,201 @@ async fn the_stores_answer_the_legacy_counts(pool: PgPool) {
     );
     assert!(dishes::get_by_uuid(&t.pool, id(1)).await.unwrap().is_none());
     assert!(menus::get_by_uuid(&t.pool, id(1)).await.unwrap().is_none());
+}
+
+#[sqlx::test(migrations = false)]
+async fn updates_and_deletes_ignore_the_deleted_flag_and_every_dish_flag_is_stored(pool: PgPool) {
+    let t = running(pool, "cat-flags").await;
+    let flags = [
+        "isVegetarian",
+        "isHalal",
+        "hasNuts",
+        "hasSeafood",
+        "hasPork",
+        "hasBeef",
+        "isGlutenFree",
+        "isLactoseFree",
+    ];
+    let all = json!({"name": "All", "description": "d", "isVegetarian": true, "isHalal": true, "hasNuts": true,
+        "hasSeafood": true, "hasPork": true, "hasBeef": true, "isGlutenFree": true, "isLactoseFree": true});
+    assert_eq!(
+        http_call(
+            &t.addr,
+            "POST",
+            "/dishes",
+            Some(&t.admin),
+            JSON,
+            all.to_string().as_bytes()
+        )
+        .await
+        .status,
+        201
+    );
+    let d = post_dish_id(&t, "All").await;
+    let one = json_of(
+        &http_call(
+            &t.addr,
+            "GET",
+            &format!("/dishes/{d}"),
+            Some(&t.admin),
+            None,
+            b"",
+        )
+        .await,
+    );
+    for k in flags {
+        assert_eq!(one[k], true, "POST stores {k}");
+    }
+    // a flag at a time through PUT, each read back (a column swapped in the update shows)
+    for k in flags {
+        let mut body = json!({"name": "All"});
+        body[k] = json!(true);
+        let r = http_call(
+            &t.addr,
+            "PUT",
+            &format!("/dishes/{d}"),
+            Some(&t.admin),
+            JSON,
+            body.to_string().as_bytes(),
+        )
+        .await;
+        assert_eq!(r.status, 200);
+        let got = json_of(
+            &http_call(
+                &t.addr,
+                "GET",
+                &format!("/dishes/{d}"),
+                Some(&t.admin),
+                None,
+                b"",
+            )
+            .await,
+        );
+        for other in flags {
+            assert_eq!(got[other], other == k, "PUT with only {k}: {other}");
+        }
+    }
+    // a deleted dish: still updated (200) and deleted again (200), as the legacy has no filter
+    assert_eq!(
+        http_call(
+            &t.addr,
+            "DELETE",
+            &format!("/dishes/{d}"),
+            Some(&t.admin),
+            None,
+            b""
+        )
+        .await
+        .status,
+        200
+    );
+    assert_eq!(
+        http_call(
+            &t.addr,
+            "DELETE",
+            &format!("/dishes/{d}"),
+            Some(&t.admin),
+            None,
+            b""
+        )
+        .await
+        .status,
+        200
+    );
+    let r = http_call(
+        &t.addr,
+        "PUT",
+        &format!("/dishes/{d}"),
+        Some(&t.admin),
+        JSON,
+        br#"{"name":"Back"}"#,
+    )
+    .await;
+    assert_eq!(r.status, 200);
+    assert_eq!(
+        json_of(
+            &http_call(
+                &t.addr,
+                "GET",
+                &format!("/dishes/{d}"),
+                Some(&t.admin),
+                None,
+                b""
+            )
+            .await
+        )["isDeleted"],
+        true
+    );
+    // the same for a menu, and the read-only view finds it by id
+    post_menu(&t, "M", &[]).await;
+    let m = menu_uuid(&t, "M").await;
+    assert_eq!(
+        http_call(
+            &t.addr,
+            "DELETE",
+            &format!("/menus/{m}"),
+            Some(&t.admin),
+            None,
+            b""
+        )
+        .await
+        .status,
+        200
+    );
+    assert_eq!(
+        http_call(
+            &t.addr,
+            "DELETE",
+            &format!("/menus/{m}"),
+            Some(&t.admin),
+            None,
+            b""
+        )
+        .await
+        .status,
+        200,
+        "a deleted menu is deleted again"
+    );
+    let view = http_call(
+        &t.addr,
+        "GET",
+        &format!("/menusWithDishesInfo/{m}"),
+        Some(&t.normal),
+        None,
+        b"",
+    )
+    .await;
+    assert_eq!(view.status, 200, "found by id although deleted");
+    assert_eq!(
+        view.body,
+        format!(r#"{{"uuid":"{m}","name":"M","dishes":[]}}"#),
+        "keys uuid, name, dishes"
+    );
+    let one = http_call(
+        &t.addr,
+        "GET",
+        &format!("/menus/{m}"),
+        Some(&t.admin),
+        None,
+        b"",
+    )
+    .await;
+    assert_eq!(
+        one.body,
+        format!(r#"{{"uuid":"{m}","name":"M","dishesUuids":[],"isDeleted":true}}"#),
+        "keys uuid, name, dishesUuids, isDeleted"
+    );
+}
+
+/// The uuid of the dish with this name (the list is by name; the dish may be deleted later).
+async fn post_dish_id(t: &Running, name: &str) -> Uuid {
+    let list = http_call(&t.addr, "GET", "/dishes", Some(&t.admin), None, b"").await;
+    let v = json_of(&list);
+    let d = v
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["name"] == name)
+        .unwrap();
+    d["uuid"].as_str().unwrap().parse().unwrap()
 }

@@ -274,3 +274,20 @@ fn a_year_the_jdk_holds_and_chrono_does_not_is_the_empty_report() {
     assert_eq!(month_window(999_999_999, 11), Ok(None));
     assert_eq!(month_window(-999_999_999, 1), Ok(None));
 }
+
+#[test]
+fn the_blocks_of_a_city_are_sorted_by_date_whatever_the_order_of_the_rows() {
+    // the query gives rows by date, so the legacy's `compareBy(city, date)` never has to reorder
+    // them; the sort is still the rule (`ExcelService.kt:85`)
+    let row = |d: &str, n: &str| AttendeeReportEntry {
+        date: day(d),
+        name: n.into(),
+        city: "Rotterdam".into(),
+        external_attendees: 0,
+    };
+    let book = build_workbook(&[row("2026-12-16", "b"), row("2026-12-15", "a")]);
+    let cells: BTreeMap<String, String> = model_cells(&book).remove(0).1;
+    assert_eq!(cells["A3"], "Rotterdam (2026-12-15): 1 internal attendees");
+    assert_eq!(cells["D3"], "Rotterdam (2026-12-16): 1 internal attendees");
+    assert_eq!((cells["A5"].as_str(), cells["D5"].as_str()), ("a", "b"));
+}

@@ -499,7 +499,7 @@ fn store_sql_is_static() {
 /// not add one (a rollback is a change of behaviour). Only the store modules on this list have a
 /// transaction; a unit adds its file here, by name, in the same commit as its transaction, so the
 /// addition is visible in review.
-const STORE_MODULES_WITH_A_TRANSACTION: [&str; 2] = ["menus.rs", "offices.rs"];
+const STORE_MODULES_WITH_A_TRANSACTION: [&str; 3] = ["menus.rs", "offices.rs", "users.rs"];
 
 #[test]
 fn only_listed_store_modules_open_a_transaction() {

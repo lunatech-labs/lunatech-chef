@@ -50,9 +50,11 @@ async fn the_17_steps_of_the_users_unit_match_the_golden(pool: PgPool) {
             r.rules
         );
     }
-    // the office was seeded, so the rule at step 15 never ran
+    // the office was seeded: the rule that would learn it at step 15 is skipped, not run
     assert!(
-        r.rules.iter().all(|x| x.label != "office:Rotterdam"),
+        r.rules
+            .iter()
+            .any(|x| x.label == "office:Rotterdam" && x.result == "seeded"),
         "{:?}",
         r.rules
     );

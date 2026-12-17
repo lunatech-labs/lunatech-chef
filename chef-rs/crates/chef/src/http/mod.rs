@@ -11,11 +11,13 @@ pub mod edge;
 pub mod errors;
 pub mod health;
 pub mod json;
+pub mod me;
 pub mod menus;
 pub mod menus_with_dishes_info;
 pub mod offices;
 pub mod readers;
 pub mod requests;
+pub mod users;
 
 use axum::Router;
 use axum::extract::DefaultBodyLimit;
@@ -27,9 +29,11 @@ use crate::AppState;
 pub fn routes() -> Router<AppState> {
     Router::new()
         .merge(dishes::routes())
+        .merge(me::routes())
         .merge(menus::routes())
         .merge(menus_with_dishes_info::routes())
         .merge(offices::routes())
+        .merge(users::routes())
         // Ktor reads a body of any size; axum's `Bytes` stops at 2 MiB with its own 413
         .layer(DefaultBodyLimit::disable())
 }

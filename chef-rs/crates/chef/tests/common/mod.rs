@@ -154,6 +154,16 @@ impl Clock for Following {
     }
 }
 
+/// The text of the golden's `index.html` (the legacy's built single-page app): the body of the SPA
+/// steps 199, 200 and 202. The replays serve it as the SPA root, so that those steps compare.
+pub fn golden_index() -> String {
+    let sc = parity::scenario::Scenario::load(&parity::golden_dir()).unwrap();
+    match &sc.step(200).unwrap().expected.body {
+        serde_json::Value::String(s) => s.clone(),
+        other => panic!("step 200: {other}"),
+    }
+}
+
 /// The real application (`chef::app`) over a fresh legacy schema in `pool`, with the fake Keycloak
 /// as its token issuer and the service on the harness's shared clock. Returns `host:port`.
 pub async fn real_app(
@@ -533,7 +543,11 @@ pub async fn replay_through_app_on(
     let clock = parity::doubles::clock::SharedClock::at(
         chef::domain::clock::FixedClock::on(capture_day()).0,
     );
-    let (addr, fake) = real_app(pool.clone(), &clock, tag).await;
+    let index = golden_index();
+    let (addr, fake) = real_app_with(pool.clone(), &clock, tag, |s| {
+        s.static_root = spa_root_with(tag, &index);
+    })
+    .await;
     let mut binds = Vec::new();
     for seed in seeds {
         sqlx::query(sqlx::AssertSqlSafe(seed.sql))

@@ -3,36 +3,14 @@
 //! missing one cannot exist (`NOT NULL`, `MATCH FULL` foreign keys, nothing is hard-deleted), and
 //! would be answered as the 500 the `NullPointerException` is.
 
-use chrono::NaiveDate;
 use sqlx::PgPool;
 use uuid::Uuid;
 
 use super::StoreError;
-use super::schedules::to_column;
+use super::schedules::{ScheduleRow, to_column};
 use super::{menus_with_dishes, offices};
 use crate::domain::dates::JavaLocalDate;
 use crate::domain::schedule::{Schedule, ScheduleWithMenuInfo};
-
-#[derive(sqlx::FromRow)]
-struct ScheduleRow {
-    uuid: Uuid,
-    menu_uuid: Uuid,
-    date: NaiveDate,
-    office_uuid: Uuid,
-    is_deleted: bool,
-}
-
-impl From<ScheduleRow> for Schedule {
-    fn from(r: ScheduleRow) -> Schedule {
-        Schedule {
-            uuid: r.uuid,
-            menu_uuid: r.menu_uuid,
-            date: r.date,
-            office_uuid: r.office_uuid,
-            is_deleted: r.is_deleted,
-        }
-    }
-}
 
 /// `getScheduleWithMenuInfo` (`SchedulesWithMenuInfoService.kt:82-98`): the menu **deleted or
 /// not** (`getByUuid` has no filter), the office likewise.

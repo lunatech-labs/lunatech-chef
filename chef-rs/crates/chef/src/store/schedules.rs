@@ -16,7 +16,7 @@ use crate::domain::schedule::Schedule;
 
 /// The columns read, by name (all NOT NULL, V5).
 #[derive(sqlx::FromRow)]
-struct ScheduleRow {
+pub(super) struct ScheduleRow {
     uuid: Uuid,
     menu_uuid: Uuid,
     date: NaiveDate,
@@ -112,22 +112,24 @@ pub async fn delete(pool: &PgPool, uuid: Uuid) -> Result<u64, StoreError> {
     Ok(done.rows_affected())
 }
 
-/// `insertAttendanceAllUsers` (`AttendancesService.kt:48-60`) with `isAttending = null`: one
+/// `insertAttendanceAllUsers` (`AttendancesService.kt:48-60`): one
 /// attendance per user of `UsersService.getAll()` (not deleted, by name), **each its own
 /// statement** with a random uuid, so a failure at user k leaves the k-1 rows before it. The sum
 /// of the rows inserted.
 pub async fn insert_attendance_all_users(
     pool: &PgPool,
     schedule_uuid: Uuid,
+    is_attending: Option<bool>,
 ) -> Result<u64, StoreError> {
     let mut total = 0;
     for user in users::get_all(pool).await? {
         let done = sqlx::query(
-            "INSERT INTO attendances (uuid, schedule_uuid, user_uuid, is_attending, is_deleted) VALUES ($1, $2, $3, NULL, false)",
+            "INSERT INTO attendances (uuid, schedule_uuid, user_uuid, is_attending, is_deleted) VALUES ($1, $2, $3, $4, false)",
         )
         .bind(Uuid::new_v4())
         .bind(schedule_uuid)
         .bind(user.uuid)
+        .bind(is_attending)
         .execute(pool)
         .await?;
         total += done.rows_affected();

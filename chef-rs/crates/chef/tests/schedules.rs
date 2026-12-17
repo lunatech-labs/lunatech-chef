@@ -969,3 +969,43 @@ async fn an_insert_that_writes_no_row_is_a_500_empty_and_stops_the_enrolment(poo
     let r = send(&t, "POST", "/recurrentschedules", &rule).await;
     assert_eq!((r.status, r.body.as_str()), (500, ""));
 }
+
+#[sqlx::test(migrations = false)]
+async fn a_rule_update_keeps_zero_and_negative_intervals_and_the_lists_keep_their_key_order(
+    pool: PgPool,
+) {
+    let t = running(pool, "sch-days").await;
+    let (o1, _, m1, _) = base(&t.pool).await;
+    let body = |days: i64| json!({"menuUuid": m1, "officeUuid": o1, "repetitionDays": days, "nextDate": day(4)});
+    assert_eq!(
+        send(&t, "POST", "/recurrentschedules", &body(7))
+            .await
+            .status,
+        201
+    );
+    let rid = array(&get(&t, &t.admin, "/recurrentschedules").await)[0]["uuid"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    for days in [0, -3, 365] {
+        let r = send(
+            &t,
+            "PUT",
+            &format!("/recurrentschedules/{rid}"),
+            &body(days),
+        )
+        .await;
+        assert_eq!(r.status, 200);
+        let one = json_of(&get(&t, &t.admin, &format!("/recurrentschedules/{rid}")).await);
+        assert_eq!(one["repetitionDays"], json!(days));
+    }
+    // the key order of a lunch and of a lunch with its menu and office
+    send(&t, "POST", "/schedules", &lunch_body(m1, o1, &day(1))).await;
+    let raw = get(&t, &t.admin, "/schedules").await;
+    assert_eq!(
+        first_keys(&raw.body),
+        ["uuid", "menuUuid", "date", "officeUuid", "isDeleted"]
+    );
+    let raw = get(&t, &t.normal, "/schedulesWithMenusInfo").await;
+    assert_eq!(first_keys(&raw.body), ["uuid", "menu", "date", "office"]);
+}

@@ -14,8 +14,7 @@ use super::BoxFuture;
 pub const ACTION_NAME: &str = "decision";
 
 /// `SlackMessages.SALUTATION` (`SlackMessages.kt:15-16`).
-pub const SALUTATION: &str =
-    "Hello, LunchBot here. :robot_face:\nI would love to see you at the office. Are you joining us for lunch?";
+pub const SALUTATION: &str = "Hello, LunchBot here. :robot_face:\nI would love to see you at the office. Are you joining us for lunch?";
 
 /// `AttendanceForSlackbot`: one unanswered attendance, with what the message says about its lunch.
 #[derive(Debug, Clone, PartialEq, Eq)]

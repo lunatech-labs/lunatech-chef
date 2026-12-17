@@ -60,7 +60,10 @@ pub fn signature_valid(
     let digest = mac.finalize().into_bytes();
     let computed = format!(
         "{SIGNATURE_VERSION}={}",
-        digest.iter().map(|b| format!("{b:02x}")).collect::<String>()
+        digest
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>()
     );
     constant_time_eq(computed.as_bytes(), signature.as_bytes())
 }

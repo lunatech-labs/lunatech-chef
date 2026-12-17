@@ -266,6 +266,7 @@ pub async fn lunch_flags(pool: &sqlx::PgPool, lunch: Uuid) -> (bool, bool, bool)
     (l, a, e)
 }
 
+#[derive(Debug)]
 pub struct HttpAnswer {
     pub status: u16,
     pub content_type: Option<String>,
@@ -301,6 +302,35 @@ pub async fn http_call(
         target: path.into(),
         headers,
         body: send_body.then(|| body.to_vec()),
+    };
+    let r = send(addr, &req, &ClientConfig::default()).await.unwrap();
+    HttpAnswer {
+        status: r.status,
+        content_type: r.first("content-type").map(str::to_owned),
+        body: String::from_utf8_lossy(&r.body).into_owned(),
+    }
+}
+
+/// One raw request with the headers given as they are (a signed Slack callback has no token).
+pub async fn http_call_with_headers(
+    addr: &str,
+    method: &str,
+    path: &str,
+    extra: &[(String, String)],
+    body: &[u8],
+) -> HttpAnswer {
+    use parity::client::{ClientConfig, HttpRequest, send};
+    let mut headers = vec![
+        ("Host".to_owned(), addr.to_owned()),
+        ("Connection".to_owned(), "close".to_owned()),
+        ("Content-Length".to_owned(), body.len().to_string()),
+    ];
+    headers.extend(extra.iter().cloned());
+    let req = HttpRequest {
+        method: method.into(),
+        target: path.into(),
+        headers,
+        body: Some(body.to_vec()),
     };
     let r = send(addr, &req, &ClientConfig::default()).await.unwrap();
     HttpAnswer {

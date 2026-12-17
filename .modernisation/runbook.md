@@ -7,14 +7,14 @@ Kept by the lead. It links the parts of step 4 and holds the go/no-go checklist 
 | Part | File | State (2026-12-17) |
 |---|---|---|
 | Data | `data-migration.md` | not applicable (same model, shared database); constraints and the read-only checks `smoke/db-sanity.sql` |
-| Switch (big bang, ADR-003) | `runbook/switch.md`, `smoke/smoke.sh`, `chef-rs/Dockerfile` | written, **not rehearsed**; the image builds and runs locally |
+| Switch (big bang, ADR-003) | `runbook/switch.md`, `smoke/smoke.sh`, `chef-rs/Dockerfile` | written, **not rehearsed**; the image builds and runs locally (the preparers' run, output not kept) |
 | Rollback (ADR-004) | `runbook/rollback.md` | written, **not rehearsed**, **no timing measured** |
 | Hardening | `hardening.md` | done: 0 vulnerabilities, 0 routes weaker, 2 fixes; F-4 awaits a decision |
 | Handover | `handover/`, `retro.md` | in preparation |
 
 ## The order of the day
 
-`runbook/switch.md`, section C (twelve steps, each with its check), then, **if a check fails or the owner of the green light decides**, `runbook/rollback.md`, section 2 (nine steps). The times of the day are written here by the person who owns the go-live when the day is chosen:
+`runbook/switch.md`, section C (thirteen steps, each with its check), then, **if a check fails or the owner of the green light decides**, `runbook/rollback.md`, section 2 (nine steps). The times of the day are written here by the person who owns the go-live when the day is chosen:
 
 | Item | Value |
 |---|---|
@@ -35,10 +35,10 @@ Tick a box only with the evidence written next to it. A box that cannot be ticke
 
 | # | Criterion | State | Evidence or what is missing |
 |---|---|---|---|
-| 1 | **100 percent pass on the golden datasets** (ADR-004) | ☑ | `full_replay.rs`: 202 of 202 (191 matched, 9 masked, 2 accepted differences); `chef-rs verify` green on pull request #982 (2026-12-17) and on the commit to deploy: **re-run on the exact commit before the day** |
+| 1 | **100 percent pass on the golden datasets** (ADR-004) | ◐ | ticked for `8d6cb63`: `full_replay.rs` 202 of 202 (191 matched, 9 masked, 2 accepted differences), `chef-rs verify` green on pull request #982. **Not ticked for the code that will be deployed** (it includes the `lettre` bump and the redacted `Debug` of `switch/harden`): green CI on the exact commit, on the day |
 | 2 | **Production job flags known and set the same on the new application** (Q-1-05, ADR-003) | ☐ | **open**: which jobs are enabled in production, the crons, `EMAIL_RECIPIENTS`. Read them from the legacy application's environment and write them here (names and non-secret values only). Also needed to confirm the cut-over window |
 | 3 | The Slack token and scopes known; the workspace's size known (Q-1-11, D-1-15) | ☐ | **open** |
-| 4 | Keycloak key supported (Q-1-14) | ☑ | RS256, RSA 2048 bits, 2026-12-17 |
+| 4 | Keycloak key supported (Q-1-14) | ☑ | RS256, RSA 2048 bits, **as reported by Matheo Brise** (read from the realm's JWKS), 2026-12-17: not a run of ours |
 | 5 | **Rollback rehearsed and timed in staging** (ADR-004) | ☐ | `runbook/rollback.md` sections 2 and 3: the durations are blank |
 | 6 | **Runbook rehearsed in staging** (`runbook/switch.md` A to C, the smoke script with tokens, the domain move) | ☐ | not done; see "What must be rehearsed" |
 | 7 | **Hardening checklist closed or accepted** (ADR-004) | ◐ | `hardening.md`: done; **F-4** (JWKS timeout) needs the decider's yes or no (a behaviour change in a failure case: a documented exception, or after go-live); the performance baseline item is not measured |
@@ -57,7 +57,7 @@ Tick a box only with the evidence written next to it. A box that cannot be ticke
 
 Claude cannot do these and never marks them done. The person who rehearses reports the outcome in chat, and it is written here as reported:
 
-1. **`runbook/switch.md` A to C, in full**, on a staging application of the same kind, with a **copy** of production data: the image builds on Clever Cloud (and how long it takes), the container starts, the three `REACT_APP_*` build arguments reach the frontend, the domain move works as written (or not: write the real commands), the twelve steps run in order.
+1. **`runbook/switch.md` A to C, in full**, on a staging application of the same kind, with a **copy** of production data: the image builds on Clever Cloud (and how long it takes), the container starts, the three `REACT_APP_*` build arguments reach the frontend, the domain move works as written (or not: write the real commands), the thirteen steps run in order.
 2. **`smoke/smoke.sh` with an admin and a normal token**: 0 failed, 0 skipped.
 3. **`runbook/rollback.md` section 2**, timed; and **section 3** (the snapshot's restore), timed.
 4. **The mail over the real relay** and **Slack over the real API** from staging (one monthly mail, one reminder to yourself).

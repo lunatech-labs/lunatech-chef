@@ -420,6 +420,12 @@ impl Hooks for FollowsTheCaptureDay {
         })
     }
 
+    /// The instant the service reads from its clock, in Unix seconds: the harness signs a Slack
+    /// request with it (U-09), so the two must agree.
+    fn now(&self) -> i64 {
+        self.clock.instant().map_or(0, |t| t.timestamp())
+    }
+
     /// The mail the monthly job sent (step 105): the sink's first message in the golden's shape.
     fn observe<'a>(&'a mut self, _step: u32) -> BoxFuture<'a, Option<serde_json::Value>> {
         Box::pin(async move {
@@ -448,6 +454,7 @@ pub const BUILT: &[&str] = &[
     "U-06",
     "U-07",
     "U-08",
+    "U-09",
 ];
 
 /// State a unit seeds by SQL before its replay, with the label the golden scenario knows it by

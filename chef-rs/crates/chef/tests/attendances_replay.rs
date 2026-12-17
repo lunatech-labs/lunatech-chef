@@ -7,7 +7,8 @@
 //! order, and judged: users 2-6, offices 12-20, dishes and menus 21-35, menu C 95 and its delete
 //! 97, the later deletes 106-110, the lunches and rules of U-04 up to step 113, and the job of
 //! U-05 (steps 98-100, run by the hook's trigger). Step 91 `requires` U-09: the Slack callbacks of
-//! steps 83-90 change the attendance it reads, so it stays `Blocked` until that unit is built.
+//! steps 83-90 change the attendance it reads: while that unit was not built it stayed `Blocked`;
+//! since U-09 the callbacks (steps 83-90) are replayed with it and it matches.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)] // test binary: panics are the failure signal
 
@@ -42,10 +43,11 @@ fn prerequisites() -> Vec<u32> {
 }
 
 #[sqlx::test(migrations = false)]
-async fn the_24_runnable_steps_of_the_attendance_unit_match_the_golden(pool: PgPool) {
+async fn the_25_steps_of_the_attendance_unit_match_the_golden(pool: PgPool) {
     let own = owned_by("U-06");
     assert_eq!(own.len(), 25);
     let mut steps = prerequisites();
+    steps.extend(owned_by("U-09")); // the Slack callbacks that step 91 reads
     steps.extend(&own);
     steps.sort_unstable();
     let (r, _) =
@@ -53,20 +55,16 @@ async fn the_24_runnable_steps_of_the_attendance_unit_match_the_golden(pool: PgP
     assert_eq!(r.steps.len(), steps.len(), "{}", r.summary());
     for n in &steps {
         let o = outcome(&r, *n);
-        if *n == 91 {
-            assert_eq!(*o, Outcome::Blocked("needs U-09".into()), "step 91");
-        } else {
-            assert!(
-                matches!(o, Outcome::Matched | Outcome::MatchedMasked { .. }),
-                "step {n}: {o:?}\n{}",
-                r.summary()
-            );
-        }
+        assert!(
+            matches!(o, Outcome::Matched | Outcome::MatchedMasked { .. }),
+            "step {n}: {o:?}\n{}",
+            r.summary()
+        );
     }
     let c = r.counts();
     assert_eq!(
         (c.differs, c.failed, c.deferred, c.blocked),
-        (0, 0, 0, 1),
+        (0, 0, 0, 0),
         "{}",
         r.summary()
     );

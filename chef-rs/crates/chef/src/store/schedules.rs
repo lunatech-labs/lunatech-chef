@@ -43,7 +43,7 @@ pub fn to_column(date: JavaLocalDate) -> Result<NaiveDate, StoreError> {
         .ok_or_else(|| StoreError("the date is out of the database's range".into()))
 }
 
-/// `getAll` (`SchedulesService.kt:22-28`): not deleted, `ORDER BY date ASC`.
+/// `getAll` (`SchedulesService.kt:25-31`): not deleted, `ORDER BY date ASC`.
 pub async fn get_all(pool: &PgPool) -> Result<Vec<Schedule>, StoreError> {
     let rows: Vec<ScheduleRow> = sqlx::query_as(
         "SELECT uuid, menu_uuid, date, office_uuid, is_deleted FROM schedules WHERE is_deleted = false ORDER BY date ASC",
@@ -53,7 +53,7 @@ pub async fn get_all(pool: &PgPool) -> Result<Vec<Schedule>, StoreError> {
     Ok(rows.into_iter().map(Schedule::from).collect())
 }
 
-/// `getByUuid` (`SchedulesService.kt:30-35`): **no `is_deleted` filter** (R-1-15).
+/// `getByUuid` (`SchedulesService.kt:33-38`): **no `is_deleted` filter** (R-1-15).
 pub async fn get_by_uuid(pool: &PgPool, uuid: Uuid) -> Result<Option<Schedule>, StoreError> {
     let row: Option<ScheduleRow> = sqlx::query_as(
         "SELECT uuid, menu_uuid, date, office_uuid, is_deleted FROM schedules WHERE uuid = $1",
@@ -64,7 +64,7 @@ pub async fn get_by_uuid(pool: &PgPool, uuid: Uuid) -> Result<Option<Schedule>, 
     Ok(row.map(Schedule::from))
 }
 
-/// `insert` (`SchedulesService.kt:44-51`): the rows inserted (always 1), `is_deleted = false`.
+/// `insert` (`SchedulesService.kt:47-54`): the rows inserted (always 1), `is_deleted = false`.
 pub async fn insert(pool: &PgPool, uuid: Uuid, new: &NewSchedule) -> Result<u64, StoreError> {
     let date = to_column(new.date)?;
     let done = sqlx::query(
@@ -79,7 +79,7 @@ pub async fn insert(pool: &PgPool, uuid: Uuid, new: &NewSchedule) -> Result<u64,
     Ok(done.rows_affected())
 }
 
-/// `update` (`SchedulesService.kt:53-65`): the three columns, **no `is_deleted` filter**, nothing
+/// `update` (`SchedulesService.kt:56-67`): the three columns, **no `is_deleted` filter**, nothing
 /// else touched (no cascade: the attendances stay with the lunch whatever its new date).
 pub async fn update(
     pool: &PgPool,
@@ -99,7 +99,7 @@ pub async fn update(
     Ok(done.rows_affected())
 }
 
-/// `delete` (`SchedulesService.kt:67-93`): one transaction, the lunch first, then **every**
+/// `delete` (`SchedulesService.kt:69-94`): one transaction, the lunch first, then **every**
 /// attendance of it, then **every** guest row of it; the answer is the lunch's count.
 pub async fn delete(pool: &PgPool, uuid: Uuid) -> Result<u64, StoreError> {
     let mut tx = pool.begin().await?;

@@ -28,7 +28,7 @@ async fn with_info(
     })
 }
 
-/// `getFiltered` (`RecurrentSchedulesWithMenuInfoService.kt:31-46`): not deleted, the office when
+/// `getFiltered` (`RecurrentSchedulesWithMenuInfoService.kt:29-44`): not deleted, the office when
 /// given, **no `ORDER BY`**. Static SQL: a NULL parameter drops its condition.
 pub async fn get_filtered(
     pool: &PgPool,
@@ -47,7 +47,7 @@ pub async fn get_filtered(
     Ok(out)
 }
 
-/// `getByUuid` (`RecurrentSchedulesWithMenuInfoService.kt:48-71`): **no `is_deleted` filter**.
+/// `getByUuid` (`RecurrentSchedulesWithMenuInfoService.kt:46-69`): **no `is_deleted` filter**.
 pub async fn get_by_uuid(
     pool: &PgPool,
     uuid: Uuid,

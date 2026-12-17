@@ -619,6 +619,20 @@ async fn the_view_filters_that_do_not_parse_are_400_text_fromdate_first(pool: Pg
     }
     let r = get(&t, &t.normal, "/recurrentSchedulesWithMenusInfo?office=zz").await;
     assert_eq!(r.status, 400);
+    // `UUID.fromString` is lenient (`1-1-1-1-1` is a uuid): found nothing, not a 400
+    for path in [
+        "/schedulesWithMenusInfo/1-1-1-1-1",
+        "/recurrentSchedulesWithMenusInfo/1-1-1-1-1",
+    ] {
+        assert_eq!(get(&t, &t.normal, path).await.status, 404, "{path}");
+    }
+    for path in [
+        "/schedulesWithMenusInfo?office=1-1-1-1-1",
+        "/recurrentSchedulesWithMenusInfo?office=1-1-1-1-1",
+    ] {
+        let r = get(&t, &t.normal, path).await;
+        assert_eq!((r.status, r.body.as_str()), (200, "[]"), "{path}");
+    }
 }
 
 #[sqlx::test(migrations = false)]
@@ -898,4 +912,60 @@ async fn a_database_failure_is_400_text_on_post_and_put_and_500_text_elsewhere(p
     )
     .await;
     text(&r, 500, "DELETE rule");
+}
+
+#[sqlx::test(migrations = false)]
+async fn the_enrolment_is_one_statement_per_user_so_a_failure_leaves_the_earlier_rows(
+    pool: PgPool,
+) {
+    let t = running(pool, "sch-loop").await;
+    let (o1, _, m1, _) = base(&t.pool).await;
+    for token in [&t.normal, &t.admin] {
+        assert_eq!(get(&t, token, "/me").await.status, 200);
+    }
+    // the second insert into `attendances` of the request is refused
+    sqlx::query("CREATE FUNCTION refuse_second() RETURNS trigger AS $$ BEGIN IF (SELECT count(*) FROM attendances) >= 1 THEN RAISE EXCEPTION 'refused'; END IF; RETURN NEW; END $$ LANGUAGE plpgsql")
+        .execute(&t.pool).await.unwrap();
+    sqlx::query("CREATE TRIGGER refuse_second BEFORE INSERT ON attendances FOR EACH ROW EXECUTE FUNCTION refuse_second()")
+        .execute(&t.pool).await.unwrap();
+    let r = send(&t, "POST", "/schedules", &lunch_body(m1, o1, &day(1))).await;
+    assert_eq!(r.status, 400);
+    assert_eq!(
+        count(&t.pool, "SELECT count(*) FROM attendances").await,
+        1,
+        "the first user's row stays (D-1-13)"
+    );
+    assert_eq!(count(&t.pool, "SELECT count(*) FROM schedules").await, 1);
+}
+
+#[sqlx::test(migrations = false)]
+async fn an_insert_that_writes_no_row_is_a_500_empty_and_stops_the_enrolment(pool: PgPool) {
+    let t = running(pool, "sch-zero").await;
+    let (o1, _, m1, _) = base(&t.pool).await;
+    assert_eq!(get(&t, &t.normal, "/me").await.status, 200);
+    sqlx::query("CREATE FUNCTION skip_row() RETURNS trigger AS $$ BEGIN RETURN NULL; END $$ LANGUAGE plpgsql")
+        .execute(&t.pool).await.unwrap();
+    // the lunch itself is skipped: 0 rows, so no enrolment and no guest row, and a 500 with no body
+    sqlx::query("CREATE TRIGGER skip_row BEFORE INSERT ON schedules FOR EACH ROW EXECUTE FUNCTION skip_row()")
+        .execute(&t.pool).await.unwrap();
+    let r = send(&t, "POST", "/schedules", &lunch_body(m1, o1, &day(1))).await;
+    assert_eq!((r.status, r.body.as_str()), (500, ""));
+    assert_eq!(r.content_type, None);
+    sqlx::query("DROP TRIGGER skip_row ON schedules")
+        .execute(&t.pool)
+        .await
+        .unwrap();
+    // the guest row is skipped: the lunch and the attendance stay, the answer is the same 500
+    sqlx::query("CREATE TRIGGER skip_row BEFORE INSERT ON external_attendances FOR EACH ROW EXECUTE FUNCTION skip_row()")
+        .execute(&t.pool).await.unwrap();
+    let r = send(&t, "POST", "/schedules", &lunch_body(m1, o1, &day(1))).await;
+    assert_eq!((r.status, r.body.as_str()), (500, ""));
+    assert_eq!(count(&t.pool, "SELECT count(*) FROM schedules").await, 1);
+    assert_eq!(count(&t.pool, "SELECT count(*) FROM attendances").await, 1);
+    // a rule whose insert writes no row is a 500 too
+    sqlx::query("CREATE TRIGGER skip_row BEFORE INSERT ON recurrent_schedules FOR EACH ROW EXECUTE FUNCTION skip_row()")
+        .execute(&t.pool).await.unwrap();
+    let rule = json!({"menuUuid": m1, "officeUuid": o1, "repetitionDays": 7, "nextDate": day(4)});
+    let r = send(&t, "POST", "/recurrentschedules", &rule).await;
+    assert_eq!((r.status, r.body.as_str()), (500, ""));
 }

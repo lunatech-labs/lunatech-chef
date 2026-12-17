@@ -34,7 +34,7 @@ impl From<RecurrentRow> for RecurrentSchedule {
     }
 }
 
-/// `getAll` (`RecurrentSchedulesService.kt:21-26`): not deleted, **no `ORDER BY`** (the database's
+/// `getAll` (`RecurrentSchedulesService.kt:24-29`): not deleted, **no `ORDER BY`** (the database's
 /// order; masked `order-free` / `date-order-set`).
 pub async fn get_all(pool: &PgPool) -> Result<Vec<RecurrentSchedule>, StoreError> {
     let rows: Vec<RecurrentRow> = sqlx::query_as(
@@ -59,7 +59,7 @@ pub async fn get_by_uuid(
     Ok(row.map(RecurrentSchedule::from))
 }
 
-/// `insert` (`RecurrentSchedulesService.kt:53-62`): the rows inserted (always 1).
+/// `insert` (`RecurrentSchedulesService.kt:53-61`): the rows inserted (always 1).
 pub async fn insert(
     pool: &PgPool,
     uuid: Uuid,
@@ -79,7 +79,7 @@ pub async fn insert(
     Ok(done.rows_affected())
 }
 
-/// `update` (`RecurrentSchedulesService.kt:64-76`): the four columns, no `is_deleted` filter.
+/// `update` (`RecurrentSchedulesService.kt:63-75`): the four columns, no `is_deleted` filter.
 pub async fn update(
     pool: &PgPool,
     uuid: Uuid,
@@ -99,7 +99,7 @@ pub async fn update(
     Ok(done.rows_affected())
 }
 
-/// `delete` (`RecurrentSchedulesService.kt:78-87`): only `is_deleted`, no transaction.
+/// `delete` (`RecurrentSchedulesService.kt:77-87`): only `is_deleted`, no transaction.
 pub async fn delete(pool: &PgPool, uuid: Uuid) -> Result<u64, StoreError> {
     let done = sqlx::query("UPDATE recurrent_schedules SET is_deleted = true WHERE uuid = $1")
         .bind(uuid)

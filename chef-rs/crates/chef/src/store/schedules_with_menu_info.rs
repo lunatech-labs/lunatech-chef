@@ -34,7 +34,7 @@ impl From<ScheduleRow> for Schedule {
     }
 }
 
-/// `getScheduleWithMenuInfo` (`SchedulesWithMenuInfoService.kt:81-98`): the menu **deleted or
+/// `getScheduleWithMenuInfo` (`SchedulesWithMenuInfoService.kt:82-98`): the menu **deleted or
 /// not** (`getByUuid` has no filter), the office likewise.
 async fn with_info(pool: &PgPool, s: Schedule) -> Result<ScheduleWithMenuInfo, StoreError> {
     let menu = menus_with_dishes::get_by_uuid(pool, s.menu_uuid)
@@ -51,7 +51,7 @@ async fn with_info(pool: &PgPool, s: Schedule) -> Result<ScheduleWithMenuInfo, S
     })
 }
 
-/// `getFiltered` (`SchedulesWithMenuInfoService.kt:34-54`): not deleted, `date >= from` when given,
+/// `getFiltered` (`SchedulesWithMenuInfoService.kt:34-56`): not deleted, `date >= from` when given,
 /// the office when given, `ORDER BY date DESC` (ties: the database's order, masked
 /// `date-order-set`). Static SQL: a NULL parameter drops its condition.
 pub async fn get_filtered(
@@ -74,7 +74,7 @@ pub async fn get_filtered(
     Ok(out)
 }
 
-/// `getByUuid` (`SchedulesWithMenuInfoService.kt:56-79`): **no `is_deleted` filter** (R-1-15).
+/// `getByUuid` (`SchedulesWithMenuInfoService.kt:58-80`): **no `is_deleted` filter** (R-1-15).
 pub async fn get_by_uuid(
     pool: &PgPool,
     uuid: Uuid,

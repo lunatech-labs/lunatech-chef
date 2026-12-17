@@ -1,10 +1,12 @@
 //! `users` reads (`persistence/services/UsersService.kt`).
 
+use chrono::NaiveDate;
 use sqlx::PgPool;
 use uuid::Uuid;
 
 use super::StoreError;
-use crate::domain::user::User;
+use crate::domain::requests::{NewUser, UpdatedUser};
+use crate::domain::user::{User, name_from_email};
 
 /// The columns read, by name: a tuple of seven look-alike columns is a trap (named fields cannot
 /// be swapped).
@@ -48,12 +50,7 @@ pub async fn by_email(pool: &PgPool, email: &str) -> Result<Option<User>, StoreE
     Ok(row.map(User::from))
 }
 
-use chrono::NaiveDate;
-
-use crate::domain::requests::{NewUser, UpdatedUser};
-use crate::domain::user::name_from_email;
-
-/// `getAll` (`UsersService.kt:33-39`): not deleted, `ORDER BY name ASC` (the database's collation).
+/// `getAll` (`UsersService.kt:37-43`): not deleted, `ORDER BY name ASC` (the database's collation).
 pub async fn get_all(pool: &PgPool) -> Result<Vec<User>, StoreError> {
     let rows: Vec<UserRow> = sqlx::query_as(
         "SELECT uuid, name, email_address, office_uuid, opt_out_lunches, is_inactive, is_deleted FROM users WHERE is_deleted = false ORDER BY name ASC",
@@ -63,7 +60,7 @@ pub async fn get_all(pool: &PgPool) -> Result<Vec<User>, StoreError> {
     Ok(rows.into_iter().map(User::from).collect())
 }
 
-/// `getByUuid` (`UsersService.kt:41-46`): **no `is_deleted` filter** (R-1-15).
+/// `getByUuid` (`UsersService.kt:45-50`): **no `is_deleted` filter** (R-1-15).
 pub async fn get_by_uuid(pool: &PgPool, uuid: Uuid) -> Result<Option<User>, StoreError> {
     let row: Option<UserRow> = sqlx::query_as(
         "SELECT uuid, name, email_address, office_uuid, opt_out_lunches, is_inactive, is_deleted FROM users WHERE uuid = $1",
@@ -74,9 +71,15 @@ pub async fn get_by_uuid(pool: &PgPool, uuid: Uuid) -> Result<Option<User>, Stor
     Ok(row.map(User::from))
 }
 
-/// `insert` (`UsersService.kt:57-67`): the rows inserted. A second user with the same email breaks
+/// `insert` (`UsersService.kt:61-71`): the rows inserted. A second user with the same email breaks
 /// the unique index of V11: a database error. No transaction.
 pub async fn insert(pool: &PgPool, user: &User) -> Result<u64, StoreError> {
+    insert_row(pool, user).await
+}
+
+/// The one `INSERT INTO users`, run by `insert` on the pool and by `insert_with_enrolment` inside
+/// its transaction.
+async fn insert_row<'e, E: sqlx::PgExecutor<'e>>(ex: E, user: &User) -> Result<u64, StoreError> {
     let done = sqlx::query(
         "INSERT INTO users (uuid, name, email_address, office_uuid, opt_out_lunches, is_inactive, is_deleted) VALUES ($1, $2, $3, $4, $5, $6, $7)",
     )
@@ -87,25 +90,12 @@ pub async fn insert(pool: &PgPool, user: &User) -> Result<u64, StoreError> {
     .bind(user.opt_out_lunches)
     .bind(user.is_inactive)
     .bind(user.is_deleted)
-    .execute(pool)
+    .execute(ex)
     .await?;
     Ok(done.rows_affected())
 }
 
-/// The user a `POST /users` makes (`User.fromNewUser`, with the uuid given).
-pub fn user_from_new(uuid: Uuid, new: NewUser) -> User {
-    User {
-        uuid,
-        name: new.name,
-        email_address: new.email_address,
-        office_uuid: new.office_uuid,
-        opt_out_lunches: new.opt_out_lunches,
-        is_inactive: false,
-        is_deleted: false,
-    }
-}
-
-/// `update` (`UsersService.kt:69-84`): the office and the opt-out set **both** (a request that
+/// `update` (`UsersService.kt:73-88`): the office and the opt-out set **both** (a request that
 /// leaves the office out clears it), no `is_deleted` filter, no transaction; the rows updated.
 pub async fn update(pool: &PgPool, uuid: Uuid, user: &UpdatedUser) -> Result<u64, StoreError> {
     let done =
@@ -118,7 +108,7 @@ pub async fn update(pool: &PgPool, uuid: Uuid, user: &UpdatedUser) -> Result<u64
     Ok(done.rows_affected())
 }
 
-/// `delete` (`UsersService.kt:96-117`): one transaction, the user flagged, then **every** attendance
+/// `delete` (`UsersService.kt:98-119`): one transaction, the user flagged, then **every** attendance
 /// of the user (no date filter); the **user** rows updated (0 or 1).
 pub async fn delete(pool: &PgPool, uuid: Uuid) -> Result<u64, StoreError> {
     let mut tx = pool.begin().await?;
@@ -134,7 +124,7 @@ pub async fn delete(pool: &PgPool, uuid: Uuid) -> Result<u64, StoreError> {
     Ok(done.rows_affected())
 }
 
-/// `provision` (`UsersService.kt:119-141`): the user by email (deleted ones included, D-1-17),
+/// `provision` (`UsersService.kt:130-141`): the user by email (deleted ones included, D-1-17),
 /// else create them and enrol them. **Any** failure of the creation (the unique index when two
 /// first requests race, a value too long for its column, a database error) is followed by one
 /// more lookup by email: a row found is answered (the loser of a race gets the winner's), none
@@ -152,7 +142,7 @@ pub async fn provision(pool: &PgPool, email: &str, today: NaiveDate) -> Result<U
     }
 }
 
-/// `insertWithEnrolment` (`UsersService.kt:143-163`): in one transaction the user (a random uuid,
+/// `insertWithEnrolment` (`UsersService.kt:143-165`): in one transaction the user (a random uuid,
 /// the name built from the email, no office) and one "not answered" attendance for **every** lunch
 /// dated `today` or later: in every office, and **cancelled lunches too** (D-1-10, no
 /// `is_deleted` filter).
@@ -161,7 +151,7 @@ async fn insert_with_enrolment(
     email: &str,
     today: NaiveDate,
 ) -> Result<User, StoreError> {
-    let user = user_from_new(
+    let user = User::from_new(
         Uuid::new_v4(),
         NewUser {
             name: name_from_email(email),
@@ -171,18 +161,7 @@ async fn insert_with_enrolment(
         },
     );
     let mut tx = pool.begin().await?;
-    sqlx::query(
-        "INSERT INTO users (uuid, name, email_address, office_uuid, opt_out_lunches, is_inactive, is_deleted) VALUES ($1, $2, $3, $4, $5, $6, $7)",
-    )
-    .bind(user.uuid)
-    .bind(&user.name)
-    .bind(&user.email_address)
-    .bind(user.office_uuid)
-    .bind(user.opt_out_lunches)
-    .bind(user.is_inactive)
-    .bind(user.is_deleted)
-    .execute(&mut *tx)
-    .await?;
+    insert_row(&mut *tx, &user).await?;
     let lunches: Vec<(Uuid,)> = sqlx::query_as("SELECT uuid FROM schedules WHERE date >= $1")
         .bind(today)
         .fetch_all(&mut *tx)

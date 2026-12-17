@@ -39,6 +39,16 @@ pub fn forbidden() -> Response {
     text(StatusCode::FORBIDDEN, "Administrator rights required")
 }
 
+/// `if (!call.isAdmin) return respondForbidden()` at the point where the legacy route makes it
+/// (inside the handler, after whatever the route checks first: the order is the route's own).
+pub fn require_admin(principal: &Principal) -> Result<(), Response> {
+    if principal.is_admin {
+        Ok(())
+    } else {
+        Err(forbidden())
+    }
+}
+
 /// `mayManageUser`: the caller's own user, or an admin. Fails closed without a user
 /// (`AdminAuthorization.kt:25`).
 pub fn may_manage_user(principal: &Principal, user_uuid: Uuid) -> bool {

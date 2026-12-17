@@ -39,3 +39,41 @@ fn the_cases_that_a_plain_uppercase_gets_wrong() {
     assert_eq!(name_from_email("@lunatech.nl"), "");
     assert_eq!(name_from_email("a@b@c"), "A");
 }
+
+/// Every scalar value: `HEX FIRST-FOUR-CODE-POINTS-OF-THE-NAME`, one per line, as
+/// `oracle-names-sweep.jsh` writes it for the legacy. Run with
+/// `NAMES_DUMP=/tmp/rust.txt cargo test -p chef --test user_names -- --ignored` and diff.
+#[test]
+#[ignore = "a tool: compares the whole Unicode range with the JVM when the toolchain or JDK changes"]
+fn dump_every_scalar() {
+    let Ok(path) = std::env::var("NAMES_DUMP") else {
+        return;
+    };
+    let mut out = String::new();
+    for cp in 0..=0x10FFFFu32 {
+        let Some(c) = char::from_u32(cp) else {
+            continue;
+        };
+        let name = name_from_email(&format!("{c}a.b@x.y"));
+        let first: Vec<String> = name
+            .chars()
+            .take(4)
+            .map(|x| format!("{:x}", x as u32))
+            .collect();
+        out.push_str(&format!("{cp:x} {}\n", first.join(",")));
+    }
+    std::fs::write(path, out).unwrap();
+}
+
+/// The Unicode tables of the Rust toolchain and of the JDK that produced the oracle. A toolchain
+/// bump that changes the version must re-run the sweep above (a newly cased letter would be
+/// titlecased here and left alone by the JVM, or the reverse).
+#[test]
+fn the_toolchains_unicode_version_is_the_one_the_sweep_was_checked_with() {
+    // checked: JDK 25.0.5.1 (Unicode 16) against rustc 1.100.1 (Unicode 18), 2026-12-17
+    assert_eq!(
+        char::UNICODE_VERSION,
+        (18, 0, 0),
+        "re-run the sweep of oracle-names-sweep.jsh"
+    );
+}

@@ -17,11 +17,7 @@ use uuid::Uuid;
 const JSON: Option<&str> = Some("application/json");
 
 fn id(n: u128) -> Uuid {
-    Uuid::from_u128(0x2000_0000_0000_4000_8000_0000_0000_0000 + n)
-}
-
-fn json_of(a: &HttpAnswer) -> Value {
-    serde_json::from_str(&a.body).unwrap_or_else(|e| panic!("{e}: {}", a.body))
+    uuid_in(0x2000, n)
 }
 
 async fn post_dish(t: &Running, name: &str) -> Uuid {

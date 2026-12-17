@@ -561,3 +561,24 @@ fn scanner_catches_known_bypasses() {
         "// inside a string is not a comment"
     );
 }
+
+/// A write by a read path: `Principal` only reads the user; the first login (`provision`) is made
+/// by the handler of `GET /me` and nowhere else in `http`.
+#[test]
+fn provisioning_is_called_only_by_the_me_route() {
+    let mut found = Vec::new();
+    for f in rust_files(&src().join("http")) {
+        if f.file_name().and_then(|n| n.to_str()) == Some("me.rs") {
+            continue;
+        }
+        let (code, _) = lex(&fs::read_to_string(&f).unwrap());
+        if identifiers(&code).iter().any(|i| i == "provision") {
+            found.push(f.display().to_string());
+        }
+    }
+    assert!(
+        found.is_empty(),
+        "`provision` outside http/me.rs:\n{}",
+        found.join("\n")
+    );
+}

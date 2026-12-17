@@ -334,11 +334,17 @@ impl Hooks for FollowsTheCaptureDay {
     }
 }
 
-/// Every unit built so far (the loop blocks a step that `requires` another).
+/// Every unit built so far (the loop blocks a step that `requires` another). One unit per line.
+#[rustfmt::skip]
 pub const BUILT: &[&str] = &[
-    "U-00a", "U-00c", "U-00d1", "U-00d2a",
-    "U-00d2b", // one unit per line from here: add yours
-    "U-01", "U-02", "U-03",
+    "U-00a",
+    "U-00c",
+    "U-00d1",
+    "U-00d2a",
+    "U-00d2b",
+    "U-01",
+    "U-02",
+    "U-03",
 ];
 
 /// State a unit seeds by SQL before its replay, with the label the golden scenario knows it by
@@ -425,4 +431,15 @@ pub async fn running(pool: sqlx::PgPool, tag: &str) -> Running {
         fake,
         clock,
     }
+}
+
+/// A uuid in a unit's own range: `prefix` is the unit's 16-bit tag (U-01 `0x1000`, U-02 `0x2000`,
+/// U-03 `0x4000`), `n` the counter, so seeds of different tests never collide by accident.
+pub fn uuid_in(prefix: u16, n: u128) -> Uuid {
+    Uuid::from_u128((u128::from(prefix) << 112) | (0x4000_8000_0000_0000_0000 + n))
+}
+
+/// The JSON of an answer (a panic naming the body when it is not JSON).
+pub fn json_of(a: &HttpAnswer) -> serde_json::Value {
+    serde_json::from_str(&a.body).unwrap_or_else(|e| panic!("{e}: {}", a.body))
 }

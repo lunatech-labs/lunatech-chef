@@ -14,7 +14,7 @@ pub struct User {
     pub is_deleted: bool,
 }
 
-/// `getUserNameFromEmail` (`UsersService.kt:165-170`): the part before the first `@`, split on
+/// `getUserNameFromEmail` (`UsersService.kt:168-172`): the part before the first `@`, split on
 /// `.` (empty parts kept), each part with its first character titlecased **as Kotlin does**, the
 /// parts joined with a space. Kotlin's `replaceFirstChar { if (it.isLowerCase()) it.titlecase(
 /// Locale.getDefault()) else it.toString() }` works on the first UTF-16 code unit, so a
@@ -37,9 +37,15 @@ fn titlecase_first(part: &str) -> String {
     }
 }
 
+/// Letters that Rust's tables (Unicode 18) give an uppercase and the legacy's JDK 25 (Unicode 16)
+/// does not: the legacy leaves them alone (found by the sweep of `oracle-names-sweep.jsh`).
+const UNICODE_16_UNCASED: [char; 7] = [
+    '\u{277}', '\u{27C}', '\u{A7CF}', '\u{A7D3}', '\u{A7D5}', '\u{AB4B}', '\u{AB4C}',
+];
+
 /// `Char.titlecase(locale)` for a character that `isLowerCase()` (else it is left alone).
 fn kotlin_titlecase(c: char) -> String {
-    if c.len_utf16() != 1 || !c.is_lowercase() {
+    if c.len_utf16() != 1 || !c.is_lowercase() || UNICODE_16_UNCASED.contains(&c) {
         return c.to_string();
     }
     let upper: String = c.to_uppercase().collect();
@@ -63,4 +69,20 @@ fn kotlin_titlecase(c: char) -> String {
     }
     let rest: String = format!("{tail}{}", letters.as_str()).to_lowercase();
     format!("{head}{rest}")
+}
+
+impl User {
+    /// `User.fromNewUser` (`domain/User.kt`): a user as a `POST /users` or a first login makes it,
+    /// with the uuid given (random ids are made in `http` and `store`, never here).
+    pub fn from_new(uuid: Uuid, new: super::requests::NewUser) -> User {
+        User {
+            uuid,
+            name: new.name,
+            email_address: new.email_address,
+            office_uuid: new.office_uuid,
+            opt_out_lunches: new.opt_out_lunches,
+            is_inactive: false,
+            is_deleted: false,
+        }
+    }
 }

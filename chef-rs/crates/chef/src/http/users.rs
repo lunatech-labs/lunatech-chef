@@ -11,7 +11,7 @@ use axum::routing::get;
 use serde::Serialize;
 use uuid::Uuid;
 
-use super::auth::{Principal, forbidden, may_manage_user};
+use super::auth::{Principal, forbidden, may_manage_user, require_admin};
 use super::body::receive_request;
 use super::decode::{LegacyParams, uuid_param};
 use super::errors::{empty, invalid_uuid, json_of, not_found, store_failed, text};
@@ -49,8 +49,8 @@ impl<'a> From<&'a User> for UserJson<'a> {
 
 /// `get { if (!call.isAdmin) return forbidden; respond(OK, getAll()) }`
 async fn list(State(state): State<AppState>, principal: Principal) -> Response {
-    if !principal.is_admin {
-        return forbidden();
+    if let Err(refused) = require_admin(&principal) {
+        return refused;
     }
     match store::users::get_all(&state.pool).await {
         Ok(users) => {
@@ -69,8 +69,8 @@ async fn create(
     headers: HeaderMap,
     body: Bytes,
 ) -> Response {
-    if !principal.is_admin {
-        return forbidden();
+    if let Err(refused) = require_admin(&principal) {
+        return refused;
     }
     let rejected = |message: String| {
         tracing::error!("Error creating a new User");
@@ -80,7 +80,7 @@ async fn create(
         Ok(n) => n,
         Err(e) => return rejected(e.message()),
     };
-    let user = store::users::user_from_new(Uuid::new_v4(), new);
+    let user = User::from_new(Uuid::new_v4(), new);
     match store::users::insert(&state.pool, &user).await {
         Ok(1) => empty(StatusCode::CREATED),
         // the count check of the legacy: unreachable (an insert is one row or an exception)
@@ -148,8 +148,8 @@ async fn remove(
     let Some(uuid) = uuid_param(&params) else {
         return invalid_uuid();
     };
-    if !principal.is_admin {
-        return forbidden();
+    if let Err(refused) = require_admin(&principal) {
+        return refused;
     }
     match store::users::delete(&state.pool, uuid).await {
         Ok(1) => empty(StatusCode::OK),

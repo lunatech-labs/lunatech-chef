@@ -15,7 +15,7 @@ use crate::AppState;
 use crate::domain::user::User;
 use crate::store;
 
-/// The wire shape of `UserProfile` (`Me.kt:14-35`): `officeUuid` is the uuid's text or `""`.
+/// The wire shape of `UserProfile` (`Me.kt:16-38`): `officeUuid` is the uuid's text or `""`.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct UserProfileJson<'a> {

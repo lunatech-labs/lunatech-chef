@@ -17,11 +17,7 @@ use uuid::Uuid;
 const JSON: Option<&str> = Some("application/json");
 
 fn id(n: u128) -> Uuid {
-    Uuid::from_u128(0x4000_0000_0000_4000_8000_0000_0000_0000 + n)
-}
-
-fn json_of(a: &HttpAnswer) -> Value {
-    serde_json::from_str(&a.body).unwrap_or_else(|e| panic!("{e}: {}", a.body))
+    uuid_in(0x4000, n)
 }
 
 async fn get(t: &Running, token: &str, path: &str) -> HttpAnswer {
@@ -252,11 +248,12 @@ async fn the_loser_of_a_first_login_race_gets_the_winners_row(pool: PgPool) {
     let (addr, token) = (t.addr.clone(), t.normal.clone());
     let request =
         tokio::spawn(async move { http_call(&addr, "GET", "/me", Some(&token), None, b"").await });
-    // the request looked the email up (nothing visible), and its insert waits on the unique index
+    // the request looked the email up (nothing visible), and its insert waits on the winner's
+    // transaction at the unique index: this database, a transaction-id wait, an INSERT INTO users
     let mut waiting = false;
-    for _ in 0..200 {
+    for _ in 0..400 {
         let n: i64 = sqlx::query_scalar(
-            "SELECT count(*) FROM pg_stat_activity WHERE wait_event_type = 'Lock'",
+            "SELECT count(*) FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock' AND wait_event = 'transactionid' AND query LIKE 'INSERT INTO users%'",
         )
         .fetch_one(&t.pool)
         .await
@@ -270,6 +267,10 @@ async fn the_loser_of_a_first_login_race_gets_the_winners_row(pool: PgPool) {
     assert!(
         waiting,
         "the first request never blocked on the unique index"
+    );
+    assert!(
+        !request.is_finished(),
+        "the request must still be waiting for the winner"
     );
     tx.commit().await.unwrap();
     let r = request.await.unwrap();
@@ -331,6 +332,22 @@ async fn the_list_is_by_name_without_deleted_users_and_ids_find_deleted_ones(poo
             r#"[{{"uuid":"{admin}","name":"Admin User","emailAddress":"admin.user@lunatech.nl","officeUuid":null,"optOutLunches":false,"isInactive":false,"isDeleted":false}},{{"uuid":"{normal}","name":"Normal User","emailAddress":"normal.user@lunatech.nl","officeUuid":null,"optOutLunches":false,"isInactive":false,"isDeleted":false}}]"#
         )
     );
+    // a user whose email sorts before the others but whose name sorts after them: the list is
+    // `ORDER BY name`, not by email
+    let zed = br#"{"name":"Zed Last","emailAddress":"a@x.y"}"#;
+    assert_eq!(
+        http_call(&t.addr, "POST", "/users", Some(&t.admin), JSON, zed)
+            .await
+            .status,
+        201
+    );
+    let ordered: Vec<String> = json_of(&get(&t, &t.admin, "/users").await)
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|u| u["name"].as_str().unwrap().to_owned())
+        .collect();
+    assert_eq!(ordered, ["Admin User", "Normal User", "Zed Last"]);
     http_call(
         &t.addr,
         "DELETE",
@@ -346,7 +363,7 @@ async fn the_list_is_by_name_without_deleted_users_and_ids_find_deleted_ones(poo
         .iter()
         .map(|u| u["name"].as_str().unwrap().to_owned())
         .collect();
-    assert_eq!(names, ["Admin User"]);
+    assert_eq!(names, ["Admin User", "Zed Last"]);
     let one = json_of(&get(&t, &t.admin, &format!("/users/{normal}")).await);
     assert_eq!(one["isDeleted"], true);
     assert_eq!(
@@ -722,5 +739,54 @@ async fn a_failed_enrolment_takes_the_new_user_back_with_it(pool: PgPool) {
         count(&t.pool, "users").await,
         users,
         "the user is inserted inside the transaction"
+    );
+}
+
+#[sqlx::test(migrations = false)]
+async fn a_database_failure_on_the_two_gets_is_a_500_text(pool: PgPool) {
+    let t = running(pool, "users-gets").await;
+    let (normal, _) = login(&t).await;
+    // authentication reads `users` first, so the table cannot simply break: it becomes a view over
+    // the real table whose filter refuses exactly the two statements under test (`current_query()`)
+    sqlx::query("ALTER TABLE users RENAME TO users_x")
+        .execute(&t.pool)
+        .await
+        .unwrap();
+    sqlx::query("CREATE FUNCTION gate() RETURNS boolean AS $$ BEGIN IF current_query() ILIKE '%order by name%' OR current_query() ILIKE '%where uuid = %' THEN RAISE EXCEPTION 'refused'; END IF; RETURN true; END $$ LANGUAGE plpgsql")
+        .execute(&t.pool).await.unwrap();
+    sqlx::query("CREATE VIEW users AS SELECT * FROM users_x WHERE gate()")
+        .execute(&t.pool)
+        .await
+        .unwrap();
+    assert_eq!(
+        get(&t, &t.normal, "/me").await.status,
+        200,
+        "the lookup by email still works"
+    );
+    for path in ["/users".to_owned(), format!("/users/{normal}")] {
+        let r = get(&t, &t.admin, &path).await;
+        assert_eq!(r.status, 500, "{path}");
+        assert!(r.content_type.unwrap().starts_with("text/plain"), "{path}");
+        assert!(!r.body.is_empty(), "{path}");
+    }
+}
+
+#[sqlx::test(migrations = false)]
+async fn a_caller_with_no_stored_user_manages_nobody_but_an_admin_does(pool: PgPool) {
+    let t = running(pool, "users-closed").await;
+    let (_, admin) = login(&t).await;
+    // a verified caller who has not made a first `/me` has no stored user: not "own" for anyone
+    let mut claims = t.fake.claims("normal").unwrap();
+    claims["email"] = json!("never.seen@lunatech.nl");
+    let stranger = t.fake.sign(&claims).unwrap();
+    let r = get(&t, &stranger, &format!("/users/{admin}")).await;
+    assert_eq!(
+        (r.status, r.body.as_str()),
+        (403, "Administrator rights required")
+    );
+    let r = get(&t, &stranger, &format!("/users/{}", id(1))).await;
+    assert_eq!(
+        r.status, 403,
+        "an unknown uuid is a 403 too, before the lookup"
     );
 }

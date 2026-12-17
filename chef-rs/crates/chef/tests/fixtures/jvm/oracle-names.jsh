@@ -3,7 +3,7 @@
 //
 // Run from the repository root, after `.modernisation/golden/capture/run-legacy.sh` has built
 // build/install/lunatech-chef, with the legacy toolchain JDK 25 (the same command as `oracle.jsh`):
-//   JDK25=~/.gradle/jdks/eclipse_adoptium-25-aarch64-os_x.2/jdk-25.0.5.1+2/Contents/Home
+//   JDK25=<any JDK 25; the answers in jvm-oracle-names.json were made with 25.0.5.1 (Unicode 16) on 2026-12-17>
 //   CP=$(sed -n 's/^CLASSPATH=//p' build/install/lunatech-chef/bin/lunatech-chef | sed "s#\$APP_HOME#$PWD/build/install/lunatech-chef#g")
 //   $JDK25/bin/jshell -s -J-Duser.timezone=Europe/Amsterdam -J-Duser.language=en -J-Duser.country=NL \
 //       --class-path "$CP" chef-rs/crates/chef/tests/fixtures/jvm/oracle-names.jsh \

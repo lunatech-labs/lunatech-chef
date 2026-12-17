@@ -17,7 +17,7 @@ use sqlx::PgPool;
 use uuid::Uuid;
 
 fn id(n: u128) -> Uuid {
-    Uuid::from_u128(0x1000_0000_0000_4000_8000_0000_0000_0000 + n)
+    uuid_in(0x1000, n)
 }
 
 fn today() -> NaiveDate {

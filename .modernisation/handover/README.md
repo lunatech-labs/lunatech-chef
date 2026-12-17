@@ -2,7 +2,7 @@
 
 Prepared 2026-12-17 (step 4, part "handover"). **Draft until the client-side owner accepts it** (the human checkpoint of step 4): the acceptance is recorded at the end of this file.
 
-The pack points to the files of the repository instead of copying them, so that it cannot drift: the repository is the source. Read in this order.
+The pack points to the files of the repository instead of copying them, so that it cannot drift: the repository is the source. Read in this order. **The pack is spread over the branches of step 4 until they are merged** (`shared/step4-start`, `switch/data`, `switch/switch`, `switch/rollback`, `switch/harden`, `switch/go-no-go`, `switch/handover`): some of the paths below exist only after all of them are on `modernisation`.
 
 | # | What | Where |
 |---|---|---|

@@ -53,4 +53,6 @@ From `known-defects.md` (21 defects kept on purpose, ADR-001) and `improvement-b
 | IMP-1-07 | Update `CLAUDE.md` (React 19 and Vite, not React 18) | debt |
 | IMP-1-03 | The legacy's unbounded user cache: **resolved by design** (the Rust service has none, ADR-002) | — |
 
+Done, so not listed: `IMP-1-11` (the configurable Slack base URL, built in U-09), `IMP-1-03` (see above). Shorthand above: `IMP-1-13, -14, -15, -16` and `-08, -09, -10` are the items of those numbers.
+
 Not listed because they are recorded decisions, not defects: D-1-05 (the base64 body of `/reports`, the frontend decodes it) and D-1-06 (the mail's attachment type `application/vnd.ms-excel`) are format choices to revisit with the frontend and the finance team.

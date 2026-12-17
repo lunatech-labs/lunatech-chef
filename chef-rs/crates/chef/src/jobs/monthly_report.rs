@@ -13,9 +13,7 @@ use tracing::{error, info};
 use super::cron::spawn_scheduled;
 use crate::domain::clock::Clock;
 use crate::domain::mail::{MailSettings, Mailer, monthly_report_mail};
-use crate::domain::report::{
-    WorkbookWriter, build_workbook, month_window, previous_month,
-};
+use crate::domain::report::{WorkbookWriter, build_workbook, month_window, previous_month};
 use crate::store::{Pool, reports};
 
 /// One run. The error is the exception's message: the caller logs it.

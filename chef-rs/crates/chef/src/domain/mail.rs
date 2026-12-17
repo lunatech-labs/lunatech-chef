@@ -121,10 +121,10 @@ fn address_of(item: &str) -> &str {
     let lt = item.matches('<').count();
     let gt = item.matches('>').count();
     if lt == 1 && gt == 1 {
-        if let (Some(a), Some(b)) = (item.find('<'), item.find('>')) {
-            if a < b {
-                return java_trim(&item[a + 1..b]);
-            }
+        if let (Some(a), Some(b)) = (item.find('<'), item.find('>'))
+            && a < b
+        {
+            return java_trim(&item[a + 1..b]);
         }
         return item;
     }
@@ -141,13 +141,15 @@ fn is_atext(c: char) -> bool {
 }
 
 fn valid_local(local: &str) -> bool {
-    if let Some(inner) = local
-        .strip_prefix('"')
-        .and_then(|l| l.strip_suffix('"'))
-    {
-        return !inner.is_empty() && !inner.contains(['"', '\\']) && !inner.chars().any(char::is_control);
+    if let Some(inner) = local.strip_prefix('"').and_then(|l| l.strip_suffix('"')) {
+        return !inner.is_empty()
+            && !inner.contains(['"', '\\'])
+            && !inner.chars().any(char::is_control);
     }
-    !local.is_empty() && local.split('.').all(|p| !p.is_empty() && p.chars().all(is_atext))
+    !local.is_empty()
+        && local
+            .split('.')
+            .all(|p| !p.is_empty() && p.chars().all(is_atext))
 }
 
 fn valid_domain(domain: &str) -> bool {
@@ -157,8 +159,9 @@ fn valid_domain(domain: &str) -> bool {
             !l.is_empty()
                 && !l.starts_with('-')
                 && !l.ends_with('-')
-                && l.chars()
-                    .all(|c| c.is_ascii_alphanumeric() || c == '-' || (!c.is_ascii() && !c.is_control()))
+                && l.chars().all(|c| {
+                    c.is_ascii_alphanumeric() || c == '-' || (!c.is_ascii() && !c.is_control())
+                })
         })
         && !labels
             .last()

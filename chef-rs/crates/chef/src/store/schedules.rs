@@ -9,7 +9,6 @@ use uuid::Uuid;
 
 use super::StoreError;
 use super::cascade::cancel_attendances_of;
-use super::users;
 use crate::domain::dates::JavaLocalDate;
 use crate::domain::requests::{NewSchedule, UpdatedSchedule};
 use crate::domain::schedule::Schedule;
@@ -109,46 +108,5 @@ pub async fn delete(pool: &PgPool, uuid: Uuid) -> Result<u64, StoreError> {
         .await?;
     cancel_attendances_of(&mut tx, &[uuid]).await?;
     tx.commit().await?;
-    Ok(done.rows_affected())
-}
-
-/// `insertAttendanceAllUsers` (`AttendancesService.kt:48-60`): one
-/// attendance per user of `UsersService.getAll()` (not deleted, by name), **each its own
-/// statement** with a random uuid, so a failure at user k leaves the k-1 rows before it. The sum
-/// of the rows inserted.
-pub async fn insert_attendance_all_users(
-    pool: &PgPool,
-    schedule_uuid: Uuid,
-    is_attending: Option<bool>,
-) -> Result<u64, StoreError> {
-    let mut total = 0;
-    for user in users::get_all(pool).await? {
-        let done = sqlx::query(
-            "INSERT INTO attendances (uuid, schedule_uuid, user_uuid, is_attending, is_deleted) VALUES ($1, $2, $3, $4, false)",
-        )
-        .bind(Uuid::new_v4())
-        .bind(schedule_uuid)
-        .bind(user.uuid)
-        .bind(is_attending)
-        .execute(pool)
-        .await?;
-        total += done.rows_affected();
-    }
-    Ok(total)
-}
-
-/// `ExternalAttendancesService.insert` (`ExternalAttendancesService.kt:15-21`) of a new guest row:
-/// count 0, not deleted, a random uuid. The rows inserted (always 1).
-pub async fn insert_external_attendance(
-    pool: &PgPool,
-    schedule_uuid: Uuid,
-) -> Result<u64, StoreError> {
-    let done = sqlx::query(
-        "INSERT INTO external_attendances (uuid, schedule_uuid, attendances_count, is_deleted) VALUES ($1, $2, 0, false)",
-    )
-    .bind(Uuid::new_v4())
-    .bind(schedule_uuid)
-    .execute(pool)
-    .await?;
     Ok(done.rows_affected())
 }

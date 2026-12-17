@@ -23,7 +23,7 @@ use crate::store;
 /// The wire shape of a user (`domain/User.kt`, in its field order).
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-struct UserJson<'a> {
+pub(crate) struct UserJson<'a> {
     uuid: Uuid,
     name: &'a str,
     email_address: &'a str,

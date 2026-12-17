@@ -18,7 +18,9 @@ use uuid::Uuid;
 use super::cron::{QuartzCron, run_forever};
 use crate::domain::clock::Clock;
 use crate::domain::requests::{NewSchedule, UpdatedRecurrentSchedule};
-use crate::store::{Pool, StoreError, recurrent_schedules, schedules};
+use crate::store::{
+    Pool, StoreError, attendances, external_attendances, recurrent_schedules, schedules,
+};
 
 /// One run; the number of lunches made (what the legacy's log reports as found is the number of
 /// rules in the window). An error is what the JVM's uncaught exception is: the run is over.
@@ -38,8 +40,8 @@ pub async fn run(pool: &Pool, today: NaiveDate) -> Result<usize, StoreError> {
         };
         let lunch = Uuid::new_v4();
         if schedules::insert(pool, lunch, &new).await? == 1 {
-            schedules::insert_attendance_all_users(pool, lunch, None).await?;
-            schedules::insert_external_attendance(pool, lunch).await?;
+            attendances::insert_attendance_all_users(pool, lunch, None).await?;
+            external_attendances::insert(pool, lunch).await?;
             // `rec.nextDate.plusDays(rec.repetitionDays.toLong())`: a date past `LocalDate`'s
             // range is a `DateTimeException`; chrono's is narrower, an exception too
             let next = shifted(rule.next_date, rule.repetition_days)?;

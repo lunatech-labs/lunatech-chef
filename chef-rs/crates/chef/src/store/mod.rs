@@ -1,14 +1,19 @@
 //! Database access. One function per legacy service operation, with the legacy transaction
 //! boundaries. The service never migrates (ADR-002): the schema is the legacy Flyway V1..V12.
 
+pub mod attendances;
+pub mod attendances_with_schedule_info;
 pub mod cascade;
 pub mod dishes;
+pub mod external_attendances;
+pub mod external_attendances_with_schedule_info;
 pub mod menus;
 pub mod menus_with_dishes;
 pub mod offices;
 pub mod recurrent_schedules;
 pub mod recurrent_schedules_with_menu_info;
 pub mod schedules;
+pub mod schedules_with_attendance_info;
 pub mod schedules_with_menu_info;
 pub mod users;
 

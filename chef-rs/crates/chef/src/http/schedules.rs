@@ -78,10 +78,10 @@ async fn create(
         Ok(_) => return empty(StatusCode::INTERNAL_SERVER_ERROR),
         Err(e) => return rejected(e.to_string()),
     }
-    if let Err(e) = store::schedules::insert_attendance_all_users(&state.pool, uuid, None).await {
+    if let Err(e) = store::attendances::insert_attendance_all_users(&state.pool, uuid, None).await {
         return rejected(e.to_string());
     }
-    match store::schedules::insert_external_attendance(&state.pool, uuid).await {
+    match store::external_attendances::insert(&state.pool, uuid).await {
         Ok(n) if n > 0 => empty(StatusCode::CREATED),
         Ok(_) => empty(StatusCode::INTERNAL_SERVER_ERROR),
         Err(e) => rejected(e.to_string()),

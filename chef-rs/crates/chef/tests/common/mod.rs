@@ -376,6 +376,7 @@ pub const BUILT: &[&str] = &[
     "U-03",
     "U-04",
     "U-05",
+    "U-06",
 ];
 
 /// State a unit seeds by SQL before its replay, with the label the golden scenario knows it by

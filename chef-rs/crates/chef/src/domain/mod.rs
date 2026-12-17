@@ -1,5 +1,6 @@
 //! Pure domain code: types and rules. No framework crate (checked by `tests/architecture.rs`).
 
+pub mod attendance;
 pub mod auth;
 pub mod clock;
 pub mod dates;

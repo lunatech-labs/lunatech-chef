@@ -41,12 +41,14 @@ async fn build(state: &AppState, p: &Params) -> Result<String, String> {
     };
     let window = month_window(year, month).map_err(|e| e.0)?;
     let entries: Vec<AttendeeReportEntry> = match window {
-        Some((first, last)) => store::reports::get_list_attendees_by_month(&state.pool, first, last)
-            .await
-            .map_err(|e| {
-                tracing::error!("Error getting report: database error");
-                e.0
-            })?,
+        Some((first, last)) => {
+            store::reports::get_list_attendees_by_month(&state.pool, first, last)
+                .await
+                .map_err(|e| {
+                    tracing::error!("Error getting report: database error");
+                    e.0
+                })?
+        }
         None => Vec::new(),
     };
     let bytes = state

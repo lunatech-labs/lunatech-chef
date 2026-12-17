@@ -39,3 +39,5 @@ base64.workspace = true
 sqlx = { workspace = true, features = ["macros", "migrate"] }
 # The golden replay (U-00b1c): the harness replays the golden scenario against `chef::app`.
 parity = { path = "../parity" }
+# The report workbook is read back as a zip (U-07: bold cells, the sheet files).
+zip.workspace = true

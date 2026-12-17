@@ -159,6 +159,16 @@ pub async fn real_app(
     clock: &parity::doubles::clock::SharedClock,
     tag: &str,
 ) -> (String, parity::doubles::keycloak::FakeKeycloak) {
+    real_app_with(pool, clock, tag, |_| {}).await
+}
+
+/// [`real_app`] with the state changed by `tweak` before the service starts (a double of a port).
+pub async fn real_app_with(
+    pool: sqlx::PgPool,
+    clock: &parity::doubles::clock::SharedClock,
+    tag: &str,
+    tweak: impl FnOnce(&mut AppState),
+) -> (String, parity::doubles::keycloak::FakeKeycloak) {
     use parity::doubles::keycloak::{CLIENT_ID, FakeKeycloak, ISSUER};
     apply_legacy_schema(&pool).await;
     let fake = FakeKeycloak::start(clock.clone()).await.unwrap();
@@ -166,6 +176,7 @@ pub async fn real_app(
     s.pool = pool;
     s.clock = Arc::new(Following(clock.clone()));
     s.verifier = Arc::new(KeycloakVerifier::new(&fake.jwks_url, ISSUER, CLIENT_ID));
+    tweak(&mut s);
     let base = spawn(s).await;
     (base.strip_prefix("http://").unwrap().to_owned(), fake)
 }
@@ -473,10 +484,19 @@ pub struct Running {
 }
 
 pub async fn running(pool: sqlx::PgPool, tag: &str) -> Running {
+    running_with(pool, tag, |_| {}).await
+}
+
+/// [`running`] with the state changed by `tweak` first.
+pub async fn running_with(
+    pool: sqlx::PgPool,
+    tag: &str,
+    tweak: impl FnOnce(&mut AppState),
+) -> Running {
     let clock = parity::doubles::clock::SharedClock::at(
         chef::domain::clock::FixedClock::on(capture_day()).0,
     );
-    let (addr, fake) = real_app(pool.clone(), &clock, tag).await;
+    let (addr, fake) = real_app_with(pool.clone(), &clock, tag, tweak).await;
     let admin = fake.token("admin").unwrap().unwrap();
     let normal = fake.token("normal").unwrap().unwrap();
     Running {

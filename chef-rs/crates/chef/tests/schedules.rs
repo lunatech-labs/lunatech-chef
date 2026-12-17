@@ -75,51 +75,6 @@ async fn refuse_writes_on(pool: &PgPool, table: &str, event: &str) {
         .unwrap();
 }
 
-/// The keys of the first object of a JSON array, in the order written (a parsed `Value` sorts them).
-fn first_keys(body: &str) -> Vec<String> {
-    let (mut keys, mut cur) = (Vec::new(), String::new());
-    let (mut depth, mut in_str, mut esc, mut key_next) = (0, false, false, false);
-    for c in body.chars() {
-        if in_str {
-            match (esc, c) {
-                (true, _) => {
-                    esc = false;
-                    cur.push(c);
-                }
-                (false, '\\') => esc = true,
-                (false, '"') => {
-                    in_str = false;
-                    if key_next && depth == 2 {
-                        keys.push(cur.clone());
-                    }
-                    key_next = false;
-                }
-                _ => cur.push(c),
-            }
-            continue;
-        }
-        match c {
-            '"' => {
-                in_str = true;
-                cur.clear();
-            }
-            '{' | '[' => {
-                depth += 1;
-                key_next = c == '{' && depth == 2;
-            }
-            '}' | ']' => {
-                if depth == 2 && c == '}' {
-                    return keys;
-                }
-                depth -= 1;
-            }
-            ',' if depth == 2 => key_next = true,
-            _ => {}
-        }
-    }
-    keys
-}
-
 fn array(a: &HttpAnswer) -> Vec<Value> {
     json_of(a).as_array().unwrap().clone()
 }

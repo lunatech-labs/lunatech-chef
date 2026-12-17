@@ -32,7 +32,7 @@ impl From<AttendanceRow> for Attendance {
     }
 }
 
-/// `insert` (`AttendancesService.kt:22-30`): a **new** row (the caller's uuid, not deleted); there is
+/// `insert` (`AttendancesService.kt:20-27`): a **new** row (the caller's uuid, not deleted); there is
 /// no unique key, so a second row for the same user and lunch is accepted. Rows inserted.
 pub async fn insert(pool: &PgPool, uuid: Uuid, new: &NewAttendance) -> Result<u64, StoreError> {
     let done = sqlx::query(
@@ -47,7 +47,7 @@ pub async fn insert(pool: &PgPool, uuid: Uuid, new: &NewAttendance) -> Result<u6
     Ok(done.rows_affected())
 }
 
-/// `getByUuid` (`AttendancesService.kt:32-38`): **no `is_deleted` filter** (R-1-15).
+/// `getByUuid` (`AttendancesService.kt:29-35`): **no `is_deleted` filter** (R-1-15).
 pub async fn get_by_uuid(pool: &PgPool, uuid: Uuid) -> Result<Option<Attendance>, StoreError> {
     let row: Option<AttendanceRow> = sqlx::query_as(
         "SELECT uuid, schedule_uuid, user_uuid, is_attending, is_deleted FROM attendances WHERE uuid = $1",
@@ -58,7 +58,7 @@ pub async fn get_by_uuid(pool: &PgPool, uuid: Uuid) -> Result<Option<Attendance>
     Ok(row.map(Attendance::from))
 }
 
-/// `update` (`AttendancesService.kt:40-48`): only `is_attending`, **no `is_deleted` filter**.
+/// `update` (`AttendancesService.kt:37-46`): only `is_attending`, **no `is_deleted` filter**.
 pub async fn update(pool: &PgPool, uuid: Uuid, is_attending: bool) -> Result<u64, StoreError> {
     let done = sqlx::query("UPDATE attendances SET is_attending = $1 WHERE uuid = $2")
         .bind(is_attending)

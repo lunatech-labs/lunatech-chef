@@ -12,7 +12,7 @@ use super::{menus_with_dishes, offices, schedules};
 use crate::domain::attendance::{Attendance, AttendanceWithInfo};
 use crate::domain::dates::JavaLocalDate;
 
-/// `getByUserUuidFiltered` (`AttendancesWithScheduleInfoService.kt:20-45`): the user's attendances
+/// `getByUserUuidFiltered` (`AttendancesWithScheduleInfoService.kt:28-53`): the user's attendances
 /// **not deleted**, whose lunch (a left join on `schedules`, **no filter on the lunch's own
 /// `is_deleted`**) is on or after `from_date` and in `office` when given, `ORDER BY date DESC`
 /// (ties: the database's order, masked `date-order-set`). Each is then read with its lunch, the
@@ -41,7 +41,7 @@ pub async fn get_by_user_uuid_filtered(
     Ok(out)
 }
 
-/// `getAttendanceWithInfo` (`AttendancesWithScheduleInfoService.kt:47-74`): the lunch by uuid (no
+/// `getAttendanceWithInfo` (`AttendancesWithScheduleInfoService.kt:55-74`): the lunch by uuid (no
 /// filter), its menu, and the office: none when the office is missing (cannot happen here: the
 /// key is `NOT NULL`, `MATCH FULL`).
 async fn with_info(

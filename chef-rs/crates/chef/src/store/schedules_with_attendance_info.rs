@@ -37,7 +37,7 @@ impl From<AttendantRow> for User {
     }
 }
 
-/// `getFiltered` (`SchedulesWithAttendanceInfoService.kt:20-42`): lunches not deleted, `date >=
+/// `getFiltered` (`SchedulesWithAttendanceInfoService.kt:29-51`): lunches not deleted, `date >=
 /// from_date` and `office` when given, `ORDER BY date DESC` (masked `date-order-set`). Static
 /// SQL: a NULL parameter drops its condition.
 pub async fn get_filtered(
@@ -60,7 +60,7 @@ pub async fn get_filtered(
     Ok(out)
 }
 
-/// `getScheduleWithAttendanceInfo` (`SchedulesWithAttendanceInfoService.kt:44-84`): the menu name
+/// `getScheduleWithAttendanceInfo` (`SchedulesWithAttendanceInfoService.kt:53-84`): the menu name
 /// (`!!`, no deleted filter), the office **city or `""`**, and the attendants: users (**deleted
 /// or not**) with an attendance on this lunch that is `is_attending = true` and not deleted,
 /// `ORDER BY name`. A user with two such attendances is listed twice, as in the legacy's join.

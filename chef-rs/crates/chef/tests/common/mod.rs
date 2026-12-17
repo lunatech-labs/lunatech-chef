@@ -493,3 +493,48 @@ pub fn uuid_in(prefix: u16, n: u128) -> Uuid {
 pub fn json_of(a: &HttpAnswer) -> serde_json::Value {
     serde_json::from_str(&a.body).unwrap_or_else(|e| panic!("{e}: {}", a.body))
 }
+
+/// The key order of the first object of a JSON array, as written (a parsed `Value` sorts them).
+pub fn first_keys(body: &str) -> Vec<String> {
+    let (mut keys, mut cur) = (Vec::new(), String::new());
+    let (mut depth, mut in_str, mut esc, mut key_next) = (0, false, false, false);
+    for c in body.chars() {
+        if in_str {
+            match (esc, c) {
+                (true, _) => {
+                    esc = false;
+                    cur.push(c);
+                }
+                (false, '\\') => esc = true,
+                (false, '"') => {
+                    in_str = false;
+                    if key_next && depth == 2 {
+                        keys.push(cur.clone());
+                    }
+                    key_next = false;
+                }
+                _ => cur.push(c),
+            }
+            continue;
+        }
+        match c {
+            '"' => {
+                in_str = true;
+                cur.clear();
+            }
+            '{' | '[' => {
+                depth += 1;
+                key_next = c == '{' && depth == 2;
+            }
+            '}' | ']' => {
+                if depth == 2 && c == '}' {
+                    return keys;
+                }
+                depth -= 1;
+            }
+            ',' if depth == 2 => key_next = true,
+            _ => {}
+        }
+    }
+    keys
+}

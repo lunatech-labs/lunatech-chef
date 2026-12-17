@@ -19,7 +19,7 @@ struct ExternalRow {
     attendances_count: i16,
 }
 
-/// `getAllFromDateAndOffice` (`ExternalAttendancesWithScheduleInfoService.kt:20-44`): the guest
+/// `getAllFromDateAndOffice` (`ExternalAttendancesWithScheduleInfoService.kt:28-50`): the guest
 /// rows **not deleted**, whose lunch (a left join, **no filter on its `is_deleted`**) is on or
 /// after `from_date` and in `office` when given, `ORDER BY date DESC` (masked `date-order-set`),
 /// each with its lunch, menu (`!!`) and office city (a missing office drops the row).

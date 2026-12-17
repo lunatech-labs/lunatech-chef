@@ -73,51 +73,6 @@ async fn base(pool: &PgPool) -> (Uuid, Uuid, Uuid) {
     (o1, o2, m1)
 }
 
-/// The key order of the first object of a JSON array, as written (a parsed `Value` sorts them).
-fn first_keys(body: &str) -> Vec<String> {
-    let (mut keys, mut cur) = (Vec::new(), String::new());
-    let (mut depth, mut in_str, mut esc, mut key_next) = (0, false, false, false);
-    for c in body.chars() {
-        if in_str {
-            match (esc, c) {
-                (true, _) => {
-                    esc = false;
-                    cur.push(c);
-                }
-                (false, '\\') => esc = true,
-                (false, '"') => {
-                    in_str = false;
-                    if key_next && depth == 2 {
-                        keys.push(cur.clone());
-                    }
-                    key_next = false;
-                }
-                _ => cur.push(c),
-            }
-            continue;
-        }
-        match c {
-            '"' => {
-                in_str = true;
-                cur.clear();
-            }
-            '{' | '[' => {
-                depth += 1;
-                key_next = c == '{' && depth == 2;
-            }
-            '}' | ']' => {
-                if depth == 2 && c == '}' {
-                    return keys;
-                }
-                depth -= 1;
-            }
-            ',' if depth == 2 => key_next = true,
-            _ => {}
-        }
-    }
-    keys
-}
-
 /// A lunch with one attendance of `user` (uuid + 1, attending) and one guest row (uuid + 2, 2).
 async fn lunch(
     pool: &PgPool,
@@ -204,6 +159,13 @@ async fn a_post_checks_the_body_before_ownership_and_makes_a_new_row_each_time(p
     // no unique key: two rows for the same user and lunch
     let rows = count(&t.pool, &format!("SELECT count(*) FROM attendances WHERE user_uuid = '{normal}' AND schedule_uuid = '{l}'")).await;
     assert_eq!(rows, 2);
+    // a new row is live: never created already deleted
+    let deleted = count(
+        &t.pool,
+        &format!("SELECT count(*) FROM attendances WHERE schedule_uuid = '{l}' AND is_deleted"),
+    )
+    .await;
+    assert_eq!(deleted, 0);
     // an unknown lunch or user is the foreign key: 400 text, nothing written
     let before = count(&t.pool, "SELECT count(*) FROM attendances").await;
     let r = call(

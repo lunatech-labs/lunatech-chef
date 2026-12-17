@@ -18,7 +18,7 @@ pub async fn insert(pool: &PgPool, schedule_uuid: Uuid) -> Result<u64, StoreErro
     Ok(done.rows_affected())
 }
 
-/// `update` (`ExternalAttendancesService.kt:23-31`): the count of a guest row, **no `is_deleted`
+/// `update` (`ExternalAttendancesService.kt:23-32`): the count of a guest row, **no `is_deleted`
 /// filter**. The legacy sends an `Int` to a `SMALLINT`: a value out of 16 bits is the database's
 /// error (the cast below fails the same way), a negative one is accepted.
 pub async fn update(pool: &PgPool, uuid: Uuid, count: i32) -> Result<u64, StoreError> {

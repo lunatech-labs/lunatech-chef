@@ -32,7 +32,7 @@ Lunatech Chef, target written in step 2 (2026-12-14) and revised after the targe
 chef-rs/
   Cargo.toml            workspace (the lead's file), with [workspace.lints]
   Cargo.lock            committed, versions frozen in U-00
-  rust-toolchain.toml   a recent stable toolchain, pinned in U-00 (local cargo is 1.88)
+  rust-toolchain.toml   stable 1.100.1, pinned (`rust-version` in `Cargo.toml` as well)
   crates/
     chef/               library + binary: src/lib.rs exposes `app(state) -> Router` and the job functions; src/main.rs only wires them
       src/{lib.rs, main.rs, config.rs, http/, jobs/, domain/, store/, integrations/}
@@ -46,7 +46,14 @@ chef-rs/
 **Files every unit touches, owned by the lead.** A unit changes them as little as it can, and says so in its report. `http/mod.rs`, `store/mod.rs` and `domain/mod.rs` are in this list: a unit adds **its own lines only**, one `pub mod` per line and one `.merge(...)` in `http::routes()`, each in alphabetical order, so that two units conflict only trivially:
 - `chef-rs/Cargo.toml`, `crates/chef/Cargo.toml`;
 - `crates/chef/src/lib.rs` (the router and state assembly), `config.rs`, `main.rs`;
-- `.github/workflows/chef-rs.yml`.
+- `.github/workflows/chef-rs.yml`;
+- also touched by units, and named in their reports: `Cargo.lock`, `integrations/mod.rs`, `jobs/mod.rs`, `http/decode.rs` (visibility), `tests/common/mod.rs` (`BUILT`, the replay hooks, `real_app_with`), `crates/parity/src/doubles/` (a unit adds the double of the outside system it owns). The rule stands: as little as possible, said in the report, and a new dependency needs the lead's decision in chat (U-05, U-07, U-08, U-09).
+
+## Jobs and integrations (U-05 to U-09)
+
+- **Jobs** (`src/jobs/`): `cron.rs` holds the Quartz expression (`QuartzCron`, evaluated in Europe/Amsterdam on the wall clock as Quartz does), a once-a-second `Ticker` and `spawn_scheduled(enabled, cron, clock, job)`: scheduled **only when enabled**, an expression Quartz would refuse stops the start, each run on its own task, a failing run is logged and the loop goes on. One module per job (`recurrent_schedules`, `monthly_report`, `slack_reminders`): `run(pool, today, ...)` takes "today" as an argument and ports; `start(...)` is the thin wrapper that `main.rs` calls and aborts at shutdown. Jobs use `domain`, `store` and the traits only.
+- **Integrations** (`src/integrations/`): `keycloak.rs` (`TokenVerifier`), `workbook.rs` (`WorkbookWriter`, `rust_xlsxwriter`), `mail.rs` (`Mailer`, `lettre`, opportunistic STARTTLS, `AUTH LOGIN`), `slack.rs` (`SlackApi`, `reqwest`, the base URL a setting). Each implements a trait of `domain`; the transport is built when a call is made, never at start (a bad host fails a run, not the start, as in the legacy).
+- **A JVM oracle** is the way to settle what a Java library does on the edge of its input (`oracle-*.jsh` + `jvm-oracle-*.json` in `tests/fixtures/jvm/`, the command in each header): the recipients of the mailer, the signature and form parsing of the Slack callback, the workbook of POI, Quartz's fire times.
 
 ## Standards and naming
 
@@ -104,9 +111,9 @@ chef-rs/
      - the job trigger points (B-01 ran between steps 097 and 098; B-02 ran at step 105);
      - the Slack signature variants per step (a wrong secret at 088, a stale timestamp at 089);
      - the owner unit of every step (exactly one per step; for example B-01's steps 098-100 belong to U-05).
-  3. **The clock is pinned to 2026-12-14** (Europe/Amsterdam). Jobs are called directly through their functions; nothing waits for a cron.
+  3. **The clock is pinned** (Europe/Amsterdam): to 2026-12-14 for a unit's replay, and **every step runs on 2026-12-15 in the full replay** (lead's decision, 2026-12-17: the DECODE steps 130+ were captured on that day after replaying steps 1-129 on it, so what they list of the lunches the recurrent job made is relative to it). Jobs are called directly through their functions; nothing waits for a cron.
   4. **Per-unit acceptance.** A unit is accepted on **its own steps**, whose prerequisite state is either already built or seeded by SQL the brief names. Steps that need a later unit are **deferred** and listed in the brief.
-  5. **Full replay.** All 202 steps run at the end of every wave and at gate 3.
+  5. **Full replay.** `chef-rs/crates/chef/tests/full_replay.rs` runs all 202 steps in one run through the real `chef::app` (the fake Keycloak, the SMTP sink, the signed Slack callbacks, the golden `index.html` as the SPA root) and is part of `verify.sh`. It was written at the end of step 3 (the unit replays judge each unit on its own steps before that).
 - **Extra tests the golden data does not cover:**
   - cron next-fire tables in Europe/Amsterdam, including a DST week, for the default and capture expressions (Quartz numbers days 1 = SUN and allows `?`);
   - JWT edge cases: expired by 1 s, unverified email, `roles` not an array;
@@ -116,8 +123,8 @@ chef-rs/
   - first-login enrolment once lunches exist (R-1-17).
 - **Fakes in process, no network:**
   - Keycloak: the harness mints tokens with a test RSA key and serves the JWKS on port 0;
-  - SMTP: for **parity**, the harness runs a local SMTP sink: a minimal SMTP listener on port 0 inside the `parity` crate (or mailpit where the lead provides one). The real lettre transport sends to it, and the harness compares the same fields as `golden/E-01`: from, to, subject, text, attachment name, MIME type and workbook cells (`parity.md`, Emails row, confirmed at gate 2). A `Mailer` fake that keeps the built message is allowed for unit tests only;
-  - Slack: an axum fake behind the configurable base URL (IMP-1-11).
+  - SMTP: for **parity**, the harness runs a local SMTP sink: a minimal SMTP listener on port 0 inside the `parity` crate (`parity/src/doubles/smtp.rs`, raw tokio, no TLS: only "STARTTLS advertised and refused" is proven, the TLS success path is for the step 4 smoke test). The real lettre transport sends to it, and the harness compares the same fields as `golden/E-01`: from, to, subject, text, attachment name, MIME type and workbook cells (`parity.md`, Emails row, confirmed at gate 2). A `Mailer` fake that keeps the built message is allowed for unit tests only;
+  - Slack: a raw-tokio fake (`parity/src/doubles/slack.rs`, like the other doubles) behind the configurable base URL (IMP-1-11), and three **JVM oracles that run the legacy's own code** (`oracle-slack.jsh`, `oracle-slack-client.jsh`, `oracle-mail.jsh`): the Rust code is tested against what the legacy answers, not against a reading of it.
 - **Defects:** a test that reproduces a kept defect names it (`d_1_21_...`).
 
 ## Building in parallel

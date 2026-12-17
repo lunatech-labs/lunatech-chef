@@ -830,3 +830,40 @@ async fn a_database_failure_is_400_text_on_the_writes_and_500_text_on_the_views(
         text(&get(&t, &t.normal, &p).await, 500, &p);
     }
 }
+
+#[sqlx::test(migrations = false)]
+async fn a_write_that_changes_no_row_is_a_500_empty(pool: PgPool) {
+    let t = running(pool, "att-zero").await;
+    let (o1, _, m1) = base(&t.pool).await;
+    let (normal, _) = login(&t).await;
+    let l = lunch(&t.pool, 1, o1, m1, day(1), normal).await;
+    sqlx::query("CREATE FUNCTION skip_row() RETURNS trigger AS $$ BEGIN RETURN NULL; END $$ LANGUAGE plpgsql")
+        .execute(&t.pool).await.unwrap();
+    for table in ["attendances", "external_attendances"] {
+        let sql = format!(
+            "CREATE TRIGGER skip_row BEFORE INSERT OR UPDATE ON {table} FOR EACH ROW EXECUTE FUNCTION skip_row()"
+        );
+        sqlx::query(sqlx::AssertSqlSafe(sql))
+            .execute(&t.pool)
+            .await
+            .unwrap();
+    }
+    let body = json!({"scheduleUuid": l, "userUuid": normal, "isAttending": true});
+    for (method, path, body) in [
+        ("POST", "/attendances".to_owned(), body),
+        (
+            "PUT",
+            format!("/attendances/{}", att(l)),
+            json!({"isAttending": false}),
+        ),
+        (
+            "PUT",
+            format!("/externalAttendances/{}", guest(l)),
+            json!({"attendancesCount": 4}),
+        ),
+    ] {
+        let r = call(&t, method, &t.normal, &path, &body).await;
+        assert_eq!((r.status, r.body.as_str()), (500, ""), "{method} {path}");
+        assert_eq!(r.content_type, None);
+    }
+}

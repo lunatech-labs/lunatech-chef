@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-# Smoke tests of the Rust service (step 4). READ-ONLY: they never write, so they may be run against
+# Smoke tests of the Rust service (step 4). READ-ONLY: they only issue GET requests (and one unsigned
+# POST to /slack, which must be refused and writes nothing), so they may be run against
 # staging AND right after the production cut-over (runbook/switch.md). Never run them against a
 # system you are not allowed to read. No secret is written to the repository: tokens come from
 # the environment.
 #
 #   BASE_URL=https://staging.example ADMIN_TOKEN=... NORMAL_TOKEN=... ./smoke.sh
+#
+# Expected statuses come from the golden data of the legacy, except the ones marked "(legacy code, not
+# in the golden)" below: those are read from the legacy routing (Application.kt adminOnlyWrites: any
+# signed-in user may read) and were not captured.
 #
 # ADMIN_TOKEN and NORMAL_TOKEN are Keycloak access tokens of an admin and of a normal user (log in
 # to the application and copy the bearer token, or ask the realm for one). Without a token the
@@ -27,28 +32,27 @@ body "$BASE_URL/" | grep -qi '<div id="root">' && echo "PASS  the page is the si
 check "offices need a login" 401 "$(status "$BASE_URL/offices")"
 check "me needs a login" 401 "$(status "$BASE_URL/me")"
 check "reports need a login" 401 "$(status "$BASE_URL/reports?year=2026&month=1")"
-check "the Slack callback refuses an unsigned request" 401 "$(status -X POST -d 'payload={}' "$BASE_URL/slack")"
+check "the Slack callback refuses an unsigned request (legacy code, not in the golden)" 401 "$(status -X POST -d 'payload={}' "$BASE_URL/slack")"
 
 # a normal user
 if [ -n "${NORMAL_TOKEN:-}" ]; then
   A=(-H "Authorization: Bearer $NORMAL_TOKEN")
   check "normal: me" 200 "$(status "${A[@]}" "$BASE_URL/me")"
   check "normal: offices (read)" 200 "$(status "${A[@]}" "$BASE_URL/offices")"
-  check "normal: schedules with attendance" 200 "$(status "${A[@]}" "$BASE_URL/schedulesWithAttendanceInfo")"
+  check "normal: schedules with attendance (not in the golden without parameters)" 200 "$(status "${A[@]}" "$BASE_URL/schedulesWithAttendanceInfo")"
   check "normal: the user list is for admins" 403 "$(status "${A[@]}" "$BASE_URL/users")"
   check "normal: reports are for admins" 403 "$(status "${A[@]}" "$BASE_URL/reports?year=2026&month=1")"
-  check "normal: creating an office is for admins" 403 "$(status "${A[@]}" -X POST -H 'Content-Type: application/json' -d '{"city":"Smoke","country":"ZZ"}' "$BASE_URL/offices")"
 else skipped "normal user checks"; fi
 
 # an admin
 if [ -n "${ADMIN_TOKEN:-}" ]; then
   A=(-H "Authorization: Bearer $ADMIN_TOKEN")
   check "admin: me" 200 "$(status "${A[@]}" "$BASE_URL/me")"
-  check "admin: offices" 200 "$(status "${A[@]}" "$BASE_URL/offices")"
-  check "admin: dishes" 200 "$(status "${A[@]}" "$BASE_URL/dishes")"
+  check "admin: offices (golden: normal only)" 200 "$(status "${A[@]}" "$BASE_URL/offices")"
+  check "admin: dishes (golden: normal only)" 200 "$(status "${A[@]}" "$BASE_URL/dishes")"
   check "admin: menus" 200 "$(status "${A[@]}" "$BASE_URL/menus")"
   check "admin: schedules" 200 "$(status "${A[@]}" "$BASE_URL/schedules")"
-  check "admin: recurrent schedules" 200 "$(status "${A[@]}" "$BASE_URL/recurrentschedules")"
+  check "admin: recurrent schedules (legacy code, not in the golden)" 200 "$(status "${A[@]}" "$BASE_URL/recurrentschedules")"
   check "admin: users" 200 "$(status "${A[@]}" "$BASE_URL/users")"
   check "admin: report without parameters is a 400" 400 "$(status "${A[@]}" "$BASE_URL/reports")"
   # the report: 200, the xlsx content type, and a body that is the base64 of a zip ("PK")

@@ -6,11 +6,13 @@
 
 mod common;
 
-use chef::jobs::recurrent_schedules::run;
+use chef::domain::clock::{AmsterdamClock, Clock};
+use chef::jobs::recurrent_schedules::{run, start};
 use chef::store::recurrent_schedules::get_interval_date;
 use chrono::{Days, NaiveDate};
 use common::*;
 use sqlx::PgPool;
+use std::sync::Arc;
 use uuid::Uuid;
 
 fn id(n: u128) -> Uuid {
@@ -81,7 +83,8 @@ async fn base(pool: &PgPool) -> (Uuid, Uuid, Uuid, Uuid) {
 async fn the_window_is_after_today_up_to_today_plus_seven_and_skips_deleted_rules(pool: PgPool) {
     let t = running(pool, "job-window").await;
     let (o1, _, m1, _) = base(&t.pool).await;
-    let due = |n: u128, d: i64| async move {
+    let mut rules = Vec::new();
+    for (n, d) in [(1u128, -1i64), (2, 0), (3, 1), (4, 7), (5, 8), (6, 3)] {
         let day = if d >= 0 {
             plus(today(), d.unsigned_abs())
         } else {
@@ -89,11 +92,6 @@ async fn the_window_is_after_today_up_to_today_plus_seven_and_skips_deleted_rule
                 .checked_sub_days(Days::new(d.unsigned_abs()))
                 .unwrap()
         };
-        (n, day)
-    };
-    let mut rules = Vec::new();
-    for (n, d) in [(1, -1), (2, 0), (3, 1), (4, 7), (5, 8), (6, 3)] {
-        let (n, day) = due(n, d).await;
         rules.push((n, rule(&t.pool, n, m1, o1, 7, day).await));
     }
     // the sixth is due in the window but deleted
@@ -118,7 +116,7 @@ async fn the_window_is_after_today_up_to_today_plus_seven_and_skips_deleted_rule
 #[sqlx::test(migrations = false)]
 async fn one_run_makes_the_lunch_its_enrolment_its_guest_row_and_moves_the_rule(pool: PgPool) {
     let t = running(pool, "job-run").await;
-    let (o1, o2, m1, m2) = base(&t.pool).await;
+    let (_, o2, _, m2) = base(&t.pool).await;
     let (a, b, gone) = (id(10), id(11), id(12));
     for u in [a, b, gone] {
         seed_person(&t.pool, u).await;
@@ -156,7 +154,6 @@ async fn one_run_makes_the_lunch_its_enrolment_its_guest_row_and_moves_the_rule(
     // the same day again: the rule is out of the window, nothing more
     assert_eq!(run(&t.pool, today()).await.unwrap(), 0);
     assert_eq!(count(&t.pool, "SELECT count(*) FROM schedules").await, 1);
-    let _ = (o1, m1);
 }
 
 #[sqlx::test(migrations = false)]
@@ -204,6 +201,10 @@ async fn a_deleted_menu_or_office_still_makes_its_lunch_d_1_19(pool: PgPool) {
 }
 
 async fn trigger(pool: &PgPool, body: &str, table: &str) {
+    trigger_on(pool, body, table, "INSERT").await;
+}
+
+async fn trigger_on(pool: &PgPool, body: &str, table: &str, event: &str) {
     let create = format!(
         "CREATE FUNCTION jobtrig() RETURNS trigger AS $$ BEGIN {body} END $$ LANGUAGE plpgsql"
     );
@@ -212,7 +213,7 @@ async fn trigger(pool: &PgPool, body: &str, table: &str) {
         .await
         .unwrap();
     let t = format!(
-        "CREATE TRIGGER jobtrig BEFORE INSERT ON {table} FOR EACH ROW EXECUTE FUNCTION jobtrig()"
+        "CREATE TRIGGER jobtrig BEFORE {event} ON {table} FOR EACH ROW EXECUTE FUNCTION jobtrig()"
     );
     sqlx::query(sqlx::AssertSqlSafe(t))
         .execute(pool)
@@ -321,6 +322,48 @@ async fn a_failed_enrolment_leaves_the_lunch_and_the_rule_unmoved_so_the_next_ru
 }
 
 #[sqlx::test(migrations = false)]
+async fn a_failed_guest_row_or_rule_update_ends_the_run_with_the_earlier_writes_kept(pool: PgPool) {
+    let t = running(pool, "job-late-errors").await;
+    let (o1, _, m1, _) = base(&t.pool).await;
+    seed_person(&t.pool, id(10)).await;
+    let r = rule(&t.pool, 1, m1, o1, 7, plus(today(), 2)).await;
+    // the guest row refused: the lunch and its enrolment stay, the rule is not moved
+    trigger(
+        &t.pool,
+        "RAISE EXCEPTION 'refused';",
+        "external_attendances",
+    )
+    .await;
+    assert!(run(&t.pool, today()).await.is_err());
+    assert_eq!(count(&t.pool, "SELECT count(*) FROM schedules").await, 1);
+    assert_eq!(count(&t.pool, "SELECT count(*) FROM attendances").await, 1);
+    assert_eq!(next_date(&t.pool, r).await, plus(today(), 2));
+    sqlx::query("DROP TRIGGER jobtrig ON external_attendances")
+        .execute(&t.pool)
+        .await
+        .unwrap();
+    // the rule update refused: lunch, enrolment and guest row exist, the rule stays
+    sqlx::query("DROP FUNCTION jobtrig()")
+        .execute(&t.pool)
+        .await
+        .unwrap();
+    trigger_on(
+        &t.pool,
+        "RAISE EXCEPTION 'refused';",
+        "recurrent_schedules",
+        "UPDATE",
+    )
+    .await;
+    assert!(run(&t.pool, today()).await.is_err());
+    assert_eq!(count(&t.pool, "SELECT count(*) FROM schedules").await, 2);
+    assert_eq!(
+        count(&t.pool, "SELECT count(*) FROM external_attendances").await,
+        1
+    );
+    assert_eq!(next_date(&t.pool, r).await, plus(today(), 2));
+}
+
+#[sqlx::test(migrations = false)]
 async fn a_next_date_out_of_range_aborts_after_the_lunch_exists_and_no_rules_is_nothing(
     pool: PgPool,
 ) {
@@ -342,9 +385,6 @@ async fn a_next_date_out_of_range_aborts_after_the_lunch_exists_and_no_rules_is_
 async fn the_job_is_scheduled_only_when_enabled_and_an_invalid_cron_refuses_the_start(
     pool: PgPool,
 ) {
-    use chef::domain::clock::{AmsterdamClock, Clock};
-    use chef::jobs::recurrent_schedules::start;
-    use std::sync::Arc;
     let t = running(pool, "job-start").await;
     let clock: Arc<dyn Clock> = Arc::new(AmsterdamClock);
     // off (the default): nothing is scheduled, even with an expression Quartz would refuse
@@ -363,6 +403,9 @@ async fn the_job_is_scheduled_only_when_enabled_and_an_invalid_cron_refuses_the_
     let (o1, _, m1, _) = base(&t.pool).await;
     let in_three_days = clock.today().checked_add_days(Days::new(3)).unwrap();
     let r = rule(&t.pool, 1, m1, o1, 7, in_three_days).await;
+    // due tomorrow + 8 days: in the window of a run that thinks it is tomorrow, never in today's
+    let in_eight_days = clock.today().checked_add_days(Days::new(8)).unwrap();
+    let late = rule(&t.pool, 2, m1, o1, 7, in_eight_days).await;
     let task = start(true, "* * * ? * *", t.pool.clone(), clock)
         .unwrap()
         .unwrap();
@@ -378,13 +421,11 @@ async fn the_job_is_scheduled_only_when_enabled_and_an_invalid_cron_refuses_the_
     task.abort();
     assert!(made, "the scheduled job never made the lunch");
     assert_eq!(count(&t.pool, "SELECT count(*) FROM schedules").await, 1);
+    assert_eq!(next_date(&t.pool, late).await, in_eight_days);
 }
 
 #[sqlx::test(migrations = false)]
 async fn a_failing_run_does_not_stop_the_loop(pool: PgPool) {
-    use chef::domain::clock::{AmsterdamClock, Clock};
-    use chef::jobs::recurrent_schedules::start;
-    use std::sync::Arc;
     let t = running(pool, "job-loop").await;
     let clock: Arc<dyn Clock> = Arc::new(AmsterdamClock);
     let (o1, _, m1, _) = base(&t.pool).await;

@@ -1,6 +1,6 @@
 //! The cron of the jobs: a Quartz expression in Europe/Amsterdam and the loop that fires it
-//! (ADR-002 amendment 2). The legacy's `cronSchedule(expr)` (`RCSchedulerTrigger.kt:27-31`, and
-//! the two other triggers) builds a Quartz `CronExpression` in the JVM zone. Checked against the
+//! (ADR-002 amendment 2). The legacy's `cronSchedule(expr)` (`RCSchedulerTrigger.kt:32-36`; the
+//! two other triggers are built the same way) builds a Quartz `CronExpression` in the JVM zone. Checked against the
 //! legacy's own Quartz in `tests/cron.rs` (`jvm-oracle-cron.json`).
 //!
 //! The loop looks at the clock **once a second** and fires when a fire time has passed since the
@@ -12,10 +12,11 @@ use std::future::Future;
 use std::sync::Arc;
 use std::time::Duration;
 
-use chrono::{DateTime, LocalResult, TimeZone, Utc};
+use chrono::{DateTime, LocalResult, TimeDelta, TimeZone, Utc};
 use chrono_tz::Europe::Amsterdam;
 use croner::Cron;
 use croner::parser::{CronParser, Seconds};
+use tracing::warn;
 
 use crate::domain::clock::Clock;
 
@@ -81,6 +82,8 @@ impl QuartzCron {
     /// instant), so it is asked for local times as if they were UTC, which has no summer time, and
     /// the instants are made here. Checked against Quartz itself in `tests/cron.rs`.
     pub fn next_after(&self, after: DateTime<Utc>) -> Option<DateTime<Utc>> {
+        // an instant too close to chrono's last one cannot be put in a zone: there is no next time
+        after.naive_utc().checked_add_signed(TimeDelta::days(2))?;
         let mut local = Utc.from_utc_datetime(&after.with_timezone(&Amsterdam).naive_local());
         loop {
             local = self.cron.find_next_occurrence(&local, false).ok()?;
@@ -105,6 +108,9 @@ impl Ticker {
     /// knows nothing of the time before the start).
     pub fn new(cron: QuartzCron, now: DateTime<Utc>) -> Ticker {
         let next = cron.next_after(now);
+        if next.is_none() {
+            warn!("The cron expression has no fire time after the start: the job never runs");
+        }
         Ticker { cron, next }
     }
 
@@ -115,6 +121,9 @@ impl Ticker {
         match self.next {
             Some(next) if now >= next => {
                 self.next = self.cron.next_after(now);
+                if self.next.is_none() {
+                    warn!("The cron expression has no fire time left: the job does not run again");
+                }
                 true
             }
             _ => false,

@@ -1,4 +1,4 @@
-//! `RSJob.execute` (`schedulers/recurrentschedules/RSJob.kt:28-67`): the weekly job that turns the
+//! `RSJob.execute` (`schedulers/recurrentschedules/RSJob.kt:27-69`): the weekly job that turns the
 //! recurrent rules due in the coming week into lunches.
 //!
 //! Window (D-1-09): rules whose next date is **strictly after today** and at most today + 7.
@@ -52,7 +52,7 @@ pub async fn run(pool: &Pool, today: NaiveDate) -> Result<usize, StoreError> {
             recurrent_schedules::update(pool, rule.uuid, &moved).await?;
             made += 1;
         } else {
-            error!("Failed to create recurrent schedule for {}", rule.uuid);
+            error!("Failed to create recurrent schedule for {rule:?}");
         }
     }
     Ok(made)

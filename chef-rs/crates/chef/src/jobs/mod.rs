@@ -1,5 +1,5 @@
 //! Scheduled jobs (U-05, U-08, U-09), driven by `croner` and a tokio loop in Europe/Amsterdam
-//! (ADR-002 amendment 2). Empty in U-00a.
+//! (ADR-002 amendment 2): `cron` (the Quartz expression and the loop, shared) and one module per job.
 
 pub mod cron;
 pub mod recurrent_schedules;

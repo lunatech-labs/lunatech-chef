@@ -1,6 +1,6 @@
 //! The Quartz cron of the jobs against the legacy's own Quartz: `jvm-oracle-cron.json` holds what
-//! `quartz-2.5.2` (`CronExpression`, JVM zone Europe/Amsterdam) answers for 75 expressions: whether
-//! it accepts them and the next three fire times after thirteen instants, among them the DST
+//! `quartz-2.5.2` (`CronExpression`, JVM zone Europe/Amsterdam) answers for 76 expressions: whether
+//! it accepts them and the next three fire times after twelve instants, among them the DST
 //! days of 2027. Made by `fixtures/jvm/oracle-cron.jsh`.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)] // test binary: panics are the failure signal
@@ -168,4 +168,41 @@ async fn the_loop_fires_the_job_on_a_one_second_expression() {
     }
     task.abort();
     assert!(fired.load(Ordering::SeqCst) > 0, "the job never fired");
+}
+
+#[tokio::test]
+async fn a_long_run_does_not_delay_the_next_look_at_the_clock() {
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let started = Arc::new(AtomicUsize::new(0));
+    let seen = started.clone();
+    let cron = QuartzCron::parse("* * * ? * *").unwrap();
+    let clock: Arc<dyn chef::domain::clock::Clock> = Arc::new(chef::domain::clock::AmsterdamClock);
+    let task = tokio::spawn(chef::jobs::cron::run_forever(cron, clock, move || {
+        let seen = seen.clone();
+        async move {
+            seen.fetch_add(1, Ordering::SeqCst);
+            // a run that outlasts several looks (Quartz allows runs to overlap)
+            tokio::time::sleep(std::time::Duration::from_secs(30)).await;
+        }
+    }));
+    tokio::time::sleep(std::time::Duration::from_millis(4600)).await;
+    task.abort();
+    // one look a second, a run on its own task: three or four starts in 4.6 s
+    assert!(
+        started.load(Ordering::SeqCst) >= 3,
+        "{}",
+        started.load(Ordering::SeqCst)
+    );
+}
+
+#[test]
+fn an_instant_at_the_end_of_time_has_no_next_fire_time_and_does_not_panic() {
+    let cron = QuartzCron::parse("0 0 1 ? * MON").unwrap();
+    assert_eq!(cron.next_after(DateTime::<Utc>::MAX_UTC), None);
+    // impossible dates and past years: none, without looping for ever
+    for expr in ["0 0 0 30 2 ?", "0 0 0 31 4 ?", "0 0 0 * * ? 1999"] {
+        let c = QuartzCron::parse(expr).unwrap();
+        assert_eq!(c.next_after(at(1_797_249_600)), None, "{expr}");
+    }
 }

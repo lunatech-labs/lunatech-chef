@@ -77,15 +77,18 @@ async fn main() -> ExitCode {
     let port = config.port;
     let clock: Arc<dyn Clock> = Arc::new(AmsterdamClock);
     let recurrent = &config.recurrent_schedules;
-    if let Err(e) = recurrent_schedules::start(
+    let job = match recurrent_schedules::start(
         recurrent.enabled,
         &recurrent.cron,
         pool.clone(),
         clock.clone(),
     ) {
-        error!("Refusing to start: RECURRENT_SCHEDULES_CRON: {e}");
-        return ExitCode::FAILURE;
-    }
+        Ok(handle) => handle,
+        Err(e) => {
+            error!("Refusing to start: RECURRENT_SCHEDULES_CRON: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
     let state = AppState::new(config, pool, clock);
     let listener = match tokio::net::TcpListener::bind(("0.0.0.0", port)).await {
         Ok(l) => l,
@@ -99,6 +102,10 @@ async fn main() -> ExitCode {
         .with_graceful_shutdown(shutdown_signal())
         .await;
     info!("Time to clean up");
+    // the legacy stops Quartz with the JVM; the loop ends here, a run in flight is cut with the runtime
+    if let Some(job) = job {
+        job.abort();
+    }
     if let Err(e) = served {
         error!("Server stopped: {e}");
         return ExitCode::FAILURE;

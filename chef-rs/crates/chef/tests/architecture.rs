@@ -546,6 +546,24 @@ fn http_calls_no_pool_method() {
     );
 }
 
+/// `jobs` reaches the database through `store` functions only, as `http` does: the `store::Pool`
+/// alias lets a job name the pool, not use it.
+#[test]
+fn jobs_call_no_pool_method() {
+    assert_clean(
+        "jobs",
+        &[
+            "begin",
+            "acquire",
+            "execute",
+            "fetch_all",
+            "fetch_one",
+            "fetch_optional",
+        ],
+        "jobs must call store functions, not the pool",
+    );
+}
+
 /// The scanner itself must catch the bypasses a substring match missed.
 #[test]
 fn scanner_catches_known_bypasses() {

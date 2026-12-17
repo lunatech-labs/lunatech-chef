@@ -1754,6 +1754,10 @@
       "next" : [ 1798844400, 1801436400, 1801522800 ]
     } ]
   }, {
+    "expr" : "0 0 0 1 1 ? 2027 2028",
+    "valid" : false,
+    "error" : "ParseException"
+  }, {
     "expr" : "0 0 0 ? * MONDAY",
     "valid" : true,
     "runs" : [ {

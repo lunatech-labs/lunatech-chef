@@ -305,19 +305,20 @@ use parity::replay::{BoxFuture, Hooks, Replay, Selection};
 
 /// Moves the shared clock to noon in Amsterdam on the capture day of the step about to run (the
 /// loop has already set the labels' day from the manifest's ranges), and records the day it set.
-pub struct FollowsTheCaptureDay(
-    pub parity::doubles::clock::SharedClock,
-    pub std::sync::Arc<std::sync::Mutex<Vec<(u32, NaiveDate)>>>,
+pub struct FollowsTheCaptureDay {
+    pub clock: parity::doubles::clock::SharedClock,
+    /// The `(step, day)` pairs the hook set.
+    pub days: std::sync::Arc<std::sync::Mutex<Vec<(u32, NaiveDate)>>>,
     /// Labels to bind before the first step: the state a unit seeds by SQL (a rule whose label is
     /// already bound does not run).
-    pub Vec<(Uuid, String)>,
+    pub binds: Vec<(Uuid, String)>,
     /// The database the jobs of the capture run against (`trigger`): `None` ignores them.
-    pub Option<sqlx::PgPool>,
+    pub pool: Option<sqlx::PgPool>,
     /// Run every step on this day instead of its capture day: the DECODE steps (130+) were
     /// captured on 2026-12-15 "after replaying steps 001-129 on that day", so what they read of
     /// the earlier steps (the dates of the lunches a job made) is relative to that day.
-    pub Option<NaiveDate>,
-);
+    pub run_on: Option<NaiveDate>,
+}
 
 impl Hooks for FollowsTheCaptureDay {
     fn before<'a>(
@@ -326,16 +327,16 @@ impl Hooks for FollowsTheCaptureDay {
         labels: &'a mut Labels,
     ) -> BoxFuture<'a, Result<(), String>> {
         Box::pin(async move {
-            for (uuid, label) in self.2.drain(..) {
+            for (uuid, label) in self.binds.drain(..) {
                 labels.bind(&uuid.to_string(), &label);
             }
-            if let Some(day) = self.4 {
+            if let Some(day) = self.run_on {
                 labels.set_today(day);
             }
-            self.0
+            self.clock
                 .set_instant(chef::domain::clock::FixedClock::on(labels.today()).0);
-            let seen = self.0.instant().map(|t| t.date_naive());
-            if let (Ok(mut days), Some(d)) = (self.1.lock(), seen) {
+            let seen = self.clock.instant().map(|t| t.date_naive());
+            if let (Ok(mut days), Some(d)) = (self.days.lock(), seen) {
                 days.push((step, d));
             }
             Ok(())
@@ -346,11 +347,11 @@ impl Hooks for FollowsTheCaptureDay {
     /// step (nothing waits for a cron). The jobs of units not built yet are ignored.
     fn trigger<'a>(&'a mut self, name: &'a str) -> BoxFuture<'a, Result<(), String>> {
         Box::pin(async move {
-            let (Some(pool), "recurrent-schedules") = (&self.3, name) else {
+            let (Some(pool), "recurrent-schedules") = (&self.pool, name) else {
                 return Ok(());
             };
             let today = self
-                .0
+                .clock
                 .instant()
                 .map(|t| t.with_timezone(&chrono_tz::Europe::Amsterdam).date_naive())
                 .ok_or("the shared clock has no instant")?;
@@ -432,7 +433,13 @@ pub async fn replay_through_app_on(
         binds.push((seed.uuid, seed.label.to_owned()));
     }
     let days = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
-    let mut hooks = FollowsTheCaptureDay(clock, days.clone(), binds, Some(pool.clone()), day);
+    let mut hooks = FollowsTheCaptureDay {
+        clock,
+        days: days.clone(),
+        binds,
+        pool: Some(pool.clone()),
+        run_on: day,
+    };
     let report = Replay::new(
         &sc,
         &m,

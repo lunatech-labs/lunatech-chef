@@ -5,7 +5,7 @@
 //
 // Run from the repository root, after `.modernisation/golden/capture/run-legacy.sh` has built
 // build/install/lunatech-chef, with the legacy toolchain JDK 25 (the same command as `oracle.jsh`):
-//   JDK25=<any JDK 25; jvm-oracle-cron.json was made with 25.0.5.1 and quartz-2.5.2 on 2026-12-18>
+//   JDK25=<any JDK 25; jvm-oracle-cron.json was made with 25.0.5.1 and quartz-2.5.2 on 2026-12-17>
 //   CP=$(sed -n 's/^CLASSPATH=//p' build/install/lunatech-chef/bin/lunatech-chef | sed "s#\$APP_HOME#$PWD/build/install/lunatech-chef#g")
 //   $JDK25/bin/jshell -s -J-Duser.timezone=Europe/Amsterdam -J-Duser.language=en -J-Duser.country=NL \
 //       --class-path "$CP" chef-rs/crates/chef/tests/fixtures/jvm/oracle-cron.jsh \
@@ -38,7 +38,7 @@ String[] exprs = {
     "0 0 1 * * *", "0 0 1 ? * ?", "0 1 ? * MON", "0 0 1 ? * FOO", "60 0 0 * * ?", "0 0 24 * * ?",
     "0 0 0 32 * ?", "0 0 0 ? 13 *", "0 0 0 ? * 8", "0 0 0 ? * 0", "0 0 1 ? ? MON", "", "  ", "0 0 0 1 * ? x",
     "0 0 0 ? * MON#6", "0 0 ? 1 * ?", "0 0 1 5 * 2", "@daily", "0 0 0 1W-2W * ?", "0 0 1 ? * mon", "0 0 0/5 * * ?",
-    "0-5 * * ? * *", "0 0 0 ? * MON,", "0 0 0 1,,2 * ?",
+    "0-5 * * ? * *", "0 0 0 ? * MON,", "0 0 0 1,,2 * ?", "0 0 0 1 1 ? 2027 2028",
     // forms croner's parser treats differently from Quartz's
     "0 0 0 ? * MONDAY", "0 0 0 ? * FRI-MON", "0/10 * * ? * *", "5/10 * * ? * *", "0 0 0 ? * L", "0 0 0 L-3 * ?",
     "0 0 0 1 * ? 1960", "0 0 0 1 * ? 2100", "0 0 0 ? * +MON", "0 0 0 ? * MON-SUN", "0 0 0 1 1 ? 1970",

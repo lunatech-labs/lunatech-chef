@@ -1,5 +1,5 @@
 //! U-07: the report model and the workbook, against the legacy's own `ExcelService` (POI) through
-//! `fixtures/jvm/oracle-weeks.jsh`: the week number of every day of 2020-2031, and for 12 sets of
+//! `fixtures/jvm/oracle-weeks.jsh`: the week number of every day of 2020-2031, and for 13 sets of
 //! rows the sheets and cells the legacy writes. The Rust model (`domain::report`) and the bytes
 //! (`integrations::workbook`, read back with the harness's `dump_xlsx`) must give the same.
 
@@ -103,11 +103,39 @@ fn the_week_of_every_day_of_2020_to_2031_is_the_legacys() {
 fn the_model_is_what_the_legacy_writes_for_every_oracle_case() {
     let o = oracle();
     let cases = o["cases"].as_array().unwrap();
-    assert_eq!(cases.len(), 12);
+    assert_eq!(cases.len(), 13);
     for (i, case) in cases.iter().enumerate() {
         let book = build_workbook(&entries(case));
         assert_eq!(model_cells(&book), oracle_cells(case), "case {i}");
     }
+}
+
+/// Excel's `_xHHHH_` escape, decoded (`dump_xlsx` returns the file's text as it is stored; POI and
+/// the writer both store a carriage return as `_x000D_`).
+fn unescape(s: &str) -> String {
+    let mut out = String::new();
+    let mut rest = s;
+    while let Some(at) = rest.find("_x") {
+        out.push_str(&rest[..at]);
+        let tail = &rest[at..];
+        let code = tail
+            .get(2..6)
+            .filter(|h| h.chars().all(|c| c.is_ascii_hexdigit()) && tail.get(6..7) == Some("_"))
+            .and_then(|h| u32::from_str_radix(h, 16).ok())
+            .and_then(char::from_u32);
+        match code {
+            Some(c) => {
+                out.push(c);
+                rest = &tail[7..];
+            }
+            None => {
+                out.push_str("_x");
+                rest = &tail[2..];
+            }
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 fn dumped(bytes: &[u8]) -> Vec<(String, BTreeMap<String, String>)> {
@@ -121,7 +149,7 @@ fn dumped(bytes: &[u8]) -> Vec<(String, BTreeMap<String, String>)> {
                 .as_object()
                 .unwrap()
                 .iter()
-                .map(|(k, v)| (k.clone(), v.as_str().unwrap().to_owned()))
+                .map(|(k, v)| (k.clone(), unescape(v.as_str().unwrap())))
                 .collect();
             (s["sheet"].as_str().unwrap().to_owned(), cells)
         })
@@ -219,17 +247,60 @@ fn an_empty_report_is_one_sheet_without_a_cell() {
 }
 
 #[test]
-fn control_characters_in_a_name_do_not_stop_the_workbook() {
-    let rows = vec![AttendeeReportEntry {
+fn control_characters_and_markup_in_a_name_are_written_and_read_back() {
+    let name = |n: &str| AttendeeReportEntry {
         date: day("2026-12-15"),
-        name: "a\u{1}b\tc\nd".into(),
+        name: n.into(),
         city: "Rotterdam".into(),
         external_attendees: 0,
-    }];
+    };
+    // one block per name would need several cities: one city, names under each other
+    let rows: Vec<_> = [
+        "a\u{1}b",
+        "c\td",
+        "e\nf",
+        "g\rh",
+        "_x0041_",
+        " lead",
+        "trail ",
+        "A & <B> \"q\"",
+    ]
+    .iter()
+    .map(|n| name(n))
+    .collect();
     let bytes = XlsxWriter.write(&build_workbook(&rows)).unwrap();
-    let cells = dumped(&bytes);
-    assert_eq!(cells.len(), 1);
-    assert!(cells[0].1.contains_key("A5"));
+    let cells = &dumped(&bytes)[0].1;
+    // not the legacy's reading: POI gives `?` for the raw control character and `A` for a literal
+    // `_x0041_` (accepted differences, listed in the report); here both come back as written
+    for (i, want) in [
+        "a\u{1}b",
+        "c\td",
+        "e\nf",
+        "g\rh",
+        "_x0041_",
+        " lead",
+        "trail ",
+        "A & <B> \"q\"",
+    ]
+    .iter()
+    .enumerate()
+    {
+        let at = format!("A{}", i + 5);
+        assert_eq!(cells[&at], *want, "{at}");
+    }
+}
+
+#[test]
+fn the_writers_own_failure_carries_its_message() {
+    use chef::domain::report::Sheet;
+    let book = Workbook {
+        sheets: vec![Sheet {
+            name: "x".repeat(32), // a sheet name is 31 characters at most
+            cells: vec![],
+        }],
+    };
+    let e = XlsxWriter.write(&book).unwrap_err();
+    assert!(!e.0.is_empty(), "{e:?}");
 }
 
 #[test]

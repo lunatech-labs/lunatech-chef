@@ -50,6 +50,10 @@ Object[][][] sets = {
       {"2026-12-15","k","C11",0}, {"2026-12-15","l","C12",0}, {"2026-12-15","m","C13",0}, {"2026-12-15","n","C14",0}, {"2026-12-15","o","C15",0} },
     { {"2026-12-15","a","Rotterdam",-1}, {"2026-12-15","b","Rotterdam",0} },
     { {"2026-12-15","a","Rotterdam",1}, {"2026-12-15","a","Rotterdam",2}, {"2026-12-15","b","Rotterdam",1}, {"2026-12-15","b","Rotterdam",2} },
+    // tab, newline, carriage return and markup in names (read back decoded: `_xHHHH_`). A raw control
+    // character or a literal `_x0041_` is NOT here: POI reads the first back as `?` and the second as `A`.
+    { {"2026-12-15","c\td","Rotterdam",0}, {"2026-12-15","e\nf","Rotterdam",0}, {"2026-12-15","g\rh","Rotterdam",0},
+      {"2026-12-15"," lead","Rotterdam",0}, {"2026-12-15","trail ","Rotterdam",0}, {"2026-12-15","A & <B> \"q\"","Rotterdam",0} },
 };
 ArrayNode cases = root.putArray("cases");
 for (Object[][] rows : sets) {

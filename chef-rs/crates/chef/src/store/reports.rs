@@ -6,6 +6,7 @@ use sqlx::PgPool;
 use super::StoreError;
 use crate::domain::report::AttendeeReportEntry;
 
+/// `country` is selected and never read: `DISTINCT` and `ORDER BY` of the legacy use it.
 /// The columns read, by name; every one but the date can be NULL through a left join.
 #[derive(sqlx::FromRow)]
 struct ReportRow {

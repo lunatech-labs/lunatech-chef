@@ -4857,5 +4857,29 @@
         "C3" : true
       }
     } ]
+  }, {
+    "rows" : [ [ "2026-12-15", "c\td", "Rotterdam", 0 ], [ "2026-12-15", "e\nf", "Rotterdam", 0 ], [ "2026-12-15", "g\rh", "Rotterdam", 0 ], [ "2026-12-15", " lead", "Rotterdam", 0 ], [ "2026-12-15", "trail ", "Rotterdam", 0 ], [ "2026-12-15", "A & <B> \"q\"", "Rotterdam", 0 ] ],
+    "sheets" : [ {
+      "name" : "Week 51",
+      "cells" : {
+        "A1" : "Week number:",
+        "B1" : "51",
+        "A3" : "Rotterdam (2026-12-15): 6 internal attendees",
+        "B3" : "Rotterdam (2026-12-15): 0 external attendees",
+        "C3" : "Total: 6",
+        "A5" : "c\td",
+        "A6" : "e\nf",
+        "A7" : "g\rh",
+        "A8" : " lead",
+        "A9" : "trail ",
+        "A10" : "A & <B> \"q\""
+      },
+      "bold" : {
+        "A1" : true,
+        "A3" : true,
+        "B3" : true,
+        "C3" : true
+      }
+    } ]
   } ]
 }

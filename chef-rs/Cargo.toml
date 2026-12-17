@@ -41,6 +41,6 @@ regex = { version = "=1.13.2", default-features = false, features = ["std", "uni
 # Slack request signatures (ADR-002): pinned here by the harness first (U-00b1b); the service uses them in U-09.
 hmac = "=0.13.0"
 sha2 = "=0.11.3"
-# The workbook dump of the parity harness (U-00b2): harness only (ADR-002). zip without its C-library defaults.
+# The workbook dump of the parity harness (U-00b2), and, since U-07, `rust_xlsxwriter`'s own dependency in the service (it adds the `deflate-zopfli` feature; pure Rust, no C library). zip without its C-library defaults.
 zip = { version = "=9.9.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 quick-xml = "=0.42.0"

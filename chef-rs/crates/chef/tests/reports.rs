@@ -524,3 +524,23 @@ async fn a_writer_failure_is_a_400_with_its_message_as_text(pool: PgPool) {
     let r = report(&t, "?year=2026&month=12").await;
     assert_eq!((r.status, r.body.as_str()), (400, "no workbook today"),);
 }
+
+#[sqlx::test(migrations = false)]
+async fn names_are_written_as_they_are_stored(pool: PgPool) {
+    let t = running(pool, "rep-names").await;
+    base(&t).await;
+    let rot = office(&t.pool, 20, "Rotterdam", false).await;
+    let l = lunch(&t.pool, 30, rot, "2026-12-15", false).await;
+    let stored = [" lead", "trail ", "A & <B>", "Éloïse \u{1F600}"];
+    for (n, name) in stored.iter().enumerate() {
+        let u = user(&t.pool, 10 + n as u128, name, false).await;
+        attend(&t.pool, 40 + n as u128, l, u, Some(true), false).await;
+    }
+    let s = sheets(&report(&t, "?year=2026&month=12").await);
+    // the database orders the names: it is the legacy's `ORDER BY name`
+    let mut shown: Vec<&str> = (5..9).map(|r| cell(&s, 0, &format!("A{r}"))).collect();
+    shown.sort_unstable();
+    let mut want = stored.to_vec();
+    want.sort_unstable();
+    assert_eq!(shown, want);
+}

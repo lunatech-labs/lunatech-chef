@@ -48,11 +48,13 @@ pub fn month_window(year: i32, month: i32) -> Result<Option<(NaiveDate, NaiveDat
     if year == MAX_YEAR && month == 12 {
         return Err(bad_year(i64::from(year) + 1));
     }
-    let first = NaiveDate::from_ymd_opt(year, month as u32, 1);
-    let next = if month == 12 {
+    // the month is 1..=12 here
+    let m = u32::try_from(month).unwrap_or(0);
+    let first = NaiveDate::from_ymd_opt(year, m, 1);
+    let next = if m == 12 {
         NaiveDate::from_ymd_opt(year.saturating_add(1), 1, 1)
     } else {
-        NaiveDate::from_ymd_opt(year, month as u32 + 1, 1)
+        NaiveDate::from_ymd_opt(year, m + 1, 1)
     };
     Ok(first.zip(next).and_then(|(f, n)| Some((f, n.pred_opt()?))))
 }
@@ -153,9 +155,12 @@ fn week_sheet(week: u32, rows: &[&AttendeeReportEntry]) -> Sheet {
     }
     blocks.sort_by(|a, b| java_str_cmp(a.0.0, b.0.0).then(a.0.1.cmp(&b.0.1)));
     for (index, ((city, date), members)) in blocks.iter().enumerate() {
-        let col = index as u16 * COLUMNS_PER_CITY;
+        // a column past the workbook's limit is the writer's error (the legacy's POI throws as well)
+        let col = u16::try_from(index)
+            .unwrap_or(u16::MAX)
+            .saturating_mul(COLUMNS_PER_CITY);
         let guests = members.first().map_or(0, |m| m.external_attendees);
-        let internal = members.len() as i64;
+        let internal = i64::try_from(members.len()).unwrap_or(i64::MAX);
         let label = format!("{city} ({})", JavaLocalDate::from(*date));
         cells.push(cell(
             BLOCK_ROW,
@@ -165,19 +170,19 @@ fn week_sheet(week: u32, rows: &[&AttendeeReportEntry]) -> Sheet {
         ));
         cells.push(cell(
             BLOCK_ROW,
-            col + 1,
+            col.saturating_add(1),
             format!("{label}: {guests} external attendees"),
             true,
         ));
         cells.push(cell(
             BLOCK_ROW,
-            col + 2,
-            format!("Total: {}", internal + i64::from(guests)),
+            col.saturating_add(2),
+            format!("Total: {}", internal.saturating_add(i64::from(guests))),
             true,
         ));
         for (i, member) in members.iter().enumerate() {
             cells.push(cell(
-                USER_DATA_ROW + i as u32,
+                USER_DATA_ROW.saturating_add(u32::try_from(i).unwrap_or(u32::MAX)),
                 col,
                 member.name.clone(),
                 false,

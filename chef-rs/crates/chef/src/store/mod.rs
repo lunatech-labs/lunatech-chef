@@ -18,6 +18,9 @@ use sqlx::postgres::{PgConnectOptions, PgPool, PgPoolOptions, PgSslMode};
 
 use crate::config::DatabaseConfig;
 
+/// The connection pool, under a name `jobs` may use (it never names `sqlx`, see `tests/architecture.rs`).
+pub type Pool = PgPool;
+
 /// A failed database operation, as `http` sees it: the message only (the legacy turns every
 /// exception into a status and its message; `http` never names `sqlx`, see `tests/architecture.rs`).
 #[derive(Debug, Clone, PartialEq, Eq)]

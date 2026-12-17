@@ -9,16 +9,15 @@
 //! "Today" is an argument: the caller holds the clock.
 
 use chrono::{Days, NaiveDate};
-use sqlx::PgPool;
 use tracing::{error, info};
 use uuid::Uuid;
 
 use crate::domain::requests::{NewSchedule, UpdatedRecurrentSchedule};
-use crate::store::{StoreError, recurrent_schedules, schedules};
+use crate::store::{Pool, StoreError, recurrent_schedules, schedules};
 
 /// One run; the number of lunches made (what the legacy's log reports as found is the number of
 /// rules in the window). An error is what the JVM's uncaught exception is: the run is over.
-pub async fn run(pool: &PgPool, today: NaiveDate) -> Result<usize, StoreError> {
+pub async fn run(pool: &Pool, today: NaiveDate) -> Result<usize, StoreError> {
     info!("Starting job that updates recurrent schedules.");
     let in_a_week = today
         .checked_add_days(Days::new(7))

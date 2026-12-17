@@ -20,7 +20,7 @@ Specialised in step 2 (2026-12-14) from ADR-002 (with amendments 1 and 2) and `.
 - **Approved crates:**
   - service (ADR-002): `tokio`, `axum`, `sqlx` (postgres), `serde`, `serde_json`, `jsonwebtoken`, `reqwest`, `rust_xlsxwriter`, `lettre`, `croner`, `hmac`, `sha2`, `chrono`, `chrono-tz`, `tracing`;
   - service (amendment 1): `uuid`, `base64`, `tower-http` (static files and the SPA only; CORS is custom), `tracing-subscriber`;
-  - amendment 2: `croner` replaces `tokio-cron-scheduler`, which is withdrawn; amendment 3 (proposed at gate 3): `serde_urlencoded` is not used (the forms are parsed and written by hand, pinned by oracles);
+  - amendment 2: `croner` replaces `tokio-cron-scheduler`, which is withdrawn; amendment 3 (accepted at gate 3): `serde_urlencoded` is not used (the forms are parsed and written by hand, pinned by oracles);
   - harness only: `regex`, `zip`, `quick-xml`.
 
   TLS is rustls everywhere, with **one crypto provider, aws-lc-rs**:

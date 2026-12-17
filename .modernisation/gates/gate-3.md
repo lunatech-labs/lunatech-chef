@@ -67,7 +67,14 @@ The lead chose *adjust* (below). Done on `shared/gate-3`, commit "Gate 3: adjust
 
 ## Decision
 
-- **Options offered:** continue / adjust / stop
-- **Chosen by:** Matheo Brise, lead and client decider, chose *adjust* (stated in chat: "Ajuster")
+- **Options offered:** continue / adjust / stop. First presentation: **adjust**, chosen by Matheo Brise (stated in chat, 2026-12-17); the adjustments were made and the CI ran (pull request #982, success). Second presentation: **continue**.
+- **Chosen by:** **Matheo Brise (client decider and Lunatech lead)**, as stated in chat ("oui idem", after being asked for the name and role: same formula as gates 1 and 2).
 - **Date:** 2026-12-17
-- **Conditions or adjustments:** the three items above (the CI run once on GitHub, the context pack, the registers). The step stays open until the gate is presented again and signed. For the second presentation: the result of `chef-rs verify` on the pull request of this gate, and the signatory's statement of each accepted gap (criterion 2, the independence gaps, the accepted differences of point 6, the open questions of point 8).
+- **Gaps accepted by the signatory, each stated in chat on 2026-12-17:**
+  1. Criterion 2: 0 of 18 units accepted by a human other than the owner (the agents and tests reviewed each one; the owner accepted). Same gap as gate 2.
+  2. All seats held by one person: Lunatech lead, client decider, business expert and operations (RK-1-08); the signing decider accepted the same work as its owner.
+  3. The accepted differences listed in point 6 of "Gaps and risks" (the unit reports), including that **the mail's TLS success path is not run** (it is for the step 4 smoke test against MailPace).
+  4. **ADR-002 amendment 3** (the form written by hand, the crates and pins actually used, `zip` in the service): **accepted**.
+  5. Not asked again, already accepted in writing at gate 1 or listed in the report: golden coverage of 20 of 45 interfaces by a dataset of their own, `main.rs` without a test, the accepted differences of gate 2.
+- **Left open on purpose, accepted as open by the signatory:** **Q-1-05** (which jobs are enabled in production, the crons, `EMAIL_RECIPIENTS`; the ADR-003 cut-over window must be re-derived from it) and **Q-1-11** (Slack token type, scopes, workspace size; D-1-15). They block the **go/no-go of step 4**, not this gate. **Q-1-14 was answered** (RS256, RSA 2048 bits, 2026-12-17).
+- **Conditions:** Q-1-05 and Q-1-11 are answered before the go/no-go of step 4; the mail's TLS path and the CA bundle of the target image are checked in the step 4 smoke test.

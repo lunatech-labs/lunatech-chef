@@ -93,21 +93,15 @@ async fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    // `Application.kt:156-163`: the monthly report job, only when enabled; the mailer is built at
-    // start like the legacy's `MailerConfig` (`Application.kt:105`)
+    // `Application.kt:156-165`: the monthly report job, only when enabled; the mailer is built at
+    // start from `MailerConfig` (`Application.kt:105`); nothing is connected before a run sends
     let monthly = &config.monthly_reports;
-    let mailer = match SmtpMailer::new(
+    let mailer = Arc::new(SmtpMailer::new(
         &config.mailer.host,
         config.mailer.port,
         &config.mailer.user,
         &config.mailer.password,
-    ) {
-        Ok(m) => Arc::new(m),
-        Err(e) => {
-            error!("Refusing to start: the mailer: {e}");
-            return ExitCode::FAILURE;
-        }
-    };
+    ));
     let writer: Arc<dyn WorkbookWriter> = Arc::new(XlsxWriter);
     let report_job = match monthly_report::start(
         monthly.enabled,

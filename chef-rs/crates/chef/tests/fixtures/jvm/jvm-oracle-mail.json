@@ -377,6 +377,196 @@
     "sent" : true,
     "rcpt" : [ "RCPT TO:<a@x.y>", "RCPT TO:<b@x.y>" ],
     "toHeader" : "To: Lunatech Chef Reports <a@x.y>, Lunatech Chef Reports <b@x.y>"
+  }, {
+    "to" : "\"Smith <Boss>\" <a@x.y>",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@x.y>"
+  }, {
+    "to" : "\"a\\\"b\"@x.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<\"a\\\"b\"@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <\"a\\\"b\"@x.y>"
+  }, {
+    "to" : "\"a,b\"@x.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<\"a,b\"@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <\"a,b\"@x.y>"
+  }, {
+    "to" : "a(comment)@x.y",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a",
+    "connected" : 0
+  }, {
+    "to" : "a@x.y(c)",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@x.y>"
+  }, {
+    "to" : "(c)a@x.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@x.y>"
+  }, {
+    "to" : "\"a@x.y\"",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: \"a@x.y\"",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: \"a@x.y\"",
+    "connected" : 0
+  }, {
+    "to" : "\"a@x.y,b@x.y",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: \"a@x.y",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: \"a@x.y",
+    "connected" : 0
+  }, {
+    "to" : "a@x.y,\"b@x.y,c@x.y",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: \"b@x.y",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: \"b@x.y",
+    "connected" : 0
+  }, {
+    "to" : "a.\"b\".c@x.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a.\"b\".c@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a.\"b\".c@x.y>"
+  }, {
+    "to" : "G: a@x.y, b@x.y;",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: G: a@x.y",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: G: a@x.y",
+    "connected" : 0
+  }, {
+    "to" : "<@r:a@x.y>",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: @r:a@x.y",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: @r:a@x.y",
+    "connected" : 0
+  }, {
+    "to" : "a@[IPv6:::1]",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a@[IPv6:::1]",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a@[IPv6:::1]",
+    "connected" : 0
+  }, {
+    "to" : "a@xn--nx.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@xn--nx.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@xn--nx.y>"
+  }, {
+    "to" : "a@x.y-z",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@x.y-z>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@x.y-z>"
+  }, {
+    "to" : "a@x.1",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a@x.1",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a@x.1",
+    "connected" : 0
+  }, {
+    "to" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.y",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.y",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.y",
+    "connected" : 0
+  }, {
+    "to" : "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.y",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.y",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.y",
+    "connected" : 0
+  }, {
+    "to" : "a b@x.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a(b@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <aâ¨b@x.y>"
+  }, {
+    "to" : "a\u000Bb@x.y",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a\u000Bb@x.y",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a\u000Bb@x.y",
+    "connected" : 0
+  }, {
+    "to" : "a　b@x.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a\u0000b@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <aãb@x.y>"
+  }, {
+    "to" : "a@x.y\u000Bb@x.y",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a@x.y\u000Bb@x.y",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a@x.y\u000Bb@x.y",
+    "connected" : 0
+  }, {
+    "to" : "\"a b\" <a@x.y>",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@x.y>"
+  }, {
+    "to" : "Ann <a@x.y> (x)",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@x.y>"
+  }, {
+    "to" : "<a@x.y> Ann",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@x.y>"
+  }, {
+    "to" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.y>"
+  }, {
+    "to" : "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.y>"
+  }, {
+    "to" : "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.y",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.y",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.y",
+    "connected" : 0
+  }, {
+    "to" : "\"a\\\\b\"@x.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<\"a\\\\b\"@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <\"a\\\\b\"@x.y>"
+  }, {
+    "to" : "a@x.y (c) (d)",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@x.y>"
+  }, {
+    "to" : "(c (d)) a@x.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@x.y>"
+  }, {
+    "to" : "a@x.y,\"b c\" <b@x.y>",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@x.y>", "RCPT TO:<b@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@x.y>, Lunatech Chef Reports <b@x.y>"
+  }, {
+    "to" : "\"a\" <a@x.y>, \"b\"@x.y",
+    "sent" : true,
+    "rcpt" : [ "RCPT TO:<a@x.y>", "RCPT TO:<\"b\"@x.y>" ],
+    "toHeader" : "To: Lunatech Chef Reports <a@x.y>, Lunatech Chef Reports <\"b\"@x.y>"
+  }, {
+    "to" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.y",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.y",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.y",
+    "connected" : 0
+  }, {
+    "to" : ">a@x.y<",
+    "sent" : false,
+    "error" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: >a@x.y<",
+    "root" : "org.simplejavamail.mailer.MailInvalidAddressException: Invalid TO address: >a@x.y<",
+    "connected" : 0
   } ],
   "transport" : {
     "starttls_not_advertised" : {

@@ -346,8 +346,7 @@ impl MonthlyMail {
         let sink = parity::doubles::smtp::SmtpSink::start().await.unwrap();
         let (host, port) = sink.addr.split_once(':').unwrap();
         let mailer =
-            chef::integrations::mail::SmtpMailer::new(host, port.parse().unwrap(), "key", "key")
-                .unwrap();
+            chef::integrations::mail::SmtpMailer::new(host, port.parse().unwrap(), "key", "key");
         MonthlyMail {
             sink,
             mailer,

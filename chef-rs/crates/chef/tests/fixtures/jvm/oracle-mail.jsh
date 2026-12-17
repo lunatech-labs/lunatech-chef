@@ -63,7 +63,13 @@ String[] tos = {
     "<a@x.y", "a@x.y>", "\"a b\"@x.y", "a+tag@x.y", "a.b@x-y.z", "a@x_y.z", "a@x.y.", "a@-x.y", "a@x..y", ".a@x.y", "a.@x.y",
     "a@x.y,b@x", "a@1.2.3.4", "a@x.c", "a@x.yz", "a@localhost", "@x.y", "a@", "a", "a@x.y;b@x.y,c@x.y", "a@x.y , b@x.y ; c@x.y",
     "\"a\"@x.y", "a\\@x.y", "a!#$%&'*+/=?^_`{|}~-@x.y", "a@ünï.nl", "a@x.y\n", "\na@x.y", "a@x.y,\nb@x.y", "Name a@x.y",
-    "a@x.y Name", "Ann <a@x.y>, Bob <b@x.y>", "Ann <a@x.y>; Bob <b@x.y>", "a@x.y<b@x.y>", "<a@x.y><b@x.y>", "a@x.y,<b@x.y>"
+    "a@x.y Name", "Ann <a@x.y>, Bob <b@x.y>", "Ann <a@x.y>; Bob <b@x.y>", "a@x.y<b@x.y>", "<a@x.y><b@x.y>", "a@x.y,<b@x.y>",
+    "\"Smith <Boss>\" <a@x.y>", "\"a\\\"b\"@x.y", "\"a,b\"@x.y", "a(comment)@x.y", "a@x.y(c)", "(c)a@x.y", "\"a@x.y\"", "\"a@x.y,b@x.y",
+    "a@x.y,\"b@x.y,c@x.y", "a.\"b\".c@x.y", "G: a@x.y, b@x.y;", "<@r:a@x.y>", "a@[IPv6:::1]", "a@xn--nx.y", "a@x.y-z", "a@x.1",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.y",
+    "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.y", "a" + (char) 0x2028 + "b@x.y", "a" + (char) 0x0b + "b@x.y", "a" + (char) 0x3000 + "b@x.y",
+    "a@x.y" + (char) 0x0b + "b@x.y", "\"a b\" <a@x.y>", "Ann <a@x.y> (x)", "<a@x.y> Ann",
+    "a".repeat(64) + "@x.y", "a@" + "b".repeat(63) + ".y", "a@" + "b".repeat(64) + ".y", "\"a\\\\b\"@x.y", "a@x.y (c) (d)", "(c (d)) a@x.y", "a@x.y,\"b c\" <b@x.y>", "\"a\" <a@x.y>, \"b\"@x.y", "a".repeat(65) + "@x.y", ">a@x.y<"
 };
 ArrayNode cases = root.putArray("recipients");
 for (String to : tos) {

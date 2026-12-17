@@ -19,7 +19,7 @@ use std::pin::Pin;
 
 /// The async trait shape of the whole project (`async-trait` is not an approved crate).
 /// A trait method returns `BoxFuture<'_, T>`, and the implementation is held as
-/// `Arc<dyn Trait + Send + Sync>` in the application state.
+/// `Arc<dyn Trait + Send + Sync>` by whoever uses it (the application state for a route, the job for a job).
 /// `TokenVerifier` (U-00c), `Mailer` (U-08) and `SlackApi` (U-09) copy this shape.
 pub type BoxFuture<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
 

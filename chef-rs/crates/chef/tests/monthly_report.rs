@@ -218,8 +218,10 @@ async fn the_job_is_scheduled_only_when_enabled_and_runs_on_the_clocks_day(pool:
     assert!(go(true, "0 0 2 1 * *").is_err());
     assert!(go(true, "").is_err());
     // on with the default: scheduled, and nothing is sent in the next second
-    go(true, "0 0 2 1 * ?").unwrap().unwrap().abort();
+    let idle = go(true, "0 0 2 1 * ?").unwrap().unwrap();
+    tokio::time::sleep(std::time::Duration::from_millis(1500)).await;
     assert!(keeper.mails.lock().unwrap().is_empty());
+    idle.abort();
     // on with an expression that fires every second: a mail per second, of the real previous month
     let task = go(true, "* * * ? * *").unwrap().unwrap();
     let mut sent = false;

@@ -1,6 +1,6 @@
 //! U-08: the monthly mail, against the legacy's own mailer (`fixtures/jvm/oracle-mail.jsh`, which
 //! ran simple-java-mail on the legacy install against a recording server): how `EMAIL_RECIPIENTS`
-//! is read for 70 strings, and what the SMTP session looks like (no STARTTLS offered: plain and
+//! is read for 105 strings, and what the SMTP session looks like (no STARTTLS offered: plain and
 //! `AUTH LOGIN`; STARTTLS offered and refused: the send fails). The real `SmtpMailer` is run
 //! against a recording server of the same shape.
 
@@ -23,6 +23,8 @@ fn oracle() -> Value {
 }
 
 /// The bare address of an oracle line `RCPT TO:<a@x.y>`.
+const REFUSED_BY_LETTRE: &str = "a.\"b\".c@x.y";
+
 fn rcpt_address(line: &str) -> &str {
     line.strip_prefix("RCPT TO:<")
         .and_then(|l| l.strip_suffix('>'))
@@ -33,11 +35,14 @@ fn rcpt_address(line: &str) -> &str {
 fn recipients_are_read_as_the_legacys_mailer_reads_them_for_every_oracle_string() {
     let o = oracle();
     let cases = o["recipients"].as_array().unwrap();
-    assert_eq!(cases.len(), 70);
+    assert_eq!(cases.len(), 105);
     for c in cases {
         let to = c["to"].as_str().unwrap();
         let got = parse_recipients(to);
-        if c["sent"].as_bool().unwrap() {
+        if c["sent"].as_bool().unwrap() && !to.is_ascii() {
+            // the oracle's server read the UTF-8 wire as Latin-1: only the verdict is compared
+            assert!(got.is_ok(), "{to:?}");
+        } else if c["sent"].as_bool().unwrap() {
             let want: Vec<&str> = c["rcpt"]
                 .as_array()
                 .unwrap()
@@ -243,7 +248,7 @@ async fn record(script: Script) -> Recorder {
 
 fn mailer(addr: &str) -> SmtpMailer {
     let (host, port) = addr.split_once(':').unwrap();
-    SmtpMailer::new(host, port.parse().unwrap(), "user", "pass").unwrap()
+    SmtpMailer::new(host, port.parse().unwrap(), "user", "pass")
 }
 
 fn settings(to: &str) -> MailSettings {
@@ -349,6 +354,7 @@ async fn every_failure_of_the_session_is_an_error_and_nothing_is_delivered() {
 #[tokio::test]
 async fn the_recipients_of_every_sent_oracle_case_reach_the_server_in_order_under_one_name() {
     let o = oracle();
+    let mut refused: Vec<String> = Vec::new();
     for c in o["recipients"].as_array().unwrap() {
         let to = c["to"].as_str().unwrap();
         // a non-ASCII address is the accepted difference tested below
@@ -356,7 +362,10 @@ async fn the_recipients_of_every_sent_oracle_case_reach_the_server_in_order_unde
             continue;
         }
         let rec = record(Script::PLAIN).await;
-        mailer(&rec.addr).send(&mail(to)).await.unwrap();
+        if mailer(&rec.addr).send(&mail(to)).await.is_err() {
+            refused.push(to.to_owned());
+            continue;
+        }
         let rcpt: Vec<String> = rec
             .commands()
             .into_iter()
@@ -384,6 +393,9 @@ async fn the_recipients_of_every_sent_oracle_case_reach_the_server_in_order_unde
             "{to:?}: {to_line}"
         );
     }
+    // the accepted difference: an address `lettre` cannot carry (a quoted part among dot-atoms)
+    // fails the send where the legacy delivered it
+    assert_eq!(refused, [REFUSED_BY_LETTRE], "{refused:?}");
 }
 
 #[tokio::test]
@@ -398,7 +410,13 @@ async fn the_message_has_the_fields_of_the_legacys() {
         "{data}"
     );
     assert!(data.contains("Content-Type: multipart/mixed"), "{data}");
-    assert!(data.contains("report.xlsx"), "{data}");
+    assert!(
+        data.contains("To: \"Lunatech Chef Reports\" <a@x.y>"),
+        "{data}"
+    );
+    assert!(data.contains("filename=\"report.xlsx\""), "{data}");
+    // the attachment is the bytes given, as they are (7bit here: "PK" and two control bytes)
+    assert!(data.contains("\nPK\u{3}\u{4}\n"), "{data:?}");
     assert!(data.contains("application/vnd.ms-excel"), "{data}");
     assert!(
         data.contains(
@@ -413,9 +431,12 @@ async fn the_message_has_the_fields_of_the_legacys() {
 /// SMTPUTF8, and the mail fails loudly. No recipient of `EMAIL_RECIPIENTS` is known to have any.
 #[tokio::test]
 async fn a_non_ascii_recipient_fails_the_send_where_the_legacy_sent() {
-    let rec = record(Script::PLAIN).await;
-    let m = mail("\u{fc}n\u{ef}@x.y");
-    assert_eq!(m.to, ["\u{fc}n\u{ef}@x.y"]);
-    assert!(mailer(&rec.addr).send(&m).await.is_err());
-    assert!(rec.data.lock().unwrap().is_empty());
+    // the three non-ASCII strings of the oracle: the legacy sent all of them
+    for to in ["\u{fc}n\u{ef}@x.y", "\u{a0}a@x.y", "a@\u{fc}n\u{ef}.nl"] {
+        let rec = record(Script::PLAIN).await;
+        let m = mail(to);
+        assert_eq!(m.to, [to]);
+        assert!(mailer(&rec.addr).send(&m).await.is_err(), "{to:?}");
+        assert!(rec.data.lock().unwrap().is_empty());
+    }
 }

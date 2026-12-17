@@ -82,53 +82,114 @@ fn java_trim(s: &str) -> &str {
     s.trim_matches(|c: char| c <= ' ')
 }
 
-/// Splits at `,` and `;` outside double quotes.
-fn items(list: &str) -> Vec<&str> {
-    let (mut out, mut start, mut quoted, mut escaped) = (Vec::new(), 0, false, false);
-    for (i, c) in list.char_indices() {
+/// The byte index of the `"` that closes the quote opened at `open` (a backslash escapes the next
+/// char); `None` when it is never closed: the legacy then reads the quote as an ordinary char.
+fn quote_end(s: &str, open: usize) -> Option<usize> {
+    let mut escaped = false;
+    for (i, c) in s[open + 1..].char_indices() {
         match c {
             _ if escaped => escaped = false,
-            '\\' if quoted => escaped = true,
-            '"' => quoted = !quoted,
-            ',' | ';' if !quoted => {
-                out.push(&list[start..i]);
-                start = i + 1;
-            }
+            '\\' => escaped = true,
+            '"' => return Some(open + 1 + i),
             _ => {}
+        }
+    }
+    None
+}
+
+/// The chars of `s` that are not inside a closed quoted string (the quotes included).
+fn unquoted(s: &str) -> Vec<(usize, char)> {
+    let (mut out, mut skip_to) = (Vec::new(), None);
+    for (i, c) in s.char_indices() {
+        if skip_to.is_some_and(|end| i <= end) {
+            continue;
+        }
+        skip_to = None;
+        if c == '"'
+            && let Some(end) = quote_end(s, i)
+        {
+            skip_to = Some(end);
+            continue;
+        }
+        out.push((i, c));
+    }
+    out
+}
+
+/// Splits at `,` and `;` outside closed double quotes.
+fn items(list: &str) -> Vec<&str> {
+    let (mut out, mut start) = (Vec::new(), 0);
+    for (i, c) in unquoted(list) {
+        if c == ',' || c == ';' {
+            out.push(&list[start..i]);
+            start = i + 1;
         }
     }
     out.push(&list[start..]);
     out
 }
 
-/// The first word of an item, a quoted part being one piece (`"a b"@x.y`).
-fn first_word(item: &str) -> &str {
-    let mut quoted = false;
-    for (i, c) in item.char_indices() {
+/// The byte index after the comment that opens at `open` (comments nest); `None` when unclosed.
+fn comment_end(s: &str, open: usize) -> Option<usize> {
+    let mut depth = 0usize;
+    for (i, c) in s[open..].char_indices() {
         match c {
-            '"' => quoted = !quoted,
-            c if c.is_ascii_whitespace() && !quoted => return &item[..i],
+            '(' => depth += 1,
+            ')' => {
+                depth -= 1;
+                if depth == 0 {
+                    return Some(open + i + 1);
+                }
+            }
             _ => {}
         }
     }
-    item
+    None
 }
 
-/// The address an item stands for: the text of one `<...>` pair (a display name before or after
-/// it is dropped); an item with other angle brackets is taken whole (and then refused); else its
-/// first word (a name or a comment after it is dropped).
-fn address_of(item: &str) -> &str {
-    let lt = item.matches('<').count();
-    let gt = item.matches('>').count();
-    if lt == 1 && gt == 1 {
-        if let (Some(a), Some(b)) = (item.find('<'), item.find('>'))
-            && a < b
-        {
-            return java_trim(&item[a + 1..b]);
+/// The first word of an item: leading comments and white space are skipped, then up to the next
+/// white space or comment outside quotes (`a(comment)@x.y` is `a`, `(c)a@x.y` is `a@x.y`).
+fn first_word(item: &str) -> &str {
+    let mut start = 0;
+    loop {
+        let rest = &item[start..];
+        let trimmed = rest.trim_start_matches(|c: char| c.is_ascii_whitespace());
+        start += rest.len() - trimmed.len();
+        match trimmed.starts_with('(').then(|| comment_end(item, start)) {
+            Some(Some(end)) => start = end,
+            Some(None) => return item,
+            None => break,
         }
-        return item;
     }
-    if lt + gt > 0 {
+    let word = &item[start..];
+    let end = unquoted(word)
+        .into_iter()
+        .find(|(_, c)| c.is_ascii_whitespace() || *c == '(')
+        .map_or(word.len(), |(i, _)| i);
+    if end == 0 { item } else { &word[..end] }
+}
+
+/// The address an item stands for: the text of one `<...>` pair outside quotes (a display name
+/// before or after it is dropped); an item with other angle brackets, or a `:` (a group, a route),
+/// is taken whole (and then refused); else its first word (a name or a comment around it is dropped).
+fn address_of(item: &str) -> &str {
+    let outside = unquoted(item);
+    let at = |ch| {
+        outside
+            .iter()
+            .filter(|(_, c)| *c == ch)
+            .map(|(i, _)| *i)
+            .collect::<Vec<_>>()
+    };
+    let (lt, gt) = (at('<'), at('>'));
+    if let ([a], [b]) = (&lt[..], &gt[..]) {
+        return if a < b {
+            java_trim(&item[a + 1..*b])
+        } else {
+            item
+        };
+    }
+    if !lt.is_empty() || !gt.is_empty() || !at(':').is_empty() {
         return item;
     }
     first_word(item)
@@ -140,16 +201,41 @@ fn is_atext(c: char) -> bool {
         || !c.is_ascii() && !c.is_control()
 }
 
-fn valid_local(local: &str) -> bool {
-    if let Some(inner) = local.strip_prefix('"').and_then(|l| l.strip_suffix('"')) {
-        return !inner.is_empty()
-            && !inner.contains(['"', '\\'])
-            && !inner.chars().any(char::is_control);
+/// `"..."` with `\x` pairs inside, no bare quote, no control char.
+fn valid_quoted(part: &str) -> bool {
+    let Some(inner) = part.strip_prefix('"').and_then(|p| p.strip_suffix('"')) else {
+        return false;
+    };
+    let mut chars = inner.chars();
+    let mut any = false;
+    while let Some(c) = chars.next() {
+        any = true;
+        match c {
+            '\\' if chars.next().is_none_or(char::is_control) => return false,
+            '"' => return false,
+            c if c.is_control() => return false,
+            _ => {}
+        }
     }
-    !local.is_empty()
-        && local
-            .split('.')
-            .all(|p| !p.is_empty() && p.chars().all(is_atext))
+    any && quote_end(part, 0) == Some(part.len() - 1)
+}
+
+/// The local part: dot-separated atoms or quoted strings, at most 64 chars.
+fn valid_local(local: &str) -> bool {
+    if local.chars().count() > 64 {
+        return false;
+    }
+    let (mut parts, mut start) = (Vec::new(), 0);
+    for (i, c) in unquoted(local) {
+        if c == '.' {
+            parts.push(&local[start..i]);
+            start = i + 1;
+        }
+    }
+    parts.push(&local[start..]);
+    parts
+        .iter()
+        .all(|p| !p.is_empty() && (valid_quoted(p) || p.chars().all(is_atext)))
 }
 
 fn valid_domain(domain: &str) -> bool {
@@ -157,6 +243,7 @@ fn valid_domain(domain: &str) -> bool {
     labels.len() >= 2
         && labels.iter().all(|l| {
             !l.is_empty()
+                && l.chars().count() <= 63
                 && !l.starts_with('-')
                 && !l.ends_with('-')
                 && l.chars().all(|c| {
@@ -168,9 +255,10 @@ fn valid_domain(domain: &str) -> bool {
             .is_some_and(|l| l.chars().all(|c| c.is_ascii_digit()))
 }
 
-/// An address as the legacy's validator accepts it: a dot-atom or quoted local part, `@`, a domain
-/// of at least two labels (letters, digits, hyphens inside, no all-digit last label), no domain
-/// literal. Non-ASCII letters are accepted on both sides.
+/// An address as the legacy's validator accepts it: a local part of dot-separated atoms or quoted
+/// strings (64 chars at most), `@`, a domain of at least two labels (63 chars at most, letters,
+/// digits, hyphens inside, no all-digit last label), no domain literal. Non-ASCII letters are
+/// accepted on both sides.
 fn valid_address(address: &str) -> bool {
     address
         .rsplit_once('@')

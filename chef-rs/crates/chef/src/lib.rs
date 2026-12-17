@@ -29,8 +29,9 @@ use crate::integrations::keycloak::KeycloakVerifier;
 use crate::integrations::workbook::XlsxWriter;
 
 /// Everything a request handler may need. Cheap to clone. Later units add their trait objects
-/// (`Arc<dyn TokenVerifier>` in U-00c, `Mailer`, `SlackApi`) as named fields, set in `new` from
-/// `config`, and replaceable in tests by assigning the field.
+/// (`Arc<dyn TokenVerifier>` in U-00c, `WorkbookWriter` in U-07) as named fields, set in `new` from
+/// `config`, and replaceable in tests by assigning the field. A trait object only a job uses
+/// (`Mailer`, `SlackApi`) is held by the job, not here.
 #[derive(Clone)]
 pub struct AppState {
     pub config: Arc<Config>,

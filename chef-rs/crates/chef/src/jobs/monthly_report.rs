@@ -29,7 +29,8 @@ pub async fn run(
         previous_month(today).ok_or("the previous month is out of range")?;
     info!("building report for year {year}");
     info!("building report for month {month} {month_name}");
-    let window = month_window(year, i32::try_from(month).unwrap_or(0)).map_err(|e| e.0)?;
+    let window =
+        month_window(year, i32::try_from(month).map_err(|e| e.to_string())?).map_err(|e| e.0)?;
     let entries = match window {
         Some((first, last)) => reports::get_list_attendees_by_month(pool, first, last)
             .await
@@ -46,7 +47,7 @@ pub async fn run(
     Ok(())
 }
 
-/// `Application.kt:156-163`: scheduled only when `MONTHLY_REPORTS_ENABLED` (off by default), with
+/// `Application.kt:156-165`: scheduled only when `MONTHLY_REPORTS_ENABLED` (off by default), with
 /// `MONTHLY_REPORTS_CRON` (`0 0 2 1 * ?`); see [`spawn_scheduled`].
 pub fn start(
     enabled: bool,

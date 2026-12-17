@@ -14,20 +14,35 @@ use crate::domain::BoxFuture;
 use crate::domain::mail::{Mail, MailError, Mailer};
 
 pub struct SmtpMailer {
-    transport: AsyncSmtpTransport<Tokio1Executor>,
+    host: String,
+    port: u16,
+    user: String,
+    password: String,
 }
 
 impl SmtpMailer {
-    /// `MailerBuilder.withSMTPServer(host, port, user, password)` (`MRJob.kt:62-69`).
-    pub fn new(host: &str, port: u16, user: &str, password: &str) -> Result<SmtpMailer, MailError> {
-        let tls = TlsParameters::new(host.to_owned()).map_err(|e| MailError(e.to_string()))?;
-        let transport = AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(host)
-            .port(port)
-            .tls(Tls::Opportunistic(tls))
-            .credentials(Credentials::new(user.to_owned(), password.to_owned()))
-            .authentication(vec![Mechanism::Login, Mechanism::Plain])
-            .build();
-        Ok(SmtpMailer { transport })
+    /// `MailerBuilder.withSMTPServer(host, port, user, password)` (`MRJob.kt:62-69`). Like the
+    /// legacy, which builds its mailer inside the job, nothing is checked or connected here: a
+    /// host that is not a name only fails the run that sends (a logged error), never the start.
+    pub fn new(host: &str, port: u16, user: &str, password: &str) -> SmtpMailer {
+        SmtpMailer {
+            host: host.to_owned(),
+            port,
+            user: user.to_owned(),
+            password: password.to_owned(),
+        }
+    }
+
+    fn transport(&self) -> Result<AsyncSmtpTransport<Tokio1Executor>, MailError> {
+        let tls = TlsParameters::new(self.host.clone()).map_err(|e| MailError(e.to_string()))?;
+        Ok(
+            AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(&self.host)
+                .port(self.port)
+                .tls(Tls::Opportunistic(tls))
+                .credentials(Credentials::new(self.user.clone(), self.password.clone()))
+                .authentication(vec![Mechanism::Login, Mechanism::Plain])
+                .build(),
+        )
     }
 }
 
@@ -56,7 +71,7 @@ impl Mailer for SmtpMailer {
     fn send<'a>(&'a self, mail: &'a Mail) -> BoxFuture<'a, Result<(), MailError>> {
         Box::pin(async move {
             let message = message(mail)?;
-            self.transport
+            self.transport()?
                 .send(message)
                 .await
                 .map(|_| ())

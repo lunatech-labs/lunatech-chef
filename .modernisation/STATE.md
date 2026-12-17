@@ -20,7 +20,7 @@ Kept by the lead. It changes at init, at a step change and at a gate, and at no 
 | 1. Understand | gate signed | Matheo Brise (client decider and Lunatech lead), with accepted gaps | 2026-12-14 |
 | 2. Decide | gate signed | Matheo Brise (client decider and Lunatech lead), with accepted gaps | 2026-12-14 |
 | 3. Build and prove | gate signed | Matheo Brise (client decider and Lunatech lead), with accepted gaps | 2026-12-17 |
-| 4. Switch | not started | | |
+| 4. Switch | in progress | | |
 
 Status values: `not started`, `in progress`, `waiting for gate`, `gate signed`, `stopped`.
 
@@ -38,3 +38,4 @@ One line per step change or gate. The detail is in git, in the pull requests and
 - 2026-12-14 step 3 started: U-00 split into U-00a and U-00b by the lead; U-00a in progress
 - 2026-12-17 step 3 built: 18 units accepted by their owner (no independent human review) and merged; the full replay (`full_replay.rs`) passes 202 of 202 (191 matched, 9 masked, 2 accepted differences); gate 3 prepared and sent back by the lead to adjust (`gates/gate-3.md`)
 - 2026-12-17 adjustments done (CI ran on pull request #982, context pack and registers updated, Q-1-14 answered); gate 3 signed by Matheo Brise (decider and lead): continue, with criterion 2 and the one-person-all-seats gap accepted, ADR-002 amendment 3 accepted; Q-1-05 and Q-1-11 left open for the step 4 go/no-go (`gates/gate-3.md`)
+- 2026-12-17 step 4 started on `shared/step4-start`: solo, every part (switch, rollback, hardening, go/no-go, handover) owned by Matheo Brise with the agents' review; data is not applicable (same model, shared database, ADR-002)

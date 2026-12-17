@@ -3,4 +3,5 @@
 
 pub mod keycloak;
 pub mod mail;
+pub mod slack;
 pub mod workbook;

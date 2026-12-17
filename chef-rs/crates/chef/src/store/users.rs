@@ -60,6 +60,17 @@ pub async fn get_all(pool: &PgPool) -> Result<Vec<User>, StoreError> {
     Ok(rows.into_iter().map(User::from).collect())
 }
 
+/// `updateInactive` (`UsersService.kt:86-96`): only `is_inactive`, where the uuid (U-09: the Slack
+/// sync; the legacy also evicts its user cache, which the Rust service does not have).
+pub async fn update_inactive(pool: &PgPool, uuid: Uuid, inactive: bool) -> Result<u64, StoreError> {
+    let done = sqlx::query("UPDATE users SET is_inactive = $1 WHERE uuid = $2")
+        .bind(inactive)
+        .bind(uuid)
+        .execute(pool)
+        .await?;
+    Ok(done.rows_affected())
+}
+
 /// `getByUuid` (`UsersService.kt:45-50`): **no `is_deleted` filter** (R-1-15).
 pub async fn get_by_uuid(pool: &PgPool, uuid: Uuid) -> Result<Option<User>, StoreError> {
     let row: Option<UserRow> = sqlx::query_as(

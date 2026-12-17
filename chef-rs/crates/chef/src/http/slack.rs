@@ -78,19 +78,19 @@ fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
 /// adds nothing), the name is up to the first `=` (a part without one has the value `""`), names
 /// and values are percent-decoded with `+` kept, names match without ASCII case, the first value
 /// wins. A bad escape is an exception (`Err`).
-pub fn payload_param(body: &str) -> Result<Option<String>, ()> {
+pub fn payload_param(body: &str) -> Result<Option<String>, Unusable> {
     const LIMIT: usize = 1000;
     let chars: Vec<char> = body.chars().collect();
     let mut found: Option<String> = None;
     let (mut name_start, mut equal, mut count) = (0usize, None::<usize>, 0usize);
-    let mut add = |start: usize, eq: Option<usize>, end: usize| -> Result<(), ()> {
+    let mut add = |start: usize, eq: Option<usize>, end: usize| -> Result<(), Unusable> {
         if start == end {
             return Ok(());
         }
         let name_end = eq.unwrap_or(end);
-        let name = decode_component(&chars[start..name_end], false).map_err(|_| ())?;
+        let name = decode_component(&chars[start..name_end], false).map_err(|_| Unusable)?;
         let value = match eq {
-            Some(e) => decode_component(&chars[e + 1..end], false).map_err(|_| ())?,
+            Some(e) => decode_component(&chars[e + 1..end], false).map_err(|_| Unusable)?,
             None => String::new(),
         };
         if found.is_none() && name.eq_ignore_ascii_case("payload") {
@@ -119,6 +119,10 @@ pub fn payload_param(body: &str) -> Result<Option<String>, ()> {
     Ok(found)
 }
 
+/// Any exception of the legacy's `try`: the reply is the error text, whatever it was.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Unusable;
+
 /// One `SlackInteractionAction`; `None` in the list is a JSON `null` element.
 type Action = Option<(Option<String>, Option<String>)>;
 
@@ -126,17 +130,18 @@ type Action = Option<(Option<String>, Option<String>)>;
 /// (unknown fields ignored, the last of a repeated key wins) with `callback_id: String?` and
 /// `actions: List<action>` (absent: empty; `null`: an exception; elements `null` or objects of two
 /// `String?` fields, scalars coerced as U-00d's readers do). `Err` is any exception.
-pub fn read_payload(raw: &str) -> Result<(Option<String>, Vec<Action>), ()> {
+pub fn read_payload(raw: &str) -> Result<(Option<String>, Vec<Action>), Unusable> {
     // a string source does not skip a byte order mark (`parse_root` does for bytes)
     if raw.starts_with('\u{feff}') {
-        return Err(());
+        return Err(Unusable);
     }
-    let Json::Object(fields) = parse_root(raw.as_bytes(), Source::Bytes).map_err(|_| ())? else {
-        return Err(());
+    let Json::Object(fields) = parse_root(raw.as_bytes(), Source::Bytes).map_err(|_| Unusable)?
+    else {
+        return Err(Unusable);
     };
     let last = |name: &str| fields.iter().rev().find(|(k, _)| k == name).map(|(_, v)| v);
     let callback_id = match last("callback_id") {
-        Some(v) => read_string(v).map_err(|_| ())?,
+        Some(v) => read_string(v).map_err(|_| Unusable)?,
         None => None,
     };
     let actions = match last("actions") {
@@ -146,18 +151,18 @@ pub fn read_payload(raw: &str) -> Result<(Option<String>, Vec<Action>), ()> {
             .map(|item| match item {
                 Json::Null => Ok(None),
                 Json::Object(f) => {
-                    let field = |name: &str| -> Result<Option<String>, ()> {
+                    let field = |name: &str| -> Result<Option<String>, Unusable> {
                         match f.iter().rev().find(|(k, _)| k == name) {
-                            Some((_, v)) => read_string(v).map_err(|_| ()),
+                            Some((_, v)) => read_string(v).map_err(|_| Unusable),
                             None => Ok(None),
                         }
                     };
                     Ok(Some((field("name")?, field("value")?)))
                 }
-                _ => Err(()),
+                _ => Err(Unusable),
             })
             .collect::<Result<_, _>>()?,
-        Some(_) => return Err(()),
+        Some(_) => return Err(Unusable),
     };
     Ok((callback_id, actions))
 }

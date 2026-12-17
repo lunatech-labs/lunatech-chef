@@ -151,7 +151,7 @@ fn the_decision_value_is_split_at_every_underscore() {
         format!("{id}_true_"),
         format!("{id}__true"),
         format!("_{id}_true"),
-        format!("{id}"),
+        id.to_string(),
         "_true".to_owned(),
         "x_true".to_owned(),
         String::new(),
@@ -324,7 +324,7 @@ async fn every_failure_before_the_signature_is_a_401_without_a_body_and_after_it
             "payload={}",
             parity::slack::quote(r#"{"actions":[null,{"name":"decision","value":"x"}]}"#)
         ),
-        click("A_B", &format!("{a}")),
+        click("A_B", &a.to_string()),
     ] {
         let h = signed(&bad, &ts, SECRET);
         let r = post(&t, &bad, &h).await;

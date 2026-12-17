@@ -4,3 +4,4 @@
 pub mod cron;
 pub mod monthly_report;
 pub mod recurrent_schedules;
+pub mod slack_reminders;

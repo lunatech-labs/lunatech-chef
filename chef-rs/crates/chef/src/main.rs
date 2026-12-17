@@ -8,8 +8,9 @@ use chef::domain::clock::{AmsterdamClock, Clock};
 use chef::domain::mail::MailSettings;
 use chef::domain::report::WorkbookWriter;
 use chef::integrations::mail::SmtpMailer;
+use chef::integrations::slack::SlackClient;
 use chef::integrations::workbook::XlsxWriter;
-use chef::jobs::{monthly_report, recurrent_schedules};
+use chef::jobs::{monthly_report, recurrent_schedules, slack_reminders};
 use chef::{AppState, app, store};
 use tracing::{error, info};
 use tracing_subscriber::filter::LevelFilter;
@@ -122,6 +123,23 @@ async fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
+    // `Application.kt:141-143,166-168`: the Slack client is built at start (nothing is called before
+    // a run), the reminder job only when `SLACKBOT_ENABLED`
+    let slackbot = &config.slackbot;
+    let slack = Arc::new(SlackClient::new(&slackbot.token, &slackbot.api_base_url));
+    let reminder_job = match slack_reminders::start(
+        slackbot.enabled,
+        &slackbot.cron,
+        pool.clone(),
+        clock.clone(),
+        slack,
+    ) {
+        Ok(handle) => handle,
+        Err(e) => {
+            error!("Refusing to start: SLACKBOT_CRON: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
     let state = AppState::new(config, pool, clock);
     let listener = match tokio::net::TcpListener::bind(("0.0.0.0", port)).await {
         Ok(l) => l,
@@ -136,7 +154,7 @@ async fn main() -> ExitCode {
         .await;
     info!("Time to clean up");
     // the legacy stops Quartz with the JVM; the loop ends here, a run in flight is cut with the runtime
-    for job in [job, report_job].into_iter().flatten() {
+    for job in [job, report_job, reminder_job].into_iter().flatten() {
         job.abort();
     }
     if let Err(e) = served {

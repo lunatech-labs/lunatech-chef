@@ -2,6 +2,7 @@
 //! boundaries. The service never migrates (ADR-002): the schema is the legacy Flyway V1..V12.
 
 pub mod attendances;
+pub mod attendances_for_slackbot;
 pub mod attendances_with_schedule_info;
 pub mod cascade;
 pub mod dishes;

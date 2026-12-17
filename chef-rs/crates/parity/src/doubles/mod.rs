@@ -4,5 +4,6 @@
 pub mod clock;
 pub mod hooks;
 pub mod keycloak;
+pub mod slack;
 pub mod smtp;
 pub mod workbook;

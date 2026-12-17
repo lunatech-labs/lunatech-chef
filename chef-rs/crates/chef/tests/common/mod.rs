@@ -311,6 +311,8 @@ pub struct FollowsTheCaptureDay(
     /// Labels to bind before the first step: the state a unit seeds by SQL (a rule whose label is
     /// already bound does not run).
     pub Vec<(Uuid, String)>,
+    /// The database the jobs of the capture run against (`trigger`): `None` ignores them.
+    pub Option<sqlx::PgPool>,
 );
 
 impl Hooks for FollowsTheCaptureDay {
@@ -332,6 +334,25 @@ impl Hooks for FollowsTheCaptureDay {
             Ok(())
         })
     }
+
+    /// The job the capture started at this point: run through its own function at the day of the
+    /// step (nothing waits for a cron). The jobs of units not built yet are ignored.
+    fn trigger<'a>(&'a mut self, name: &'a str) -> BoxFuture<'a, Result<(), String>> {
+        Box::pin(async move {
+            let (Some(pool), "recurrent-schedules") = (&self.3, name) else {
+                return Ok(());
+            };
+            let today = self
+                .0
+                .instant()
+                .map(|t| t.with_timezone(&chrono_tz::Europe::Amsterdam).date_naive())
+                .ok_or("the shared clock has no instant")?;
+            chef::jobs::recurrent_schedules::run(pool, today)
+                .await
+                .map(|_| ())
+                .map_err(|e| e.to_string())
+        })
+    }
 }
 
 /// Every unit built so far (the loop blocks a step that `requires` another). One unit per line.
@@ -346,6 +367,7 @@ pub const BUILT: &[&str] = &[
     "U-02",
     "U-03",
     "U-04",
+    "U-05",
 ];
 
 /// State a unit seeds by SQL before its replay, with the label the golden scenario knows it by
@@ -391,7 +413,7 @@ pub async fn replay_through_app_seeded(
         binds.push((seed.uuid, seed.label.to_owned()));
     }
     let days = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
-    let mut hooks = FollowsTheCaptureDay(clock, days.clone(), binds);
+    let mut hooks = FollowsTheCaptureDay(clock, days.clone(), binds, Some(pool.clone()));
     let report = Replay::new(
         &sc,
         &m,

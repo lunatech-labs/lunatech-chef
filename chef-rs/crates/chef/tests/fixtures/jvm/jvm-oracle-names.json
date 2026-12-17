@@ -1,0 +1,214 @@
+[ {
+  "email" : "normal.user@lunatech.nl",
+  "name" : "Normal User"
+}, {
+  "email" : "admin.user@lunatech.nl",
+  "name" : "Admin User"
+}, {
+  "email" : "a@b",
+  "name" : "A"
+}, {
+  "email" : "x",
+  "name" : "X"
+}, {
+  "email" : "",
+  "name" : ""
+}, {
+  "email" : "@lunatech.nl",
+  "name" : ""
+}, {
+  "email" : "a@b@c",
+  "name" : "A"
+}, {
+  "email" : "john@x.y",
+  "name" : "John"
+}, {
+  "email" : "john.smith@x.y",
+  "name" : "John Smith"
+}, {
+  "email" : "JOHN.SMITH@x.y",
+  "name" : "JOHN SMITH"
+}, {
+  "email" : "John.Smith@x.y",
+  "name" : "John Smith"
+}, {
+  "email" : "j.s@x.y",
+  "name" : "J S"
+}, {
+  "email" : "a..b@x.y",
+  "name" : "A  B"
+}, {
+  "email" : ".a@x.y",
+  "name" : " A"
+}, {
+  "email" : "a.@x.y",
+  "name" : "A "
+}, {
+  "email" : ".@x.y",
+  "name" : " "
+}, {
+  "email" : "..@x.y",
+  "name" : "  "
+}, {
+  "email" : "1.2@x.y",
+  "name" : "1 2"
+}, {
+  "email" : "john-paul.o'neil@x.y",
+  "name" : "John-paul O'neil"
+}, {
+  "email" : "john_smith@x.y",
+  "name" : "John_smith"
+}, {
+  "email" : "+tag.a@x.y",
+  "name" : "+tag A"
+}, {
+  "email" : " a.b@x.y",
+  "name" : " a B"
+}, {
+  "email" : "a. b@x.y",
+  "name" : "A  b"
+}, {
+  "email" : "josé.garcía@x.y",
+  "name" : "José García"
+}, {
+  "email" : "émile.zola@x.y",
+  "name" : "Émile Zola"
+}, {
+  "email" : "ñandu@x.y",
+  "name" : "Ñandu"
+}, {
+  "email" : "åse.ørn@x.y",
+  "name" : "Åse Ørn"
+}, {
+  "email" : "ümit.älter@x.y",
+  "name" : "Ümit Älter"
+}, {
+  "email" : "straße.ßeta@x.y",
+  "name" : "Straße Sseta"
+}, {
+  "email" : "ßx@x.y",
+  "name" : "Ssx"
+}, {
+  "email" : "ß@x.y",
+  "name" : "Ss"
+}, {
+  "email" : "ﬁnn@x.y",
+  "name" : "Finn"
+}, {
+  "email" : "ﬃx@x.y",
+  "name" : "Ffix"
+}, {
+  "email" : "ﬆa@x.y",
+  "name" : "Sta"
+}, {
+  "email" : "ﬀ@x.y",
+  "name" : "Ff"
+}, {
+  "email" : "ևa@x.y",
+  "name" : "Եւa"
+}, {
+  "email" : "ŉn@x.y",
+  "name" : "ʼNn"
+}, {
+  "email" : "ǰa@x.y",
+  "name" : "J̌a"
+}, {
+  "email" : "ΐa@x.y",
+  "name" : "Ϊ́a"
+}, {
+  "email" : "ǆa@x.y",
+  "name" : "ǅa"
+}, {
+  "email" : "ǉa@x.y",
+  "name" : "ǈa"
+}, {
+  "email" : "ǌb@x.y",
+  "name" : "ǋb"
+}, {
+  "email" : "ǳc@x.y",
+  "name" : "ǲc"
+}, {
+  "email" : "ǅa@x.y",
+  "name" : "ǅa"
+}, {
+  "email" : "Ǆa@x.y",
+  "name" : "Ǆa"
+}, {
+  "email" : "ᾀa@x.y",
+  "name" : "Ἀιa"
+}, {
+  "email" : "ᾳa@x.y",
+  "name" : "Αιa"
+}, {
+  "email" : "ᾂa@x.y",
+  "name" : "Ἂιa"
+}, {
+  "email" : "ᾷa@x.y",
+  "name" : "Α͂ιa"
+}, {
+  "email" : "ῳa@x.y",
+  "name" : "Ωιa"
+}, {
+  "email" : "ᾲa@x.y",
+  "name" : "Ὰιa"
+}, {
+  "email" : "ᾼx@x.y",
+  "name" : "ᾼx"
+}, {
+  "email" : "αβγ.δε@x.y",
+  "name" : "Αβγ Δε"
+}, {
+  "email" : "алекс.иван@x.y",
+  "name" : "Алекс Иван"
+}, {
+  "email" : "აბგ@x.y",
+  "name" : "აბგ"
+}, {
+  "email" : "ა.ბ@x.y",
+  "name" : "ა ბ"
+}, {
+  "email" : "𐐨a@x.y",
+  "name" : "𐐨a"
+}, {
+  "email" : "𐐨.𐐩@x.y",
+  "name" : "𐐨 𐐩"
+}, {
+  "email" : "😀a@x.y",
+  "name" : "😀a"
+}, {
+  "email" : "ª@x.y",
+  "name" : "ª"
+}, {
+  "email" : "ʰa@x.y",
+  "name" : "ʰa"
+}, {
+  "email" : "ⅰ@x.y",
+  "name" : "Ⅰ"
+}, {
+  "email" : "ⓐb@x.y",
+  "name" : "Ⓐb"
+}, {
+  "email" : "ıa@x.y",
+  "name" : "Ia"
+}, {
+  "email" : "i@x.y",
+  "name" : "I"
+}, {
+  "email" : "İa@x.y",
+  "name" : "İa"
+}, {
+  "email" : "中文.名@x.y",
+  "name" : "中文 名"
+}, {
+  "email" : "اب@x.y",
+  "name" : "اب"
+}, {
+  "email" : "अ.आ@x.y",
+  "name" : "अ आ"
+}, {
+  "email" : "áb.c@x.y",
+  "name" : "Áb C"
+}, {
+  "email" : "́a@x.y",
+  "name" : "́a"
+} ]

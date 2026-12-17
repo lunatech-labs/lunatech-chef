@@ -45,6 +45,24 @@ pub async fn get_all(pool: &PgPool) -> Result<Vec<RecurrentSchedule>, StoreError
     Ok(rows.into_iter().map(RecurrentSchedule::from).collect())
 }
 
+/// `getIntervalDate` (`RecurrentSchedulesService.kt:31-44`), the job's one read: not deleted,
+/// `next_date` **strictly after** `from` and at most `to` (D-1-09: a rule due today or earlier is
+/// never in it), **no `ORDER BY`**.
+pub async fn get_interval_date(
+    pool: &PgPool,
+    from: NaiveDate,
+    to: NaiveDate,
+) -> Result<Vec<RecurrentSchedule>, StoreError> {
+    let rows: Vec<RecurrentRow> = sqlx::query_as(
+        "SELECT uuid, menu_uuid, office_uuid, repetition_days, next_date, is_deleted FROM recurrent_schedules WHERE is_deleted = false AND next_date > $1 AND next_date <= $2",
+    )
+    .bind(from)
+    .bind(to)
+    .fetch_all(pool)
+    .await?;
+    Ok(rows.into_iter().map(RecurrentSchedule::from).collect())
+}
+
 /// `getByUuid` (`RecurrentSchedulesService.kt:46-51`): **no `is_deleted` filter** (R-1-15).
 pub async fn get_by_uuid(
     pool: &PgPool,

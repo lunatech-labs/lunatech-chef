@@ -32,6 +32,17 @@ pub struct JavaLocalDate {
     pub day: u32,
 }
 
+impl From<NaiveDate> for JavaLocalDate {
+    /// A database date as the request types of the routes hold it (the jobs build those).
+    fn from(d: NaiveDate) -> Self {
+        JavaLocalDate {
+            year: d.year(),
+            month: d.month(),
+            day: d.day(),
+        }
+    }
+}
+
 impl JavaLocalDate {
     pub fn to_naive(self) -> Option<NaiveDate> {
         NaiveDate::from_ymd_opt(self.year, self.month, self.day)

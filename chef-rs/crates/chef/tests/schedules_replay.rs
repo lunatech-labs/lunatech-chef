@@ -9,6 +9,12 @@
 //! replayed too, in scenario order, and their own answers are judged. The job is run by the
 //! hook's `trigger("recurrent-schedules")` before step 98, at the capture day, through its own
 //! function (`chef::jobs::recurrent_schedules::run`): nothing waits for a cron.
+//!
+//! **Every step runs on 2026-12-15**, the day of the DECODE capture ("steps 130-164 were captured
+//! after replaying steps 001-129 on that day"): steps 147, 148, 151, 155 and 156 list lunches the
+//! job made, so their `D+n` are relative to that day. The earlier steps are relative too, so they
+//! match on any day. (The harness's `All` run, which moves the clock from 12-14 to 12-15 at step
+//! 130, would see those five a day off: to settle at the gate.)
 
 #![allow(clippy::unwrap_used, clippy::expect_used)] // test binary: panics are the failure signal
 
@@ -50,8 +56,17 @@ async fn the_39_steps_of_the_lunches_and_the_job_match_the_golden(pool: PgPool) 
     steps.extend(&u4);
     steps.extend(&u5);
     steps.sort_unstable();
-    let (r, _) =
-        replay_through_app(pool, Selection::Steps(steps.clone()), "schedules-replay").await;
+    // every step on the day of the DECODE capture, as that capture did (steps 147-156 read dates
+    // of lunches the job made, relative to that day)
+    let decode_day = chrono::NaiveDate::from_ymd_opt(2026, 12, 15).unwrap();
+    let (r, _) = replay_through_app_on(
+        pool,
+        Selection::Steps(steps.clone()),
+        "schedules-replay",
+        &[],
+        Some(decode_day),
+    )
+    .await;
     assert_eq!(r.steps.len(), steps.len(), "{}", r.summary());
     for n in u4.iter().chain(&u5).chain(&prerequisites()) {
         let o = outcome(&r, *n);

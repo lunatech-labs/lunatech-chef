@@ -313,6 +313,10 @@ pub struct FollowsTheCaptureDay(
     pub Vec<(Uuid, String)>,
     /// The database the jobs of the capture run against (`trigger`): `None` ignores them.
     pub Option<sqlx::PgPool>,
+    /// Run every step on this day instead of its capture day: the DECODE steps (130+) were
+    /// captured on 2026-12-15 "after replaying steps 001-129 on that day", so what they read of
+    /// the earlier steps (the dates of the lunches a job made) is relative to that day.
+    pub Option<NaiveDate>,
 );
 
 impl Hooks for FollowsTheCaptureDay {
@@ -324,6 +328,9 @@ impl Hooks for FollowsTheCaptureDay {
         Box::pin(async move {
             for (uuid, label) in self.2.drain(..) {
                 labels.bind(&uuid.to_string(), &label);
+            }
+            if let Some(day) = self.4 {
+                labels.set_today(day);
             }
             self.0
                 .set_instant(chef::domain::clock::FixedClock::on(labels.today()).0);
@@ -397,6 +404,18 @@ pub async fn replay_through_app_seeded(
     tag: &str,
     seeds: &[Seed],
 ) -> (Report, Vec<(u32, NaiveDate)>) {
+    replay_through_app_on(pool, selection, tag, seeds, None).await
+}
+
+/// [`replay_through_app_seeded`] with every step run on `day` when it is given (see
+/// `FollowsTheCaptureDay`).
+pub async fn replay_through_app_on(
+    pool: sqlx::PgPool,
+    selection: Selection,
+    tag: &str,
+    seeds: &[Seed],
+    day: Option<NaiveDate>,
+) -> (Report, Vec<(u32, NaiveDate)>) {
     let sc = parity::scenario::Scenario::load(&parity::golden_dir()).unwrap();
     let m = parity::manifest::Manifest::load(&parity::manifest_path()).unwrap();
     let clock = parity::doubles::clock::SharedClock::at(
@@ -413,7 +432,7 @@ pub async fn replay_through_app_seeded(
         binds.push((seed.uuid, seed.label.to_owned()));
     }
     let days = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
-    let mut hooks = FollowsTheCaptureDay(clock, days.clone(), binds, Some(pool.clone()));
+    let mut hooks = FollowsTheCaptureDay(clock, days.clone(), binds, Some(pool.clone()), day);
     let report = Replay::new(
         &sc,
         &m,

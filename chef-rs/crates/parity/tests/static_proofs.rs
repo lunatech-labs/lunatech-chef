@@ -207,6 +207,11 @@ fn owners_follow_the_route_rule() {
             (113, vec!["U-05"]),
             (114, vec!["U-05"]),
             (120, vec!["U-05"]),
+            (147, vec!["U-05"]),
+            (148, vec!["U-05"]),
+            (151, vec!["U-05"]),
+            (155, vec!["U-05"]),
+            (156, vec!["U-05"]),
         ])
     );
     println!("owners by unit:");

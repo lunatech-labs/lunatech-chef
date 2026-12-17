@@ -7,10 +7,9 @@
 //! (U-03's first logins, U-01's offices, U-02's dishes and menus, all accepted and in `BUILT`) are
 //! replayed first, in scenario order, and their own answers are judged too. Steps 101-104 and 113
 //! `require` U-05 (the job of step 97 changed what they read): they stay `Blocked` here and are
-//! proven by the full replay. So are steps 147, 148, 151, 155 and 156: the manifest does not say it,
-//! but their answers list the lunches `from-R1` and `from-R4` that the job makes, so their labels
-//! cannot be bound without it (`Blocked` on the label, reported to the lead); the same query shapes
-//! are covered with seeded lunches in `schedules.rs`.
+//! proven by the full replay. So are steps 147, 148, 151, 155 and 156: their answers list the lunches
+//! `from-R1` and `from-R4` that the job makes, so the manifest says they require U-05 too (added on
+//! `shared/manifest-u04`; the same query shapes are covered with seeded lunches in `schedules.rs`).
 
 #![allow(clippy::unwrap_used, clippy::expect_used)] // test binary: panics are the failure signal
 
@@ -21,11 +20,9 @@ use parity::outcome::{Outcome, Report};
 use parity::replay::Selection;
 use sqlx::PgPool;
 
-/// Steps of U-04 that `require` U-05 in the manifest.
-const NEEDS_U05: [u32; 5] = [101, 102, 103, 104, 113];
-
-/// Steps whose answers list the lunches the job of U-05 makes (the manifest has no `requires`).
-const NEEDS_THE_JOB_LUNCHES: [u32; 5] = [147, 148, 151, 155, 156];
+/// Steps of U-04 that `require` U-05 in the manifest: the job's rules (101-104, 113) and the
+/// answers that list the lunches the job makes (147, 148, 151, 155, 156).
+const NEEDS_U05: [u32; 10] = [101, 102, 103, 104, 113, 147, 148, 151, 155, 156];
 
 /// What the lunches need from other units, in scenario order: the users (2-6), the offices
 /// (12-20), the dishes and menus (21-35) and the third menu (95).
@@ -62,11 +59,6 @@ async fn the_26_runnable_steps_of_the_lunches_unit_match_the_golden(pool: PgPool
         let o = outcome(&r, *n);
         if NEEDS_U05.contains(n) {
             assert_eq!(*o, Outcome::Blocked("needs U-05".into()), "step {n}");
-        } else if NEEDS_THE_JOB_LUNCHES.contains(n) {
-            let Outcome::Blocked(why) = o else {
-                panic!("step {n}: {o:?}")
-            };
-            assert!(why.contains("schedule:from-R"), "step {n}: {why}");
         } else {
             assert!(
                 matches!(o, Outcome::Matched | Outcome::MatchedMasked { .. }),
@@ -91,7 +83,7 @@ async fn the_26_runnable_steps_of_the_lunches_unit_match_the_golden(pool: PgPool
         "{}",
         r.summary()
     );
-    assert_eq!(c.blocked, 10, "{}", r.summary());
+    assert_eq!(c.blocked, NEEDS_U05.len(), "{}", r.summary());
     // the five lunches and the four recurrent rules of the scenario were learned from the answers
     for label in ["schedule:S1", "schedule:S5", "recurrent:R1", "recurrent:R4"] {
         assert!(

@@ -30,7 +30,7 @@ Target: Rust in `chef-rs/`, the same shape, a shared database and the frontend u
 **`golden/DECODE` (steps 130-202).** U-00d1, U-00d2a and U-00d2b prove the statuses and the decoded values. The full 200 bodies and effects are compared by the units that own the routes: U-01 (130-146, 157-159, 165-169, and those of 172-202 on `/offices`, offices); U-00a (170-171 and those of 172-202 on `/health-check`, `/` and other SPA paths, through U-00d1's rules); steps of 172-202 without a 200 body are proven in full by U-00d1, U-04 (147-156, `schedulesWithMenusInfo`), U-07 (160-164, `/reports`). **177-178 are an accepted difference** (`parity.md`, input boundary: non-ASCII parameter names): a replay compares them as such, not as a match.
 
 **Golden steps owned outside their interface folder.** The anonymous 401 steps of A-03 go to the unit that owns each route: 007 → U-01, 008 → U-04, 009 → U-03, 010 → U-07, 011 → U-06. Steps whose state needs a later unit are **deferred** and listed in each brief:
-- U-04's steps 101-104 and 113 need B-01 (U-05). Steps 098-100 are B-01's own steps, owned by U-05;
+- U-04's steps 101-104 and 113 need B-01 (U-05), and so do its DECODE steps 147, 148, 151, 155 and 156 (their answers list the lunches the job makes; added after U-04, `shared/manifest-u04`). Steps 098-100 are B-01's own steps, owned by U-05;
 - U-06's step 091 needs the Slack answers (U-09);
 - U-06's steps 114 and 120 need B-01.
 

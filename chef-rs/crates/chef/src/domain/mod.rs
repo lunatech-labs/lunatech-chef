@@ -12,6 +12,7 @@ pub mod recurrent_schedule;
 pub mod report;
 pub mod requests;
 pub mod schedule;
+pub mod slack;
 pub mod user;
 
 use std::future::Future;

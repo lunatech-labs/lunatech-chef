@@ -27,6 +27,7 @@ pub mod requests;
 pub mod schedules;
 pub mod schedules_with_attendance_info;
 pub mod schedules_with_menus_info;
+pub mod slack;
 pub mod users;
 
 use axum::Router;
@@ -53,6 +54,7 @@ pub fn routes() -> Router<AppState> {
         .merge(schedules::routes())
         .merge(schedules_with_attendance_info::routes())
         .merge(schedules_with_menus_info::routes())
+        .merge(slack::routes())
         .merge(users::routes())
         // Ktor reads a body of any size; axum's `Bytes` stops at 2 MiB with its own 413
         .layer(DefaultBodyLimit::disable())

@@ -95,6 +95,13 @@ fn parse_long(s: &[u16], radix: u32) -> Option<i64> {
     i64::try_from(value).ok()
 }
 
+/// Kotlin `String.toLongOrNull()` (U-09, the Slack timestamp): `Long.parseLong`'s rules, `None`
+/// where Java throws.
+pub fn kotlin_to_long_or_null(s: &str) -> Option<i64> {
+    let units: Vec<u16> = s.encode_utf16().collect();
+    parse_long(&units, 10)
+}
+
 /// `Integer.parseInt(s)` = Kotlin `String.toInt()` (JDK 25 `Integer.java:518`).
 pub fn kotlin_to_int(s: &str) -> Result<i32, DecodeError> {
     let units: Vec<u16> = s.encode_utf16().collect();
@@ -329,7 +336,7 @@ fn hex_nibble(c: char) -> Option<u8> {
 /// Netty `decodeComponent(s, from, to, UTF-8, plusToSpace)`, and Ktor `decodeURLPart` (no `+`):
 /// both turn runs of `%XX` into bytes decoded as UTF-8 with replacement, and fail on a bad or
 /// unterminated escape (Ktor `Codecs.kt:255-266`).
-fn decode_component(s: &[char], plus_to_space: bool) -> Result<String, DecodeError> {
+pub(super) fn decode_component(s: &[char], plus_to_space: bool) -> Result<String, DecodeError> {
     let bad = || DecodeError("Unable to decode query parameters".into());
     let mut out = String::new();
     let mut i = 0;

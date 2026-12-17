@@ -29,6 +29,8 @@ pub fn test_config() -> Config {
             Some("test".into())
         }
         "MAILPACE_API_KEY" => Some("test".into()),
+        // the capture's signing secret (`manifest.slack.secret`): the harness signs with it
+        "SLACK_SIGNING_SECRET" => Some("golden-capture-signing-secret".into()),
         _ => None,
     })
     .unwrap()

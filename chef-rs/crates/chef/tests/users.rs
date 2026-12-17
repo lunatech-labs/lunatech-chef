@@ -701,3 +701,26 @@ async fn a_user_that_is_not_a_uuid_or_has_a_bad_body_gets_the_legacys_400s(pool:
         assert!(r.content_type.unwrap().starts_with("text/plain"));
     }
 }
+
+#[sqlx::test(migrations = false)]
+async fn a_failed_enrolment_takes_the_new_user_back_with_it(pool: PgPool) {
+    let t = running(pool, "users-atomic").await;
+    seed_lunches(&t.pool, capture_day()).await;
+    // the attendances insert is the last step of the creation: refuse it
+    sqlx::query("CREATE FUNCTION refuse() RETURNS trigger AS $$ BEGIN RAISE EXCEPTION 'refused'; END $$ LANGUAGE plpgsql")
+        .execute(&t.pool).await.unwrap();
+    sqlx::query(
+        "CREATE TRIGGER refuse BEFORE INSERT ON attendances FOR EACH ROW EXECUTE FUNCTION refuse()",
+    )
+    .execute(&t.pool)
+    .await
+    .unwrap();
+    let users = count(&t.pool, "users").await;
+    let r = get(&t, &t.normal, "/me").await;
+    assert_eq!(r.status, 500);
+    assert_eq!(
+        count(&t.pool, "users").await,
+        users,
+        "the user is inserted inside the transaction"
+    );
+}

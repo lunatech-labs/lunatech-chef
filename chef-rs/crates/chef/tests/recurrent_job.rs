@@ -224,19 +224,27 @@ async fn trigger(pool: &PgPool, body: &str, table: &str) {
 async fn an_insert_that_writes_no_row_is_logged_and_skipped_and_the_run_goes_on(pool: PgPool) {
     let t = running(pool, "job-skip").await;
     let (o1, _, m1, m2) = base(&t.pool).await;
-    let skipped = rule(&t.pool, 1, m1, o1, 7, plus(today(), 2)).await;
-    let made = rule(&t.pool, 2, m2, o1, 7, plus(today(), 3)).await;
+    rule(&t.pool, 1, m1, o1, 7, plus(today(), 2)).await;
+    rule(&t.pool, 2, m2, o1, 7, plus(today(), 3)).await;
+    // the rule the database gives first is the one whose lunch is not written: the run must go on
+    let order = get_interval_date(&t.pool, today(), plus(today(), 7))
+        .await
+        .unwrap();
+    let (skipped, made) = (&order[0], &order[1]);
     trigger(
         &t.pool,
-        &format!("IF NEW.menu_uuid = '{m1}' THEN RETURN NULL; END IF; RETURN NEW;"),
+        &format!(
+            "IF NEW.menu_uuid = '{}' THEN RETURN NULL; END IF; RETURN NEW;",
+            skipped.menu_uuid
+        ),
         "schedules",
     )
     .await;
     assert_eq!(run(&t.pool, today()).await.unwrap(), 1);
-    assert_eq!(lunches(&t.pool).await, [plus(today(), 3)]);
+    assert_eq!(lunches(&t.pool).await, [made.next_date]);
     // the rule whose lunch was not written is not moved
-    assert_eq!(next_date(&t.pool, skipped).await, plus(today(), 2));
-    assert_eq!(next_date(&t.pool, made).await, plus(today(), 10));
+    assert_eq!(next_date(&t.pool, skipped.uuid).await, skipped.next_date);
+    assert_eq!(next_date(&t.pool, made.uuid).await, plus(made.next_date, 7));
 }
 
 #[sqlx::test(migrations = false)]
@@ -328,4 +336,79 @@ async fn a_next_date_out_of_range_aborts_after_the_lunch_exists_and_no_rules_is_
     assert_eq!(next_date(&t.pool, r).await, plus(end, 3));
     // today + 7 itself out of range is an error before anything is read
     assert!(run(&t.pool, NaiveDate::MAX).await.is_err());
+}
+
+#[sqlx::test(migrations = false)]
+async fn the_job_is_scheduled_only_when_enabled_and_an_invalid_cron_refuses_the_start(
+    pool: PgPool,
+) {
+    use chef::domain::clock::{AmsterdamClock, Clock};
+    use chef::jobs::recurrent_schedules::start;
+    use std::sync::Arc;
+    let t = running(pool, "job-start").await;
+    let clock: Arc<dyn Clock> = Arc::new(AmsterdamClock);
+    // off (the default): nothing is scheduled, even with an expression Quartz would refuse
+    assert!(
+        start(false, "not a cron", t.pool.clone(), clock.clone())
+            .unwrap()
+            .is_none()
+    );
+    // on with an expression Quartz refuses: no start
+    assert!(start(true, "0 0 1 * * *", t.pool.clone(), clock.clone()).is_err());
+    assert!(start(true, "", t.pool.clone(), clock.clone()).is_err());
+    // on with the default: scheduled
+    let default = start(true, "0 0 1 ? * MON", t.pool.clone(), clock.clone()).unwrap();
+    default.unwrap().abort();
+    // on with an expression that fires every second: the job runs against the real day
+    let (o1, _, m1, _) = base(&t.pool).await;
+    let in_three_days = clock.today().checked_add_days(Days::new(3)).unwrap();
+    let r = rule(&t.pool, 1, m1, o1, 7, in_three_days).await;
+    let task = start(true, "* * * ? * *", t.pool.clone(), clock)
+        .unwrap()
+        .unwrap();
+    let mut made = false;
+    for _ in 0..100 {
+        // the rule is moved last: its new date is the sign that the run is over
+        if next_date(&t.pool, r).await == plus(in_three_days, 7) {
+            made = true;
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+    }
+    task.abort();
+    assert!(made, "the scheduled job never made the lunch");
+    assert_eq!(count(&t.pool, "SELECT count(*) FROM schedules").await, 1);
+}
+
+#[sqlx::test(migrations = false)]
+async fn a_failing_run_does_not_stop_the_loop(pool: PgPool) {
+    use chef::domain::clock::{AmsterdamClock, Clock};
+    use chef::jobs::recurrent_schedules::start;
+    use std::sync::Arc;
+    let t = running(pool, "job-loop").await;
+    let clock: Arc<dyn Clock> = Arc::new(AmsterdamClock);
+    let (o1, _, m1, _) = base(&t.pool).await;
+    rule(&t.pool, 1, m1, o1, 7, plus(clock.today(), 3)).await;
+    trigger(&t.pool, "RAISE EXCEPTION 'refused';", "schedules").await;
+    let task = start(true, "* * * ? * *", t.pool.clone(), clock)
+        .unwrap()
+        .unwrap();
+    // two or three runs fail, one after the other
+    tokio::time::sleep(std::time::Duration::from_millis(3500)).await;
+    assert_eq!(count(&t.pool, "SELECT count(*) FROM schedules").await, 0);
+    assert!(!task.is_finished(), "the loop must survive a failed run");
+    sqlx::query("DROP TRIGGER jobtrig ON schedules")
+        .execute(&t.pool)
+        .await
+        .unwrap();
+    let mut made = false;
+    for _ in 0..100 {
+        if count(&t.pool, "SELECT count(*) FROM schedules").await > 0 {
+            made = true;
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+    }
+    task.abort();
+    assert!(made, "the next run never happened");
 }

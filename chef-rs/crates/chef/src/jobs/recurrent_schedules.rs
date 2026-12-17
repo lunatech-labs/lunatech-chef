@@ -8,10 +8,15 @@
 //! lunch whose insert wrote no row is skipped (logged, the rule not moved) and the loop goes on.
 //! "Today" is an argument: the caller holds the clock.
 
+use std::sync::Arc;
+
 use chrono::{Days, NaiveDate};
+use tokio::task::JoinHandle;
 use tracing::{error, info};
 use uuid::Uuid;
 
+use super::cron::{QuartzCron, run_forever};
+use crate::domain::clock::Clock;
 use crate::domain::requests::{NewSchedule, UpdatedRecurrentSchedule};
 use crate::store::{Pool, StoreError, recurrent_schedules, schedules};
 
@@ -61,4 +66,33 @@ fn shifted(date: NaiveDate, days: i32) -> Result<NaiveDate, StoreError> {
         date.checked_sub_days(Days::new(u64::from(days.unsigned_abs())))
     };
     moved.ok_or_else(|| StoreError("the next date is out of range".into()))
+}
+
+/// `Application.kt:146-156`: the job is scheduled **only when enabled** (`RECURRENT_SCHEDULES_ENABLED`,
+/// off by default), with `RECURRENT_SCHEDULES_CRON`. An expression Quartz would refuse is an error
+/// (the service does not start); disabled is `Ok(None)`. The returned task is the loop: it
+/// ends with the runtime, or when aborted.
+pub fn start(
+    enabled: bool,
+    cron: &str,
+    pool: Pool,
+    clock: Arc<dyn Clock>,
+) -> Result<Option<JoinHandle<()>>, String> {
+    if !enabled {
+        return Ok(None);
+    }
+    let cron = QuartzCron::parse(cron)?;
+    let loop_clock = clock.clone();
+    Ok(Some(tokio::spawn(run_forever(
+        cron,
+        loop_clock,
+        move || {
+            let (pool, clock) = (pool.clone(), clock.clone());
+            async move {
+                if let Err(e) = run(&pool, clock.today()).await {
+                    error!("The recurrent schedules job failed: {e}");
+                }
+            }
+        },
+    ))))
 }

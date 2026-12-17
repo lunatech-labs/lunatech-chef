@@ -5,7 +5,6 @@ use std::sync::Arc;
 
 use chef::config::Config;
 use chef::domain::clock::{AmsterdamClock, Clock};
-use chef::jobs::cron::{QuartzCron, run_forever};
 use chef::jobs::recurrent_schedules;
 use chef::{AppState, app, store};
 use tracing::{error, info};
@@ -75,30 +74,17 @@ async fn main() -> ExitCode {
 
     // `Application.kt:146-156`: the recurrent job is scheduled only when enabled; an expression
     // Quartz would refuse stops the start
-    let recurrent = if config.recurrent_schedules.enabled {
-        match QuartzCron::parse(&config.recurrent_schedules.cron) {
-            Ok(cron) => Some(cron),
-            Err(e) => {
-                error!("Refusing to start: RECURRENT_SCHEDULES_CRON: {e}");
-                return ExitCode::FAILURE;
-            }
-        }
-    } else {
-        None
-    };
-
     let port = config.port;
     let clock: Arc<dyn Clock> = Arc::new(AmsterdamClock);
-    if let Some(cron) = recurrent {
-        let (pool, clock) = (pool.clone(), clock.clone());
-        tokio::spawn(run_forever(cron, clock.clone(), move || {
-            let (pool, clock) = (pool.clone(), clock.clone());
-            async move {
-                if let Err(e) = recurrent_schedules::run(&pool, clock.today()).await {
-                    error!("The recurrent schedules job failed: {e}");
-                }
-            }
-        }));
+    let recurrent = &config.recurrent_schedules;
+    if let Err(e) = recurrent_schedules::start(
+        recurrent.enabled,
+        &recurrent.cron,
+        pool.clone(),
+        clock.clone(),
+    ) {
+        error!("Refusing to start: RECURRENT_SCHEDULES_CRON: {e}");
+        return ExitCode::FAILURE;
     }
     let state = AppState::new(config, pool, clock);
     let listener = match tokio::net::TcpListener::bind(("0.0.0.0", port)).await {

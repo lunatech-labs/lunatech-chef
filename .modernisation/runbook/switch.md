@@ -61,5 +61,5 @@ Times are relative; the person who owns the go-live writes the real ones in `../
 
 ## E. What was and was not tested
 
-- Tested: the service against the golden scenario (202 steps), CI, the smoke script's anonymous half against a local service and a fresh database (7 passed), `db-sanity.sql` on a fresh schema.
+- Tested: the service against the golden scenario (202 steps), CI, the smoke script's anonymous half against a local service and a fresh database (7 passed), `db-sanity.sql` on a fresh schema. **The image** was built from a clean `git archive` of this branch (`docker build -f chef-rs/Dockerfile -`; no `buildx`, the legacy builder): it builds, is **128 MB**, runs as the non-root user (uid 10001), starts against a database at V12 (`Schema at V12`, `The chef app is ready to roll`) and serves the application page; the smoke script's anonymous half passes against the **container** (7 passed, 2 skipped for want of tokens). The same image was not built on Clever Cloud.
 - **Not tested, to do in staging:** the Docker image on Clever Cloud; the Clever Cloud commands above; the authenticated half of `smoke.sh` (it needs tokens; its expectations come from the golden data); the mail relay over TLS; Slack over the real API; the domain move.

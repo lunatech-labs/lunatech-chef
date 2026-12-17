@@ -1,0 +1,15 @@
+# Read by BuildKit next to the Dockerfile (`chef-rs/Dockerfile.dockerignore`). A plain `.dockerignore`
+# at the repository root is outside what the modernisation guard allows: if the platform's builder
+# does not read this file, the lead adds the same lines in a root `.dockerignore` by hand.
+# Build artifacts and local files must never enter the build context (a local chef-rs/target is
+# tens of gigabytes; local env files may hold secrets).
+**/target
+**/node_modules
+.git
+**/.env.local
+**/.env.*.local
+.modernisation
+.claude
+src
+build
+gradle

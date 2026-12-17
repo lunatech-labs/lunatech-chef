@@ -18,9 +18,9 @@ Specialised in step 2 (2026-12-14) from ADR-002 (with amendments 1 and 2) and `.
 
 - **Language and toolchain:** Rust (stable). The toolchain is pinned in `chef-rs/rust-toolchain.toml` by U-00. The local toolchain seen on 2026-12-14 is cargo 1.88.0: U-00 decides whether to pin it or upgrade.
 - **Approved crates:**
-  - service (ADR-002): `tokio`, `axum`, `sqlx` (postgres), `serde`, `serde_json`, `jsonwebtoken`, `reqwest`, `rust_xlsxwriter`, `lettre`, `tokio-cron-scheduler`, `hmac`, `sha2`, `chrono`, `chrono-tz`, `tracing`;
-  - service (amendment 1): `uuid`, `base64`, `tower-http` (static files and the SPA only; CORS is custom), `tracing-subscriber`, `serde_urlencoded`;
-  - amendment 2: `croner` replaces `tokio-cron-scheduler`, which is withdrawn;
+  - service (ADR-002): `tokio`, `axum`, `sqlx` (postgres), `serde`, `serde_json`, `jsonwebtoken`, `reqwest`, `rust_xlsxwriter`, `lettre`, `croner`, `hmac`, `sha2`, `chrono`, `chrono-tz`, `tracing`;
+  - service (amendment 1): `uuid`, `base64`, `tower-http` (static files and the SPA only; CORS is custom), `tracing-subscriber`;
+  - amendment 2: `croner` replaces `tokio-cron-scheduler`, which is withdrawn; amendment 3 (proposed at gate 3): `serde_urlencoded` is not used (the forms are parsed and written by hand, pinned by oracles);
   - harness only: `regex`, `zip`, `quick-xml`.
 
   TLS is rustls everywhere, with **one crypto provider, aws-lc-rs**:

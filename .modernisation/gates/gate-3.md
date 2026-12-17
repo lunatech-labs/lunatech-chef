@@ -53,9 +53,21 @@ The unit reports record, as "accepted differences for you to confirm", a list th
 
 **Recommendation of the preparers (the signatory decides):** *adjust*, with three small items that are done in one session and then sign: (a) make the CI run once on GitHub (a pull request for this gate with the `paths:` filter widened); (b) bring the context pack up to date (the list of criterion 7) and write the two amendments; (c) give the database-error wording an ID, and write the improvement notes of the reports into `improvement-backlog.md`. Criterion 2 and the independence gaps cannot be closed by the preparers; they are accepted or not by the signatory. Signing as it stands, with criteria 2, 4 and 7 accepted as gaps, is possible, and the report is written to let it.
 
+## Adjustments (after the first presentation, 2026-12-17)
+
+The lead chose *adjust* (below). Done on `shared/gate-3`, commit "Gate 3: adjustments":
+
+| Item | What was done | State |
+|---|---|---|
+| Criterion 4: the CI | `.github/workflows/chef-rs.yml`: the `paths:` filter is removed, so that **every** pull request to `modernisation` runs `chef-rs/verify.sh`, the pull request of this gate included. | **To prove: the workflow must run once on GitHub.** Push `shared/gate-3` and open a pull request to `modernisation`; read the result of `chef-rs verify`. Not run by the preparers (the push and the pull request are the lead's). |
+| Criterion 7: the context pack | `02-build.md`: toolchain, files touched by units, the clock and the full replay (the 15 December decision and `full_replay.rs`), the SMTP sink and the fake Slack (raw tokio, the oracles), a new section "Jobs and integrations (U-05 to U-09)". `ADR-002`: **amendment 3** (the form is written by hand, `serde_urlencoded` not used; the crates and pins actually used; `zip` in the service tree), status **proposed, accepted when this gate is signed**. `STATE.md`, `.claude/agents/modernise-target-stack.md`: `croner` instead of `tokio-cron-scheduler`, `serde_urlencoded` removed. `backlog.md`: the 202-step replay. | done; amendment 3 awaits the signature |
+| Criterion 5: the database-error wording | Recorded as a **difference of the new system, not a defect** (decision of the lead: accepted difference): `IMP-1-12` in `improvement-backlog.md`, and a note in `known-defects.md` that the "D-1-14" of the briefs U-01 to U-04 is this and is not D-1-14. No defect added: still D-1-01 to D-1-21. The briefs themselves (accepted units) are not edited. | done |
+| The improvement notes of the reports | `IMP-1-13` to `IMP-1-20` (the double lookup, the repeated parse, the triple insert, the job-start helper, the untested `main.rs`, the mail TLS test, `spawn_blocking` and non-ASCII recipients, Slack paging and charsets). | done |
+| Criterion 2, the independence gaps, Q-1-14, Q-1-05, Q-1-11 | Not closable by the preparers. | accepted or not by the signatory |
+
 ## Decision
 
 - **Options offered:** continue / adjust / stop
-- **Chosen by:** (name, role, as stated in chat)
-- **Date:**
-- **Conditions or adjustments:**
+- **Chosen by:** Matheo Brise, lead and client decider, chose *adjust* (stated in chat: "Ajuster")
+- **Date:** 2026-12-17
+- **Conditions or adjustments:** the three items above (the CI run once on GitHub, the context pack, the registers). The step stays open until the gate is presented again and signed. For the second presentation: the result of `chef-rs verify` on the pull request of this gate, and the signatory's statement of each accepted gap (criterion 2, the independence gaps, the accepted differences of point 6, the open questions of point 8).

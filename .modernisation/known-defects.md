@@ -32,6 +32,8 @@ Disposition values: `keep` (default), `fix before go-live` (only with the signed
 | D-1-20 | The monthly report is built from "yes" attendances. A lunch where no employee said yes is left out, guests included. | Guests of such a lunch never reach finance | `src/main/com/lunatech/chef/api/persistence/services/ReportService.kt:32-50`; golden `A-18/expected/079` (S5, 4 guests, absent) | step 1 (agent review) | keep |
 | D-1-21 | Deleting a user soft-deletes all their attendances, past ones included, and the report skips deleted attendances. Reports for months already sent change after a user is deleted. | History is rewritten: a re-downloaded past report differs from what finance received (golden `A-18`, steps 080 and 118) | `src/main/com/lunatech/chef/api/persistence/services/UsersService.kt:107-115`, `ReportService.kt:48` | step 1 (agent review) | keep |
 
+**Note (gate 3):** the briefs of U-01 to U-04 call the difference between the **text of a database failure** in the new service (sqlx's) and in the legacy (pgjdbc's) "D-1-14". It is **not** D-1-14 (anyone reads anyone's attendances and sets any guest count) and it is not a defect of the legacy: it is a difference of the new system, free under the signed `error-text` mask and listed as `IMP-1-12`. No defect was added in step 3: the list is still D-1-01 to D-1-21, kept (ADR-001).
+
 ## Documented exceptions
 
 Kept by the lead. A fix the client signs off before go-live. One row per exception.

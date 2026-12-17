@@ -3,11 +3,9 @@ name: chef-rs verify
 
 on:
   pull_request:
+    # every pull request to the base branch: no `paths:` filter (gate 3: a pull request that only
+    # touches `.modernisation/**` must run it as well)
     branches: [ modernisation ]
-    paths:
-      - "chef-rs/**"
-      - ".modernisation/golden/**"
-      - ".github/workflows/chef-rs.yml"
 
 jobs:
   verify:

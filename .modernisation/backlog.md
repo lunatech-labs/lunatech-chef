@@ -34,7 +34,7 @@ Target: Rust in `chef-rs/`, the same shape, a shared database and the frontend u
 - U-06's step 091 needs the Slack answers (U-09);
 - U-06's steps 114 and 120 need B-01.
 
-The full 121-step replay runs at the end of every wave and at gate 3 (`context/02-build.md`).
+The full 202-step replay is `chef-rs/crates/chef/tests/full_replay.rs`, part of `verify.sh` and of the gate 3 evidence (`context/02-build.md`).
 
 **Waves.** Wave 0 is the harness and the pilot, built together. A unit is in wave N when everything it depends on is in an earlier wave. Units of the same wave can be built at the same time by different people. Nobody starts a unit before its dependencies are accepted on the base branch.
 

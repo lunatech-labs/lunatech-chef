@@ -126,7 +126,13 @@ async fn main() -> ExitCode {
     // `Application.kt:141-143,166-168`: the Slack client is built at start (nothing is called before
     // a run), the reminder job only when `SLACKBOT_ENABLED`
     let slackbot = &config.slackbot;
-    let slack = Arc::new(SlackClient::new(&slackbot.token, &slackbot.api_base_url));
+    let slack = match SlackClient::new(&slackbot.token, &slackbot.api_base_url) {
+        Ok(client) => Arc::new(client),
+        Err(e) => {
+            error!("Refusing to start: the Slack client: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
     let reminder_job = match slack_reminders::start(
         slackbot.enabled,
         &slackbot.cron,

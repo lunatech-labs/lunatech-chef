@@ -125,7 +125,34 @@ pub fn attachments_json(
         ],
     };
     // a struct of strings cannot fail to serialise
-    serde_json::to_string(&[attachment]).unwrap_or_default()
+    jackson_hex(&serde_json::to_string(&[attachment]).unwrap_or_else(|_| "[]".into()))
+}
+
+/// Jackson writes the escape of a control character with **upper-case** hex (`\u001F`), serde_json
+/// with lower-case: the `\uXXXX` escapes are rewritten (a `\\` before a `u` is a backslash of the
+/// text and stays).
+fn jackson_hex(json: &str) -> String {
+    let mut out = String::with_capacity(json.len());
+    let mut chars = json.chars();
+    while let Some(c) = chars.next() {
+        out.push(c);
+        if c != '\\' {
+            continue;
+        }
+        match chars.next() {
+            Some('u') => {
+                out.push('u');
+                for _ in 0..4 {
+                    if let Some(h) = chars.next() {
+                        out.push(h.to_ascii_uppercase());
+                    }
+                }
+            }
+            Some(other) => out.push(other),
+            None => {}
+        }
+    }
+    out
 }
 
 /// `SlackMessages.goingResponse` (`SlackMessages.kt:55-59`).

@@ -74,11 +74,12 @@ fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
 }
 
 /// Ktor `parseUrlEncodedParameters()["payload"]` (`SlackInteraction.kt:130`; JDK-independent,
-/// proven by the oracle): `&` separates (every `&` counts towards a limit of 1000, an empty part
-/// adds nothing), the name is up to the first `=` (a part without one has the value `""`), names
+/// proven by the oracle): `&` separates into at most 1000 parts (the 1000th is the whole remainder,
+/// `&` included; an empty part adds nothing), the name is up to the first `=` (a part without one has the value `""`), names
 /// and values are percent-decoded with `+` kept, names match without ASCII case, the first value
 /// wins. A bad escape is an exception (`Err`).
 pub fn payload_param(body: &str) -> Result<Option<String>, Unusable> {
+    // Ktor splits at `&` with a limit: the last of the 1000 parts is the whole remainder
     const LIMIT: usize = 1000;
     let chars: Vec<char> = body.chars().collect();
     let mut found: Option<String> = None;
@@ -99,11 +100,8 @@ pub fn payload_param(body: &str) -> Result<Option<String>, Unusable> {
         Ok(())
     };
     for (i, c) in chars.iter().enumerate() {
-        if count == LIMIT {
-            return Ok(found);
-        }
         match c {
-            '&' => {
+            '&' if count + 1 < LIMIT => {
                 add(name_start, equal, i)?;
                 name_start = i + 1;
                 equal = None;
@@ -113,9 +111,7 @@ pub fn payload_param(body: &str) -> Result<Option<String>, Unusable> {
             _ => {}
         }
     }
-    if count < LIMIT {
-        add(name_start, equal, chars.len())?;
-    }
+    add(name_start, equal, chars.len())?;
     Ok(found)
 }
 
@@ -183,16 +179,16 @@ pub fn parse_decision(value: &str) -> Option<(Uuid, bool)> {
     Some((to_uuid_or_null(Some(first))?, attending))
 }
 
-/// The error text: every failure after the signature is this reply with a 200.
-fn ack(state: &AppState, body: String) -> Response {
-    let _ = state;
+/// `call.respondText(body)`: a 200 `text/plain; charset=UTF-8`. Every failure after the signature
+/// is the error text through this.
+fn ack(body: String) -> Response {
     text(StatusCode::OK, body)
 }
 
 async fn slack(State(state): State<AppState>, headers: HeaderMap, body: Bytes) -> Response {
     let slackbot = &state.config.slackbot;
     let url = slackbot.public_url.as_str();
-    let error_ack = || ack(&state, error_response(url));
+    let error_ack = || ack(error_response(url));
     let raw = java_utf8_lossy(&body);
     let header = |name: &str| headers.get(name).and_then(|v| v.to_str().ok());
     if !signature_valid(
@@ -230,7 +226,7 @@ async fn slack(State(state): State<AppState>, headers: HeaderMap, body: Bytes) -
         return error_ack();
     };
     match store::attendances::update(&state.pool, uuid, attending).await {
-        Ok(1) => ack(&state, reply(attending, callback_id.as_deref(), url)),
+        Ok(1) => ack(reply(attending, callback_id.as_deref(), url)),
         Ok(_) => {
             tracing::error!("Slack interaction could not update attendance {uuid}");
             error_ack()

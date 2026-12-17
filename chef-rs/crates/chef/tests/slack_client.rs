@@ -17,7 +17,7 @@ fn oracle() -> Value {
 
 async fn fake() -> (FakeSlack, SlackClient) {
     let slack = FakeSlack::start().await.unwrap();
-    let client = SlackClient::new("xoxp-test", &slack.base_url);
+    let client = SlackClient::new("xoxp-test", &slack.base_url).unwrap();
     (slack, client)
 }
 
@@ -100,8 +100,21 @@ async fn the_requests_are_the_legacys_form_posts_with_a_bearer_token() {
         .post_message("D1", "hi there & more", "[{\"text\":\"x\"}]")
         .await
         .unwrap();
+    // `*` is `%2A`, `~` stays, `!'()` are escaped: Ktor's `encodeURLParameter`, not `URLEncoder`'s
+    client
+        .post_message(
+            "D\u{e9}",
+            "a*b~c!d'e(f)g \u{e9} \u{1F600} \n\t%+&=",
+            "[{\"text\":\"*Day*: x\"}]",
+        )
+        .await
+        .unwrap();
     let calls = slack.calls();
-    assert_eq!(calls.len(), 3);
+    assert_eq!(calls.len(), 4);
+    assert_eq!(
+        calls[3].body,
+        o["request_post_special"]["body"].as_str().unwrap()
+    );
     for (call, key) in calls
         .iter()
         .zip(["request_users_list", "request_open", "request_post"])
@@ -132,17 +145,20 @@ async fn the_body_is_read_whatever_the_status_and_a_dead_server_is_an_exception(
         vec![
             Answer::Body(500, r#"{"ok":true}"#.into()),
             Answer::Body(429, r#"{"ok":false}"#.into()),
+            // no redirect is followed and the body of a 3xx is read (Ktor does not redirect a POST)
+            Answer::Body(302, r#"{"ok":true}"#.into()),
             Answer::Drop,
         ],
     );
     assert!(client.post_message("D", "t", "[]").await.unwrap());
     assert!(!client.post_message("D", "t", "[]").await.unwrap());
+    assert!(client.post_message("D", "t", "[]").await.unwrap());
     assert!(client.post_message("D", "t", "[]").await.is_err());
     // nobody listens
     let port = {
         let l = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
         l.local_addr().unwrap().port()
     };
-    let dead = SlackClient::new("t", &format!("http://127.0.0.1:{port}"));
+    let dead = SlackClient::new("t", &format!("http://127.0.0.1:{port}")).unwrap();
     assert!(dead.users_list().await.is_err());
 }

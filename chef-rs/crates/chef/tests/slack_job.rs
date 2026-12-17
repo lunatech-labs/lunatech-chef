@@ -47,7 +47,7 @@ async fn world(pool: PgPool) -> World {
     seed_office(&pool, id(1), "Rotterdam").await;
     seed_menu(&pool, id(2)).await;
     let slack = FakeSlack::start().await.unwrap();
-    let client = SlackClient::new("xoxp-test", &slack.base_url);
+    let client = SlackClient::new("xoxp-test", &slack.base_url).unwrap();
     World {
         pool,
         slack,
@@ -427,7 +427,7 @@ async fn the_job_is_scheduled_only_when_enabled_and_a_failing_run_does_not_stop_
     let w = world(pool).await;
     w.script_ok();
     let clock: Arc<dyn Clock> = Arc::new(AmsterdamClock);
-    let slack: Arc<dyn SlackApi> = Arc::new(SlackClient::new("t", &w.slack.base_url));
+    let slack: Arc<dyn SlackApi> = Arc::new(SlackClient::new("t", &w.slack.base_url).unwrap());
     let go =
         |enabled, cron: &str| start(enabled, cron, w.pool.clone(), clock.clone(), slack.clone());
     assert!(go(false, "not a cron").unwrap().is_none());

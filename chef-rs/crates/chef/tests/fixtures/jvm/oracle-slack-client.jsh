@@ -71,6 +71,9 @@ for (String a : posts) { ObjectNode n = p.addObject(); n.put("answer", a); answe
     try { Object r = block(c -> client.postMessage("D1", "hi there & more", "[{\"text\":\"x\"}]", c)); n.put("ok", (Boolean) r);
     } catch (Throwable e) { Throwable r = e; while (r.getCause() != null) r = r.getCause(); n.put("error", r.getClass().getName()); }
     if (!seen.isEmpty() && !root.has("request_post")) root.set("request_post", seen.get(0)); }
+answer.set("{\"ok\":true}"); seen.clear();
+block(c -> client.postMessage("D\u00e9", "a*b~c!d'e(f)g \u00e9 \ud83d\ude00 \n\t%+&=", "[{\"text\":\"*Day*: x\"}]", c));
+root.set("request_post_special", seen.get(0));
 System.out.println("@@BEGIN@@");
 System.out.println(out.writerWithDefaultPrettyPrinter().writeValueAsString(root));
 System.out.println("@@END@@");

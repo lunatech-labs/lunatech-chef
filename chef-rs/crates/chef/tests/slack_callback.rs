@@ -53,7 +53,7 @@ fn the_signature_check_is_the_legacys_for_every_oracle_case() {
 fn the_payload_parameter_is_what_ktors_form_parser_gives() {
     let o = oracle();
     let cases = o["forms"].as_array().unwrap();
-    assert_eq!(cases.len(), 39);
+    assert_eq!(cases.len(), 42);
     for c in cases {
         let body = c["body"].as_str().unwrap();
         let got = payload_param(body);
@@ -124,7 +124,7 @@ fn the_texts_are_the_legacys_for_every_oracle_case() {
     }
     let uuid = Uuid::parse_str("11111111-2222-3333-4444-555555555555").unwrap();
     let atts = m["attachments"].as_array().unwrap();
-    assert_eq!(atts.len(), 26);
+    assert_eq!(atts.len(), 32);
     for a in atts {
         let date = NaiveDate::parse_from_str(a["date"].as_str().unwrap(), "%Y-%m-%d").unwrap();
         let got = attachments_json(
@@ -134,6 +134,22 @@ fn the_texts_are_the_legacys_for_every_oracle_case() {
             a["menu"].as_str().unwrap(),
         );
         assert_eq!(got, a["json"].as_str().unwrap(), "{a}");
+    }
+}
+
+#[test]
+fn lower_casing_is_javas_for_the_emails_that_matter_and_the_ones_that_do_not() {
+    // `lowercase()` (Locale.ROOT) in the sync and the matching: final sigma, U+0130, sharp s
+    let o = oracle();
+    let cases = o["lowercase"].as_array().unwrap();
+    assert_eq!(cases.len(), 14);
+    for c in cases {
+        let input = c["in"].as_str().unwrap();
+        assert_eq!(
+            input.to_lowercase(),
+            c["out"].as_str().unwrap(),
+            "{input:?}"
+        );
     }
 }
 
@@ -381,4 +397,33 @@ fn an_empty_secret_never_validates_even_a_signature_made_with_the_empty_key() {
         Some(&sig),
         1_800_000_000
     ));
+}
+
+#[sqlx::test(migrations = false)]
+async fn odd_headers_are_a_401_like_missing_ones(pool: PgPool) {
+    let t = running(pool, "slack-headers").await;
+    let a = attendance(&t.pool, id(5), None, false).await;
+    let body = click("A_B", &format!("{a}_true"));
+    let ts = now_secs(&t);
+    let good = signed(&body, &ts, SECRET);
+    let with = |name: &str, value: &str| -> Vec<(String, String)> {
+        let mut h: Vec<_> = good.iter().filter(|(k, _)| k != name).cloned().collect();
+        h.push((name.to_owned(), value.to_owned()));
+        h
+    };
+    // a signature with a non-ASCII char, a non-numeric timestamp (trailing white space of a header
+    // value is the HTTP layer's, on both sides)
+    for h in [
+        with("X-Slack-Signature", "v0=\u{e9}"),
+        with("X-Slack-Request-Timestamp", "soon"),
+    ] {
+        let r = post(&t, &body, &h).await;
+        assert_eq!(r.status, 401, "{h:?}");
+    }
+    // the first of two timestamp headers is the one read (the second, good one, is not)
+    let mut dup = vec![("X-Slack-Request-Timestamp".to_owned(), "soon".to_owned())];
+    dup.extend(good.clone());
+    assert_eq!(post(&t, &body, &dup).await.status, 401);
+    assert_eq!(post(&t, &body, &good).await.status, 200);
+    assert_eq!(answer(&t.pool).await, Some(true));
 }

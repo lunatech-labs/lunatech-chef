@@ -196,5 +196,12 @@
     "authorization" : "Bearer xoxp-test",
     "contentType" : "application/x-www-form-urlencoded; charset=UTF-8",
     "body" : "channel=D1&text=hi+there+%26+more&attachments=%5B%7B%22text%22%3A%22x%22%7D%5D"
+  },
+  "request_post_special" : {
+    "path" : "/chat.postMessage",
+    "method" : "POST",
+    "authorization" : "Bearer xoxp-test",
+    "contentType" : "application/x-www-form-urlencoded; charset=UTF-8",
+    "body" : "channel=D%C3%A9&text=a%2Ab~c%21d%27e%28f%29g+%C3%A9+%F0%9F%98%80+%0A%09%25%2B%26%3D&attachments=%5B%7B%22text%22%3A%22%2ADay%2A%3A+x%22%7D%5D"
   }
 }

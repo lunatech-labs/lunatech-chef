@@ -25,15 +25,20 @@ pub struct SlackClient {
 }
 
 impl SlackClient {
-    pub fn new(token: &str, base_url: &str) -> SlackClient {
-        SlackClient {
+    /// The legacy's client does not follow redirects of a POST and reads no proxy from the
+    /// environment; this one does neither.
+    pub fn new(token: &str, base_url: &str) -> Result<SlackClient, SlackError> {
+        let client = reqwest::Client::builder()
+            .timeout(TIMEOUT)
+            .redirect(reqwest::redirect::Policy::none())
+            .no_proxy()
+            .build()
+            .map_err(|e| SlackError(e.to_string()))?;
+        Ok(SlackClient {
             token: token.to_owned(),
             base_url: base_url.to_owned(),
-            client: reqwest::Client::builder()
-                .timeout(TIMEOUT)
-                .build()
-                .unwrap_or_default(),
-        }
+            client,
+        })
     }
 
     /// `call(method, fields)`: the answer's text, parsed as JSON the way Jackson's `readValue` does
@@ -67,12 +72,13 @@ impl SlackClient {
     }
 }
 
-/// `application/x-www-form-urlencoded`: a space is `+`, `A-Za-z0-9-_.*` stay, the rest `%XX`.
+/// Ktor's `encodeURLParameter(spaceToPlus = true)` (`Codecs.kt`, used by `formUrlEncode`): a space
+/// is `+`, `A-Za-z0-9-._~` stay, everything else is `%XX` in upper case (`*` included).
 fn form_encode(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for b in s.bytes() {
         match b {
-            b if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'*') => {
+            b if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') => {
                 out.push(char::from(b));
             }
             b' ' => out.push('+'),

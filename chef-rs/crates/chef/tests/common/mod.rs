@@ -308,6 +308,9 @@ use parity::replay::{BoxFuture, Hooks, Replay, Selection};
 pub struct FollowsTheCaptureDay(
     pub parity::doubles::clock::SharedClock,
     pub std::sync::Arc<std::sync::Mutex<Vec<(u32, NaiveDate)>>>,
+    /// Labels to bind before the first step: the state a unit seeds by SQL (a rule whose label is
+    /// already bound does not run).
+    pub Vec<(Uuid, String)>,
 );
 
 impl Hooks for FollowsTheCaptureDay {
@@ -317,6 +320,9 @@ impl Hooks for FollowsTheCaptureDay {
         labels: &'a mut Labels,
     ) -> BoxFuture<'a, Result<(), String>> {
         Box::pin(async move {
+            for (uuid, label) in self.2.drain(..) {
+                labels.bind(&uuid.to_string(), &label);
+            }
             self.0
                 .set_instant(chef::domain::clock::FixedClock::on(labels.today()).0);
             let seen = self.0.instant().map(|t| t.date_naive());
@@ -332,8 +338,16 @@ impl Hooks for FollowsTheCaptureDay {
 pub const BUILT: &[&str] = &[
     "U-00a", "U-00c", "U-00d1", "U-00d2a",
     "U-00d2b", // one unit per line from here: add yours
-    "U-01", "U-02",
+    "U-01", "U-02", "U-03",
 ];
+
+/// State a unit seeds by SQL before its replay, with the label the golden scenario knows it by
+/// (`sql` takes the uuid as `$1`).
+pub struct Seed {
+    pub label: &'static str,
+    pub uuid: Uuid,
+    pub sql: &'static str,
+}
 
 /// Replays `selection` of the golden scenario through `chef::app` over a fresh schema, with the
 /// fake Keycloak, and the service clock following the capture day of each step. Returns the report
@@ -343,14 +357,34 @@ pub async fn replay_through_app(
     selection: Selection,
     tag: &str,
 ) -> (Report, Vec<(u32, NaiveDate)>) {
+    replay_through_app_seeded(pool, selection, tag, &[]).await
+}
+
+/// [`replay_through_app`] after running each seed's SQL and binding its label (what the steps of
+/// the units that are not replayed would have made: an office for a user's `officeUuid`).
+pub async fn replay_through_app_seeded(
+    pool: sqlx::PgPool,
+    selection: Selection,
+    tag: &str,
+    seeds: &[Seed],
+) -> (Report, Vec<(u32, NaiveDate)>) {
     let sc = parity::scenario::Scenario::load(&parity::golden_dir()).unwrap();
     let m = parity::manifest::Manifest::load(&parity::manifest_path()).unwrap();
     let clock = parity::doubles::clock::SharedClock::at(
         chef::domain::clock::FixedClock::on(capture_day()).0,
     );
-    let (addr, fake) = real_app(pool, &clock, tag).await;
+    let (addr, fake) = real_app(pool.clone(), &clock, tag).await;
+    let mut binds = Vec::new();
+    for seed in seeds {
+        sqlx::query(sqlx::AssertSqlSafe(seed.sql))
+            .bind(seed.uuid)
+            .execute(&pool)
+            .await
+            .unwrap();
+        binds.push((seed.uuid, seed.label.to_owned()));
+    }
     let days = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
-    let mut hooks = FollowsTheCaptureDay(clock, days.clone());
+    let mut hooks = FollowsTheCaptureDay(clock, days.clone(), binds);
     let report = Replay::new(
         &sc,
         &m,

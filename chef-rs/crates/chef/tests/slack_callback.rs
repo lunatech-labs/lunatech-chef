@@ -361,3 +361,24 @@ async fn a_database_failure_is_the_error_text_and_the_route_never_asks_for_a_log
         (200, error_response("https://lunch.lunatech.nl").as_str())
     );
 }
+
+#[test]
+fn an_empty_secret_never_validates_even_a_signature_made_with_the_empty_key() {
+    use hmac::{Hmac, KeyInit, Mac};
+    let mut mac = Hmac::<sha2::Sha256>::new_from_slice(b"").unwrap();
+    mac.update(b"v0:1800000000:payload=x");
+    let hex: String = mac
+        .finalize()
+        .into_bytes()
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
+    let sig = format!("v0={hex}");
+    assert!(!signature_valid(
+        "",
+        Some("1800000000"),
+        "payload=x",
+        Some(&sig),
+        1_800_000_000
+    ));
+}

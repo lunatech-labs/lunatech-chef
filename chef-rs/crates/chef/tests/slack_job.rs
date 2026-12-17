@@ -153,7 +153,16 @@ async fn one_message_per_attendance_and_one_conversation_per_user(pool: PgPool) 
 #[sqlx::test(migrations = false)]
 async fn the_selection_is_the_legacys(pool: PgPool) {
     let w = world(pool).await;
-    w.script_ok();
+    // every user below is a member of the workspace: only the selection keeps them out
+    w.slack.answer(
+        "users.list",
+        r#"{"ok":true,"members":[{"id":"U1","profile":{"email":"ann@lunatech.nl"}},{"id":"U2","profile":{"email":"bob@lunatech.nl"}},{"id":"U3","profile":{"email":"dan@lunatech.nl"}},{"id":"U4","profile":{"email":"del@lunatech.nl"}}]}"#,
+    );
+    w.slack.answer(
+        "conversations.open",
+        r#"{"ok":true,"channel":{"id":"D-ok"}}"#,
+    );
+    w.slack.answer("chat.postMessage", r#"{"ok":true}"#);
     let ann = w
         .user(10, "Ann", "ann@lunatech.nl", false, false, false)
         .await;

@@ -113,6 +113,8 @@ async fn the_requests_are_the_legacys_form_posts_with_a_bearer_token() {
             want["authorization"].as_str()
         );
         assert_eq!(call.content_type.as_deref(), want["contentType"].as_str());
+        // the form as it went on the wire: the same bytes
+        assert_eq!(call.body, want["body"].as_str().unwrap(), "{key}");
     }
     // the fields, decoded (the wire form is compared by the oracle's raw body below)
     assert!(calls[0].fields.is_empty());

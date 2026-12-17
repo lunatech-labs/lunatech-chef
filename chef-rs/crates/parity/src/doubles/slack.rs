@@ -18,6 +18,8 @@ pub struct Call {
     pub method: String,
     pub authorization: Option<String>,
     pub content_type: Option<String>,
+    /// The body as it came on the wire.
+    pub body: String,
     /// The form fields in order, percent-decoded (`+` is a space).
     pub fields: Vec<(String, String)>,
 }
@@ -157,6 +159,7 @@ impl FakeSlack {
                             method: method.clone(),
                             authorization: header("authorization"),
                             content_type: header("content-type"),
+                            body: body.clone(),
                             fields,
                         });
                         match st.scripts.iter_mut().find(|(m, _)| *m == method) {

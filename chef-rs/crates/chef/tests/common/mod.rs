@@ -343,6 +343,11 @@ impl Hooks for FollowsTheCaptureDay {
         })
     }
 
+    /// A report answer is base64 text of a workbook: decoded and dumped cell by cell (U-07).
+    fn workbook<'a>(&'a mut self, body: &'a [u8]) -> BoxFuture<'a, Option<serde_json::Value>> {
+        Box::pin(async move { parity::doubles::workbook::decode_report_body(body).ok() })
+    }
+
     /// The job the capture started at this point: run through its own function at the day of the
     /// step (nothing waits for a cron). The jobs of units not built yet are ignored.
     fn trigger<'a>(&'a mut self, name: &'a str) -> BoxFuture<'a, Result<(), String>> {
@@ -377,6 +382,7 @@ pub const BUILT: &[&str] = &[
     "U-04",
     "U-05",
     "U-06",
+    "U-07",
 ];
 
 /// State a unit seeds by SQL before its replay, with the label the golden scenario knows it by

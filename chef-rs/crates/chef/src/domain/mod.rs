@@ -8,6 +8,7 @@ pub mod dish;
 pub mod menu;
 pub mod office;
 pub mod recurrent_schedule;
+pub mod report;
 pub mod requests;
 pub mod schedule;
 pub mod user;

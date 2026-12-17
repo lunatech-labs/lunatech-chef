@@ -26,6 +26,7 @@ serde_json.workspace = true
 chrono.workspace = true
 chrono-tz.workspace = true
 croner.workspace = true
+rust_xlsxwriter.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 reqwest.workspace = true

@@ -28,6 +28,8 @@ chrono = { version = "=0.4.46", default-features = false, features = ["clock", "
 chrono-tz = "=0.10.4"
 # Quartz-style cron expressions for the jobs (ADR-002 amendment 2; U-05): evaluated in Europe/Amsterdam by a small tokio loop.
 croner = "=4.0.3"
+# The report workbook (ADR-002; U-07): written only by `integrations/workbook.rs`.
+rust_xlsxwriter = "=0.104.0"
 tracing = "=0.1.44"
 tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["fmt", "std", "ansi"] }
 reqwest = { version = "=0.13.5", default-features = false, features = ["rustls"] }

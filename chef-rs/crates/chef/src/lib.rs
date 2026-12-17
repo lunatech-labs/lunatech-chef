@@ -24,7 +24,9 @@ use tower_http::services::{ServeDir, ServeFile};
 use crate::config::Config;
 use crate::domain::auth::TokenVerifier;
 use crate::domain::clock::Clock;
+use crate::domain::report::WorkbookWriter;
 use crate::integrations::keycloak::KeycloakVerifier;
+use crate::integrations::workbook::XlsxWriter;
 
 /// Everything a request handler may need. Cheap to clone. Later units add their trait objects
 /// (`Arc<dyn TokenVerifier>` in U-00c, `Mailer`, `SlackApi`) as named fields, set in `new` from
@@ -36,6 +38,8 @@ pub struct AppState {
     pub clock: Arc<dyn Clock>,
     /// Keycloak token verification (U-00c). Tests replace it with a verifier on a fake JWKS.
     pub verifier: Arc<dyn TokenVerifier>,
+    /// The report workbook bytes (U-07): `XlsxWriter`; the monthly job (U-08) writes the same book.
+    pub workbook: Arc<dyn WorkbookWriter>,
     /// Built frontend served as the single-page application. Default `frontend/build`, relative
     /// to the working directory, like the legacy (`Application.kt:226,256`). The production
     /// working directory is decided in step 4 (packaging and deploy).
@@ -54,6 +58,7 @@ impl AppState {
             pool,
             clock,
             verifier,
+            workbook: Arc::new(XlsxWriter),
             static_root: PathBuf::from("frontend/build"),
         }
     }

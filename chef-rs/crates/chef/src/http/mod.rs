@@ -22,6 +22,7 @@ pub mod offices;
 pub mod readers;
 pub mod recurrent_schedules;
 pub mod recurrent_schedules_with_menus_info;
+pub mod reports;
 pub mod requests;
 pub mod schedules;
 pub mod schedules_with_attendance_info;
@@ -48,6 +49,7 @@ pub fn routes() -> Router<AppState> {
         .merge(offices::routes())
         .merge(recurrent_schedules::routes())
         .merge(recurrent_schedules_with_menus_info::routes())
+        .merge(reports::routes())
         .merge(schedules::routes())
         .merge(schedules_with_attendance_info::routes())
         .merge(schedules_with_menus_info::routes())

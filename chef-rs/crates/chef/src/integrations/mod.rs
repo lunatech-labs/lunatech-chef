@@ -2,3 +2,4 @@
 //! Implements `domain` traits; never imported by `http` or `jobs` directly.
 
 pub mod keycloak;
+pub mod workbook;

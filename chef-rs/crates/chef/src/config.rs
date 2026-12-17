@@ -31,7 +31,7 @@ impl fmt::Display for ConfigError {
 
 impl std::error::Error for ConfigError {}
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct DatabaseConfig {
     pub host: String,
     pub port: String,
@@ -39,6 +39,47 @@ pub struct DatabaseConfig {
     pub user: String,
     pub password: String,
     pub max_pool_size: u32,
+}
+
+/// A secret is never printed: a `{:?}` of the configuration (a stray `dbg!`, a log line added
+/// later) must not leak the database password, the mail key, the Slack token or the signing secret.
+const REDACTED: &str = "<redacted>";
+
+impl std::fmt::Debug for DatabaseConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("DatabaseConfig")
+            .field("host", &self.host)
+            .field("port", &self.port)
+            .field("db", &self.db)
+            .field("user", &self.user)
+            .field("password", &REDACTED)
+            .field("max_pool_size", &self.max_pool_size)
+            .finish()
+    }
+}
+
+impl std::fmt::Debug for MailerConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("MailerConfig")
+            .field("host", &self.host)
+            .field("user", &REDACTED) // the legacy's user is the API key too (`application.conf:42`)
+            .field("password", &REDACTED)
+            .field("port", &self.port)
+            .finish()
+    }
+}
+
+impl std::fmt::Debug for SlackBotConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SlackBotConfig")
+            .field("enabled", &self.enabled)
+            .field("token", &REDACTED)
+            .field("signing_secret", &REDACTED)
+            .field("cron", &self.cron)
+            .field("public_url", &self.public_url)
+            .field("api_base_url", &self.api_base_url)
+            .finish()
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -55,7 +96,7 @@ pub struct MonthlyReportEmailConfig {
     pub to: String,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct MailerConfig {
     pub host: String,
     pub user: String,
@@ -63,7 +104,7 @@ pub struct MailerConfig {
     pub port: u16,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct SlackBotConfig {
     pub enabled: bool,
     pub token: String,
@@ -309,5 +350,35 @@ mod tests {
             load(&env),
             Err(ConfigError::Invalid { name: "PORT", .. })
         ));
+    }
+
+    #[test]
+    fn debug_never_prints_a_secret() {
+        let mut env = std::collections::HashMap::new();
+        for (k, v) in [
+            ("POSTGRESQL_ADDON_HOST", "h"),
+            ("POSTGRESQL_ADDON_PORT", "5432"),
+            ("POSTGRESQL_ADDON_DB", "d"),
+            ("POSTGRESQL_ADDON_USER", "u"),
+            ("POSTGRESQL_ADDON_PASSWORD", "db-secret-value"),
+            ("MAILPACE_API_KEY", "mail-secret-value"),
+            ("SLACK_USER_TOKEN", "slack-token-value"),
+            ("SLACK_SIGNING_SECRET", "signing-secret-value"),
+        ] {
+            env.insert(k, v);
+        }
+        let c = Config::from_lookup(|n| env.get(n).map(|v| (*v).to_string())).unwrap();
+        let shown = format!("{c:?}");
+        for secret in [
+            "db-secret-value",
+            "mail-secret-value",
+            "slack-token-value",
+            "signing-secret-value",
+        ] {
+            assert!(!shown.contains(secret), "{secret} is printed: {shown}");
+        }
+        assert!(shown.contains("<redacted>"));
+        // what is not secret is still shown
+        assert!(shown.contains("smtp.mailpace.com"));
     }
 }

@@ -31,7 +31,7 @@ croner = "=4.0.3"
 # The report workbook (ADR-002; U-07): written only by `integrations/workbook.rs`.
 rust_xlsxwriter = "=0.104.0"
 # The report mail (ADR-002; U-08): written only by `integrations/mail.rs`. Async SMTP over rustls with aws-lc-rs (no ring, no native-tls, no openssl).
-lettre = { version = "=0.11.24", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls", "aws-lc-rs", "webpki-roots"] }
+lettre = { version = "=0.11.26", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls", "aws-lc-rs", "webpki-roots"] }
 tracing = "=0.1.44"
 tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["fmt", "std", "ansi"] }
 reqwest = { version = "=0.13.5", default-features = false, features = ["rustls"] }

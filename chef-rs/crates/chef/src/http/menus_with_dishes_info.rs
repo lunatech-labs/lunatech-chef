@@ -19,7 +19,7 @@ use crate::store;
 
 /// The wire shape of a menu with its dishes (`MenuWithDishes`: `uuid`, `name`, `dishes`).
 #[derive(Serialize)]
-struct MenuWithDishesJson<'a> {
+pub(crate) struct MenuWithDishesJson<'a> {
     uuid: Uuid,
     name: &'a str,
     dishes: Vec<DishJson<'a>>,

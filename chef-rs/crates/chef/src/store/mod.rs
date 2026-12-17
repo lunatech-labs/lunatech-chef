@@ -6,6 +6,10 @@ pub mod dishes;
 pub mod menus;
 pub mod menus_with_dishes;
 pub mod offices;
+pub mod recurrent_schedules;
+pub mod recurrent_schedules_with_menu_info;
+pub mod schedules;
+pub mod schedules_with_menu_info;
 pub mod users;
 
 use std::time::Duration;

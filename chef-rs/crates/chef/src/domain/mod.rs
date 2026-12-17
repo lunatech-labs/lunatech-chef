@@ -6,7 +6,9 @@ pub mod dates;
 pub mod dish;
 pub mod menu;
 pub mod office;
+pub mod recurrent_schedule;
 pub mod requests;
+pub mod schedule;
 pub mod user;
 
 use std::future::Future;

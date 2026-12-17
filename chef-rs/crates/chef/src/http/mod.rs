@@ -16,7 +16,11 @@ pub mod menus;
 pub mod menus_with_dishes_info;
 pub mod offices;
 pub mod readers;
+pub mod recurrent_schedules;
+pub mod recurrent_schedules_with_menus_info;
 pub mod requests;
+pub mod schedules;
+pub mod schedules_with_menus_info;
 pub mod users;
 
 use axum::Router;
@@ -33,6 +37,10 @@ pub fn routes() -> Router<AppState> {
         .merge(menus::routes())
         .merge(menus_with_dishes_info::routes())
         .merge(offices::routes())
+        .merge(recurrent_schedules::routes())
+        .merge(recurrent_schedules_with_menus_info::routes())
+        .merge(schedules::routes())
+        .merge(schedules_with_menus_info::routes())
         .merge(users::routes())
         // Ktor reads a body of any size; axum's `Bytes` stops at 2 MiB with its own 413
         .layer(DefaultBodyLimit::disable())

@@ -194,3 +194,28 @@ fn week_sheet(week: u32, rows: &[&AttendeeReportEntry]) -> Sheet {
         cells,
     }
 }
+
+const MONTH_NAMES: [&str; 12] = [
+    "JANUARY",
+    "FEBRUARY",
+    "MARCH",
+    "APRIL",
+    "MAY",
+    "JUNE",
+    "JULY",
+    "AUGUST",
+    "SEPTEMBER",
+    "OCTOBER",
+    "NOVEMBER",
+    "DECEMBER",
+];
+
+/// `LocalDate.now().minusMonths(1)` as the monthly job reads it (`MRJob.kt:38-41`): the year and
+/// month number, and `Month.name` (English, upper case, whatever the locale). The day is clamped to
+/// the shorter month (31 March gives 28 February), which changes nothing here. `None` only before
+/// chrono's first date.
+pub fn previous_month(today: NaiveDate) -> Option<(i32, u32, &'static str)> {
+    let last = today.checked_sub_months(chrono::Months::new(1))?;
+    let name = MONTH_NAMES.get(usize::try_from(last.month0()).ok()?)?;
+    Some((last.year(), last.month(), name))
+}

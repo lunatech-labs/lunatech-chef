@@ -15,7 +15,7 @@ use tokio::task::JoinHandle;
 use tracing::{error, info};
 use uuid::Uuid;
 
-use super::cron::{QuartzCron, run_forever};
+use super::cron::spawn_scheduled;
 use crate::domain::clock::Clock;
 use crate::domain::requests::{NewSchedule, UpdatedRecurrentSchedule};
 use crate::store::{
@@ -80,21 +80,13 @@ pub fn start(
     pool: Pool,
     clock: Arc<dyn Clock>,
 ) -> Result<Option<JoinHandle<()>>, String> {
-    if !enabled {
-        return Ok(None);
-    }
-    let cron = QuartzCron::parse(cron)?;
-    let loop_clock = clock.clone();
-    Ok(Some(tokio::spawn(run_forever(
-        cron,
-        loop_clock,
-        move || {
-            let (pool, clock) = (pool.clone(), clock.clone());
-            async move {
-                if let Err(e) = run(&pool, clock.today()).await {
-                    error!("The recurrent schedules job failed: {e}");
-                }
+    let job_clock = clock.clone();
+    spawn_scheduled(enabled, cron, clock, move || {
+        let (pool, clock) = (pool.clone(), job_clock.clone());
+        async move {
+            if let Err(e) = run(&pool, clock.today()).await {
+                error!("The recurrent schedules job failed: {e}");
             }
-        },
-    ))))
+        }
+    })
 }

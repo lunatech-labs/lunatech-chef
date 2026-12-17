@@ -5,6 +5,7 @@ pub mod auth;
 pub mod clock;
 pub mod dates;
 pub mod dish;
+pub mod mail;
 pub mod menu;
 pub mod office;
 pub mod recurrent_schedule;

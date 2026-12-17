@@ -5,7 +5,11 @@ use std::sync::Arc;
 
 use chef::config::Config;
 use chef::domain::clock::{AmsterdamClock, Clock};
-use chef::jobs::recurrent_schedules;
+use chef::domain::mail::MailSettings;
+use chef::domain::report::WorkbookWriter;
+use chef::integrations::mail::SmtpMailer;
+use chef::integrations::workbook::XlsxWriter;
+use chef::jobs::{monthly_report, recurrent_schedules};
 use chef::{AppState, app, store};
 use tracing::{error, info};
 use tracing_subscriber::filter::LevelFilter;
@@ -89,6 +93,41 @@ async fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
+    // `Application.kt:156-163`: the monthly report job, only when enabled; the mailer is built at
+    // start like the legacy's `MailerConfig` (`Application.kt:105`)
+    let monthly = &config.monthly_reports;
+    let mailer = match SmtpMailer::new(
+        &config.mailer.host,
+        config.mailer.port,
+        &config.mailer.user,
+        &config.mailer.password,
+    ) {
+        Ok(m) => Arc::new(m),
+        Err(e) => {
+            error!("Refusing to start: the mailer: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let writer: Arc<dyn WorkbookWriter> = Arc::new(XlsxWriter);
+    let report_job = match monthly_report::start(
+        monthly.enabled,
+        &monthly.cron,
+        pool.clone(),
+        clock.clone(),
+        mailer,
+        writer,
+        MailSettings {
+            from: config.monthly_report_email.from.clone(),
+            to: config.monthly_report_email.to.clone(),
+            subject: config.monthly_report_email.subject.clone(),
+        },
+    ) {
+        Ok(handle) => handle,
+        Err(e) => {
+            error!("Refusing to start: MONTHLY_REPORTS_CRON: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
     let state = AppState::new(config, pool, clock);
     let listener = match tokio::net::TcpListener::bind(("0.0.0.0", port)).await {
         Ok(l) => l,
@@ -103,7 +142,7 @@ async fn main() -> ExitCode {
         .await;
     info!("Time to clean up");
     // the legacy stops Quartz with the JVM; the loop ends here, a run in flight is cut with the runtime
-    if let Some(job) = job {
+    for job in [job, report_job].into_iter().flatten() {
         job.abort();
     }
     if let Err(e) = served {

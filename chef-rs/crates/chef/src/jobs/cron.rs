@@ -146,3 +146,24 @@ where
         }
     }
 }
+
+/// The way every job of the service is started (`Application.kt:146-165`): scheduled **only when
+/// enabled**, with its cron. An expression Quartz would refuse is an error (the service does not
+/// start); disabled is `Ok(None)`. The returned task is the loop: it ends with the runtime, or
+/// when aborted. U-05, U-08 and U-09 use it.
+pub fn spawn_scheduled<F, Fut>(
+    enabled: bool,
+    cron: &str,
+    clock: Arc<dyn Clock>,
+    job: F,
+) -> Result<Option<tokio::task::JoinHandle<()>>, String>
+where
+    F: Fn() -> Fut + Send + 'static,
+    Fut: Future<Output = ()> + Send + 'static,
+{
+    if !enabled {
+        return Ok(None);
+    }
+    let cron = QuartzCron::parse(cron)?;
+    Ok(Some(tokio::spawn(run_forever(cron, clock, job))))
+}

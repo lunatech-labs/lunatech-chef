@@ -329,6 +329,35 @@ pub struct FollowsTheCaptureDay {
     /// captured on 2026-12-15 "after replaying steps 001-129 on that day", so what they read of
     /// the earlier steps (the dates of the lunches a job made) is relative to that day.
     pub run_on: Option<NaiveDate>,
+    /// The local SMTP sink and the real mailer pointed at it: the monthly job's mail (step 105).
+    pub mail: Option<MonthlyMail>,
+}
+
+/// What the monthly-report trigger needs: the sink the golden mail is read from, the real
+/// `SmtpMailer` that sends to it, and the settings of the capture (`golden/E-01`).
+pub struct MonthlyMail {
+    pub sink: parity::doubles::smtp::SmtpSink,
+    pub mailer: chef::integrations::mail::SmtpMailer,
+    pub settings: chef::domain::mail::MailSettings,
+}
+
+impl MonthlyMail {
+    pub async fn start() -> MonthlyMail {
+        let sink = parity::doubles::smtp::SmtpSink::start().await.unwrap();
+        let (host, port) = sink.addr.split_once(':').unwrap();
+        let mailer =
+            chef::integrations::mail::SmtpMailer::new(host, port.parse().unwrap(), "key", "key")
+                .unwrap();
+        MonthlyMail {
+            sink,
+            mailer,
+            settings: chef::domain::mail::MailSettings {
+                from: "chef@lunatech.nl".into(),
+                to: "golden-capture@example.invalid".into(),
+                subject: "Lunatech chef monthly report".into(),
+            },
+        }
+    }
 }
 
 impl Hooks for FollowsTheCaptureDay {
@@ -363,7 +392,7 @@ impl Hooks for FollowsTheCaptureDay {
     /// step (nothing waits for a cron). The jobs of units not built yet are ignored.
     fn trigger<'a>(&'a mut self, name: &'a str) -> BoxFuture<'a, Result<(), String>> {
         Box::pin(async move {
-            let (Some(pool), "recurrent-schedules") = (&self.pool, name) else {
+            let Some(pool) = &self.pool else {
                 return Ok(());
             };
             let today = self
@@ -371,10 +400,35 @@ impl Hooks for FollowsTheCaptureDay {
                 .instant()
                 .map(|t| t.with_timezone(&chrono_tz::Europe::Amsterdam).date_naive())
                 .ok_or("the shared clock has no instant")?;
-            chef::jobs::recurrent_schedules::run(pool, today)
-                .await
-                .map(|_| ())
-                .map_err(|e| e.to_string())
+            match (name, &self.mail) {
+                ("recurrent-schedules", _) => chef::jobs::recurrent_schedules::run(pool, today)
+                    .await
+                    .map(|_| ())
+                    .map_err(|e| e.to_string()),
+                ("monthly-report", Some(m)) => {
+                    m.sink.clear();
+                    chef::jobs::monthly_report::run(
+                        pool,
+                        today,
+                        &m.mailer,
+                        &chef::integrations::workbook::XlsxWriter,
+                        &m.settings,
+                    )
+                    .await
+                }
+                _ => Ok(()),
+            }
+        })
+    }
+
+    /// The mail the monthly job sent (step 105): the sink's first message in the golden's shape.
+    fn observe<'a>(&'a mut self, _step: u32) -> BoxFuture<'a, Option<serde_json::Value>> {
+        Box::pin(async move {
+            let m = self.mail.as_ref()?;
+            m.sink
+                .wait_for_message(std::time::Duration::from_secs(5))
+                .await?;
+            m.sink.observed()
         })
     }
 }
@@ -394,6 +448,7 @@ pub const BUILT: &[&str] = &[
     "U-05",
     "U-06",
     "U-07",
+    "U-08",
 ];
 
 /// State a unit seeds by SQL before its replay, with the label the golden scenario knows it by
@@ -457,6 +512,7 @@ pub async fn replay_through_app_on(
         binds,
         pool: Some(pool.clone()),
         run_on: day,
+        mail: Some(MonthlyMail::start().await),
     };
     let report = Replay::new(
         &sc,

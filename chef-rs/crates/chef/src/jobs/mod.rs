@@ -2,4 +2,5 @@
 //! (ADR-002 amendment 2): `cron` (the Quartz expression and the loop, shared) and one module per job.
 
 pub mod cron;
+pub mod monthly_report;
 pub mod recurrent_schedules;

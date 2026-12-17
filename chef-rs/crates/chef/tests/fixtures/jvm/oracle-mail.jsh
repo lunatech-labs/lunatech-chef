@@ -58,7 +58,12 @@ class Server {
 String[] tos = {
     "finance@lunatech.nl", "a@x.y,b@x.y", "a@x.y;b@x.y", "a@x.y, b@x.y", "a@x.y; b@x.y", "a@x.y b@x.y", " a@x.y ", "", "   ",
     "not-an-address", "a@x.y,not-an-address", "Name <a@x.y>", "\"Last, First\" <a@x.y>", "a@x.y,", ",a@x.y", "a@x.y;", "a@x",
-    "A@X.Y", "a@@x.y", "ünï@x.y", "a@x.y\nb@x.y", "a@x.y,,b@x.y", "a b@x.y", "<a@x.y>", "a@[127.0.0.1]", "a@x.y,a@x.y"
+    "A@X.Y", "a@@x.y", "ünï@x.y", "a@x.y\nb@x.y", "a@x.y,,b@x.y", "a b@x.y", "<a@x.y>", "a@[127.0.0.1]", "a@x.y,a@x.y",
+    ",", ";", " , ", "a@x.y,,", "A <a@x.y> , B <b@x.y>", "a@x.y\tb@x.y", "a@x.y\r\nb@x.y", " a@x.y", "a@x.y (comment)",
+    "<a@x.y", "a@x.y>", "\"a b\"@x.y", "a+tag@x.y", "a.b@x-y.z", "a@x_y.z", "a@x.y.", "a@-x.y", "a@x..y", ".a@x.y", "a.@x.y",
+    "a@x.y,b@x", "a@1.2.3.4", "a@x.c", "a@x.yz", "a@localhost", "@x.y", "a@", "a", "a@x.y;b@x.y,c@x.y", "a@x.y , b@x.y ; c@x.y",
+    "\"a\"@x.y", "a\\@x.y", "a!#$%&'*+/=?^_`{|}~-@x.y", "a@ünï.nl", "a@x.y\n", "\na@x.y", "a@x.y,\nb@x.y", "Name a@x.y",
+    "a@x.y Name", "Ann <a@x.y>, Bob <b@x.y>", "Ann <a@x.y>; Bob <b@x.y>", "a@x.y<b@x.y>", "<a@x.y><b@x.y>", "a@x.y,<b@x.y>"
 };
 ArrayNode cases = root.putArray("recipients");
 for (String to : tos) {

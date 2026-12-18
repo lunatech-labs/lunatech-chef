@@ -1,0 +1,7 @@
+{
+  "step": 120,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/attendancesWithScheduleInfo/{{user:admin}}",
+  "body": null
+}

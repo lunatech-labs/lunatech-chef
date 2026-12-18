@@ -1,0 +1,373 @@
+{
+  "captured_on": "2026-12-15",
+  "legacy_baseline": "aa5c15a",
+  "jvm": "-Duser.timezone=Europe/Amsterdam -Duser.language=en -Duser.country=NL",
+  "note": "Steps 130-164 were captured on 2026-12-15 after replaying steps 001-129 on that day. Steps 001-129 in the other folders are the signed 2026-12-14 capture (git) and were not replaced. D\u00b1n in DECODE files is relative to 2026-12-15; the DECODE cases were chosen so that no expected body depends on the capture day (lists filtered from today, the report for January 2023). Steps 165-168 were added later the same day, in a second capture run whose steps 130-164 came out identical (except the raw UUID in input 159, now recorded as a label). Steps 169-171 were added in a third run the same day (steps 130-168 identical). Steps 172-178 were added in a fourth run the same day (steps 130-171 identical). Steps 179-192 were added in a fifth run the same day (steps 130-178 identical); they also record the Allow response header (null = absent). Steps 193-195 were added in a sixth run the same day (steps 130-192 identical). Steps 196-201 were added in a seventh run the same day (steps 130-195 identical). Step 202 was added in an eighth run the same day (steps 130-201 identical).",
+  "steps": [
+    {
+      "step": 130,
+      "interface": "DECODE",
+      "file": "130-body-json"
+    },
+    {
+      "step": 131,
+      "interface": "DECODE",
+      "file": "131-body-no-content-type"
+    },
+    {
+      "step": 132,
+      "interface": "DECODE",
+      "file": "132-body-text-plain"
+    },
+    {
+      "step": 133,
+      "interface": "DECODE",
+      "file": "133-body-json-utf8-charset"
+    },
+    {
+      "step": 134,
+      "interface": "DECODE",
+      "file": "134-body-json-upper-case-type"
+    },
+    {
+      "step": 135,
+      "interface": "DECODE",
+      "file": "135-body-vnd-json"
+    },
+    {
+      "step": 136,
+      "interface": "DECODE",
+      "file": "136-body-malformed-content-type"
+    },
+    {
+      "step": 137,
+      "interface": "DECODE",
+      "file": "137-body-empty"
+    },
+    {
+      "step": 138,
+      "interface": "DECODE",
+      "file": "138-body-null"
+    },
+    {
+      "step": 139,
+      "interface": "DECODE",
+      "file": "139-body-array"
+    },
+    {
+      "step": 140,
+      "interface": "DECODE",
+      "file": "140-body-unknown-field"
+    },
+    {
+      "step": 141,
+      "interface": "DECODE",
+      "file": "141-body-trailing-token"
+    },
+    {
+      "step": 142,
+      "interface": "DECODE",
+      "file": "142-body-latin1-charset"
+    },
+    {
+      "step": 143,
+      "interface": "DECODE",
+      "file": "143-read-back-latin1"
+    },
+    {
+      "step": 144,
+      "interface": "DECODE",
+      "file": "144-body-utf8-bytes-latin1-charset"
+    },
+    {
+      "step": 145,
+      "interface": "DECODE",
+      "file": "145-read-back-utf8-as-latin1"
+    },
+    {
+      "step": 146,
+      "interface": "DECODE",
+      "file": "146-restore-rotterdam"
+    },
+    {
+      "step": 147,
+      "interface": "DECODE",
+      "file": "147-query-baseline"
+    },
+    {
+      "step": 148,
+      "interface": "DECODE",
+      "file": "148-query-name-case-insensitive"
+    },
+    {
+      "step": 149,
+      "interface": "DECODE",
+      "file": "149-query-empty-value"
+    },
+    {
+      "step": 150,
+      "interface": "DECODE",
+      "file": "150-query-no-equals"
+    },
+    {
+      "step": 151,
+      "interface": "DECODE",
+      "file": "151-query-first-value-wins"
+    },
+    {
+      "step": 152,
+      "interface": "DECODE",
+      "file": "152-query-bad-percent"
+    },
+    {
+      "step": 153,
+      "interface": "DECODE",
+      "file": "153-query-semicolon-literal"
+    },
+    {
+      "step": 154,
+      "interface": "DECODE",
+      "file": "154-query-plus-is-space"
+    },
+    {
+      "step": 155,
+      "interface": "DECODE",
+      "file": "155-query-percent-encoded-value"
+    },
+    {
+      "step": 156,
+      "interface": "DECODE",
+      "file": "156-query-unknown-param-ignored"
+    },
+    {
+      "step": 157,
+      "interface": "DECODE",
+      "file": "157-path-overridden-by-query"
+    },
+    {
+      "step": 158,
+      "interface": "DECODE",
+      "file": "158-path-invalid-query-valid"
+    },
+    {
+      "step": 159,
+      "interface": "DECODE",
+      "file": "159-path-percent-encoded-uuid"
+    },
+    {
+      "step": 160,
+      "interface": "DECODE",
+      "file": "160-toint-plus-sign"
+    },
+    {
+      "step": 161,
+      "interface": "DECODE",
+      "file": "161-toint-not-a-number"
+    },
+    {
+      "step": 162,
+      "interface": "DECODE",
+      "file": "162-toint-space"
+    },
+    {
+      "step": 163,
+      "interface": "DECODE",
+      "file": "163-toint-month-13"
+    },
+    {
+      "step": 164,
+      "interface": "DECODE",
+      "file": "164-toint-first-value-wins"
+    },
+    {
+      "step": 165,
+      "interface": "DECODE",
+      "file": "165-query-bad-percent-on-route-without-params"
+    },
+    {
+      "step": 166,
+      "interface": "DECODE",
+      "file": "166-content-type-list-last-wins"
+    },
+    {
+      "step": 167,
+      "interface": "DECODE",
+      "file": "167-content-type-list-json-first"
+    },
+    {
+      "step": 168,
+      "interface": "DECODE",
+      "file": "168-content-type-quoted-charset"
+    },
+    {
+      "step": 169,
+      "interface": "DECODE",
+      "file": "169-query-bad-percent-anonymous"
+    },
+    {
+      "step": 170,
+      "interface": "DECODE",
+      "file": "170-query-bad-percent-health"
+    },
+    {
+      "step": 171,
+      "interface": "DECODE",
+      "file": "171-query-bad-percent-spa-root"
+    },
+    {
+      "step": 172,
+      "interface": "DECODE",
+      "file": "172-query-bad-percent-post-unrouted"
+    },
+    {
+      "step": 173,
+      "interface": "DECODE",
+      "file": "173-query-bad-percent-get-unknown-path"
+    },
+    {
+      "step": 174,
+      "interface": "DECODE",
+      "file": "174-query-bad-percent-wrong-method"
+    },
+    {
+      "step": 175,
+      "interface": "DECODE",
+      "file": "175-query-bad-percent-delete-root"
+    },
+    {
+      "step": 176,
+      "interface": "DECODE",
+      "file": "176-query-bad-percent-post-guarded-anonymous"
+    },
+    {
+      "step": 177,
+      "interface": "DECODE",
+      "file": "177-query-name-dotless-i"
+    },
+    {
+      "step": 178,
+      "interface": "DECODE",
+      "file": "178-query-name-dotted-capital-i"
+    },
+    {
+      "step": 179,
+      "interface": "DECODE",
+      "file": "179-path-bad-percent-unknown-get"
+    },
+    {
+      "step": 180,
+      "interface": "DECODE",
+      "file": "180-path-bad-percent-unknown-post"
+    },
+    {
+      "step": 181,
+      "interface": "DECODE",
+      "file": "181-path-bad-percent-office"
+    },
+    {
+      "step": 182,
+      "interface": "DECODE",
+      "file": "182-path-truncated-percent"
+    },
+    {
+      "step": 183,
+      "interface": "DECODE",
+      "file": "183-path-percent-invalid-utf8-office"
+    },
+    {
+      "step": 184,
+      "interface": "DECODE",
+      "file": "184-head-root"
+    },
+    {
+      "step": 185,
+      "interface": "DECODE",
+      "file": "185-head-root-bad-query"
+    },
+    {
+      "step": 186,
+      "interface": "DECODE",
+      "file": "186-head-spa-path"
+    },
+    {
+      "step": 187,
+      "interface": "DECODE",
+      "file": "187-head-spa-path-bad-query"
+    },
+    {
+      "step": 188,
+      "interface": "DECODE",
+      "file": "188-head-health"
+    },
+    {
+      "step": 189,
+      "interface": "DECODE",
+      "file": "189-head-health-bad-query"
+    },
+    {
+      "step": 190,
+      "interface": "DECODE",
+      "file": "190-head-api"
+    },
+    {
+      "step": 191,
+      "interface": "DECODE",
+      "file": "191-head-api-bad-query"
+    },
+    {
+      "step": 192,
+      "interface": "DECODE",
+      "file": "192-wrong-method-allow-header"
+    },
+    {
+      "step": 193,
+      "interface": "DECODE",
+      "file": "193-path-bad-percent-with-origin"
+    },
+    {
+      "step": 194,
+      "interface": "DECODE",
+      "file": "194-head-with-origin"
+    },
+    {
+      "step": 195,
+      "interface": "DECODE",
+      "file": "195-query-bad-percent-with-origin"
+    },
+    {
+      "step": 196,
+      "interface": "DECODE",
+      "file": "196-empty-segment-health"
+    },
+    {
+      "step": 197,
+      "interface": "DECODE",
+      "file": "197-empty-segment-offices-list"
+    },
+    {
+      "step": 198,
+      "interface": "DECODE",
+      "file": "198-empty-segment-office"
+    },
+    {
+      "step": 199,
+      "interface": "DECODE",
+      "file": "199-trailing-slash-office"
+    },
+    {
+      "step": 200,
+      "interface": "DECODE",
+      "file": "200-trailing-slash-health"
+    },
+    {
+      "step": 201,
+      "interface": "DECODE",
+      "file": "201-empty-segment-post-anonymous"
+    },
+    {
+      "step": 202,
+      "interface": "DECODE",
+      "file": "202-empty-segment-and-trailing-slash"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "step": 22,
+  "actor": "admin",
+  "method": "POST",
+  "path": "/dishes",
+  "body": {
+    "name": "Bread",
+    "description": "Sourdough",
+    "isVegetarian": true,
+    "isLactoseFree": true
+  }
+}

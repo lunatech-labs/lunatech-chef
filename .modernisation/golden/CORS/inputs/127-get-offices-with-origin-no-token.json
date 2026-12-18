@@ -1,0 +1,9 @@
+{
+  "step": 127,
+  "actor": "anonymous",
+  "method": "GET",
+  "path": "/offices",
+  "headers": {
+    "Origin": "http://localhost:3000"
+  }
+}

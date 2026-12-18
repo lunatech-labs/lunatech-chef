@@ -1,0 +1,8 @@
+{
+  "step": 192,
+  "actor": "admin",
+  "method": "PATCH",
+  "path": "/offices",
+  "headers": {},
+  "rawBodyLatin1": null
+}

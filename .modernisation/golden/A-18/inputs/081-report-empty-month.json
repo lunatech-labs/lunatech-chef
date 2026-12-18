@@ -1,0 +1,7 @@
+{
+  "step": 81,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/reports?year=2023&month=1",
+  "body": null
+}

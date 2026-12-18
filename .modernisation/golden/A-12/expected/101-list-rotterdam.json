@@ -1,0 +1,127 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": [
+    {
+      "uuid": "{{recurrent:R2}}",
+      "menu": {
+        "uuid": "{{menu:Menu B}}",
+        "name": "Menu B",
+        "dishes": [
+          {
+            "uuid": "{{dish:Tomato soup}}",
+            "name": "Tomato soup",
+            "description": "With basil",
+            "isVegetarian": true,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": true,
+            "isLactoseFree": false,
+            "isDeleted": false
+          },
+          {
+            "uuid": "{{dish:Fish}}",
+            "name": "Fish",
+            "description": "Grilled",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": true,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "nextDate": "D+0",
+      "office": {
+        "uuid": "{{office:Rotterdam}}",
+        "city": "Rotterdam",
+        "country": "Netherlands",
+        "isDeleted": false
+      },
+      "repetitionDays": 14
+    },
+    {
+      "uuid": "{{recurrent:R1}}",
+      "menu": {
+        "uuid": "{{menu:Menu A}}",
+        "name": "Menu A",
+        "dishes": [
+          {
+            "uuid": "{{dish:Tomato soup}}",
+            "name": "Tomato soup",
+            "description": "With basil",
+            "isVegetarian": true,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": true,
+            "isLactoseFree": false,
+            "isDeleted": false
+          },
+          {
+            "uuid": "{{dish:Bread}}",
+            "name": "Bread",
+            "description": "",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "nextDate": "D+11",
+      "office": {
+        "uuid": "{{office:Rotterdam}}",
+        "city": "Rotterdam",
+        "country": "Netherlands",
+        "isDeleted": false
+      },
+      "repetitionDays": 7
+    },
+    {
+      "uuid": "{{recurrent:R4}}",
+      "menu": {
+        "uuid": "{{menu:Menu C}}",
+        "name": "Menu C",
+        "dishes": [
+          {
+            "uuid": "{{dish:Bread}}",
+            "name": "Bread",
+            "description": "",
+            "isVegetarian": false,
+            "isHalal": false,
+            "hasNuts": false,
+            "hasSeafood": false,
+            "hasPork": false,
+            "hasBeef": false,
+            "isGlutenFree": false,
+            "isLactoseFree": false,
+            "isDeleted": false
+          }
+        ]
+      },
+      "nextDate": "D+12",
+      "office": {
+        "uuid": "{{office:Rotterdam}}",
+        "city": "Rotterdam",
+        "country": "Netherlands",
+        "isDeleted": false
+      },
+      "repetitionDays": 7
+    }
+  ]
+}

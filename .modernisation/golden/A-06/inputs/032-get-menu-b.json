@@ -1,0 +1,7 @@
+{
+  "step": 32,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/menus/{{menu:Menu B}}",
+  "body": null
+}

@@ -1,0 +1,9 @@
+{
+  "step": 76,
+  "actor": "normal",
+  "method": "PUT",
+  "path": "/users/{{user:normal}}",
+  "body": {
+    "officeUuid": "{{office:Rotterdam}}"
+  }
+}

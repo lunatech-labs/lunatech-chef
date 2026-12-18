@@ -1,0 +1,10 @@
+{
+  "step": 14,
+  "actor": "admin",
+  "method": "POST",
+  "path": "/offices",
+  "body": {
+    "city": "Amsterdam",
+    "country": "Netherlands"
+  }
+}

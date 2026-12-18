@@ -1,0 +1,8 @@
+{
+  "step": 154,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/schedulesWithMenusInfo?office=+{{office:Rotterdam}}",
+  "headers": {},
+  "rawBodyLatin1": null
+}

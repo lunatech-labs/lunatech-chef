@@ -1,0 +1,12 @@
+{
+  "step": 21,
+  "actor": "admin",
+  "method": "POST",
+  "path": "/dishes",
+  "body": {
+    "name": "Tomato soup",
+    "description": "With basil",
+    "isVegetarian": true,
+    "isGlutenFree": true
+  }
+}

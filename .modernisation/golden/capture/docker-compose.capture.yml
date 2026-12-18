@@ -1,0 +1,34 @@
+# Isolated stack for golden-dataset capture. Project name "chef-golden".
+# Ports are deliberately different from the dev stack (5432/5433, 8081) so a
+# developer's running containers and data are never touched.
+# Everything here is local and synthetic: no production, no real Slack, no real mail.
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "55432:5432"
+    volumes:
+      - ../../../dockerdev/postgres/create_db.sh:/docker-entrypoint-initdb.d/create_db.sh:ro
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "58081:8080"
+    volumes:
+      - ../../../dockerdev/keycloak:/opt/keycloak/data/import:ro
+
+  # Local SMTP sink: the monthly report email (E-01) lands here, never in a real mailbox.
+  mailpit:
+    image: axllent/mailpit:v1.27
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    ports:
+      - "51025:1025"
+      - "58025:8025"

@@ -1,0 +1,48 @@
+# Lunatech Chef, Rust target (ADR-002 and amendments 1-2). The lead owns this file.
+[workspace]
+resolver = "2"
+members = ["crates/chef", "crates/parity"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+rust-version = "1.100.1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+# Versions pinned in U-00a from crates.io on 2026-12-14 (only ADR-002 approved crates).
+[workspace.dependencies]
+tokio = { version = "=1.54.2", features = ["macros", "rt-multi-thread", "net", "signal"] }
+axum = "=0.8.9"
+tower-http = { version = "=0.7.1", features = ["fs"] }
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "uuid", "chrono", "derive", "tls-rustls-aws-lc-rs"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+chrono = { version = "=0.4.46", default-features = false, features = ["clock", "std", "serde"] }
+chrono-tz = "=0.10.4"
+# Quartz-style cron expressions for the jobs (ADR-002 amendment 2; U-05): evaluated in Europe/Amsterdam by a small tokio loop.
+croner = "=4.0.3"
+# The report workbook (ADR-002; U-07): written only by `integrations/workbook.rs`.
+rust_xlsxwriter = "=0.104.0"
+# The report mail (ADR-002; U-08): written only by `integrations/mail.rs`. Async SMTP over rustls with aws-lc-rs (no ring, no native-tls, no openssl).
+lettre = { version = "=0.11.26", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls", "aws-lc-rs", "webpki-roots"] }
+tracing = "=0.1.44"
+tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["fmt", "std", "ansi"] }
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls"] }
+jsonwebtoken = { version = "=12.0.0", default-features = false, features = ["aws_lc_rs"] }
+uuid = { version = "=1.29.3", features = ["serde", "v4"] }
+base64 = "=0.23.1"
+# Harness only (ADR-002 amendment 1): used by crates/parity, never by the service (U-00b1a).
+regex = { version = "=1.13.2", default-features = false, features = ["std", "unicode-perl"] }
+# Slack request signatures (ADR-002): pinned here by the harness first (U-00b1b); the service uses them in U-09.
+hmac = "=0.13.0"
+sha2 = "=0.11.3"
+# The workbook dump of the parity harness (U-00b2), and, since U-07, `rust_xlsxwriter`'s own dependency in the service (it adds the `deflate-zopfli` feature; pure Rust, no C library). zip without its C-library defaults.
+zip = { version = "=9.9.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+quick-xml = "=0.42.0"

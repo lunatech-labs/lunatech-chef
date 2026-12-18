@@ -1,0 +1,1934 @@
+{
+ "base64": [
+  {
+   "bytes_hex": "41",
+   "input": "QQ=="
+  },
+  {
+   "bytes_hex": "4142",
+   "input": "QUI="
+  },
+  {
+   "bytes_hex": "414243",
+   "input": "QUJD"
+  },
+  {
+   "bytes_hex": "414243444546",
+   "input": "QUJD\nREVG\n"
+  },
+  {
+   "bytes_hex": "414243",
+   "input": "QU JD"
+  },
+  {
+   "error": true,
+   "input": "QQ"
+  },
+  {
+   "error": true,
+   "input": "QQ="
+  },
+  {
+   "error": true,
+   "input": "Q"
+  },
+  {
+   "error": true,
+   "input": "QUJDRA"
+  },
+  {
+   "error": true,
+   "input": "QUJDRA="
+  },
+  {
+   "bytes_hex": "41424344",
+   "input": "QUJDRA=="
+  },
+  {
+   "error": true,
+   "input": "QQ==QUJD"
+  },
+  {
+   "error": true,
+   "input": "QQ==junk"
+  },
+  {
+   "bytes_hex": "",
+   "input": "="
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "",
+   "input": "****"
+  },
+  {
+   "bytes_hex": "414243444546",
+   "input": "QUJD!REVG"
+  },
+  {
+   "bytes_hex": "414243444546",
+   "input": "QUJD-REVG"
+  },
+  {
+   "bytes_hex": "414243444546",
+   "input": "QUJD\r\nREVG=="
+  },
+  {
+   "bytes_hex": "41",
+   "input": "QQ==="
+  },
+  {
+   "error": true,
+   "input": "Q=Q="
+  },
+  {
+   "bytes_hex": "504b030414",
+   "input": "UEsDBBQ="
+  },
+  {
+   "bytes_hex": "000000041041",
+   "input": "AAAA=BBBB"
+  },
+  {
+   "bytes_hex": "000000",
+   "input": "=AAAA"
+  },
+  {
+   "bytes_hex": "000000",
+   "input": "A=AAA"
+  },
+  {
+   "bytes_hex": "000000000000",
+   "input": "AAAA====AAAA"
+  },
+  {
+   "error": true,
+   "input": "QQ==\nQUJD"
+  },
+  {
+   "bytes_hex": "41424344",
+   "input": "QUJDRA==\n"
+  },
+  {
+   "bytes_hex": "24043e",
+   "input": "J!AQ+"
+  },
+  {
+   "bytes_hex": "",
+   "input": "\n"
+  },
+  {
+   "error": true,
+   "input": "A+DAQ!!QD"
+  },
+  {
+   "error": true,
+   "input": "+"
+  },
+  {
+   "error": true,
+   "input": "A/QD/A"
+  },
+  {
+   "error": true,
+   "input": "/!ADA+J=!"
+  },
+  {
+   "error": true,
+   "input": "+Q"
+  },
+  {
+   "error": true,
+   "input": "=+JQ//D\nQ"
+  },
+  {
+   "error": true,
+   "input": "Q/A/D +!"
+  },
+  {
+   "error": true,
+   "input": "\n / \n=DJDQ/="
+  },
+  {
+   "bytes_hex": "fd043e",
+   "input": " \n =/QQ+"
+  },
+  {
+   "error": true,
+   "input": "J\nJ !A"
+  },
+  {
+   "error": true,
+   "input": "Q+/\n\n\n/ / "
+  },
+  {
+   "error": true,
+   "input": "Q"
+  },
+  {
+   "error": true,
+   "input": " QA="
+  },
+  {
+   "bytes_hex": "fc027f",
+   "input": "/ =!\nA \nJ/"
+  },
+  {
+   "bytes_hex": "",
+   "input": " "
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "=JD"
+  },
+  {
+   "error": true,
+   "input": "! QJ !"
+  },
+  {
+   "error": true,
+   "input": "=J!+=!\n!"
+  },
+  {
+   "error": true,
+   "input": "JQJ"
+  },
+  {
+   "error": true,
+   "input": "DD"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "fc9009",
+   "input": "/J==AJ!"
+  },
+  {
+   "error": true,
+   "input": "\n//\nJ+/A"
+  },
+  {
+   "error": true,
+   "input": "+!!!!Q "
+  },
+  {
+   "error": true,
+   "input": "!ADQD JQ\n/"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "A"
+  },
+  {
+   "bytes_hex": "27e43f0100ff",
+   "input": "J+Q\n/AQD/"
+  },
+  {
+   "error": true,
+   "input": "J=\n/\n "
+  },
+  {
+   "error": true,
+   "input": "Q"
+  },
+  {
+   "error": true,
+   "input": "   =QJQ"
+  },
+  {
+   "error": true,
+   "input": "\n= J+AD+\nJ+"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "f90f890fefbe",
+   "input": "+=Q=+\nJ\nD+++"
+  },
+  {
+   "bytes_hex": "0ff0c3",
+   "input": "D/DD!"
+  },
+  {
+   "error": true,
+   "input": "DD+ \nAA= =D"
+  },
+  {
+   "error": true,
+   "input": "/\n \n\nQDQD D"
+  },
+  {
+   "bytes_hex": "0fffc0",
+   "input": "D //A"
+  },
+  {
+   "bytes_hex": "4100c9",
+   "input": "\nQQ!D J"
+  },
+  {
+   "error": true,
+   "input": "\nQ! !Q"
+  },
+  {
+   "error": true,
+   "input": "JJJAJ/ J// "
+  },
+  {
+   "error": true,
+   "input": "\nJ++JAAQ+J"
+  },
+  {
+   "bytes_hex": "0c3003",
+   "input": "DDA=D="
+  },
+  {
+   "error": true,
+   "input": "D/\n=+!JA"
+  },
+  {
+   "bytes_hex": "ffef89f89fbe",
+   "input": "\n /+!+J+J++"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "J/AJJJ "
+  },
+  {
+   "error": true,
+   "input": "Q+A\n+++ Q"
+  },
+  {
+   "error": true,
+   "input": "ADD=AQ+ "
+  },
+  {
+   "error": true,
+   "input": "AQ \n/+/+"
+  },
+  {
+   "error": true,
+   "input": "= +"
+  },
+  {
+   "error": true,
+   "input": " +D+=+D "
+  },
+  {
+   "error": true,
+   "input": "!Q"
+  },
+  {
+   "error": true,
+   "input": " \nQD!Q"
+  },
+  {
+   "error": true,
+   "input": "=QJ"
+  },
+  {
+   "error": true,
+   "input": "\nJ=J DQ! JD"
+  },
+  {
+   "error": true,
+   "input": "!+"
+  },
+  {
+   "error": true,
+   "input": "\n!D\n\nQ"
+  },
+  {
+   "error": true,
+   "input": "\nA\n+  A!\n+/"
+  },
+  {
+   "bytes_hex": "f90403",
+   "input": "+QQD"
+  },
+  {
+   "error": true,
+   "input": "Q"
+  },
+  {
+   "error": true,
+   "input": "=AJ="
+  },
+  {
+   "error": true,
+   "input": "J!=!J++/ \nQ="
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "25001043f0d0",
+   "input": "J!Q=AQ=Q/DQ="
+  },
+  {
+   "bytes_hex": "",
+   "input": " "
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "+!=/J"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "DQJ=AJD="
+  },
+  {
+   "error": true,
+   "input": "=+D= +J=\nA"
+  },
+  {
+   "bytes_hex": "00003e",
+   "input": "AAA+"
+  },
+  {
+   "bytes_hex": "0fe0d0",
+   "input": "D+ D Q! "
+  },
+  {
+   "error": true,
+   "input": "!+=DD\nDJ"
+  },
+  {
+   "bytes_hex": "009010",
+   "input": "\nAJAQ="
+  },
+  {
+   "bytes_hex": "24043e",
+   "input": "JAQ!+="
+  },
+  {
+   "error": true,
+   "input": "D=A JJ= A"
+  },
+  {
+   "error": true,
+   "input": "\n\n+\n"
+  },
+  {
+   "error": true,
+   "input": "A=D"
+  },
+  {
+   "error": true,
+   "input": "JA\n!Q"
+  },
+  {
+   "error": true,
+   "input": "=+DD+AQ"
+  },
+  {
+   "error": true,
+   "input": "QJ!/"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "00343f",
+   "input": "A==DQ/"
+  },
+  {
+   "bytes_hex": "27f27f",
+   "input": "J/!\n J=/"
+  },
+  {
+   "error": true,
+   "input": "JA+!+J++/A"
+  },
+  {
+   "error": true,
+   "input": "/DQAAJ\nQ! "
+  },
+  {
+   "error": true,
+   "input": "AA+D =A "
+  },
+  {
+   "error": true,
+   "input": "Q++Q+Q =Q=DD"
+  },
+  {
+   "bytes_hex": "",
+   "input": "  !"
+  },
+  {
+   "bytes_hex": "",
+   "input": " "
+  },
+  {
+   "bytes_hex": "03f0d0fc",
+   "input": "=A/DQ/J\n=="
+  },
+  {
+   "error": true,
+   "input": "/JA A =QD"
+  },
+  {
+   "bytes_hex": "f90f83",
+   "input": " =+=   Q+D"
+  },
+  {
+   "error": true,
+   "input": "Q A="
+  },
+  {
+   "bytes_hex": "43e0c3",
+   "input": "Q+ =!DD"
+  },
+  {
+   "error": true,
+   "input": "/"
+  },
+  {
+   "error": true,
+   "input": "J"
+  },
+  {
+   "error": true,
+   "input": "+=\nJ/+=Q\nD "
+  },
+  {
+   "error": true,
+   "input": "!AJA  !"
+  },
+  {
+   "error": true,
+   "input": "J!\n!"
+  },
+  {
+   "error": true,
+   "input": "Q\nA\n\n"
+  },
+  {
+   "bytes_hex": "4030",
+   "input": "QDA==\n"
+  },
+  {
+   "bytes_hex": "",
+   "input": "!"
+  },
+  {
+   "error": true,
+   "input": "/Q\n!=A"
+  },
+  {
+   "error": true,
+   "input": "QA=J"
+  },
+  {
+   "error": true,
+   "input": "=!+"
+  },
+  {
+   "error": true,
+   "input": "D\n!A!"
+  },
+  {
+   "error": true,
+   "input": "+DQA! /J"
+  },
+  {
+   "bytes_hex": "03e249",
+   "input": "= A+JJ !\n="
+  },
+  {
+   "error": true,
+   "input": "==!D"
+  },
+  {
+   "error": true,
+   "input": " +!Q"
+  },
+  {
+   "error": true,
+   "input": "JQ"
+  },
+  {
+   "error": true,
+   "input": "+ +"
+  },
+  {
+   "bytes_hex": "",
+   "input": " \n "
+  },
+  {
+   "error": true,
+   "input": "J+DDQJ"
+  },
+  {
+   "error": true,
+   "input": "+Q\nD\n"
+  },
+  {
+   "error": true,
+   "input": "/DA!"
+  },
+  {
+   "error": true,
+   "input": "!+D!=\n"
+  },
+  {
+   "bytes_hex": "03f27ef83403",
+   "input": "A =/\nJ++DQ=D"
+  },
+  {
+   "error": true,
+   "input": "! !=AJ"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": " / AQ!"
+  },
+  {
+   "error": true,
+   "input": "  DQDJJ+"
+  },
+  {
+   "error": true,
+   "input": "Q Q+AAJD/A"
+  },
+  {
+   "error": true,
+   "input": "=J=+!QQQ=+"
+  },
+  {
+   "error": true,
+   "input": "D!=D/AA+="
+  },
+  {
+   "bytes_hex": "0fe0fe",
+   "input": "=\nD +D+"
+  },
+  {
+   "error": true,
+   "input": "A!="
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": " !Q"
+  },
+  {
+   "error": true,
+   "input": "D!\nD"
+  },
+  {
+   "error": true,
+   "input": "A\n!\n!DA"
+  },
+  {
+   "bytes_hex": "f900c30c30",
+   "input": "=+QD D=DD D="
+  },
+  {
+   "bytes_hex": "43ffc90c0fc9",
+   "input": "=Q/ /JD !A/J"
+  },
+  {
+   "error": true,
+   "input": "ADA/J!"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "AJ! \nQQJ\nDJ"
+  },
+  {
+   "bytes_hex": "f80250",
+   "input": "+ A=!\n\n JQ"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "",
+   "input": "="
+  },
+  {
+   "bytes_hex": "",
+   "input": "\n"
+  },
+  {
+   "bytes_hex": "43e0",
+   "input": "Q+D!\n="
+  },
+  {
+   "error": true,
+   "input": "!QA D\n+ D\n\n "
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "!D!A!A QA="
+  },
+  {
+   "error": true,
+   "input": "Q/\n"
+  },
+  {
+   "error": true,
+   "input": "=\n/A="
+  },
+  {
+   "error": true,
+   "input": "\n==A/QADQ  "
+  },
+  {
+   "error": true,
+   "input": "!=! J JA=J/D"
+  },
+  {
+   "error": true,
+   "input": "\n \n/Q"
+  },
+  {
+   "error": true,
+   "input": "D!JD!QA "
+  },
+  {
+   "error": true,
+   "input": "+\nJ!QQ=/"
+  },
+  {
+   "error": true,
+   "input": "D"
+  },
+  {
+   "bytes_hex": "",
+   "input": "!"
+  },
+  {
+   "bytes_hex": "24327f",
+   "input": " JDJ! /"
+  },
+  {
+   "bytes_hex": "0fe43f",
+   "input": "D+Q===/=\n="
+  },
+  {
+   "bytes_hex": "0c32430c9fc3",
+   "input": "=D DJDDJ=/D"
+  },
+  {
+   "error": true,
+   "input": "Q!=D+"
+  },
+  {
+   "error": true,
+   "input": "DQ AQA D"
+  },
+  {
+   "error": true,
+   "input": "\nA=DQAD"
+  },
+  {
+   "error": true,
+   "input": "/DQ\n+J /="
+  },
+  {
+   "error": true,
+   "input": "AQ//\nDA\n\nJAD"
+  },
+  {
+   "bytes_hex": "03f0c0",
+   "input": "A/DA"
+  },
+  {
+   "error": true,
+   "input": "!\nJ/="
+  },
+  {
+   "error": true,
+   "input": "D"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "f9043e27e409",
+   "input": " + Q!Q!+J+QJ"
+  },
+  {
+   "error": true,
+   "input": "=!==!A"
+  },
+  {
+   "error": true,
+   "input": "/\n!!"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "\nD!!DA!J!QQ!"
+  },
+  {
+   "error": true,
+   "input": "\n JJAA+J!"
+  },
+  {
+   "error": true,
+   "input": "/"
+  },
+  {
+   "error": true,
+   "input": "\n+JJ\n=J+J"
+  },
+  {
+   "error": true,
+   "input": "Q"
+  },
+  {
+   "error": true,
+   "input": " D=JA "
+  },
+  {
+   "bytes_hex": "03f43f",
+   "input": "A/!Q/"
+  },
+  {
+   "error": true,
+   "input": "JD/!/D J/DA"
+  },
+  {
+   "bytes_hex": "f89409",
+   "input": "+J!\nQJ"
+  },
+  {
+   "error": true,
+   "input": "DA+"
+  },
+  {
+   "error": true,
+   "input": "A\nQ!/ +=!=/D"
+  },
+  {
+   "error": true,
+   "input": "!\n + J"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "  D / J !"
+  },
+  {
+   "error": true,
+   "input": "Q"
+  },
+  {
+   "bytes_hex": "",
+   "input": "\n!"
+  },
+  {
+   "bytes_hex": "43ef80",
+   "input": "Q ++A"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "250f9003e240",
+   "input": "JQ\n+QA+!JA"
+  },
+  {
+   "error": true,
+   "input": "/"
+  },
+  {
+   "bytes_hex": "4032490d0f",
+   "input": "QDJ =JDQ\n/="
+  },
+  {
+   "error": true,
+   "input": "\n/"
+  },
+  {
+   "error": true,
+   "input": " J=+"
+  },
+  {
+   "error": true,
+   "input": "D/=/+D\n"
+  },
+  {
+   "bytes_hex": "003249",
+   "input": "ADJ!J"
+  },
+  {
+   "bytes_hex": "250f80",
+   "input": "=\n!J=Q+A\n "
+  },
+  {
+   "bytes_hex": "fbf43e",
+   "input": "+/Q=+!\n="
+  },
+  {
+   "error": true,
+   "input": "\n/J\n\nQ"
+  },
+  {
+   "error": true,
+   "input": "DJ/A=+="
+  },
+  {
+   "error": true,
+   "input": "/\nAA"
+  },
+  {
+   "error": true,
+   "input": "J=/"
+  },
+  {
+   "error": true,
+   "input": "!!+\nAJ D/A"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "\n=Q+\n+D!/"
+  },
+  {
+   "error": true,
+   "input": "/JD\n"
+  },
+  {
+   "error": true,
+   "input": " JJADJ QQ"
+  },
+  {
+   "error": true,
+   "input": "J=!=AA+\n//"
+  },
+  {
+   "error": true,
+   "input": "/+ DJAA"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "A!JDJAQA"
+  },
+  {
+   "error": true,
+   "input": "+DJ!D+/+!"
+  },
+  {
+   "error": true,
+   "input": "J+=Q=A +A"
+  },
+  {
+   "error": true,
+   "input": "! Q JD"
+  },
+  {
+   "bytes_hex": "",
+   "input": "="
+  },
+  {
+   "error": true,
+   "input": "AQ\n"
+  },
+  {
+   "error": true,
+   "input": "=A=+!+==DQ+"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "=D"
+  },
+  {
+   "error": true,
+   "input": "DJ\nD!\n/D!+ "
+  },
+  {
+   "error": true,
+   "input": "+AA!D/="
+  },
+  {
+   "error": true,
+   "input": "D!//Q/JJAAQQ"
+  },
+  {
+   "bytes_hex": "249000009010",
+   "input": "J\nJAAAJAQ"
+  },
+  {
+   "error": true,
+   "input": "AQ/\nD+Q!QDD"
+  },
+  {
+   "error": true,
+   "input": "QAA"
+  },
+  {
+   "error": true,
+   "input": "Q= QJQD=\n\n!="
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "==A\n\n"
+  },
+  {
+   "error": true,
+   "input": "/+ =/A!A!+Q\n"
+  },
+  {
+   "error": true,
+   "input": "A+/DQ/="
+  },
+  {
+   "error": true,
+   "input": "!A"
+  },
+  {
+   "bytes_hex": "0c0010",
+   "input": "D=AA\n Q "
+  },
+  {
+   "error": true,
+   "input": "J /\n+=/J=DD"
+  },
+  {
+   "error": true,
+   "input": "JQQ +Q\n"
+  },
+  {
+   "error": true,
+   "input": "Q!!Q!"
+  },
+  {
+   "error": true,
+   "input": "A\nD==!++J!"
+  },
+  {
+   "error": true,
+   "input": "D J+//A\n/\n"
+  },
+  {
+   "bytes_hex": "27e2",
+   "input": "J +\nJ  ="
+  },
+  {
+   "error": true,
+   "input": "DJ\n D+D=="
+  },
+  {
+   "error": true,
+   "input": "/JJD\n/+\nJD\nD"
+  },
+  {
+   "bytes_hex": "409403",
+   "input": "QJQD"
+  },
+  {
+   "bytes_hex": "24",
+   "input": "JJ==!="
+  },
+  {
+   "error": true,
+   "input": "QQ="
+  },
+  {
+   "error": true,
+   "input": "! A"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "!D+= A"
+  },
+  {
+   "error": true,
+   "input": "=/"
+  },
+  {
+   "bytes_hex": "003fff0ff0c9",
+   "input": "!AD!//!D/DJ"
+  },
+  {
+   "bytes_hex": "4100c9",
+   "input": "Q !\n=Q!D!J"
+  },
+  {
+   "error": true,
+   "input": "!  A"
+  },
+  {
+   "error": true,
+   "input": "!+J\nA! QA"
+  },
+  {
+   "bytes_hex": "f83243",
+   "input": "+DJD"
+  },
+  {
+   "error": true,
+   "input": "\nQ/ +D +"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "\n+\n! DJ!+Q"
+  },
+  {
+   "error": true,
+   "input": "/\nA==!!AAQ!"
+  },
+  {
+   "bytes_hex": "fd00",
+   "input": "\n/=QD="
+  },
+  {
+   "error": true,
+   "input": "!+D! DJJQD "
+  },
+  {
+   "error": true,
+   "input": "+DJ\n! =+J "
+  },
+  {
+   "error": true,
+   "input": "D=!=!"
+  },
+  {
+   "bytes_hex": "2400",
+   "input": "J A=\nD=\n  "
+  },
+  {
+   "bytes_hex": "fd02",
+   "input": "/Q\nJ=!"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "/"
+  },
+  {
+   "bytes_hex": "27efc0",
+   "input": "J+\n/A"
+  },
+  {
+   "bytes_hex": "00343f43f243",
+   "input": "ADQ==/Q/JD"
+  },
+  {
+   "bytes_hex": "",
+   "input": " \n"
+  },
+  {
+   "error": true,
+   "input": "JD!+J//Q+=D "
+  },
+  {
+   "bytes_hex": "0fe410f900c9",
+   "input": "D+Q Q+Q=!DJ"
+  },
+  {
+   "error": true,
+   "input": " +A  J "
+  },
+  {
+   "error": true,
+   "input": " J+"
+  },
+  {
+   "bytes_hex": "009f",
+   "input": "AJ\n / = \n"
+  },
+  {
+   "bytes_hex": "409000",
+   "input": "!QJ\nAA"
+  },
+  {
+   "error": true,
+   "input": "A\nQ+  JAD"
+  },
+  {
+   "error": true,
+   "input": "!J\nQ\n\n ++D="
+  },
+  {
+   "error": true,
+   "input": "\n!=+A="
+  },
+  {
+   "bytes_hex": "",
+   "input": "\n !\n"
+  },
+  {
+   "bytes_hex": "f83403",
+   "input": "=+\nD Q\nD"
+  },
+  {
+   "bytes_hex": "27f400",
+   "input": "=J/QA"
+  },
+  {
+   "bytes_hex": "fbefc0",
+   "input": "+!+/A!"
+  },
+  {
+   "bytes_hex": "400003",
+   "input": "QAAD"
+  },
+  {
+   "error": true,
+   "input": "/A++/!/"
+  },
+  {
+   "error": true,
+   "input": "/Q"
+  },
+  {
+   "error": true,
+   "input": "A J"
+  },
+  {
+   "error": true,
+   "input": "J"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "40027e",
+   "input": "QA\nJ=+"
+  },
+  {
+   "error": true,
+   "input": "==J!A\nA!//A"
+  },
+  {
+   "error": true,
+   "input": "/+AQ!/!"
+  },
+  {
+   "error": true,
+   "input": "QA!//J "
+  },
+  {
+   "error": true,
+   "input": "!+QQ DJA!AAQ"
+  },
+  {
+   "error": true,
+   "input": "D"
+  },
+  {
+   "error": true,
+   "input": "J"
+  },
+  {
+   "error": true,
+   "input": "A=/D JA"
+  },
+  {
+   "error": true,
+   "input": "JQ=+ "
+  },
+  {
+   "error": true,
+   "input": "=AAAAA/"
+  },
+  {
+   "bytes_hex": "",
+   "input": "!"
+  },
+  {
+   "error": true,
+   "input": "=/J "
+  },
+  {
+   "error": true,
+   "input": "A\n\n/  JJQ"
+  },
+  {
+   "error": true,
+   "input": "J! ! "
+  },
+  {
+   "error": true,
+   "input": "/\n=="
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "/\n/AJ/=/!"
+  },
+  {
+   "bytes_hex": "",
+   "input": "!!!"
+  },
+  {
+   "error": true,
+   "input": "D =A\n==!J"
+  },
+  {
+   "error": true,
+   "input": "A=J/J=+ \n"
+  },
+  {
+   "error": true,
+   "input": "Q++ !DD="
+  },
+  {
+   "bytes_hex": "003fc0",
+   "input": "A! D=/A! "
+  },
+  {
+   "error": true,
+   "input": "Q+\nQD!/+"
+  },
+  {
+   "error": true,
+   "input": "+\n +"
+  },
+  {
+   "error": true,
+   "input": "DDDDQJ=\n/"
+  },
+  {
+   "error": true,
+   "input": "\n!+JDA \nQ"
+  },
+  {
+   "error": true,
+   "input": " QJ\n/"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "fbf010",
+   "input": "=+/AQ"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "/ /"
+  },
+  {
+   "error": true,
+   "input": "D==!Q //J"
+  },
+  {
+   "error": true,
+   "input": "A\nDJ"
+  },
+  {
+   "error": true,
+   "input": "QAAA+\n"
+  },
+  {
+   "error": true,
+   "input": "  Q/!QQ=\n/D"
+  },
+  {
+   "error": true,
+   "input": "Q+!J J\nDDJ"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "\nA+A"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "+ AQ"
+  },
+  {
+   "error": true,
+   "input": "\nA"
+  },
+  {
+   "error": true,
+   "input": "=//"
+  },
+  {
+   "error": true,
+   "input": "Q \n\n=!Q"
+  },
+  {
+   "error": true,
+   "input": " !J D"
+  },
+  {
+   "error": true,
+   "input": "JA DAJDQ/\nJ "
+  },
+  {
+   "bytes_hex": "",
+   "input": "!"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "403409",
+   "input": "Q \n\nD Q\nJ\n"
+  },
+  {
+   "error": true,
+   "input": "AJ "
+  },
+  {
+   "bytes_hex": "2490c9",
+   "input": "J J=!!DJ"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "/=\nJ"
+  },
+  {
+   "error": true,
+   "input": " Q\n "
+  },
+  {
+   "error": true,
+   "input": "QJ+AD+ "
+  },
+  {
+   "error": true,
+   "input": "Q=D\n"
+  },
+  {
+   "bytes_hex": "0c34",
+   "input": "=DDQ!="
+  },
+  {
+   "bytes_hex": "240240",
+   "input": "JA=JA "
+  },
+  {
+   "error": true,
+   "input": "+\n+J A+=J\n!A"
+  },
+  {
+   "error": true,
+   "input": "D=/JJJ"
+  },
+  {
+   "error": true,
+   "input": "DJD/QQ/ "
+  },
+  {
+   "error": true,
+   "input": "=JDJ/D/=DAQ+"
+  },
+  {
+   "error": true,
+   "input": "A+\n\n= "
+  },
+  {
+   "error": true,
+   "input": "A"
+  },
+  {
+   "bytes_hex": "24327f",
+   "input": " J=DJ/"
+  },
+  {
+   "bytes_hex": "009fff",
+   "input": "AJ\n//"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "fbe410",
+   "input": "+ +QQ"
+  },
+  {
+   "error": true,
+   "input": "D\n!/A"
+  },
+  {
+   "error": true,
+   "input": "Q  +"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "bytes_hex": "f89003403fc9",
+   "input": "+JADQD/J"
+  },
+  {
+   "error": true,
+   "input": "Q="
+  },
+  {
+   "bytes_hex": "f80010",
+   "input": "+AAQ"
+  },
+  {
+   "error": true,
+   "input": "D=A// +D Q\n"
+  },
+  {
+   "error": true,
+   "input": "J"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": "Q  /"
+  },
+  {
+   "error": true,
+   "input": "=QQQ!J+/"
+  },
+  {
+   "error": true,
+   "input": "DJ/"
+  },
+  {
+   "bytes_hex": "240fff",
+   "input": "!JA!!//"
+  },
+  {
+   "error": true,
+   "input": "A!A\n\n!D\n"
+  },
+  {
+   "error": true,
+   "input": "!/\n!+A\n+J\nD"
+  },
+  {
+   "error": true,
+   "input": "A\nQ+JQ"
+  },
+  {
+   "bytes_hex": "0fe003",
+   "input": "!D+AD"
+  },
+  {
+   "bytes_hex": "",
+   "input": "!!"
+  },
+  {
+   "error": true,
+   "input": " AAA/=/=+A/Q"
+  },
+  {
+   "error": true,
+   "input": "Q+A!"
+  },
+  {
+   "error": true,
+   "input": "A=Q"
+  },
+  {
+   "error": true,
+   "input": "\nJQA"
+  },
+  {
+   "error": true,
+   "input": "+=Q /+J Q"
+  },
+  {
+   "bytes_hex": "27f0d0",
+   "input": "J=!/==DQ"
+  },
+  {
+   "error": true,
+   "input": "+= //D!D+\n "
+  },
+  {
+   "error": true,
+   "input": "=/  =AD\n"
+  },
+  {
+   "error": true,
+   "input": "D++"
+  },
+  {
+   "bytes_hex": "fc0243",
+   "input": "/!A\nJD"
+  },
+  {
+   "error": true,
+   "input": "+\n =="
+  },
+  {
+   "error": true,
+   "input": "=AA"
+  },
+  {
+   "error": true,
+   "input": "+Q"
+  },
+  {
+   "bytes_hex": "03e43e",
+   "input": "\n A+! \nQ+"
+  },
+  {
+   "error": true,
+   "input": "J!\n"
+  },
+  {
+   "error": true,
+   "input": "\nJD//=+Q ="
+  },
+  {
+   "bytes_hex": "25003efd0fc9",
+   "input": "J!QA!+/Q !/J"
+  },
+  {
+   "error": true,
+   "input": "=//Q! "
+  },
+  {
+   "error": true,
+   "input": " =\n=\n!++/!\n"
+  },
+  {
+   "bytes_hex": "",
+   "input": ""
+  },
+  {
+   "error": true,
+   "input": " ! =J+=J!/!/"
+  },
+  {
+   "error": true,
+   "input": "Q\n\n"
+  }
+ ],
+ "python": "3.15.1 (main, Oct 21 2026, 05:55:12) [Clang 21.0.0 (clang-2100.3.34.2)]",
+ "workbooks": [
+  {
+   "expected": [
+    {
+     "cells": {
+      "A1": "Week number:",
+      "B1": "46"
+     },
+     "sheet": "Week 46"
+    }
+   ],
+   "name": "plain shared strings",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXU+NMmBmAAAAewAAABQAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbEWNMQ6DMAwAv4LyABwhxBC5/kbnQN0GFYcoNhLPJ1UHxrsbDlWtO2XL+nDJrAQAXRJL1H4vnFt571WiNawf0FI5vjQxm2wweD+BxDU7Ql0JjZ7M3y4fMnMNCEYIP/9v43QbaFe6AFBLAwQUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzVY5NCoMwEEavInMAR7vooiTZuy29wKDTRDQ/ZAa0t2/oyq4+Hg8en3nyTrrmJGEt0p1xT2IhqJYHosyBI0mfC6dm3rlG0obVY6F5I894G4Y71msDnLk2u2mxUKdlhO5F1bNaOHLdJDCr4G/GvsWb/hS2cAI6g3+v3BdQSwMEFAAAAAgAxnKQXUUysamUAAAA5QAAAA8AAAB4bC93b3JrYm9vay54bWyNjzEOgzAMRa8S+QA1VBUDAqYunIA5BdNEkDiyU7XHL4Kyd7L///L7cvNmWR7Mi/mENWoLLudUI+roKFi9cKK4JTNLsHmT8kRNQnZSR5TDiteiqDBYH+Eg1PIPg+fZj3Tn8RUo5gMitNrsOarzSaFr9gb9TRNtoBYGosXcKjC72U8tlGCk9tsi/VQCdg2ed3i+1n0BUEsDBBQAAAAIAMZykF1rTWWSfgAAALkAAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sTY5dCgIxDISvUnoA0/rgg7QFxYuEWq24/SENux7fuMiyL0NmPmaIWxq9R06J1adMdXidmfsZYMScCo5D66kKeTQqyGLpCaNTwvtaKhMcjTlBwVfVwa3ZDRmDo7Yo8tpKGn/HxWrFXg/xczAO5uAg/tl1z+zGQDZEd6OwfRu+UEsBAhQDFAAAAAgAxnKQXcccFzwKAAAACAAAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAACADGcpBdT40yYGYAAAB7AAAAFAAAAAAAAAAAAAAAgAE7AAAAeGwvc2hhcmVkU3RyaW5ncy54bWxQSwECFAMUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAAAAAAAAAAAAgAHTAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHNQSwECFAMUAAAACADGcpBdRTKxqZQAAADlAAAADwAAAAAAAAAAAAAAgAGFAQAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAgAxnKQXWtNZZJ+AAAAuQAAABgAAAAAAAAAAAAAAIABRgIAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbFBLBQYAAAAABQAFAE4BAAD6AgAAAAA="
+  },
+  {
+   "expected": [
+    {
+     "cells": {
+      "A1": "a",
+      "B1": "b"
+     },
+     "sheet": "S"
+    }
+   ],
+   "name": "non-si children of the shared strings part are not strings",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXXV3v85mAAAAhQAAABQAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbEWNQQ6DMAwEv4J4AEY9cKhc/8UthkBxEsWuxPMb4MBxZkdaNPNm1y3aqw3u+QlgnyDK1qUssS5TKspescxguQiPFkRcN3j0/QDKS2wJbSF0YgQnhAOmlA6z/uL3kqe4svedQf2nP1BLAwQUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzVY5NCoMwEEavInMAR7vooiTZuy29wKDTRDQ/ZAa0t2/oyq4+Hg8en3nyTrrmJGEt0p1xT2IhqJYHosyBI0mfC6dm3rlG0obVY6F5I894G4Y71msDnLk2u2mxUKdlhO5F1bNaOHLdJDCr4G/GvsWb/hS2cAI6g3+v3BdQSwMEFAAAAAgAxnKQXXKGZbCPAAAA3wAAAA8AAAB4bC93b3JrYm9vay54bWyNjzEOgzAMRa8S+QA1dOiAgKlL554gBdNE4DiyU7XHL4Kyd7Kfvv6z3L5F54fI7D68JOsglJIbRBsCsbeTZEprMomyLyvqEy0r+dECUeEFz1V1QfYxwW5o9B+HTFMc6CrDiymVXaK0+BIlWYjZoG+3C/abLnmmDu7gNryNHdTgtInrorexBuxbPBp4PNV/AVBLAwQUAAAACADGcpBda01lkn4AAAC5AAAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbE2OXQoCMQyEr1J6ANP64IO0BcWLhFqtuP0hDbse37jIsi9DZj5miFsavUdOidWnTHV4nZn7GWDEnAqOQ+upCnk0Kshi6QmjU8L7WioTHI05QcFX1cGt2Q0Zg6O2KPLaShp/x8VqxV4P8XMwDubgIP7Zdc/sxkA2RHejsH0bvlBLAQIUAxQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQDFAAAAAgAxnKQXXV3v85mAAAAhQAAABQAAAAAAAAAAAAAAIABOwAAAHhsL3NoYXJlZFN0cmluZ3MueG1sUEsBAhQDFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAAAAAAAAAAAAIAB0wAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAgAxnKQXXKGZbCPAAAA3wAAAA8AAAAAAAAAAAAAAIABhQEAAHhsL3dvcmtib29rLnhtbFBLAQIUAxQAAAAIAMZykF1rTWWSfgAAALkAAAAYAAAAAAAAAAAAAACAAUECAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwUGAAAAAAUABQBOAQAA9QIAAAAA"
+  },
+  {
+   "expected": [
+    {
+     "cells": {
+      "A1": "Hello world",
+      "A2": "baseruby"
+     },
+     "sheet": "S"
+    }
+   ],
+   "name": "rich text and phonetic text",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXSP18JqWAAAA2AAAABQAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbFWPSw7CMAxErxLlALiwYFGlXrPkCmlrSKWkiWzzuz0JVEgsLMszfiONE1HzTHGVwQbV0gPIFCh52eVCa3UumZPXevIVpDD5WQKRpgiHrjtC8stq0cmCjtEpnig6UHTAX6GF91L8RIOttBDfyWLM5u8LH5nj/JOgxbVRHL3QR+dzMDIOtrOG6trb5vJtfG3UOWwc1Er4BlBLAwQUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzVY5NCoMwEEavInMAR7vooiTZuy29wKDTRDQ/ZAa0t2/oyq4+Hg8en3nyTrrmJGEt0p1xT2IhqJYHosyBI0mfC6dm3rlG0obVY6F5I894G4Y71msDnLk2u2mxUKdlhO5F1bNaOHLdJDCr4G/GvsWb/hS2cAI6g3+v3BdQSwMEFAAAAAgAxnKQXXKGZbCPAAAA3wAAAA8AAAB4bC93b3JrYm9vay54bWyNjzEOgzAMRa8S+QA1dOiAgKlL554gBdNE4DiyU7XHL4Kyd7Kfvv6z3L5F54fI7D68JOsglJIbRBsCsbeTZEprMomyLyvqEy0r+dECUeEFz1V1QfYxwW5o9B+HTFMc6CrDiymVXaK0+BIlWYjZoG+3C/abLnmmDu7gNryNHdTgtInrorexBuxbPBp4PNV/AVBLAwQUAAAACADGcpBdiFsCrX4AAAC5AAAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbE2OXQoCMQyEr1J6ANPugw/SFgQvUmq14vaHJOx6fOOCy74MmfmYIW7t+KaSM6tPnRt5XZjHBYBSyTXSqY/chDw61shi8Qk0MMf7VqozTMacocZX08Ft2S1yDA77qtBrK2n6HVerFXtN4pdgHCzBQfqz6cDszkA2RA+jsH8bvlBLAQIUAxQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQDFAAAAAgAxnKQXSP18JqWAAAA2AAAABQAAAAAAAAAAAAAAIABOwAAAHhsL3NoYXJlZFN0cmluZ3MueG1sUEsBAhQDFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAAAAAAAAAAAAIABAwEAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAgAxnKQXXKGZbCPAAAA3wAAAA8AAAAAAAAAAAAAAIABtQEAAHhsL3dvcmtib29rLnhtbFBLAQIUAxQAAAAIAMZykF2IWwKtfgAAALkAAAAYAAAAAAAAAAAAAACAAXECAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwUGAAAAAAUABQBOAQAAJQMAAAAA"
+  },
+  {
+   "expected": [
+    {
+     "cells": {
+      "A1": "inline",
+      "B1": "inline",
+      "C1": "46.0",
+      "D1": "47",
+      "E1": "formula text",
+      "F1": "1",
+      "G1": "#DIV/0!",
+      "L1": "2",
+      "M1": " 5 "
+     },
+     "sheet": "T"
+    }
+   ],
+   "name": "every cell type",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXT+uYclUAAAAXQAAABQAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbBWMQQqAMAwEvyJ9gCkePEjMX4pGW2ja0uTg820PCzMMLKra8kkuerpo1g4AvSJL0LU2LqM8tUuwof0FbZ3DrZHZJMPm/Q4SUnGEmgiNEOYmw/ilH1BLAwQUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzVY5NCoMwEEavInMAR7vooiTZuy29wKDTRDQ/ZAa0t2/oyq4+Hg8en3nyTrrmJGEt0p1xT2IhqJYHosyBI0mfC6dm3rlG0obVY6F5I894G4Y71msDnLk2u2mxUKdlhO5F1bNaOHLdJDCr4G/GvsWb/hS2cAI6g3+v3BdQSwMEFAAAAAgAxnKQXWYAcACPAAAA3wAAAA8AAAB4bC93b3JrYm9vay54bWyNjzEOgzAMRa8S+QA1dOiAgKlL914gBdNE4DiyU7XHL4Kyd7Kfvv6z3L5F54fI7D68JOsglJIbRBsCsbeTZEprMomyLyvqEy0r+dECUeEFz1V1QfYxwW5o9B+HTFMc6CrDiymVXaK0+BIlWYjZoG+3C/abLnmmDu7gNryNHdTgtInrorexBuxbPBp4PNV/AVBLAwQUAAAACADGcpBdFuSiFAMBAABJAgAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbHVSyU7DMBD9FWOOSJ24giIhxxIQlrL0gsTdTR0SESeRPaT9fLxEEFdwscZvmXnWmO9782lrpZAcdNvZnNaIwxWALWulpV30g+ocU/VGS3RX8wF2MErugkm3sMyyFWjZdFTwgBUSpeCm3xOTU+bQ0hfXjBLMadO1Tafe0Di8sYKjiAgHFBw8AuXkuPnbYaIpGsx0/21hjtvcxjY+3ijOV4uMwzijCxaJyxS+iy4bxo7CP/+rlQTVAVPhfRRug4yl3EPkVOBOi/U7ZCep4nEaExRHydYhGcyQp5g1lT0zClP54vlKsDOXo/LKZSp9jX5yQVJ8899u0q2A26k7Z0uGn98jvgFQSwECFAMUAAAACADGcpBdxxwXPAoAAAAIAAAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAIAMZykF0/rmHJVAAAAF0AAAAUAAAAAAAAAAAAAACAATsAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbFBLAQIUAxQAAAAIAMZykF1epyzEegAAAKUAAAAaAAAAAAAAAAAAAACAAcEAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAIAMZykF1mAHAAjwAAAN8AAAAPAAAAAAAAAAAAAACAAXMBAAB4bC93b3JrYm9vay54bWxQSwECFAMUAAAACADGcpBdFuSiFAMBAABJAgAAGAAAAAAAAAAAAAAAgAEvAgAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsFBgAAAAAFAAUATgEAAGgDAAAAAA=="
+  },
+  {
+   "expected": [
+    {
+     "cells": {
+      "A1": "two"
+     },
+     "sheet": "Second"
+    },
+    {
+     "cells": {
+      "A1": "one"
+     },
+     "sheet": "First"
+    }
+   ],
+   "name": "two sheets, workbook order differs from file order",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXTBnq6+CAAAA5gAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc3XPTQqDMBAF4KuEOYCjWXRRjHu3pRcYdJqI5odMQHv7hq4sbVePx4MPXn/jjcoSg7gliTr8FsSAKyVdEWVy7EmamDjU5RGzp1JrtphoWsky6ra9YD4bMPRnU42zgTzOHag7ZcvFwB7zKo65CL6jaype52diAwfgb0D/B/QXgB+3hhdQSwMEFAAAAAgAxnKQXXab4ZSfAAAAEQEAAA8AAAB4bC93b3JrYm9vay54bWyNkE0OgjAQRq9CegAHWLggwMqYuPYEtR1sA+00MzV6fBEkwZ2r+Xt5XzLtk3i8EY3FK0xROuVyTg2AGIdBy4ESxvkyEAed55HvIIlRW3GIOUxQl+URgvZRrYaG/3HQMHiDJzKPgDGvEsZJZ09RnE+i+nZJkG8tog7YqSsailYVy+5iO1Wpghs/N3yxtYJf+uxZ8g6ud3D1gWHLgO0N/RtQSwMEFAAAAAgAxnKQXSQJKXKEAAAAsAAAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0Mi54bWxNjk0KAjEMha9SegAz48KFtAXBG3iCUqMt9o800Dm+mVmIi4S87/EeMbPRZ0REVlvJdVgdmfsVYISIxY9T61jFeTUqnkXSG0Yn9M8jVDKcl+UCxaeqnTnY3bN3htpUZPUqNOzHbdWKrU41p4oPJuFpOMOOZzPAzsAuIchIVPZfF/yedF9QSwMEFAAAAAgAxnKQXY+6XHOEAAAAsAAAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxNjk0KAjEMha8y9ABmxoULSQuCN/AEpUZb7B9pYOb4ZmYhLhLyvsd7BNfGnxGJZNpKrsOaKNKvACNEKn6cWqeqzqtx8aKS3zA6k38eoZLhPM8XKD5V4/Bgdy/eIbd1YmsWpWE/bouZxJpUc6r0EFaehkNxrRKCOIRdQtDRqO6/Lvg96b5QSwECFAMUAAAACADGcpBdxxwXPAoAAAAIAAAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAIAMZykF0wZ6uvggAAAOYAAAAaAAAAAAAAAAAAAACAATsAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAIAMZykF12m+GUnwAAABEBAAAPAAAAAAAAAAAAAACAAfUAAAB4bC93b3JrYm9vay54bWxQSwECFAMUAAAACADGcpBdJAkpcoQAAACwAAAAGAAAAAAAAAAAAAAAgAHBAQAAeGwvd29ya3NoZWV0cy9zaGVldDIueG1sUEsBAhQDFAAAAAgAxnKQXY+6XHOEAAAAsAAAABgAAAAAAAAAAAAAAIABewIAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbFBLBQYAAAAABQAFAFIBAAA1AwAAAAA="
+  },
+  {
+   "expected": [
+    {
+     "cells": {
+      "A1": "abs"
+     },
+     "sheet": "A"
+    },
+    {
+     "cells": {
+      "A1": "xl"
+     },
+     "sheet": "B"
+    },
+    {
+     "cells": {
+      "A1": "slashes"
+     },
+     "sheet": "C"
+    }
+   ],
+   "name": "absolute and prefixed targets",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXe+fovONAAAAJAEAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc42QSw6CQBBErzLpA9CIiQvDsGdrvEALLUOYX6YnEW/v7AR14bJSea+Sai9sKc/Bi5mjqNVZLxpMzvGMKINhR1KFyL4095Ac5RLThJGGhSbGpq5PmLYO6NqtU/WjhtSPB1BXShNnDbhafIS0iGHOglQVd2mfkTWsgL/55s3v8dtf+HEz/7E/fAlwd0r3AlBLAwQUAAAACADGcpBdHrdOD6MAAAAxAQAADwAAAHhsL3dvcmtib29rLnhtbI2Q2w6CMAyGX2XpAzgOiRcESDzc8BgTiltk69LN6OOLIMn0yqv2T798bVo/iG8Xopt42smFBnSMvpIy9BqtCjvy6ObJSGxVnCNfZfCMaggaMdpJFlm2l1YZB6uh4n8cNI6mxzP1d4surhLGSUVDLmjjA7T1siF8qnDKYgMHEEvshgZyEFyZueFuyEF+g8cELBKw+AVPCVgmYPkG5XaD3N7UvgBQSwMEFAAAAAgAxnKQXUXS+yyEAAAAsAAAABMAAAB4bC93b3Jrc2hlZXRzL2EueG1sTY5NCgIxDIWvMvQAZsaFC2kLgjfwBLFWW+wfSWA8vplZiIuEvO/xHrFrpzenGGX61NLYmSQyzgAcUqzIhz5iU+fZqaKopBfwoIiPPVQLHOf5BBVzM97u7IqC3lJfJ3JmURq247KYSZzJreQWb0LKM3srHu9sQbyFTULQ0ajuvy74Pem/UEsDBBQAAAAIAMZykF1YI0CyhAAAAK8AAAATAAAAeGwvd29ya3NoZWV0cy9iLnhtbE2OTQoCMQyFrzL0AGbGhQtJC4I38ASlVlvsH0lg5vhmZiEuEvK+x3sE104fTjHKtNXS2JokMq4AHFKsnk99xKbOq1P1opLewIOifx6hWuA8zxeoPjfj8GB3L94h9XUiaxalYT9ui5nEmtxKbvEhpDyzQ3FbQRCHsCsIOprU/VcFvx/dF1BLAwQUAAAACADGcpBd1fDYIIYAAAC0AAAAEwAAAHhsL3dvcmtzaGVldHMvYy54bWxNjk0KAjEMRq8y9ABmxoULaQuCN/AEoVZb7B9JYOb4ZmYhLhLyvfBC7NrpwylGmbZaGjuTRMYVgEOKFfnUR2y6eXWqKBrpDTwo4vOQaoHzPF+gYm7G24PdUdBb6utEzixKwz7cFjOJM7mV3OJDSHlmb8VzQdXYgngLO4Kgpbr2v3vwe9R/AVBLAQIUAxQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQDFAAAAAgAxnKQXe+fovONAAAAJAEAABoAAAAAAAAAAAAAAIABOwAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAgAxnKQXR63Tg+jAAAAMQEAAA8AAAAAAAAAAAAAAIABAAEAAHhsL3dvcmtib29rLnhtbFBLAQIUAxQAAAAIAMZykF1F0vsshAAAALAAAAATAAAAAAAAAAAAAACAAdABAAB4bC93b3Jrc2hlZXRzL2EueG1sUEsBAhQDFAAAAAgAxnKQXVgjQLKEAAAArwAAABMAAAAAAAAAAAAAAIABhQIAAHhsL3dvcmtzaGVldHMvYi54bWxQSwECFAMUAAAACADGcpBd1fDYIIYAAAC0AAAAEwAAAAAAAAAAAAAAgAE6AwAAeGwvd29ya3NoZWV0cy9jLnhtbFBLBQYAAAAABgAGAIkBAADxAwAAAAA="
+  },
+  {
+   "expected": [
+    {
+     "cells": {
+      "A1": "prefixed"
+     },
+     "sheet": "P"
+    }
+   ],
+   "name": "other namespace prefixes",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1WOTQqDMBBGryJzAEe76KIk2bstvcCg00Q0P2QGtLdv6MquPh4PHp958k665iRhLdKdcU9iIaiWB6LMgSNJnwunZt65RtKG1WOheSPPeBuGO9ZrA5y5NrtpsVCnZYTuRdWzWjhy3SQwq+Bvxr7Fm/4UtnACOoN/r9wXUEsDBBQAAAAIAMZykF0A4UwglQAAAO8AAAAPAAAAeGwvd29ya2Jvb2sueG1sjY8xDsIwDEWvEvkAuGVgiNpOLN24QmhdErWJoziIHJ+oILqy/S/rvS93Rb84rXfmVRW/BdGlB5tz1IgyWfJGThwp1NvCyZtca3qgxERmFkuU/YbnprmgNy7A15Fo+8fCy+ImuvL09BTyR1NRkx0HsS4KDF3R+4r8kgrGUw83UHsd5x5aUBXTrsY0zi3g0OHB4fHi8AZQSwMEFAAAAAgAxnKQXQVFoi5YAAAAcAAAABgAAAB4bC93b3Jrc2hlZXRzL3VudXNlZC54bWyzKc8vyi7OSE0tUajIzckrtlXKKCkpsNLXL07OSM1NLNbLL0jNA8qk5RflJpYAuUXp+sUFRamJKWBNuTn6RgYGZvq5iZl5SnY2YDGXxJJEOxt9ZDbcEjsAUEsDBBQAAAAIAMZykF2LClroigAAAMkAAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sVY5NCgMhDIWvIh6gmXbRhYxCoTfoCWQmU6X+EQPj8auu2s17fHnJI2tTZ6ZPdYgsWgypqqalYy4KoG4Oo62XXDD17MgULXekN9RCaPd5FgPcluUO0fokzdrUnD4t2wGUz2GbIC0fVylYS5+CT/himtu+DmXTCw/fcF9h0NCRdNumzh74K4ef380XUEsBAhQDFAAAAAgAxnKQXcccFzwKAAAACAAAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAAAAAAAAAAAAgAE7AAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHNQSwECFAMUAAAACADGcpBdAOFMIJUAAADvAAAADwAAAAAAAAAAAAAAgAHtAAAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAgAxnKQXQVFoi5YAAAAcAAAABgAAAAAAAAAAAAAAIABrwEAAHhsL3dvcmtzaGVldHMvdW51c2VkLnhtbFBLAQIUAxQAAAAIAMZykF2LClroigAAAMkAAAAYAAAAAAAAAAAAAACAAT0CAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwUGAAAAAAUABQBSAQAA/QIAAAAA"
+  },
+  {
+   "expected": [
+    {
+     "cells": {
+      "A1": "a & b <c> \u00e9 \u20ac \"q\" 's'",
+      "B1": "line1\nline2\nline3",
+      "C1": "<raw> & text",
+      "D1": "1&2"
+     },
+     "sheet": "E"
+    }
+   ],
+   "name": "entities, character references, CRLF, CDATA",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1WOTQqDMBBGryJzAEe76KIk2bstvcCg00Q0P2QGtLdv6MquPh4PHp958k665iRhLdKdcU9iIaiWB6LMgSNJnwunZt65RtKG1WOheSPPeBuGO9ZrA5y5NrtpsVCnZYTuRdWzWjhy3SQwq+Bvxr7Fm/4UtnACOoN/r9wXUEsDBBQAAAAIAMZykF34LT1QjgAAAN8AAAAPAAAAeGwvd29ya2Jvb2sueG1sjY9BDoJADEWvMukBLLhwQYCVLjzGCMWZQKeTdoweXwKyd9W+/PzXtH2Lzg+R2X14SdZBKCU3iDYEYm8nyZTWZBJlX1bUJ1pW8qMFosILnqvqguxjgt3Q6D8OmaY40FWGF1Mqu0Rp8SVKshCzQd9uF+w3XfJMHdzAbXgfO6jBaRPXRe9jDdi3eDTweKr/AlBLAwQUAAAACADGcpBdlxxEUOYAAACKAQAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbHVQwW6DMAy9T+o/ZJmU4wxB2mGESBT+YLtVPWQsK2iEpIlb+PwlME07tBc/+9nPlp+Yrf8OvdZIFjNOoaI9onsFCF2vjQrP1ukpdr6sNwpj6U8QnNfqcxWZEXiWvYBRw0SlWLlWoZLC25n4iuaR7VJS55RgRYdpHCb9hj7yQ5ACpSJMGVeSD8JGLDt2wpKwJ14UCRae1U1MzheL5XmDOO9sKMMGAlAKSKug+z21v3cq1fnuIQHfpVjcUDf31OLx0LT1e30QXs2SMIJ6weNR3tjRprevMl8/4wKuWw+iKTH+cwn+7Jc/UEsBAhQDFAAAAAgAxnKQXcccFzwKAAAACAAAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAAAAAAAAAAAAgAE7AAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHNQSwECFAMUAAAACADGcpBd+C09UI4AAADfAAAADwAAAAAAAAAAAAAAgAHtAAAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAgAxnKQXZccRFDmAAAAigEAABgAAAAAAAAAAAAAAIABqAEAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbFBLBQYAAAAABAAEAAwBAADEAgAAAAA="
+  },
+  {
+   "expected": [
+    {
+     "cells": {
+      "A1": "last",
+      "Z9": "9"
+     },
+     "sheet": "D"
+    }
+   ],
+   "name": "duplicate reference keeps the last, nested cells and rows",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1WOTQqDMBBGryJzAEe76KIk2bstvcCg00Q0P2QGtLdv6MquPh4PHp958k665iRhLdKdcU9iIaiWB6LMgSNJnwunZt65RtKG1WOheSPPeBuGO9ZrA5y5NrtpsVCnZYTuRdWzWjhy3SQwq+Bvxr7Fm/4UtnACOoN/r9wXUEsDBBQAAAAIAMZykF0kwYxtjQAAAN8AAAAPAAAAeGwvd29ya2Jvb2sueG1sjY8xDoMwDEWvEvkANXTogICJpcdIwTQROI7sVO3xi6Dsneynr/8st2/R5SGyuA+vyToIpeQG0cZA7O0imdKWzKLsy4b6RMtKfrJAVHjFa1XdkH1McBga/cch8xxHGmR8MaVySJRWX6IkCzEb9O1+wX7TJc/UwQBux/vUQQ1Om7gtep9qwL7Fs4HnU/0XUEsDBBQAAAAIAMZykF3LvLC2nQAAAAkBAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1shY9NCoNADIWvInOARl0ULGOg0Bt0191gxzp0fiQJ2uN3nIVIN10Ekpf3PhK9JnrzZK1Un+Aj92oSmS8APEw2GD6l2ca8GRMFI3mkF/BM1jxLKHho6/oMwbioUBftZsSgprRW1Ksmq8PWXBtVSa9c9C7au1DWHaMWHB2xaBDUsAkw5MrhndD+JXjzCyj+R5cdC3YaliMWDkfC/j1+AVBLAQIUAxQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQDFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAAAAAAAAAAAAIABOwAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAgAxnKQXSTBjG2NAAAA3wAAAA8AAAAAAAAAAAAAAIAB7QAAAHhsL3dvcmtib29rLnhtbFBLAQIUAxQAAAAIAMZykF3LvLC2nQAAAAkBAAAYAAAAAAAAAAAAAACAAacBAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwUGAAAAAAQABAAMAQAAegIAAAAA"
+  },
+  {
+   "expected": [
+    {
+     "cells": {},
+     "sheet": "Empty"
+    }
+   ],
+   "name": "no shared strings part, empty sheet",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1WOTQqDMBBGryJzAEe76KIk2bstvcCg00Q0P2QGtLdv6MquPh4PHp958k665iRhLdKdcU9iIaiWB6LMgSNJnwunZt65RtKG1WOheSPPeBuGO9ZrA5y5NrtpsVCnZYTuRdWzWjhy3SQwq+Bvxr7Fm/4UtnACOoN/r9wXUEsDBBQAAAAIAMZykF1DbN/qkQAAAOMAAAAPAAAAeGwvd29ya2Jvb2sueG1sjY9BDoJADEWvQnoACy5cEGClC44xQnEm0OmkHaPeXgKyd9X+/9P30+YlOt9F5uLNS7QWfM6pRrTBEzs7SaK4JpMou7xKfaAlJTeaJ8q84LksL8guRNgJtf7DkGkKA11leDLFvEOUFpeDRPMhGXTN1mC/WUTH1MKNU/5AsVn92EIFhdZhXbQfK8CuweMKj8e6L1BLAwQUAAAACADGcpBdBUWiLlgAAABwAAAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbLMpzy/KLs5ITS1RqMjNySu2VcooKSmw0tcvTs5IzU0s1ssvSM0DyqTlF+UmlgC5Ren6xQVFqYkpYE25OfpGBgZm+rmJmXlKdjZgMZfEkkQ7G31kNtwSOwBQSwECFAMUAAAACADGcpBdxxwXPAoAAAAIAAAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAIAMZykF1epyzEegAAAKUAAAAaAAAAAAAAAAAAAACAATsAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAIAMZykF1DbN/qkQAAAOMAAAAPAAAAAAAAAAAAAACAAe0AAAB4bC93b3JrYm9vay54bWxQSwECFAMUAAAACADGcpBdBUWiLlgAAABwAAAAGAAAAAAAAAAAAAAAgAGrAQAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsFBgAAAAAEAAQADAEAADkCAAAAAA=="
+  },
+  {
+   "expected": [
+    {
+     "cells": {
+      "A1": "1"
+     },
+     "sheet": null
+    }
+   ],
+   "name": "a sheet without a name",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1WOTQqDMBBGryJzAEe76KIk2bstvcCg00Q0P2QGtLdv6MquPh4PHp958k665iRhLdKdcU9iIaiWB6LMgSNJnwunZt65RtKG1WOheSPPeBuGO9ZrA5y5NrtpsVCnZYTuRdWzWjhy3SQwq+Bvxr7Fm/4UtnACOoN/r9wXUEsDBBQAAAAIAMZykF3YhI6GiQAAANYAAAAPAAAAeGwvd29ya2Jvb2sueG1sjY8xDsMgDEWvgjhAnXToEJFMXXIMCk5BAYxsqvb4jZJm72L/r2+9L5s38fogWtUnpyKjDq3VAUBcwGzlQhXLlizE2bbN8hOkMlovAbHlBNeuu0G2seiDMPA/DFqW6PBO7pWxtAPCmGyLVCTEKnoye4P8ttrn7Efda8VD3ATPvtcwGTgP4fxl+gJQSwMEFAAAAAgAxnKQXcvmgQ51AAAAlwAAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxNjkEKwzAMBL8S/IAq6aGH4BgK/Yhwlbo0so1kkjy/Sg6lBy27Iy3Ib0U+mohat/OSdXKptToCaEzEqJdSKdtmLsLYLMoLtArh8yzxAte+vwHjO7vgT/bAhsFL2TqZ3GA0HuZ+uDUMHtbgIdrYhelfBX6/hC9QSwECFAMUAAAACADGcpBdxxwXPAoAAAAIAAAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAIAMZykF1epyzEegAAAKUAAAAaAAAAAAAAAAAAAACAATsAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAIAMZykF3YhI6GiQAAANYAAAAPAAAAAAAAAAAAAACAAe0AAAB4bC93b3JrYm9vay54bWxQSwECFAMUAAAACADGcpBdy+aBDnUAAACXAAAAGAAAAAAAAAAAAAAAgAGjAQAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsFBgAAAAAEAAQADAEAAE4CAAAAAA=="
+  },
+  {
+   "expected": [
+    {
+     "cells": {
+      "A1": "deep"
+     },
+     "sheet": "N"
+    }
+   ],
+   "name": "cells at any depth",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1WOTQqDMBBGryJzAEe76KIk2bstvcCg00Q0P2QGtLdv6MquPh4PHp958k665iRhLdKdcU9iIaiWB6LMgSNJnwunZt65RtKG1WOheSPPeBuGO9ZrA5y5NrtpsVCnZYTuRdWzWjhy3SQwq+Bvxr7Fm/4UtnACOoN/r9wXUEsDBBQAAAAIAMZykF09eBEgjwAAAN8AAAAPAAAAeGwvd29ya2Jvb2sueG1sjY8xDoMwDEWvEvkANXTogICpS5feIQXTROA4slO1xy+Csneyn77+s9y+ReeHyOw+vCTrIJSSG0QbArG3k2RKazKJsi8r6hMtK/nRAlHhBc9VdUH2McFuaPQfh0xTHOgqw4splV2itPgSJVmI2aBvtwv2my55pg7u4Da8jR3U4LSJ66K3sQbsWzwaeDzVfwFQSwMEFAAAAAgAxnKQXWt8ETqFAAAAtgAAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxNTkkOwjAM/EqVB+DCgQNyLSHxA15gUpdGNIscS+X5hBwQhznMqsE966uuIja845bq5FazcgGofpXI9ZCLpOYsWSNbo/qEWlR47qW4wWkczxA5JEfYtRsbEy45Ez5YCf2gk7se3WCTC2kLSe6mLRwqodEsUhCMEL4cfENvQR+Av0X4XaUPUEsBAhQDFAAAAAgAxnKQXcccFzwKAAAACAAAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAAAAAAAAAAAAgAE7AAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHNQSwECFAMUAAAACADGcpBdPXgRII8AAADfAAAADwAAAAAAAAAAAAAAgAHtAAAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAgAxnKQXWt8ETqFAAAAtgAAABgAAAAAAAAAAAAAAIABqQEAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbFBLBQYAAAAABAAEAAwBAABkAgAAAAA="
+  },
+  {
+   "error": true,
+   "name": "a sheet with an unprefixed id only",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1WOTQqDMBBGryJzAEe76KIk2bstvcCg00Q0P2QGtLdv6MquPh4PHp958k665iRhLdKdcU9iIaiWB6LMgSNJnwunZt65RtKG1WOheSPPeBuGO9ZrA5y5NrtpsVCnZYTuRdWzWjhy3SQwq+Bvxr7Fm/4UtnACOoN/r9wXUEsDBBQAAAAIAMZykF2tzXixjQAAAN0AAAAPAAAAeGwvd29ya2Jvb2sueG1sjY+xDoMwDER/JfIH1NChAwKmLp37BSmYJgLHkZ2q/fwiKHun0+lO73TtW3R+iMzuw0uyDkIpuUG0IRB7O0mmtCaTKPuyWn2iZSU/WiAqvOC5qi7IPibYCY3+w5BpigNdZXgxpbJDlBZfoiQLMRv07bZgP3XJM3VwB7fZ29hBDS6uorexBuxbPPp4XOq/UEsDBBQAAAAIAMZykF0FRaIuWAAAAHAAAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1ssynPL8ouzkhNLVGoyM3JK7ZVyigpKbDS1y9OzkjNTSzWyy9IzQPKpOUX5SaWALlF6frFBUWpiSlgTbk5+kYGBmb6uYmZeUp2NmAxl8SSRDsbfWQ23BI7AFBLAQIUAxQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQDFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAAAAAAAAAAAAIABOwAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAgAxnKQXa3NeLGNAAAA3QAAAA8AAAAAAAAAAAAAAIAB7QAAAHhsL3dvcmtib29rLnhtbFBLAQIUAxQAAAAIAMZykF0FRaIuWAAAAHAAAAAYAAAAAAAAAAAAAACAAacBAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwUGAAAAAAQABAAMAQAANQIAAAAA"
+  },
+  {
+   "error": true,
+   "name": "shared string index out of range",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXXxskBtUAAAAXgAAABQAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbBXMwQ2AIAxA0VUMA1jiwYOp3YVoFRIKhPbA+OLx5ScfVW0ZkoueLpq1A0CvyBJ0rY3LLE/tEmyyv6Ctc7g1Mptk2LzfQUIqjlATodFAMEL4AXNMH1BLAwQUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzVY5NCoMwEEavInMAR7vooiTZuy29wKDTRDQ/ZAa0t2/oyq4+Hg8en3nyTrrmJGEt0p1xT2IhqJYHosyBI0mfC6dm3rlG0obVY6F5I894G4Y71msDnLk2u2mxUKdlhO5F1bNaOHLdJDCr4G/GvsWb/hS2cAI6g3+v3BdQSwMEFAAAAAgAxnKQXXKGZbCPAAAA3wAAAA8AAAB4bC93b3JrYm9vay54bWyNjzEOgzAMRa8S+QA1dOiAgKlL554gBdNE4DiyU7XHL4Kyd7Kfvv6z3L5F54fI7D68JOsglJIbRBsCsbeTZEprMomyLyvqEy0r+dECUeEFz1V1QfYxwW5o9B+HTFMc6CrDiymVXaK0+BIlWYjZoG+3C/abLnmmDu7gNryNHdTgtInrorexBuxbPBp4PNV/AVBLAwQUAAAACADGcpBdQCGHAnkAAACdAAAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbE2O3QrCMAyFX6X0AczmhYK0BcEXCV214vpDErY9vtkuxIsccr7kwHFrow/nlMRsZa7sbRbpNwCOORXkU+up6uXZqKCopRdwp4TTESoznIfhAgXf1QZ3sAcKBkdtNeTtqDTuy320Rrxl9Uu4OliCg6ijf6p/Qfg1Cl9QSwECFAMUAAAACADGcpBdxxwXPAoAAAAIAAAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAIAMZykF18bJAbVAAAAF4AAAAUAAAAAAAAAAAAAACAATsAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbFBLAQIUAxQAAAAIAMZykF1epyzEegAAAKUAAAAaAAAAAAAAAAAAAACAAcEAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAIAMZykF1yhmWwjwAAAN8AAAAPAAAAAAAAAAAAAACAAXMBAAB4bC93b3JrYm9vay54bWxQSwECFAMUAAAACADGcpBdQCGHAnkAAACdAAAAGAAAAAAAAAAAAAAAgAEvAgAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsFBgAAAAAFAAUATgEAAN4CAAAAAA=="
+  },
+  {
+   "error": true,
+   "name": "shared string cell without an index",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXXxskBtUAAAAXgAAABQAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbBXMwQ2AIAxA0VUMA1jiwYOp3YVoFRIKhPbA+OLx5ScfVW0ZkoueLpq1A0CvyBJ0rY3LLE/tEmyyv6Ctc7g1Mptk2LzfQUIqjlATodFAMEL4AXNMH1BLAwQUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzVY5NCoMwEEavInMAR7vooiTZuy29wKDTRDQ/ZAa0t2/oyq4+Hg8en3nyTrrmJGEt0p1xT2IhqJYHosyBI0mfC6dm3rlG0obVY6F5I894G4Y71msDnLk2u2mxUKdlhO5F1bNaOHLdJDCr4G/GvsWb/hS2cAI6g3+v3BdQSwMEFAAAAAgAxnKQXXKGZbCPAAAA3wAAAA8AAAB4bC93b3JrYm9vay54bWyNjzEOgzAMRa8S+QA1dOiAgKlL554gBdNE4DiyU7XHL4Kyd7Kfvv6z3L5F54fI7D68JOsglJIbRBsCsbeTZEprMomyLyvqEy0r+dECUeEFz1V1QfYxwW5o9B+HTFMc6CrDiymVXaK0+BIlWYjZoG+3C/abLnmmDu7gNryNHdTgtInrorexBuxbPBp4PNV/AVBLAwQUAAAACADGcpBdXYoXOHYAAACZAAAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbE2OTQoCMQyFr1J6ADPjwoW0BcGLhBqtOP0hCTMe3zgLcZFH3pc8eGHr/JJCpO5dlybRF9VxBpBcqKIc+qBml3vnimqWHyCDCW97qC5wnKYTVHw2n8LOrqiYAvfNcfSz0fxdLrN3Gr2YXyEFyDb2Y/oXgl+b9AFQSwECFAMUAAAACADGcpBdxxwXPAoAAAAIAAAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAIAMZykF18bJAbVAAAAF4AAAAUAAAAAAAAAAAAAACAATsAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbFBLAQIUAxQAAAAIAMZykF1epyzEegAAAKUAAAAaAAAAAAAAAAAAAACAAcEAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAIAMZykF1yhmWwjwAAAN8AAAAPAAAAAAAAAAAAAACAAXMBAAB4bC93b3JrYm9vay54bWxQSwECFAMUAAAACADGcpBdXYoXOHYAAACZAAAAGAAAAAAAAAAAAAAAgAEvAgAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsFBgAAAAAFAAUATgEAANsCAAAAAA=="
+  },
+  {
+   "error": true,
+   "name": "unknown relationship",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1WOTQqDMBBGryJzAEe76KIk2bstvcCg00Q0P2QGtLdv6MquPh4PHp958k665iRhLdKdcU9iIaiWB6LMgSNJnwunZt65RtKG1WOheSPPeBuGO9ZrA5y5NrtpsVCnZYTuRdWzWjhy3SQwq+Bvxr7Fm/4UtnACOoN/r9wXUEsDBBQAAAAIAMZykF3MumhijwAAAN8AAAAPAAAAeGwvd29ya2Jvb2sueG1sjY9BDoJADEWvMukBLLowkQArN649wQjFmUCnk3aMHl8CsnfVvvz817R5i04Pkcl9eE7WQigl14jWB2JvB8mUlmQUZV8W1CdaVvKDBaLCM56q6ozsY4LNUOs/DhnH2NNV+hdTKptEafYlSrIQs0HXrBfsN13yTC3cwa14G1o4gtM6Lovehgtg1+DewP2p7gtQSwMEFAAAAAgAxnKQXQVFoi5YAAAAcAAAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWyzKc8vyi7OSE0tUajIzckrtlXKKCkpsNLXL07OSM1NLNbLL0jNA8qk5RflJpYAuUXp+sUFRamJKWBNuTn6RgYGZvq5iZl5SnY2YDGXxJJEOxt9ZDbcEjsAUEsBAhQDFAAAAAgAxnKQXcccFzwKAAAACAAAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAAAAAAAAAAAAgAE7AAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHNQSwECFAMUAAAACADGcpBdzLpoYo8AAADfAAAADwAAAAAAAAAAAAAAgAHtAAAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAgAxnKQXQVFoi5YAAAAcAAAABgAAAAAAAAAAAAAAIABqQEAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbFBLBQYAAAAABAAEAAwBAAA3AgAAAAA="
+  },
+  {
+   "error": true,
+   "name": "target part missing",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXVTtsZd7AAAApgAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1XOPQrDMAyG4asYHSBKO3QotvespRcwiWqHxD9IgqS3r8d0/Hjh4bMv2oOutUham5gz70UcJNX2RJQ5UQ4y1Eall0/lHLRPjtjCvIVIeB/HB/LVAG+vppkWBzwtNzDvwJHUwVF5k0SkgqUeiZiGrvf+beTgBPQW/275H1BLAwQUAAAACADGcpBdcoZlsI8AAADfAAAADwAAAHhsL3dvcmtib29rLnhtbI2PMQ6DMAxFrxL5ADV06ICAqUvnniAF00TgOLJTtccvgrJ3sp++/rPcvkXnh8jsPrwk6yCUkhtEGwKxt5NkSmsyibIvK+oTLSv50QJR4QXPVXVB9jHBbmj0H4dMUxzoKsOLKZVdorT4EiVZiNmgb7cL9psueaYO7uA2vI0d1OC0ieuit7EG7Fs8Gng81X8BUEsDBBQAAAAIAMZykF0FRaIuWAAAAHAAAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1ssynPL8ouzkhNLVGoyM3JK7ZVyigpKbDS1y9OzkjNTSzWyy9IzQPKpOUX5SaWALlF6frFBUWpiSlgTbk5+kYGBmb6uYmZeUp2NmAxl8SSRDsbfWQ23BI7AFBLAQIUAxQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQDFAAAAAgAxnKQXVTtsZd7AAAApgAAABoAAAAAAAAAAAAAAIABOwAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAgAxnKQXXKGZbCPAAAA3wAAAA8AAAAAAAAAAAAAAIAB7gAAAHhsL3dvcmtib29rLnhtbFBLAQIUAxQAAAAIAMZykF0FRaIuWAAAAHAAAAAYAAAAAAAAAAAAAACAAaoBAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwUGAAAAAAQABAAMAQAAOAIAAAAA"
+  },
+  {
+   "error": true,
+   "name": "malformed sheet",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1WOTQqDMBBGryJzAEe76KIk2bstvcCg00Q0P2QGtLdv6MquPh4PHp958k665iRhLdKdcU9iIaiWB6LMgSNJnwunZt65RtKG1WOheSPPeBuGO9ZrA5y5NrtpsVCnZYTuRdWzWjhy3SQwq+Bvxr7Fm/4UtnACOoN/r9wXUEsDBBQAAAAIAMZykF1yhmWwjwAAAN8AAAAPAAAAeGwvd29ya2Jvb2sueG1sjY8xDoMwDEWvEvkANXTogICpS+eeIAXTROA4slO1xy+Csneyn77+s9y+ReeHyOw+vCTrIJSSG0QbArG3k2RKazKJsi8r6hMtK/nRAlHhBc9VdUH2McFuaPQfh0xTHOgqw4splV2itPgSJVmI2aBvtwv2my55pg7u4Da8jR3U4LSJ66K3sQbsWzwaeDzVfwFQSwMEFAAAAAgAxnKQXTnG5zpoAAAAfwAAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWyzKc8vyi7OSE0tUajIzckrtlXKKCkpsNLXL07OSM1NLNbLL0jNA8qk5RflJpYAuUXp+sUFRamJKWBNuTn6RgYGZvq5iZl5SnY2YDGXxJJEO5ui/HI7m2SFIlt1R0N1Oxt9JCl9uJ12AFBLAQIUAxQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQDFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAAAAAAAAAAAAIABOwAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAgAxnKQXXKGZbCPAAAA3wAAAA8AAAAAAAAAAAAAAIAB7QAAAHhsL3dvcmtib29rLnhtbFBLAQIUAxQAAAAIAMZykF05xuc6aAAAAH8AAAAYAAAAAAAAAAAAAACAAakBAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwUGAAAAAAQABAAMAQAARwIAAAAA"
+  },
+  {
+   "error": true,
+   "name": "undefined entity",
+   "xlsx_b64": "UEsDBBQAAAAIAMZykF3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3AwBQSwMEFAAAAAgAxnKQXV6nLMR6AAAApQAAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1WOTQqDMBBGryJzAEe76KIk2bstvcCg00Q0P2QGtLdv6MquPh4PHp958k665iRhLdKdcU9iIaiWB6LMgSNJnwunZt65RtKG1WOheSPPeBuGO9ZrA5y5NrtpsVCnZYTuRdWzWjhy3SQwq+Bvxr7Fm/4UtnACOoN/r9wXUEsDBBQAAAAIAMZykF1yhmWwjwAAAN8AAAAPAAAAeGwvd29ya2Jvb2sueG1sjY8xDoMwDEWvEvkANXTogICpS+eeIAXTROA4slO1xy+Csneyn77+s9y+ReeHyOw+vCTrIJSSG0QbArG3k2RKazKJsi8r6hMtK/nRAlHhBc9VdUH2McFuaPQfh0xTHOgqw4splV2itPgSJVmI2aBvtwv2my55pg7u4Da8jR3U4LSJ66K3sQbsWzwaeDzVfwFQSwMEFAAAAAgAxnKQXfPqz0mIAAAAswAAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxNjk0KAjEMha9SunBpZly40LYgeANPUGu1xf6RBMbjm5mFuEh47wvvEbN0fFOKkdWnlkZWJ+ZxAqCQYvW07yM2uTw7Vs9i8QU0MPrHFqoFDtN0hOpz085s7OrZO4N9UWj1LDSs4jJrxVbnVnKLN0bhmZxht2t3GmcD7AysBIKMpGX/1cHvT/cFUEsBAhQDFAAAAAgAxnKQXcccFzwKAAAACAAAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAACADGcpBdXqcsxHoAAAClAAAAGgAAAAAAAAAAAAAAgAE7AAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHNQSwECFAMUAAAACADGcpBdcoZlsI8AAADfAAAADwAAAAAAAAAAAAAAgAHtAAAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAgAxnKQXfPqz0mIAAAAswAAABgAAAAAAAAAAAAAAIABqQEAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbFBLBQYAAAAABAAEAAwBAABnAgAAAAA="
+  },
+  {
+   "error": true,
+   "name": "zip without a workbook",
+   "xlsx_b64": "UEsDBBQAAAAAAMZykF3v/K8JEAAAABAAAAAJAAAAaGVsbG8udHh0bm8gd29ya2Jvb2sgaGVyZVBLAQIUAxQAAAAAAMZykF3v/K8JEAAAABAAAAAJAAAAAAAAAAAAAACAAQAAAABoZWxsby50eHRQSwUGAAAAAAEAAQA3AAAANwAAAAAA"
+  }
+ ]
+}

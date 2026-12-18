@@ -1,0 +1,7 @@
+{
+  "step": 102,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/recurrentSchedulesWithMenusInfo/{{recurrent:R3}}",
+  "body": null
+}

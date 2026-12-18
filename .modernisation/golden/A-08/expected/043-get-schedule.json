@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "uuid": "{{schedule:S3}}",
+    "menuUuid": "{{menu:Menu A}}",
+    "date": "D+2",
+    "officeUuid": "{{office:Amsterdam}}",
+    "isDeleted": false
+  }
+}

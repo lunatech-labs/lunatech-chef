@@ -1,0 +1,7 @@
+{
+  "step": 77,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/users/{{user:normal}}",
+  "body": null
+}

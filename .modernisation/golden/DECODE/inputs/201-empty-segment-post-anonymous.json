@@ -1,0 +1,8 @@
+{
+  "step": 201,
+  "actor": "anonymous",
+  "method": "POST",
+  "path": "//offices",
+  "headers": {},
+  "rawBodyLatin1": null
+}

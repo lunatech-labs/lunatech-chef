@@ -1,0 +1,10 @@
+{
+  "step": 20,
+  "actor": "admin",
+  "method": "PUT",
+  "path": "/offices/{{office:Amsterdam}}",
+  "body": {
+    "city": "Amsterdam",
+    "country": "NL"
+  }
+}

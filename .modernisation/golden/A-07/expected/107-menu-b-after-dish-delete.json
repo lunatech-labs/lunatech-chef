@@ -1,0 +1,24 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "uuid": "{{menu:Menu B}}",
+    "name": "Menu B",
+    "dishes": [
+      {
+        "uuid": "{{dish:Tomato soup}}",
+        "name": "Tomato soup",
+        "description": "With basil",
+        "isVegetarian": true,
+        "isHalal": false,
+        "hasNuts": false,
+        "hasSeafood": false,
+        "hasPork": false,
+        "hasBeef": false,
+        "isGlutenFree": true,
+        "isLactoseFree": false,
+        "isDeleted": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "step": 62,
+  "actor": "normal",
+  "method": "POST",
+  "path": "/attendances",
+  "body": {
+    "scheduleUuid": "{{schedule:S1}}",
+    "userUuid": "{{user:admin}}",
+    "isAttending": true
+  }
+}

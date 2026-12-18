@@ -1,0 +1,7 @@
+{
+  "step": 109,
+  "actor": "admin",
+  "method": "DELETE",
+  "path": "/offices/{{office:Amsterdam}}",
+  "body": null
+}

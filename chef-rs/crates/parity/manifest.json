@@ -1,0 +1,1391 @@
+{
+ "version": 1,
+ "pinned_day": "2026-12-14",
+ "ranges": [
+  {
+   "from": 1,
+   "to": 129,
+   "captured_on": "2026-12-14"
+  },
+  {
+   "from": 130,
+   "to": 202,
+   "captured_on": "2026-12-15"
+  }
+ ],
+ "units": [
+  "U-00a",
+  "U-00c",
+  "U-00d1",
+  "U-00d2a",
+  "U-00d2b",
+  "U-00b1a",
+  "U-00b1b",
+  "U-00b2",
+  "U-01",
+  "U-02",
+  "U-03",
+  "U-04",
+  "U-05",
+  "U-06",
+  "U-07",
+  "U-08",
+  "U-09"
+ ],
+ "masks": {
+  "error-text": "parity.md, project mask \"A-* error bodies\": Jackson or Ktor wording on a 400 of an A-* route (status only); the steps off those routes (health check, SPA, a path that reaches no route) are compared exactly",
+  "jvm-parse-text": "parity.md, project mask \"JVM parse failure bodies\": UUID, date, number and month texts (status only)",
+  "post-offices-error-body": "parity.md, project mask \"A-04 POST /offices error body\": serialised exception (status and a body present)",
+  "order-free": "parity.md, project mask \"lists with no ORDER BY\": GET /offices, /recurrentschedules, /recurrentSchedulesWithMenusInfo, compared as sets",
+  "order-free-dishes": "parity.md, project mask \"lists with no ORDER BY\": only the dish UUIDs inside a menu (MenusService.kt:41-45, MenusWithDishesNamesService.kt:28-37); the order of the menus themselves is compared",
+  "date-order-set": "parity.md, project mask \"lists ordered by date only\": compared in date order, equal dates as a set",
+  "accepted-difference": "parity.md, accepted difference \"request input beyond what clients send\" (non-ASCII parameter names), DECODE 177-178"
+ },
+ "comparison": {
+  "content_type": "main-type (text/plain;charset=UTF-8 and text/plain; charset=UTF-8 are equal)"
+ },
+ "synthetic": [
+  "new-1",
+  "new-2",
+  "new-3",
+  "new-4"
+ ],
+ "synthetic_steps": {
+  "new-1": 11,
+  "new-2": 19,
+  "new-3": 61,
+  "new-4": 87
+ },
+ "discovered": [
+  "new-5",
+  "new-6",
+  "new-7"
+ ],
+ "slack": {
+  "secret": "golden-capture-signing-secret",
+  "wrong_secret": "wrong",
+  "stale_seconds": 600,
+  "timestamp": "real clock, not the pinned day (capture.py:281, 476)",
+  "signed": "v0:{timestamp}:{wire body}; header value v0= plus the lower-case hex HMAC-SHA256",
+  "wire_body": "payload= followed by the JSON text percent-encoded as Python urllib.parse.quote does (unreserved A-Za-z0-9_.-~ and /; space is %20, + is %2B); a body without payload= (step 90) is sent unchanged"
+ },
+ "capture": {
+  "start_state": "an empty database at V1..V12; /me at steps 3-4 provisions the users",
+  "recurrent_job_second": 30,
+  "monthly_report_second": 45,
+  "report_month": "the month before the capture day",
+  "actors": [
+   "anonymous",
+   "admin",
+   "normal",
+   "unverified"
+  ],
+  "see": "capture/last-capture.json (legacy baseline, JVM) and capture.conf"
+ },
+ "triggers": [
+  {
+   "before_step": 98,
+   "name": "recurrent-schedules"
+  },
+  {
+   "at_step": 105,
+   "name": "monthly-report"
+  }
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "owner": "U-00a"
+  },
+  {
+   "step": 2,
+   "owner": "U-03"
+  },
+  {
+   "step": 3,
+   "owner": "U-03"
+  },
+  {
+   "step": 4,
+   "owner": "U-03"
+  },
+  {
+   "step": 5,
+   "owner": "U-03"
+  },
+  {
+   "step": 6,
+   "owner": "U-03"
+  },
+  {
+   "step": 7,
+   "owner": "U-01"
+  },
+  {
+   "step": 8,
+   "owner": "U-04"
+  },
+  {
+   "step": 9,
+   "owner": "U-03"
+  },
+  {
+   "step": 10,
+   "owner": "U-07"
+  },
+  {
+   "step": 11,
+   "owner": "U-06"
+  },
+  {
+   "step": 12,
+   "owner": "U-01"
+  },
+  {
+   "step": 13,
+   "owner": "U-01"
+  },
+  {
+   "step": 14,
+   "owner": "U-01"
+  },
+  {
+   "step": 15,
+   "owner": "U-01",
+   "masks": [
+    "post-offices-error-body"
+   ]
+  },
+  {
+   "step": 16,
+   "owner": "U-01",
+   "masks": [
+    "order-free"
+   ]
+  },
+  {
+   "step": 17,
+   "owner": "U-01"
+  },
+  {
+   "step": 18,
+   "owner": "U-01"
+  },
+  {
+   "step": 19,
+   "owner": "U-01"
+  },
+  {
+   "step": 20,
+   "owner": "U-01"
+  },
+  {
+   "step": 21,
+   "owner": "U-02"
+  },
+  {
+   "step": 22,
+   "owner": "U-02"
+  },
+  {
+   "step": 23,
+   "owner": "U-02"
+  },
+  {
+   "step": 24,
+   "owner": "U-02"
+  },
+  {
+   "step": 25,
+   "owner": "U-02"
+  },
+  {
+   "step": 26,
+   "owner": "U-02"
+  },
+  {
+   "step": 27,
+   "owner": "U-02"
+  },
+  {
+   "step": 28,
+   "owner": "U-02"
+  },
+  {
+   "step": 29,
+   "owner": "U-02"
+  },
+  {
+   "step": 30,
+   "owner": "U-02",
+   "masks": [
+    "order-free-dishes"
+   ]
+  },
+  {
+   "step": 31,
+   "owner": "U-02"
+  },
+  {
+   "step": 32,
+   "owner": "U-02",
+   "masks": [
+    "order-free-dishes"
+   ]
+  },
+  {
+   "step": 33,
+   "owner": "U-02",
+   "masks": [
+    "order-free-dishes"
+   ]
+  },
+  {
+   "step": 34,
+   "owner": "U-02",
+   "masks": [
+    "order-free-dishes"
+   ]
+  },
+  {
+   "step": 35,
+   "owner": "U-02",
+   "masks": [
+    "jvm-parse-text"
+   ]
+  },
+  {
+   "step": 36,
+   "owner": "U-04"
+  },
+  {
+   "step": 37,
+   "owner": "U-04"
+  },
+  {
+   "step": 38,
+   "owner": "U-04"
+  },
+  {
+   "step": 39,
+   "owner": "U-04"
+  },
+  {
+   "step": 40,
+   "owner": "U-04"
+  },
+  {
+   "step": 41,
+   "owner": "U-04"
+  },
+  {
+   "step": 42,
+   "owner": "U-04",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 43,
+   "owner": "U-04"
+  },
+  {
+   "step": 44,
+   "owner": "U-04"
+  },
+  {
+   "step": 45,
+   "owner": "U-04",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 46,
+   "owner": "U-04",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 47,
+   "owner": "U-04",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 48,
+   "owner": "U-04"
+  },
+  {
+   "step": 49,
+   "owner": "U-04",
+   "masks": [
+    "jvm-parse-text"
+   ]
+  },
+  {
+   "step": 50,
+   "owner": "U-06",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 51,
+   "owner": "U-06",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 52,
+   "owner": "U-06",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 53,
+   "owner": "U-06",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 54,
+   "owner": "U-06"
+  },
+  {
+   "step": 55,
+   "owner": "U-06"
+  },
+  {
+   "step": 56,
+   "owner": "U-06"
+  },
+  {
+   "step": 57,
+   "owner": "U-06"
+  },
+  {
+   "step": 58,
+   "owner": "U-06"
+  },
+  {
+   "step": 59,
+   "owner": "U-06"
+  },
+  {
+   "step": 60,
+   "owner": "U-06"
+  },
+  {
+   "step": 61,
+   "owner": "U-06"
+  },
+  {
+   "step": 62,
+   "owner": "U-06"
+  },
+  {
+   "step": 63,
+   "owner": "U-06"
+  },
+  {
+   "step": 64,
+   "owner": "U-06"
+  },
+  {
+   "step": 65,
+   "owner": "U-06"
+  },
+  {
+   "step": 66,
+   "owner": "U-06",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 67,
+   "owner": "U-06",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 68,
+   "owner": "U-06",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 69,
+   "owner": "U-06",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 70,
+   "owner": "U-03"
+  },
+  {
+   "step": 71,
+   "owner": "U-03"
+  },
+  {
+   "step": 72,
+   "owner": "U-03"
+  },
+  {
+   "step": 73,
+   "owner": "U-03"
+  },
+  {
+   "step": 74,
+   "owner": "U-03"
+  },
+  {
+   "step": 75,
+   "owner": "U-03"
+  },
+  {
+   "step": 76,
+   "owner": "U-03"
+  },
+  {
+   "step": 77,
+   "owner": "U-03"
+  },
+  {
+   "step": 78,
+   "owner": "U-07"
+  },
+  {
+   "step": 79,
+   "owner": "U-07"
+  },
+  {
+   "step": 80,
+   "owner": "U-07"
+  },
+  {
+   "step": 81,
+   "owner": "U-07"
+  },
+  {
+   "step": 82,
+   "owner": "U-07"
+  },
+  {
+   "step": 83,
+   "owner": "U-09",
+   "body_encoding": "slack-payload",
+   "slack": "valid"
+  },
+  {
+   "step": 84,
+   "owner": "U-09",
+   "body_encoding": "slack-payload",
+   "slack": "valid"
+  },
+  {
+   "step": 85,
+   "owner": "U-09",
+   "body_encoding": "slack-payload",
+   "slack": "valid"
+  },
+  {
+   "step": 86,
+   "owner": "U-09",
+   "body_encoding": "slack-payload",
+   "slack": "valid"
+  },
+  {
+   "step": 87,
+   "owner": "U-09",
+   "body_encoding": "slack-payload",
+   "slack": "valid"
+  },
+  {
+   "step": 88,
+   "owner": "U-09",
+   "body_encoding": "slack-payload",
+   "slack": "wrong-secret"
+  },
+  {
+   "step": 89,
+   "owner": "U-09",
+   "body_encoding": "slack-payload",
+   "slack": "stale-timestamp"
+  },
+  {
+   "step": 90,
+   "owner": "U-09",
+   "body_encoding": "slack-payload",
+   "slack": "valid",
+   "note": "no payload= part: the body is sent unchanged, the signature covers it as is"
+  },
+  {
+   "step": 91,
+   "owner": "U-06",
+   "requires": [
+    "U-09"
+   ],
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 92,
+   "owner": "U-04"
+  },
+  {
+   "step": 93,
+   "owner": "U-04"
+  },
+  {
+   "step": 94,
+   "owner": "U-04"
+  },
+  {
+   "step": 95,
+   "owner": "U-02"
+  },
+  {
+   "step": 96,
+   "owner": "U-04"
+  },
+  {
+   "step": 97,
+   "owner": "U-02"
+  },
+  {
+   "step": 98,
+   "owner": "U-05",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 99,
+   "owner": "U-05",
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 100,
+   "owner": "U-05",
+   "masks": [
+    "order-free"
+   ]
+  },
+  {
+   "step": 101,
+   "owner": "U-04",
+   "requires": [
+    "U-05"
+   ],
+   "masks": [
+    "order-free"
+   ]
+  },
+  {
+   "step": 102,
+   "owner": "U-04",
+   "requires": [
+    "U-05"
+   ]
+  },
+  {
+   "step": 103,
+   "owner": "U-04",
+   "requires": [
+    "U-05"
+   ]
+  },
+  {
+   "step": 104,
+   "owner": "U-04",
+   "requires": [
+    "U-05"
+   ]
+  },
+  {
+   "step": 105,
+   "owner": "U-08"
+  },
+  {
+   "step": 106,
+   "owner": "U-02"
+  },
+  {
+   "step": 107,
+   "owner": "U-02",
+   "masks": [
+    "order-free-dishes"
+   ]
+  },
+  {
+   "step": 108,
+   "owner": "U-02"
+  },
+  {
+   "step": 109,
+   "owner": "U-01"
+  },
+  {
+   "step": 110,
+   "owner": "U-01"
+  },
+  {
+   "step": 111,
+   "owner": "U-04"
+  },
+  {
+   "step": 112,
+   "owner": "U-04"
+  },
+  {
+   "step": 113,
+   "owner": "U-04",
+   "requires": [
+    "U-05"
+   ],
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 114,
+   "owner": "U-06",
+   "requires": [
+    "U-05"
+   ],
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 115,
+   "owner": "U-03"
+  },
+  {
+   "step": 116,
+   "owner": "U-03"
+  },
+  {
+   "step": 117,
+   "owner": "U-03"
+  },
+  {
+   "step": 118,
+   "owner": "U-07"
+  },
+  {
+   "step": 119,
+   "owner": "U-06"
+  },
+  {
+   "step": 120,
+   "owner": "U-06",
+   "requires": [
+    "U-05"
+   ],
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 121,
+   "owner": "U-07"
+  },
+  {
+   "step": 122,
+   "owner": "U-00a"
+  },
+  {
+   "step": 123,
+   "owner": "U-00a"
+  },
+  {
+   "step": 124,
+   "owner": "U-00a"
+  },
+  {
+   "step": 125,
+   "owner": "U-00a"
+  },
+  {
+   "step": 126,
+   "owner": "U-00a"
+  },
+  {
+   "step": 127,
+   "owner": "U-00a",
+   "note": "test route until U-01 (U-00c)"
+  },
+  {
+   "step": 128,
+   "owner": "U-00a"
+  },
+  {
+   "step": 129,
+   "owner": "U-00a"
+  },
+  {
+   "step": 130,
+   "owner": "U-01"
+  },
+  {
+   "step": 131,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 132,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 133,
+   "owner": "U-01"
+  },
+  {
+   "step": 134,
+   "owner": "U-01"
+  },
+  {
+   "step": 135,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 136,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 137,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 138,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 139,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 140,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 141,
+   "owner": "U-01"
+  },
+  {
+   "step": 142,
+   "owner": "U-01"
+  },
+  {
+   "step": 143,
+   "owner": "U-01"
+  },
+  {
+   "step": 144,
+   "owner": "U-01"
+  },
+  {
+   "step": 145,
+   "owner": "U-01"
+  },
+  {
+   "step": 146,
+   "owner": "U-01"
+  },
+  {
+   "step": 147,
+   "owner": "U-04",
+   "requires": [
+    "U-05"
+   ],
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 148,
+   "owner": "U-04",
+   "requires": [
+    "U-05"
+   ],
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 149,
+   "owner": "U-04",
+   "masks": [
+    "jvm-parse-text"
+   ]
+  },
+  {
+   "step": 150,
+   "owner": "U-04",
+   "masks": [
+    "jvm-parse-text"
+   ]
+  },
+  {
+   "step": 151,
+   "owner": "U-04",
+   "requires": [
+    "U-05"
+   ],
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 152,
+   "owner": "U-04",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 153,
+   "owner": "U-04",
+   "masks": [
+    "jvm-parse-text"
+   ]
+  },
+  {
+   "step": 154,
+   "owner": "U-04",
+   "masks": [
+    "jvm-parse-text"
+   ]
+  },
+  {
+   "step": 155,
+   "owner": "U-04",
+   "requires": [
+    "U-05"
+   ],
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 156,
+   "owner": "U-04",
+   "requires": [
+    "U-05"
+   ],
+   "masks": [
+    "date-order-set"
+   ]
+  },
+  {
+   "step": 157,
+   "owner": "U-01"
+  },
+  {
+   "step": 158,
+   "owner": "U-01"
+  },
+  {
+   "step": 159,
+   "owner": "U-01",
+   "path_transform": "encode-dash-in-uuid"
+  },
+  {
+   "step": 160,
+   "owner": "U-07"
+  },
+  {
+   "step": 161,
+   "owner": "U-07",
+   "masks": [
+    "jvm-parse-text"
+   ]
+  },
+  {
+   "step": 162,
+   "owner": "U-07",
+   "masks": [
+    "jvm-parse-text"
+   ]
+  },
+  {
+   "step": 163,
+   "owner": "U-07",
+   "masks": [
+    "jvm-parse-text"
+   ]
+  },
+  {
+   "step": 164,
+   "owner": "U-07"
+  },
+  {
+   "step": 165,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 166,
+   "owner": "U-01"
+  },
+  {
+   "step": 167,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 168,
+   "owner": "U-01"
+  },
+  {
+   "step": 169,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 170,
+   "owner": "U-00a"
+  },
+  {
+   "step": 171,
+   "owner": "U-00a"
+  },
+  {
+   "step": 172,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 173,
+   "owner": "U-00a"
+  },
+  {
+   "step": 174,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 175,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 176,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 177,
+   "owner": "U-01",
+   "masks": [
+    "accepted-difference"
+   ]
+  },
+  {
+   "step": 178,
+   "owner": "U-01",
+   "masks": [
+    "accepted-difference"
+   ]
+  },
+  {
+   "step": 179,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 180,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 181,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 182,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 183,
+   "owner": "U-01"
+  },
+  {
+   "step": 184,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 185,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 186,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 187,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 188,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 189,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 190,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 191,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 192,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 193,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 194,
+   "owner": "U-00d1"
+  },
+  {
+   "step": 195,
+   "owner": "U-01",
+   "masks": [
+    "error-text"
+   ]
+  },
+  {
+   "step": 196,
+   "owner": "U-00a"
+  },
+  {
+   "step": 197,
+   "owner": "U-01",
+   "masks": [
+    "order-free"
+   ]
+  },
+  {
+   "step": 198,
+   "owner": "U-01"
+  },
+  {
+   "step": 199,
+   "owner": "U-00a"
+  },
+  {
+   "step": 200,
+   "owner": "U-00a"
+  },
+  {
+   "step": 201,
+   "owner": "U-01"
+  },
+  {
+   "step": 202,
+   "owner": "U-00a"
+  }
+ ],
+ "binds": [
+  {
+   "kind": "response",
+   "step": 3,
+   "field": "uuid",
+   "label": "user:normal"
+  },
+  {
+   "kind": "response",
+   "step": 4,
+   "field": "uuid",
+   "label": "user:admin"
+  },
+  {
+   "kind": "find",
+   "after_step": 15,
+   "actor": "admin",
+   "path": "/offices",
+   "where": {
+    "city": "Rotterdam"
+   },
+   "label": "office:Rotterdam"
+  },
+  {
+   "kind": "find",
+   "after_step": 15,
+   "actor": "admin",
+   "path": "/offices",
+   "where": {
+    "city": "Amsterdam"
+   },
+   "label": "office:Amsterdam"
+  },
+  {
+   "kind": "find",
+   "after_step": 23,
+   "actor": "admin",
+   "path": "/dishes",
+   "where": {
+    "name": "Tomato soup"
+   },
+   "label": "dish:Tomato soup"
+  },
+  {
+   "kind": "find",
+   "after_step": 23,
+   "actor": "admin",
+   "path": "/dishes",
+   "where": {
+    "name": "Bread"
+   },
+   "label": "dish:Bread"
+  },
+  {
+   "kind": "find",
+   "after_step": 23,
+   "actor": "admin",
+   "path": "/dishes",
+   "where": {
+    "name": "Fish"
+   },
+   "label": "dish:Fish"
+  },
+  {
+   "kind": "find",
+   "after_step": 29,
+   "actor": "admin",
+   "path": "/menus",
+   "where": {
+    "name": "Menu A"
+   },
+   "label": "menu:Menu A"
+  },
+  {
+   "kind": "find",
+   "after_step": 29,
+   "actor": "admin",
+   "path": "/menus",
+   "where": {
+    "name": "Menu B"
+   },
+   "label": "menu:Menu B"
+  },
+  {
+   "kind": "find",
+   "after_step": 29,
+   "actor": "admin",
+   "path": "/menus",
+   "where": {
+    "name": "Menu Empty"
+   },
+   "label": "menu:Menu Empty"
+  },
+  {
+   "kind": "find",
+   "after_step": 41,
+   "actor": "admin",
+   "path": "/schedules",
+   "where": {
+    "officeUuid": "{{office:Rotterdam}}",
+    "menuUuid": "{{menu:Menu A}}",
+    "date": "D+1"
+   },
+   "label": "schedule:S1"
+  },
+  {
+   "kind": "find",
+   "after_step": 41,
+   "actor": "admin",
+   "path": "/schedules",
+   "where": {
+    "officeUuid": "{{office:Rotterdam}}",
+    "menuUuid": "{{menu:Menu B}}",
+    "date": "D+1"
+   },
+   "label": "schedule:S2"
+  },
+  {
+   "kind": "find",
+   "after_step": 41,
+   "actor": "admin",
+   "path": "/schedules",
+   "where": {
+    "officeUuid": "{{office:Amsterdam}}",
+    "menuUuid": "{{menu:Menu A}}",
+    "date": "D+2"
+   },
+   "label": "schedule:S3"
+  },
+  {
+   "kind": "find",
+   "after_step": 41,
+   "actor": "admin",
+   "path": "/schedules",
+   "where": {
+    "officeUuid": "{{office:Rotterdam}}",
+    "menuUuid": "{{menu:Menu A}}",
+    "date": "D-34"
+   },
+   "label": "schedule:S4"
+  },
+  {
+   "kind": "find",
+   "after_step": 41,
+   "actor": "admin",
+   "path": "/schedules",
+   "where": {
+    "officeUuid": "{{office:Rotterdam}}",
+    "menuUuid": "{{menu:Menu B}}",
+    "date": "D+9"
+   },
+   "label": "schedule:S5"
+  },
+  {
+   "kind": "rows",
+   "after_step": 49,
+   "actor": "admin",
+   "path": "/attendancesWithScheduleInfo/{{user:normal}}",
+   "key_field": "scheduleUuid",
+   "label": "attendance:normal:{suffix}"
+  },
+  {
+   "kind": "rows",
+   "after_step": 49,
+   "actor": "admin",
+   "path": "/attendancesWithScheduleInfo/{{user:admin}}",
+   "key_field": "scheduleUuid",
+   "label": "attendance:admin:{suffix}"
+  },
+  {
+   "kind": "rows",
+   "after_step": 62,
+   "actor": "admin",
+   "path": "/externalAttendancesWithScheduleInfo",
+   "key_field": "scheduleUuid",
+   "label": "external:{suffix}"
+  },
+  {
+   "kind": "find",
+   "after_step": 95,
+   "actor": "admin",
+   "path": "/menus",
+   "where": {
+    "name": "Menu C"
+   },
+   "label": "menu:Menu C"
+  },
+  {
+   "kind": "find",
+   "after_step": 97,
+   "actor": "admin",
+   "path": "/recurrentschedules",
+   "where": {
+    "nextDate": "D+4"
+   },
+   "label": "recurrent:R1",
+   "optional": true
+  },
+  {
+   "kind": "find",
+   "after_step": 97,
+   "actor": "admin",
+   "path": "/recurrentschedules",
+   "where": {
+    "nextDate": "D+0"
+   },
+   "label": "recurrent:R2",
+   "optional": true
+  },
+  {
+   "kind": "find",
+   "after_step": 97,
+   "actor": "admin",
+   "path": "/recurrentschedules",
+   "where": {
+    "nextDate": "D+20"
+   },
+   "label": "recurrent:R3",
+   "optional": true
+  },
+  {
+   "kind": "find",
+   "after_step": 97,
+   "actor": "admin",
+   "path": "/recurrentschedules",
+   "where": {
+    "nextDate": "D+5"
+   },
+   "label": "recurrent:R4",
+   "optional": true
+  },
+  {
+   "kind": "find",
+   "after_step": 98,
+   "actor": "admin",
+   "path": "/schedules",
+   "where": {
+    "date": "D+4",
+    "menuUuid": "{{menu:Menu A}}"
+   },
+   "label": "schedule:from-R1"
+  },
+  {
+   "kind": "find",
+   "after_step": 98,
+   "actor": "admin",
+   "path": "/schedules",
+   "where": {
+    "date": "D+5",
+    "menuUuid": "{{menu:Menu C}}"
+   },
+   "label": "schedule:from-R4"
+  }
+ ]
+}

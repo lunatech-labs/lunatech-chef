@@ -1,0 +1,207 @@
+{
+  "users_list" : [ {
+    "answer" : "{\"ok\":true,\"members\":[{\"id\":\"U1\",\"deleted\":false,\"profile\":{\"email\":\"a@x.y\"}},{\"id\":\"U2\",\"deleted\":true,\"profile\":{\"email\":\"b@x.y\"}},{\"id\":\"U3\",\"profile\":{}}]}",
+    "users" : [ [ "U1", false, "a@x.y" ], [ "U2", true, "b@x.y" ], [ "U3", false, null ] ]
+  }, {
+    "answer" : "{\"ok\":false,\"error\":\"invalid_auth\"}",
+    "users" : [ ]
+  }, {
+    "answer" : "{\"ok\":null,\"members\":[]}",
+    "users" : [ ]
+  }, {
+    "answer" : "{\"members\":[]}",
+    "users" : [ ]
+  }, {
+    "answer" : "{\"ok\":\"true\",\"members\":[]}",
+    "users" : [ ]
+  }, {
+    "answer" : "{\"ok\":1,\"members\":[]}",
+    "users" : [ ]
+  }, {
+    "answer" : "{\"ok\":true}",
+    "users" : [ ]
+  }, {
+    "answer" : "{\"ok\":true,\"members\":null}",
+    "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[]}",
+    "users" : [ ]
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[{\"profile\":{}}]}",
+    "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[{\"id\":null}]}",
+    "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[{\"id\":\"U1\",\"deleted\":null}]}",
+    "users" : [ [ "U1", false, null ] ]
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[{\"id\":\"U1\",\"deleted\":\"true\"}]}",
+    "users" : [ [ "U1", true, null ] ]
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[{\"id\":\"U1\",\"deleted\":1}]}",
+    "users" : [ [ "U1", true, null ] ]
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[{\"id\":\"U1\",\"profile\":null}]}",
+    "error" : "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException"
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[{\"id\":\"U1\",\"profile\":{\"email\":null}}]}",
+    "users" : [ [ "U1", false, null ] ]
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[{\"id\":\"U1\",\"profile\":{\"email\":5}}]}",
+    "users" : [ [ "U1", false, "5" ] ]
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[{\"id\":7}]}",
+    "users" : [ [ "7", false, null ] ]
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[null]}",
+    "error" : "java.lang.NullPointerException"
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[\"x\"]}",
+    "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+  }, {
+    "answer" : "{\"ok\":true,\"members\":{}}",
+    "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+  }, {
+    "answer" : "<html>bad</html>",
+    "error" : "com.fasterxml.jackson.core.JsonParseException"
+  }, {
+    "answer" : "",
+    "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[]} trailing",
+    "users" : [ ]
+  }, {
+    "answer" : "[]",
+    "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+  }, {
+    "answer" : "null",
+    "error" : "com.fasterxml.jackson.databind.RuntimeJsonMappingException"
+  }, {
+    "answer" : "5",
+    "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[],\"extra\":{\"a\":[1]},\"response_metadata\":{\"next_cursor\":\"abc\"}}",
+    "users" : [ ]
+  }, {
+    "answer" : "{\"ok\":true,\"ok\":false,\"members\":[]}",
+    "users" : [ ]
+  }, {
+    "answer" : "{\"ok\":false,\"members\":[{\"id\":\"U1\"}]}",
+    "users" : [ ]
+  }, {
+    "answer" : "{\"ok\":true,\"members\":[{\"id\":\"U\\u00e9\",\"profile\":{\"email\":\"\\u00c9@x.y\"}}]}",
+    "users" : [ [ "Ué", false, "É@x.y" ] ]
+  } ],
+  "request_users_list" : {
+    "path" : "/users.list",
+    "method" : "POST",
+    "authorization" : "Bearer xoxp-test",
+    "contentType" : "application/x-www-form-urlencoded; charset=UTF-8",
+    "body" : ""
+  },
+  "open_conversation" : [ {
+    "answer" : "{\"ok\":true,\"channel\":{\"id\":\"D1\"}}",
+    "channel" : "D1"
+  }, {
+    "answer" : "{\"ok\":true,\"channel\":null}",
+    "channel" : null
+  }, {
+    "answer" : "{\"ok\":true}",
+    "channel" : null
+  }, {
+    "answer" : "{\"ok\":true,\"channel\":{}}",
+    "channel" : null
+  }, {
+    "answer" : "{\"ok\":true,\"channel\":{\"id\":5}}",
+    "channel" : "5"
+  }, {
+    "answer" : "{\"ok\":true,\"channel\":{\"id\":null}}",
+    "channel" : null
+  }, {
+    "answer" : "{\"ok\":false,\"error\":\"user_not_found\"}",
+    "channel" : null
+  }, {
+    "answer" : "{\"ok\":false,\"channel\":{\"id\":\"D1\"}}",
+    "channel" : null
+  }, {
+    "answer" : "{\"channel\":{\"id\":\"D1\"}}",
+    "channel" : null
+  }, {
+    "answer" : "{\"ok\":null,\"channel\":{\"id\":\"D1\"}}",
+    "channel" : null
+  }, {
+    "answer" : "{\"ok\":true,\"channel\":\"D1\"}",
+    "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+  }, {
+    "answer" : "{\"ok\":true,\"channel\":[]}",
+    "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+  }, {
+    "answer" : "garbage",
+    "error" : "com.fasterxml.jackson.core.JsonParseException"
+  }, {
+    "answer" : "",
+    "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+  } ],
+  "request_open" : {
+    "path" : "/conversations.open",
+    "method" : "POST",
+    "authorization" : "Bearer xoxp-test",
+    "contentType" : "application/x-www-form-urlencoded; charset=UTF-8",
+    "body" : "users=U1+%C3%A9%26x"
+  },
+  "post_message" : [ {
+    "answer" : "{\"ok\":true}",
+    "ok" : true
+  }, {
+    "answer" : "{\"ok\":false,\"error\":\"channel_not_found\"}",
+    "ok" : false
+  }, {
+    "answer" : "{\"ok\":null}",
+    "ok" : false
+  }, {
+    "answer" : "{}",
+    "ok" : false
+  }, {
+    "answer" : "{\"ok\":\"true\"}",
+    "ok" : true
+  }, {
+    "answer" : "{\"ok\":\"false\"}",
+    "ok" : false
+  }, {
+    "answer" : "{\"ok\":1}",
+    "ok" : true
+  }, {
+    "answer" : "{\"ok\":0}",
+    "ok" : false
+  }, {
+    "answer" : "{\"ok\":\"yes\"}",
+    "error" : "com.fasterxml.jackson.databind.exc.InvalidFormatException"
+  }, {
+    "answer" : "{\"ok\":true,\"error\":5}",
+    "ok" : true
+  }, {
+    "answer" : "garbage",
+    "error" : "com.fasterxml.jackson.core.JsonParseException"
+  }, {
+    "answer" : "",
+    "error" : "com.fasterxml.jackson.databind.exc.MismatchedInputException"
+  }, {
+    "answer" : "{\"ok\":true} x",
+    "ok" : true
+  } ],
+  "request_post" : {
+    "path" : "/chat.postMessage",
+    "method" : "POST",
+    "authorization" : "Bearer xoxp-test",
+    "contentType" : "application/x-www-form-urlencoded; charset=UTF-8",
+    "body" : "channel=D1&text=hi+there+%26+more&attachments=%5B%7B%22text%22%3A%22x%22%7D%5D"
+  },
+  "request_post_special" : {
+    "path" : "/chat.postMessage",
+    "method" : "POST",
+    "authorization" : "Bearer xoxp-test",
+    "contentType" : "application/x-www-form-urlencoded; charset=UTF-8",
+    "body" : "channel=D%C3%A9&text=a%2Ab~c%21d%27e%28f%29g+%C3%A9+%F0%9F%98%80+%0A%09%25%2B%26%3D&attachments=%5B%7B%22text%22%3A%22%2ADay%2A%3A+x%22%7D%5D"
+  }
+}

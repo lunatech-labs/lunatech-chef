@@ -1,0 +1,8 @@
+{
+  "step": 187,
+  "actor": "anonymous",
+  "method": "HEAD",
+  "path": "/nope/deep?a=%zz",
+  "headers": {},
+  "rawBodyLatin1": null
+}

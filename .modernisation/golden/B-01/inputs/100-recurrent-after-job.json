@@ -1,0 +1,7 @@
+{
+  "step": 100,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/recurrentSchedulesWithMenusInfo",
+  "body": null
+}

@@ -1,0 +1,7 @@
+{
+  "step": 16,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/offices",
+  "body": null
+}

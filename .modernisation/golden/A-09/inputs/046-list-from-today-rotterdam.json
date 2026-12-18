@@ -1,0 +1,7 @@
+{
+  "step": 46,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/schedulesWithMenusInfo?fromdate=D+0&office={{office:Rotterdam}}",
+  "body": null
+}

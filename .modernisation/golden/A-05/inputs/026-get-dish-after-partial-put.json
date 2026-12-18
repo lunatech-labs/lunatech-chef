@@ -1,0 +1,7 @@
+{
+  "step": 26,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/dishes/{{dish:Bread}}",
+  "body": null
+}

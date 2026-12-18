@@ -1,0 +1,20 @@
+{
+  "status": 200,
+  "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "body": {
+    "base64_xlsx": true,
+    "workbook": [
+      {
+        "sheet": "Week 46",
+        "cells": {
+          "A1": "Week number:",
+          "B1": "46",
+          "A3": "Rotterdam (D-34): 1 internal attendees",
+          "B3": "Rotterdam (D-34): 2 external attendees",
+          "C3": "Total: 3",
+          "A5": "Admin User"
+        }
+      }
+    ]
+  }
+}

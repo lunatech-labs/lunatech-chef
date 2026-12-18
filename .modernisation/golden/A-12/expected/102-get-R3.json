@@ -1,0 +1,49 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "uuid": "{{recurrent:R3}}",
+    "menu": {
+      "uuid": "{{menu:Menu A}}",
+      "name": "Menu A",
+      "dishes": [
+        {
+          "uuid": "{{dish:Tomato soup}}",
+          "name": "Tomato soup",
+          "description": "With basil",
+          "isVegetarian": true,
+          "isHalal": false,
+          "hasNuts": false,
+          "hasSeafood": false,
+          "hasPork": false,
+          "hasBeef": false,
+          "isGlutenFree": true,
+          "isLactoseFree": false,
+          "isDeleted": false
+        },
+        {
+          "uuid": "{{dish:Bread}}",
+          "name": "Bread",
+          "description": "",
+          "isVegetarian": false,
+          "isHalal": false,
+          "hasNuts": false,
+          "hasSeafood": false,
+          "hasPork": false,
+          "hasBeef": false,
+          "isGlutenFree": false,
+          "isLactoseFree": false,
+          "isDeleted": false
+        }
+      ]
+    },
+    "nextDate": "D+20",
+    "office": {
+      "uuid": "{{office:Amsterdam}}",
+      "city": "Amsterdam",
+      "country": "NL",
+      "isDeleted": false
+    },
+    "repetitionDays": 28
+  }
+}

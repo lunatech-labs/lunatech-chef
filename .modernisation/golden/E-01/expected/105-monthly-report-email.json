@@ -1,0 +1,28 @@
+{
+  "from": "chef@lunatech.nl",
+  "to": [
+    "golden-capture@example.invalid"
+  ],
+  "subject": "Lunatech chef monthly report",
+  "text": "Please find the lunch planner monthly report attached, for the month of NOVEMBER",
+  "attachments": [
+    {
+      "fileName": "report.xlsx",
+      "contentType": "application/vnd.ms-excel",
+      "workbook": [
+        {
+          "sheet": "Week 46",
+          "cells": {
+            "A1": "Week number:",
+            "B1": "46",
+            "A3": "Rotterdam (D-34): 2 internal attendees",
+            "B3": "Rotterdam (D-34): 2 external attendees",
+            "C3": "Total: 4",
+            "A5": "Admin User",
+            "A6": "Normal User"
+          }
+        }
+      ]
+    }
+  ]
+}

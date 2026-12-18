@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "body": {
+    "base64_xlsx": true,
+    "workbook": [
+      {
+        "sheet": "No attendants",
+        "cells": {}
+      }
+    ]
+  }
+}

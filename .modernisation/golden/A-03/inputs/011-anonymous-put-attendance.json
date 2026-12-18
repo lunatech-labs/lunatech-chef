@@ -1,0 +1,9 @@
+{
+  "step": 11,
+  "actor": "anonymous",
+  "method": "PUT",
+  "path": "/attendances/{{new-1}}",
+  "body": {
+    "isAttending": true
+  }
+}

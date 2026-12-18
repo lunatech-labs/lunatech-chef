@@ -1,0 +1,11 @@
+{
+  "step": 44,
+  "actor": "admin",
+  "method": "PUT",
+  "path": "/schedules/{{schedule:S3}}",
+  "body": {
+    "menuUuid": "{{menu:Menu A}}",
+    "officeUuid": "{{office:Amsterdam}}",
+    "date": "D+3"
+  }
+}

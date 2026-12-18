@@ -1,0 +1,11 @@
+{
+  "step": 125,
+  "actor": "anonymous",
+  "method": "OPTIONS",
+  "path": "/offices",
+  "headers": {
+    "Origin": "http://localhost:3000",
+    "Access-Control-Request-Method": "GET",
+    "Access-Control-Request-Headers": "x-custom"
+  }
+}

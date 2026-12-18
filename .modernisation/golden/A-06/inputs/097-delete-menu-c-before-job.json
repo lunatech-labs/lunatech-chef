@@ -1,0 +1,7 @@
+{
+  "step": 97,
+  "actor": "admin",
+  "method": "DELETE",
+  "path": "/menus/{{menu:Menu C}}",
+  "body": null
+}

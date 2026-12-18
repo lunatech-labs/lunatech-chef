@@ -1,0 +1,7 @@
+{
+  "step": 42,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/schedules",
+  "body": null
+}

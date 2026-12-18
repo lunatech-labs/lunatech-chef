@@ -1,0 +1,24 @@
+{
+  "rsa2048": {
+    "kty": "RSA",
+    "n": "3r5TJEyzvhx_9zYbtlrkDH1I9HkwwwBU9AmcQ4eOoTW3-34jYBM67GRLrKZ87bRqpkvtgGahLX5IwzqDw4dclyl46igf3ABYuHWpDkqlEc5hA6sH90aCnZDy9oVq1fzxPusRdKvApFUq2MCVl5Zm4Aq63Wz-QKCTz0d0L9qnot7ji-qNpwVhYKNQY1vJs3pi0H6-uq0O11bPrJis4HgszLw8uxRoxhsBsnQdjGPAz9AC6WL9ixmH2cw9zY4wfzccCmxdpxYYbvyEO34eHorVv9prz2jIEezQXjkZcnoBr4zisPvTKQVyEyQZHm4lxYy1Gjp2aDLPwh-xokE-TCMBow",
+    "e": "AQAB"
+  },
+  "rsa1024": {
+    "kty": "RSA",
+    "n": "uEFg_XTerH06kTOIzfa45eQNjeAcYFNKF40Z2evm5JLzqjwCpUV_e2DXglJWb67vKRqD-G2NUaNRloveEllwJZolpfyGUkXYV8_GBxuJdYEP488VL2CVIKYO4tGE0Tdu333KWg0uXU8b-iTlLE9emM02jvnfwfulQnkQZsh3REU",
+    "e": "AQAB"
+  },
+  "ec256": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "UTD9Zdi1tO9L4b3EdNQYrgPwHQnSfuQ4b7zGweQePZU",
+    "y": "jjYgF1GUiKw5yHcvawLk48Cl_q_0LGjLmd7VIu_wpgc"
+  },
+  "ec384": {
+    "kty": "EC",
+    "crv": "P-384",
+    "x": "XNLv2TwJaxjrTs_1k-rKS_MIY5kug-unZkJFCZTWc7Lyfd-0IH-KYhs_cm5NmklP",
+    "y": "or-BsuQKbdKet7x_3g9kczH9s8k19nHi0JBH8pF5ZIjxdecLxBY2npglh2nNaFyo"
+  }
+}

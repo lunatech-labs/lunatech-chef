@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "uuid": "{{office:Rotterdam}}",
+    "city": "Rötterdam",
+    "country": "Netherlands",
+    "isDeleted": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "step": 114,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/schedulesWithAttendanceInfo",
+  "body": null
+}

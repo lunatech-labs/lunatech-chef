@@ -1,0 +1,7 @@
+{
+  "step": 66,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/externalAttendancesWithScheduleInfo?fromdate=D+0",
+  "body": null
+}

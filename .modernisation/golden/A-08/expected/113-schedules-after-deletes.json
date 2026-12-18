@@ -1,0 +1,27 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": [
+    {
+      "uuid": "{{schedule:S4}}",
+      "menuUuid": "{{menu:Menu A}}",
+      "date": "D-34",
+      "officeUuid": "{{office:Rotterdam}}",
+      "isDeleted": false
+    },
+    {
+      "uuid": "{{schedule:from-R1}}",
+      "menuUuid": "{{menu:Menu A}}",
+      "date": "D+4",
+      "officeUuid": "{{office:Rotterdam}}",
+      "isDeleted": false
+    },
+    {
+      "uuid": "{{schedule:from-R4}}",
+      "menuUuid": "{{menu:Menu C}}",
+      "date": "D+5",
+      "officeUuid": "{{office:Rotterdam}}",
+      "isDeleted": false
+    }
+  ]
+}

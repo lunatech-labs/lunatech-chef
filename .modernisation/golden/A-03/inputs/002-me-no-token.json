@@ -1,0 +1,7 @@
+{
+  "step": 2,
+  "actor": "anonymous",
+  "method": "GET",
+  "path": "/me",
+  "body": null
+}

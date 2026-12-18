@@ -1,0 +1,7 @@
+{
+  "step": 43,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/schedules/{{schedule:S3}}",
+  "body": null
+}

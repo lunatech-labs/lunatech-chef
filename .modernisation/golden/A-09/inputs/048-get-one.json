@@ -1,0 +1,7 @@
+{
+  "step": 48,
+  "actor": "normal",
+  "method": "GET",
+  "path": "/schedulesWithMenusInfo/{{schedule:S1}}",
+  "body": null
+}

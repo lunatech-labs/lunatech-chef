@@ -1,0 +1,34 @@
+# CI for the Rust target (chef-rs). The lead owns this file. The legacy workflow main.yml is untouched.
+name: chef-rs verify
+
+on:
+  pull_request:
+    # every pull request to the base branch: no `paths:` filter (gate 3: a pull request that only
+    # touches `.modernisation/**` must run it as well)
+    branches: [ modernisation ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned toolchain
+        working-directory: chef-rs
+        run: rustup toolchain install
+      - name: Verify
+        run: ./chef-rs/verify.sh

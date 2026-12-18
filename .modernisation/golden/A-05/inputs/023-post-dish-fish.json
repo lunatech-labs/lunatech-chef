@@ -1,0 +1,11 @@
+{
+  "step": 23,
+  "actor": "admin",
+  "method": "POST",
+  "path": "/dishes",
+  "body": {
+    "name": "Fish",
+    "description": "Grilled",
+    "hasSeafood": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "step": 161,
+  "actor": "admin",
+  "method": "GET",
+  "path": "/reports?year=x&month=1",
+  "headers": {},
+  "rawBodyLatin1": null
+}

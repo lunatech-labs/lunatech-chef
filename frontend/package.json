@@ -30,7 +30,7 @@
     "redux": "^5.0.1",
     "redux-logger": "^3.0.6",
     "redux-thunk": "^3.1.0",
-    "sass": "^1.108.2"
+    "sass": "^2.3.0"
   },
   "main": "index.js",
   "scripts": {
